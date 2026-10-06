@@ -219,4 +219,119 @@ void main() {
       expect(p.dateText, '2026.10.06');
     });
   });
+
+  group('页脚版面（逐项断言，源实现无等价纯函数故不做差分）', () {
+    test('有页脚信息：两栏 + logo + 分享码的几何关系', () {
+      final p = buildWatermarkPlan({
+        'borderWidth': 'medium',
+        'sourceWidth': 4000,
+        'sourceHeight': 3000,
+        'cameraModel': 'X-T30 III',
+        'paramsText': 'Provia · DR400',
+        'authorName': '张三',
+      }, now: now);
+      final L = buildFooterLayout(p);
+
+      expect(L.footerTop, p.canvasHeight - p.bottom);
+
+      // 分享码贴右，垂直居中于页脚
+      expect(L.qrX, p.canvasWidth - p.padding - p.qrSize);
+      expect(L.qrY, L.footerTop + (p.bottom - p.qrSize) / 2);
+
+      // 左栏两行：机型（粗）+ 时间
+      final model = L.texts.firstWhere((x) => x.text == 'X-T30 III');
+      final time = L.texts.firstWhere((x) => x.text == p.dateTimeText);
+      final right = L.texts.firstWhere((x) => x.align == 'right');
+      expect(model.align, 'left');
+      expect(model.bold, isTrue);
+      expect(model.fontSize, p.modelFontSize);
+      expect(model.colorHex, '#111111');
+      expect(time.align, 'left');
+      expect(time.bold, isFalse);
+      expect(time.colorHex, '#8A857C');
+
+      // 右栏把参数与作者用 '  ·  ' 连起来
+      expect(right.text, 'Provia · DR400  ·  by 张三');
+      expect(right.align, 'right');
+
+      // logo 位于右栏文字左侧，且与第一行垂直居中对齐
+      expect(L.logo, isNotNull);
+      expect(L.logo!.path, p.brandLogo);
+      expect(L.logo!.width, p.brandLogoWidth);
+    });
+
+    test('★ 行中心 = 内容顶 + 字号/2，两行间距由 lineGap 决定', () {
+      final p = buildWatermarkPlan({
+        'borderWidth': 'medium',
+        'sourceWidth': 4000,
+        'sourceHeight': 3000,
+        'cameraModel': 'M',
+      }, now: now);
+      final L = buildFooterLayout(p);
+      final contentTop = L.footerTop + (p.bottom - p.footerContentH) / 2;
+      final model = L.texts.firstWhere((x) => x.text == 'M');
+      expect(model.centerY, closeTo(contentTop + p.modelFontSize / 2, 1e-9));
+      final time = L.texts.firstWhere((x) => x.align == 'left' && x != model);
+      expect(
+        time.centerY,
+        closeTo(
+          contentTop + p.modelFontSize + p.lineGap + p.metaFontSize / 2,
+          1e-9,
+        ),
+      );
+    });
+
+    test('★ 无页脚信息：logo 居中、无文字', () {
+      final p = buildWatermarkPlan({
+        'borderWidth': 'medium',
+        'sourceWidth': 4000,
+        'sourceHeight': 3000,
+        'showTime': false,
+        'showParams': false,
+      }, now: now);
+      expect(p.hasFooterInfo, isFalse);
+
+      final L = buildFooterLayout(p);
+      expect(L.texts, isEmpty);
+      final footerCenter = L.footerTop + p.bottom / 2;
+      expect(L.logo!.x, (p.canvasWidth - p.brandLogoWidth) / 2);
+      expect(L.logo!.y, footerCenter - p.brandLogoHeight / 2);
+      expect(L.qrY, footerCenter - p.qrSize / 2);
+    });
+
+    test('★ 只勾参数不勾时间：仍算「有页脚信息」，但不画时间行', () {
+      final p = buildWatermarkPlan({
+        'borderWidth': 'medium',
+        'sourceWidth': 4000,
+        'sourceHeight': 3000,
+        'showTime': false,
+        'paramsText': 'P',
+      }, now: now);
+      expect(p.hasFooterInfo, isTrue);
+      final L = buildFooterLayout(p);
+      expect(L.texts.any((x) => x.text == p.dateTimeText), isFalse);
+      expect(L.texts.any((x) => x.align == 'right'), isTrue);
+    });
+
+    test('★ 页脚所有元素都落在画布内', () {
+      final p = buildWatermarkPlan({
+        'borderWidth': 'wide',
+        'sourceWidth': 6000,
+        'sourceHeight': 4000,
+        'cameraModel': 'X-T5',
+        'paramsText': 'Velvia',
+        'authorName': 'AB',
+      }, now: now);
+      final L = buildFooterLayout(p);
+
+      for (final t in L.texts) {
+        expect(t.centerY, greaterThanOrEqualTo(L.footerTop));
+        expect(t.centerY, lessThanOrEqualTo(p.canvasHeight));
+      }
+      expect(L.logo!.x, greaterThanOrEqualTo(0));
+      expect(L.logo!.x + L.logo!.width, lessThanOrEqualTo(p.canvasWidth));
+      expect(L.qrX + L.qrSize, lessThanOrEqualTo(p.canvasWidth));
+      expect(L.qrY + L.qrSize, lessThanOrEqualTo(p.canvasHeight));
+    });
+  });
 }

@@ -41,6 +41,9 @@ dependencies:
   # 玩法 · 取景分析：选/拍一张照片做本地画面特征统计
   image_picker: ^1.1.2
 
+  # 玩法 · 导入照片：把水印成片落到本机目录
+  path_provider: ^2.1.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -66,6 +69,9 @@ flutter:
   assets:
     # 664KB 配方数据资产，由小程序仓库导出并校验（sha256 见 assets/data/manifest.json）
     - assets/data/
+    # 品牌商标：来源 miniprogram/assets/brand/fujifilm-logo.png
+    # （源实现注明「商标素材使用用户声明的授权范围」）
+    - assets/brand/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

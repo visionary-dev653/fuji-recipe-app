@@ -10,6 +10,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../core/recipe_repository.dart';
+import '../import/import_page.dart';
 import 'capture_page.dart';
 
 class PlayPage extends StatelessWidget {
@@ -51,11 +52,12 @@ class PlayPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          const _PlayCard(
+          _PlayCard(
             icon: Icons.add_photo_alternate_outlined,
             title: '导入照片',
-            desc: '给照片加胶片水印边框并保存分享（尚未迁移）',
-            onTap: null,
+            desc: '选一张照片，加上胶片水印边框并保存',
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const ImportPage())),
           ),
 
           const SizedBox(height: 18),

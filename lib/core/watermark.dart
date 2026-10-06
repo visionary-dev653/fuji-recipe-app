@@ -419,3 +419,183 @@ WatermarkPlan buildWatermarkPlan(
     target: buildShareTarget(),
   );
 }
+
+// ── 页脚版面 ────────────────────────────────────────────────────────────
+
+/// 一段待绘制文本。
+class FooterText {
+  const FooterText({
+    required this.text,
+    required this.x,
+    required this.centerY,
+    required this.fontSize,
+    required this.bold,
+    required this.align,
+    required this.colorHex,
+  });
+
+  final String text;
+  final double x;
+
+  /// 文本**垂直中心**（canvas 的 textBaseline='middle' 口径）。
+  final double centerY;
+
+  final double fontSize;
+  final bool bold;
+
+  /// `'left'` 或 `'right'`。
+  final String align;
+
+  final String colorHex;
+}
+
+/// 一张待绘制图片（左上角 + 尺寸）。
+class FooterImage {
+  const FooterImage({
+    required this.path,
+    required this.x,
+    required this.y,
+    required this.width,
+    required this.height,
+  });
+
+  final String path;
+  final double x;
+  final double y;
+  final double width;
+  final double height;
+}
+
+/// 页脚版面（纯几何）。
+///
+/// 逐行转写自源实现 `import.js` 的 `renderFooter` / `drawFooterLeft` /
+/// `drawFooterRightText`。源实现是「边算边画」，这里把**算**的部分单独抽出来，
+/// 便于用断言锁住几何（绘制层只负责照着画）。
+///
+/// ⚠️ 本文件不能像其他模块那样对原始 JS 做差分比对 —— 源实现没有等价的纯函数，
+/// 这些数值是从 `renderFooter` 直接转写的。因此这里用**逐项断言**替代差分测试，
+/// 并在真机上做视觉复核。
+class FooterLayout {
+  const FooterLayout({
+    required this.footerTop,
+    required this.texts,
+    required this.logo,
+    required this.qrX,
+    required this.qrY,
+    required this.qrSize,
+  });
+
+  final double footerTop;
+  final List<FooterText> texts;
+
+  /// 品牌 logo；[brandLogoWidth] 为 0 时可能为 null（无 logo 资源时）。
+  final FooterImage? logo;
+
+  final double qrX;
+  final double qrY;
+  final double qrSize;
+
+  /// 页脚底色（源实现固定白色）。
+  static const String backgroundColorHex = '#FFFFFF';
+}
+
+/// 计算页脚版面。
+///
+/// 两种布局（源实现 `renderFooter`）：
+/// - 有页脚信息：左栏「机型 / 时间」，右栏「参数 · by 作者」，最右是分享码
+/// - 无页脚信息：logo 居中，分享码仍靠右
+FooterLayout buildFooterLayout(WatermarkPlan plan) {
+  final footerTop = plan.canvasHeight - plan.bottom;
+  final texts = <FooterText>[];
+  FooterImage? logoImg;
+  double qrX;
+  double qrY;
+
+  if (plan.hasFooterInfo) {
+    final contentTop = footerTop + (plan.bottom - plan.footerContentH) / 2;
+    final line1CenterY = contentTop + plan.modelFontSize / 2;
+    final line2CenterY =
+        contentTop + plan.modelFontSize + plan.lineGap + plan.metaFontSize / 2;
+
+    qrX = plan.canvasWidth - plan.padding - plan.qrSize;
+    qrY = footerTop + (plan.bottom - plan.qrSize) / 2;
+    final rightX = qrX - math.max(16, plan.padding * 0.6);
+
+    // 左栏
+    if (plan.cameraModel.isNotEmpty) {
+      texts.add(
+        FooterText(
+          text: plan.cameraModel,
+          x: plan.padding,
+          centerY: line1CenterY,
+          fontSize: plan.modelFontSize,
+          bold: true,
+          align: 'left',
+          colorHex: '#111111',
+        ),
+      );
+    }
+    if (plan.showTime && plan.dateTimeText.isNotEmpty) {
+      texts.add(
+        FooterText(
+          text: plan.dateTimeText,
+          x: plan.padding,
+          centerY: line2CenterY,
+          fontSize: plan.metaFontSize,
+          bold: false,
+          align: 'left',
+          colorHex: '#8A857C',
+        ),
+      );
+    }
+
+    // logo 在右栏文字左侧
+    logoImg = FooterImage(
+      path: plan.brandLogo,
+      x: rightX - plan.brandLogoWidth,
+      y: line1CenterY - plan.brandLogoHeight / 2,
+      width: plan.brandLogoWidth,
+      height: plan.brandLogoHeight,
+    );
+
+    // 右栏文字
+    final right = <String>[];
+    if (plan.showParams && plan.paramsText.isNotEmpty) {
+      right.add(plan.paramsText);
+    }
+    if (plan.author.isNotEmpty) right.add('by ${plan.author}');
+    if (right.isNotEmpty) {
+      texts.add(
+        FooterText(
+          text: right.join('  ·  '),
+          x: rightX - plan.brandLogoWidth,
+          centerY: line2CenterY,
+          fontSize: plan.metaFontSize,
+          bold: false,
+          align: 'right',
+          colorHex: '#8A857C',
+        ),
+      );
+    }
+  } else {
+    final footerCenter = footerTop + plan.bottom / 2;
+    logoImg = FooterImage(
+      path: plan.brandLogo,
+      x: (plan.canvasWidth - plan.brandLogoWidth) / 2,
+      y: footerCenter - plan.brandLogoHeight / 2,
+      width: plan.brandLogoWidth,
+      height: plan.brandLogoHeight,
+    );
+    qrX = plan.canvasWidth - plan.padding - plan.qrSize;
+    qrY = footerCenter - plan.qrSize / 2;
+  }
+
+  return FooterLayout(
+    footerTop: footerTop,
+    texts: texts,
+    logo: logoImg,
+    qrX: qrX,
+    qrY: qrY,
+    qrSize: plan.qrSize,
+  );
+}
