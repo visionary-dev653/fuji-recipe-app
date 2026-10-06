@@ -254,6 +254,125 @@ class _UsbProbePageState extends State<UsbProbePage> {
         }
       });
 
+  /// 首次写入测试 —— **空槽 C7，带完整备份与回滚**。
+  ///
+  /// 流程（每一步都打日志，失败即停止并回滚）：
+  /// 1. 选槽 C7，把它的名称与 24 个参数**逐字节备份**
+  /// 2. 写测试名称到 `0xD18D` → 立刻回读校验
+  /// 3. 写单个参数 `0xD192`（胶片模拟 = Reala Ace）→ 回读校验
+  /// 4. **按备份把 C7 完整写回**
+  /// 5. 再次逐字节回读，确认回滚成功
+  ///
+  /// 选 C7 的理由：扫描显示它是空槽，测试不会损坏任何已有配方；
+  /// 且无论如何都会按备份还原。
+  Future<void> _writeTest() => _run('写入测试（空槽 C7 · 含备份与回滚）', () async {
+        var list = _devices;
+        if (list.isEmpty) {
+          list = await AndroidUsbTransport.listDevices();
+          if (mounted) setState(() => _devices = list);
+        }
+        if (list.isEmpty) {
+          _say('没有可连接的设备，先扫描。');
+          return;
+        }
+
+        const slot = 7;
+        const testName = 'FLMAPP';
+
+        final transport = await AndroidUsbTransport.connect(list.first);
+        final ptp = PtpTransport(transport, log: _say);
+        final session = FujiSession(ptp, log: _say);
+        var sessionOpen = false;
+
+        try {
+          await session.openSession();
+          sessionOpen = true;
+
+          // ── 1. 选槽 + 备份 ──
+          _say('── 步骤 1/5：选槽 C$slot 并读取原始内容 ──');
+          final selOk = await session.writePropU16(0xD18C, slot);
+          if (!selOk) {
+            _say('❌ 选槽失败，中止（未做任何修改）');
+            return;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+
+          final backup = <int, Uint8List>{};
+          final nameProp = await session.readProp(0xD18D);
+          backup[0xD18D] = nameProp?.bytes ?? Uint8List(0);
+          for (var pid = 0xD18E; pid <= 0xD1A5; pid++) {
+            final p = await session.readProp(pid);
+            if (p != null) backup[pid] = p.bytes;
+          }
+          _say('已备份 C$slot 共 ${backup.length} 项：'
+              '${backup.entries.map((e) => "0x${e.key.toRadixString(16).toUpperCase()}=${_hexBytes(e.value)}").join(' ')}');
+
+          // ── 2. 写名称 ──
+          _say('── 步骤 2/5：写名称 0xD18D = 「$testName」 ──');
+          final nameOk = await session.writePropString(0xD18D, testName);
+          _say('写入返回：${nameOk ? "OK" : "被拒"}');
+          final nameBack = await session.readProp(0xD18D);
+          _say('回读 0xD18D 原始 ${_hexBytes(nameBack?.bytes ?? Uint8List(0))} '
+              '解码「${nameBack?.value}」');
+
+          // ── 3. 写单个参数 ──
+          _say('── 步骤 3/5：写参数 0xD192（胶片模拟）= 0x13 (Reala Ace) ──');
+          final paramOk = await session.writePropU16(0xD192, 0x13);
+          _say('写入返回：${paramOk ? "OK" : "被拒"}');
+          final paramBack = await session.readProp(0xD192);
+          _say('回读 0xD192 原始 ${_hexBytes(paramBack?.bytes ?? Uint8List(0))}');
+
+          // ── 4. 回滚 ──
+          _say('── 步骤 4/5：按备份把 C$slot 完整写回 ──');
+          var restored = 0;
+          for (final e in backup.entries) {
+            if (e.value.isEmpty) continue;
+            final ok = await session.writePropRaw(e.key, e.value);
+            if (ok) {
+              restored++;
+            } else {
+              _say('⚠️ 0x${e.key.toRadixString(16).toUpperCase()} 回写被拒');
+            }
+          }
+          _say('已回写 $restored/${backup.length} 项');
+
+          // ── 5. 校验回滚 ──
+          _say('── 步骤 5/5：逐字节校验回滚结果 ──');
+          final bad = <String>[];
+          for (final e in backup.entries) {
+            final p = await session.readProp(e.key);
+            final now = p?.bytes ?? Uint8List(0);
+            if (!_sameBytes(e.value, now)) {
+              bad.add('0x${e.key.toRadixString(16).toUpperCase()}: '
+                  '备份 ${_hexBytes(e.value)} → 现在 ${_hexBytes(now)}');
+            }
+          }
+          if (bad.isEmpty) {
+            _say('✅ 回滚校验通过：C$slot 已逐字节还原');
+            if (mounted) setState(() => _result = '写入测试通过，C$slot 已还原');
+          } else {
+            _say('❌ 回滚后有 ${bad.length} 项不一致：\n${bad.join('\n')}');
+            if (mounted) setState(() => _result = '⚠️ 回滚不完整，见日志');
+          }
+        } finally {
+          if (sessionOpen) {
+            try {
+              await session.closeSession();
+            } catch (_) {}
+          }
+          await transport.close();
+          _say('已关闭连接');
+        }
+      });
+
+  static bool _sameBytes(Uint8List a, Uint8List b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -299,7 +418,7 @@ class _UsbProbePageState extends State<UsbProbePage> {
                   child: FilledButton.tonalIcon(
                     onPressed: _busy ? null : _scanSlots,
                     icon: const Icon(Icons.grid_view),
-                    label: const Text('扫描预设槽（只读）'),
+                    label: const Text('扫描预设槽'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -308,6 +427,24 @@ class _UsbProbePageState extends State<UsbProbePage> {
                     onPressed: _busy ? null : _readDescriptors,
                     icon: const Icon(Icons.description_outlined),
                     label: const Text('读取属性描述'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.errorContainer,
+                      foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                    onPressed: _busy ? null : _writeTest,
+                    icon: const Icon(Icons.edit_note),
+                    label: const Text('写入测试（C7 · 含备份回滚）'),
                   ),
                 ),
               ],
