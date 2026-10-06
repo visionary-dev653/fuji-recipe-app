@@ -51,13 +51,17 @@ class _UsbProbePageState extends State<UsbProbePage> {
     } on FujiUsbException catch (e) {
       _say('❌ ${e.code}: ${e.message}');
       if (e.isClaimFailure) {
-        _say('提示：接口被占用。可尝试 ①拔插相机 ②确认相机 CONNECTION MODE '
-            '= USB RAW CONV./BACKUP RESTORE ③在系统「USB 设备选择应用」里选本 App');
+        _say(
+          '提示：接口被占用。可尝试 ①拔插相机 ②确认相机 CONNECTION MODE '
+          '= USB RAW CONV./BACKUP RESTORE ③在系统「USB 设备选择应用」里选本 App',
+        );
       }
       setState(() => _result = '失败：${e.code}');
     } on PtpException catch (e) {
-      _say('❌ PTP 错误[${e.responseCode == null ? '-' : e.responseCode!.toRadixString(16)}]: '
-          '${e.message}');
+      _say(
+        '❌ PTP 错误[${e.responseCode == null ? '-' : e.responseCode!.toRadixString(16)}]: '
+        '${e.message}',
+      );
       setState(() => _result = '失败：${e.message}');
     } catch (e) {
       _say('❌ 未预期错误：$e');
@@ -68,100 +72,110 @@ class _UsbProbePageState extends State<UsbProbePage> {
   }
 
   Future<void> _scan() => _run('扫描富士 USB 设备', () async {
-        final list = await AndroidUsbTransport.listDevices();
-        if (mounted) setState(() => _devices = list);
-        if (list.isEmpty) {
-          _say('未发现富士设备（vid=0x04CB）。请确认相机已用 C-C 线连上手机、'
-              '且相机已开机。');
-        } else {
-          for (final d in list) {
-            _say('发现：$d');
-          }
-          _say('共 ${list.length} 台');
-        }
-      });
+    final list = await AndroidUsbTransport.listDevices();
+    if (mounted) setState(() => _devices = list);
+    if (list.isEmpty) {
+      _say(
+        '未发现富士设备（vid=0x04CB）。请确认相机已用 C-C 线连上手机、'
+        '且相机已开机。',
+      );
+    } else {
+      for (final d in list) {
+        _say('发现：$d');
+      }
+      _say('共 ${list.length} 台');
+    }
+  });
 
   Future<void> _handshake() => _run('连接 + PTP 握手', () async {
-        var list = _devices;
-        if (list.isEmpty) {
-          list = await AndroidUsbTransport.listDevices();
-          if (mounted) setState(() => _devices = list);
-        }
-        if (list.isEmpty) {
-          _say('没有可连接的设备，先扫描。');
-          return;
-        }
+    var list = _devices;
+    if (list.isEmpty) {
+      list = await AndroidUsbTransport.listDevices();
+      if (mounted) setState(() => _devices = list);
+    }
+    if (list.isEmpty) {
+      _say('没有可连接的设备，先扫描。');
+      return;
+    }
 
-        final device = list.first;
-        _say('目标：$device');
+    final device = list.first;
+    _say('目标：$device');
 
-        _say('① 申请 USB 权限…');
-        final transport = await AndroidUsbTransport.connect(device);
-        _say('② 已打开并 claim 接口（OUT=#${transport.epOut}, IN=#${transport.epIn}）');
+    _say('① 申请 USB 权限…');
+    final transport = await AndroidUsbTransport.connect(device);
+    _say('② 已打开并 claim 接口（OUT=#${transport.epOut}, IN=#${transport.epIn}）');
 
-        final ptp = PtpTransport(transport, log: _say);
-        final session = FujiSession(ptp, log: _say);
+    final ptp = PtpTransport(transport, log: _say);
+    final session = FujiSession(ptp, log: _say);
 
-        try {
-          _say('③ OpenSession…');
-          await session.openSession();
-          _say('④ GetDeviceInfo…');
-          final info = await session.getDeviceInfo();
-          _say('✅ 握手成功：$info');
+    try {
+      _say('③ OpenSession…');
+      await session.openSession();
+      _say('④ GetDeviceInfo…');
+      final info = await session.getDeviceInfo();
+      _say('✅ 握手成功：$info');
 
-          // ★ 关键判据：相机声明支持哪些富士私有属性。
-          //   预设寄存器若不在其中，说明当前机型/USB 模式下该寄存器块不可用，
-          //   读出来的值没有意义。
-          final fuji = info.fujiProperties;
-          _say('相机声明的富士私有属性（${fuji.length} 个）：'
-              '${fuji.map((p) => '0x${p.toRadixString(16).toUpperCase()}').join(' ')}');
-          for (final reg in const [0xD18C, 0xD18D, 0xD18E, 0xD1A5]) {
-            final ok = info.properties.contains(reg);
-            _say('  ${ok ? "✅" : "❌"} 0x${reg.toRadixString(16).toUpperCase()} '
-                '${ok ? "在支持列表中" : "**不在**支持列表中"}');
-          }
+      // ★ 关键判据：相机声明支持哪些富士私有属性。
+      //   预设寄存器若不在其中，说明当前机型/USB 模式下该寄存器块不可用，
+      //   读出来的值没有意义。
+      final fuji = info.fujiProperties;
+      _say(
+        '相机声明的富士私有属性（${fuji.length} 个）：'
+        '${fuji.map((p) => '0x${p.toRadixString(16).toUpperCase()}').join(' ')}',
+      );
+      for (final reg in const [0xD18C, 0xD18D, 0xD18E, 0xD1A5]) {
+        final ok = info.properties.contains(reg);
+        _say(
+          '  ${ok ? "✅" : "❌"} 0x${reg.toRadixString(16).toUpperCase()} '
+          '${ok ? "在支持列表中" : "**不在**支持列表中"}',
+        );
+      }
 
-          _say('支持的操作码：'
-              '${info.operations.map((p) => '0x${p.toRadixString(16).toUpperCase()}').join(' ')}');
+      _say(
+        '支持的操作码：'
+        '${info.operations.map((p) => '0x${p.toRadixString(16).toUpperCase()}').join(' ')}',
+      );
 
-          if (mounted) setState(() => _result = '成功：${info.model}');
-          await session.closeSession();
-        } finally {
-          await transport.close();
-          _say('⑤ 已关闭连接');
-        }
-      });
+      if (mounted) setState(() => _result = '成功：${info.model}');
+      await session.closeSession();
+    } finally {
+      await transport.close();
+      _say('⑤ 已关闭连接');
+    }
+  });
 
   /// 只读扫描机身预设槽，并按寄存器表解码 —— 验证寄存器表在 X-T30 III 上是否成立。
   Future<void> _scanSlots() => _run('扫描预设槽（只读）', () async {
-        var list = _devices;
-        if (list.isEmpty) {
-          list = await AndroidUsbTransport.listDevices();
-          if (mounted) setState(() => _devices = list);
-        }
-        if (list.isEmpty) {
-          _say('没有可连接的设备，先扫描。');
-          return;
-        }
+    var list = _devices;
+    if (list.isEmpty) {
+      list = await AndroidUsbTransport.listDevices();
+      if (mounted) setState(() => _devices = list);
+    }
+    if (list.isEmpty) {
+      _say('没有可连接的设备，先扫描。');
+      return;
+    }
 
-        _say('目标：${list.first}');
-        final transport = await AndroidUsbTransport.connect(list.first);
-        _say('已打开并 claim 接口（OUT=#${transport.epOut}, IN=#${transport.epIn}）');
-        final ptp = PtpTransport(transport, log: _say);
-        final session = FujiSession(ptp, log: _say);
-        try {
-          await session.openSession();
-          _say('开始扫描槽位。注意：需临时写 0xD18C 切换读取的槽（结束会还原），'
-              '不修改任何已保存的槽内参数。');
-          final slots = await session.scanPresets();
-          if (mounted) setState(() => _slots = slots);
-          _decodeSlots(slots);
-          await session.closeSession();
-        } finally {
-          await transport.close();
-          _say('已关闭连接');
-        }
-      });
+    _say('目标：${list.first}');
+    final transport = await AndroidUsbTransport.connect(list.first);
+    _say('已打开并 claim 接口（OUT=#${transport.epOut}, IN=#${transport.epIn}）');
+    final ptp = PtpTransport(transport, log: _say);
+    final session = FujiSession(ptp, log: _say);
+    try {
+      await session.openSession();
+      _say(
+        '开始扫描槽位。注意：需临时写 0xD18C 切换读取的槽（结束会还原），'
+        '不修改任何已保存的槽内参数。',
+      );
+      final slots = await session.scanPresets();
+      if (mounted) setState(() => _slots = slots);
+      _decodeSlots(slots);
+      await session.closeSession();
+    } finally {
+      await transport.close();
+      _say('已关闭连接');
+    }
+  });
 
   /// 用寄存器表把每个槽的原始字节解码成可读参数。
   ///
@@ -176,21 +190,27 @@ class _UsbProbePageState extends State<UsbProbePage> {
 
       // 原始字节（这是判断"槽位是否真的切换了"的唯一依据）
       final raw = s.settings
-          .map((p) =>
-              '${p.id.toRadixString(16).toUpperCase()}=${_hexBytes(p.bytes)}')
+          .map(
+            (p) =>
+                '${p.id.toRadixString(16).toUpperCase()}=${_hexBytes(p.bytes)}',
+          )
           .join(' ');
       _say('C${s.slot} 原始 ${s.settings.length} 项：$raw');
 
       final v = translatePresetToUI(s.settings);
-      final sim = filmSimLabels[v.filmSimulation] ??
+      final sim =
+          filmSimLabels[v.filmSimulation] ??
           '?(0x${v.filmSimulation.toRadixString(16)})';
-      final wb = wbModeLabels[v.whiteBalance] ??
+      final wb =
+          wbModeLabels[v.whiteBalance] ??
           '0x${v.whiteBalance.toRadixString(16)}';
-      _say('C${s.slot} 解码 → $sim | DR${v.dynamicRange} | '
-          '颗粒=0x${v.grainEffect.toRadixString(16)} | WB=$wb | '
-          '高光=${v.highlightTone} 阴影=${v.shadowTone} | 色彩=${v.color} | '
-          '锐度=${v.sharpness} | 降噪=${v.noiseReduction} | 清晰=${v.clarity} | '
-          'R=${v.wbShiftR} B=${v.wbShiftB}');
+      _say(
+        'C${s.slot} 解码 → $sim | DR${v.dynamicRange} | '
+        '颗粒=0x${v.grainEffect.toRadixString(16)} | WB=$wb | '
+        '高光=${v.highlightTone} 阴影=${v.shadowTone} | 色彩=${v.color} | '
+        '锐度=${v.sharpness} | 降噪=${v.noiseReduction} | 清晰=${v.clarity} | '
+        'R=${v.wbShiftR} B=${v.wbShiftB}',
+      );
     }
   }
 
@@ -202,57 +222,59 @@ class _UsbProbePageState extends State<UsbProbePage> {
   /// 价值：胶片模拟、白平衡、高ISO降噪等枚举由**相机**给出，
   /// 是验证寄存器表（X100VI 逆向所得）是否适用于本机型的独立依据。
   Future<void> _readDescriptors() => _run('读取属性描述符', () async {
-        var list = _devices;
-        if (list.isEmpty) {
-          list = await AndroidUsbTransport.listDevices();
-          if (mounted) setState(() => _devices = list);
+    var list = _devices;
+    if (list.isEmpty) {
+      list = await AndroidUsbTransport.listDevices();
+      if (mounted) setState(() => _devices = list);
+    }
+    if (list.isEmpty) {
+      _say('没有可连接的设备，先扫描。');
+      return;
+    }
+
+    final transport = await AndroidUsbTransport.connect(list.first);
+    final ptp = PtpTransport(transport, log: _say);
+    final session = FujiSession(ptp, log: _say);
+    try {
+      await session.openSession();
+
+      const targets = <int, String>{
+        0xD18C: '槽位选择',
+        0xD18D: '预设名称',
+        0xD192: '胶片模拟',
+        0xD199: '白平衡',
+        0xD195: '颗粒效果',
+        0xD1A1: '高ISO降噪',
+      };
+
+      for (final e in targets.entries) {
+        final d = await session.getPropDesc(e.key);
+        if (d == null) {
+          _say('0x${e.key.toRadixString(16).toUpperCase()}（${e.value}）：读取失败');
+          continue;
         }
-        if (list.isEmpty) {
-          _say('没有可连接的设备，先扫描。');
-          return;
-        }
-
-        final transport = await AndroidUsbTransport.connect(list.first);
-        final ptp = PtpTransport(transport, log: _say);
-        final session = FujiSession(ptp, log: _say);
-        try {
-          await session.openSession();
-
-          const targets = <int, String>{
-            0xD18C: '槽位选择',
-            0xD18D: '预设名称',
-            0xD192: '胶片模拟',
-            0xD199: '白平衡',
-            0xD195: '颗粒效果',
-            0xD1A1: '高ISO降噪',
-          };
-
-          for (final e in targets.entries) {
-            final d = await session.getPropDesc(e.key);
-            if (d == null) {
-              _say('0x${e.key.toRadixString(16).toUpperCase()}（${e.value}）：读取失败');
-              continue;
-            }
-            _say('0x${d.code.toRadixString(16).toUpperCase()}（${e.value}）：$d');
-            if (d.isEnumeration) {
-              // 枚举值转成可读名（能认出来的部分）
-              final named = d.enumValues!.map((v) {
+        _say('0x${d.code.toRadixString(16).toUpperCase()}（${e.value}）：$d');
+        if (d.isEnumeration) {
+          // 枚举值转成可读名（能认出来的部分）
+          final named = d.enumValues!
+              .map((v) {
                 final n = v is int ? v : null;
                 if (n == null) return '$v';
                 if (d.code == 0xD192) return '$n=${filmSimLabels[n] ?? "?"}';
                 if (d.code == 0xD199) return '$n=${wbModeLabels[n] ?? "?"}';
                 return '$n';
-              }).join(', ');
-              _say('  ↳ $named');
-            }
-          }
-
-          await session.closeSession();
-        } finally {
-          await transport.close();
-          _say('已关闭连接');
+              })
+              .join(', ');
+          _say('  ↳ $named');
         }
-      });
+      }
+
+      await session.closeSession();
+    } finally {
+      await transport.close();
+      _say('已关闭连接');
+    }
+  });
 
   /// 首次写入测试 —— **空槽 C7，带完整备份与回滚**。
   ///
@@ -266,104 +288,110 @@ class _UsbProbePageState extends State<UsbProbePage> {
   /// 选 C7 的理由：扫描显示它是空槽，测试不会损坏任何已有配方；
   /// 且无论如何都会按备份还原。
   Future<void> _writeTest() => _run('写入测试（空槽 C7 · 含备份与回滚）', () async {
-        var list = _devices;
-        if (list.isEmpty) {
-          list = await AndroidUsbTransport.listDevices();
-          if (mounted) setState(() => _devices = list);
+    var list = _devices;
+    if (list.isEmpty) {
+      list = await AndroidUsbTransport.listDevices();
+      if (mounted) setState(() => _devices = list);
+    }
+    if (list.isEmpty) {
+      _say('没有可连接的设备，先扫描。');
+      return;
+    }
+
+    const slot = 7;
+    const testName = 'FLMAPP';
+
+    final transport = await AndroidUsbTransport.connect(list.first);
+    final ptp = PtpTransport(transport, log: _say);
+    final session = FujiSession(ptp, log: _say);
+    var sessionOpen = false;
+
+    try {
+      await session.openSession();
+      sessionOpen = true;
+
+      // ── 1. 选槽 + 备份 ──
+      _say('── 步骤 1/5：选槽 C$slot 并读取原始内容 ──');
+      final selOk = await session.writePropU16(0xD18C, slot);
+      if (!selOk) {
+        _say('❌ 选槽失败，中止（未做任何修改）');
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+
+      final backup = <int, Uint8List>{};
+      final nameProp = await session.readProp(0xD18D);
+      backup[0xD18D] = nameProp?.bytes ?? Uint8List(0);
+      for (var pid = 0xD18E; pid <= 0xD1A5; pid++) {
+        final p = await session.readProp(pid);
+        if (p != null) backup[pid] = p.bytes;
+      }
+      _say(
+        '已备份 C$slot 共 ${backup.length} 项：'
+        '${backup.entries.map((e) => "0x${e.key.toRadixString(16).toUpperCase()}=${_hexBytes(e.value)}").join(' ')}',
+      );
+
+      // ── 2. 写名称 ──
+      _say('── 步骤 2/5：写名称 0xD18D = 「$testName」 ──');
+      final nameOk = await session.writePropString(0xD18D, testName);
+      _say('写入返回：${nameOk ? "OK" : "被拒"}');
+      final nameBack = await session.readProp(0xD18D);
+      _say(
+        '回读 0xD18D 原始 ${_hexBytes(nameBack?.bytes ?? Uint8List(0))} '
+        '解码「${nameBack?.value}」',
+      );
+
+      // ── 3. 写单个参数 ──
+      _say('── 步骤 3/5：写参数 0xD192（胶片模拟）= 0x13 (Reala Ace) ──');
+      final paramOk = await session.writePropU16(0xD192, 0x13);
+      _say('写入返回：${paramOk ? "OK" : "被拒"}');
+      final paramBack = await session.readProp(0xD192);
+      _say('回读 0xD192 原始 ${_hexBytes(paramBack?.bytes ?? Uint8List(0))}');
+
+      // ── 4. 回滚 ──
+      _say('── 步骤 4/5：按备份把 C$slot 完整写回 ──');
+      var restored = 0;
+      for (final e in backup.entries) {
+        if (e.value.isEmpty) continue;
+        final ok = await session.writePropRaw(e.key, e.value);
+        if (ok) {
+          restored++;
+        } else {
+          _say('⚠️ 0x${e.key.toRadixString(16).toUpperCase()} 回写被拒');
         }
-        if (list.isEmpty) {
-          _say('没有可连接的设备，先扫描。');
-          return;
+      }
+      _say('已回写 $restored/${backup.length} 项');
+
+      // ── 5. 校验回滚 ──
+      _say('── 步骤 5/5：逐字节校验回滚结果 ──');
+      final bad = <String>[];
+      for (final e in backup.entries) {
+        final p = await session.readProp(e.key);
+        final now = p?.bytes ?? Uint8List(0);
+        if (!_sameBytes(e.value, now)) {
+          bad.add(
+            '0x${e.key.toRadixString(16).toUpperCase()}: '
+            '备份 ${_hexBytes(e.value)} → 现在 ${_hexBytes(now)}',
+          );
         }
-
-        const slot = 7;
-        const testName = 'FLMAPP';
-
-        final transport = await AndroidUsbTransport.connect(list.first);
-        final ptp = PtpTransport(transport, log: _say);
-        final session = FujiSession(ptp, log: _say);
-        var sessionOpen = false;
-
+      }
+      if (bad.isEmpty) {
+        _say('✅ 回滚校验通过：C$slot 已逐字节还原');
+        if (mounted) setState(() => _result = '写入测试通过，C$slot 已还原');
+      } else {
+        _say('❌ 回滚后有 ${bad.length} 项不一致：\n${bad.join('\n')}');
+        if (mounted) setState(() => _result = '⚠️ 回滚不完整，见日志');
+      }
+    } finally {
+      if (sessionOpen) {
         try {
-          await session.openSession();
-          sessionOpen = true;
-
-          // ── 1. 选槽 + 备份 ──
-          _say('── 步骤 1/5：选槽 C$slot 并读取原始内容 ──');
-          final selOk = await session.writePropU16(0xD18C, slot);
-          if (!selOk) {
-            _say('❌ 选槽失败，中止（未做任何修改）');
-            return;
-          }
-          await Future<void>.delayed(const Duration(milliseconds: 100));
-
-          final backup = <int, Uint8List>{};
-          final nameProp = await session.readProp(0xD18D);
-          backup[0xD18D] = nameProp?.bytes ?? Uint8List(0);
-          for (var pid = 0xD18E; pid <= 0xD1A5; pid++) {
-            final p = await session.readProp(pid);
-            if (p != null) backup[pid] = p.bytes;
-          }
-          _say('已备份 C$slot 共 ${backup.length} 项：'
-              '${backup.entries.map((e) => "0x${e.key.toRadixString(16).toUpperCase()}=${_hexBytes(e.value)}").join(' ')}');
-
-          // ── 2. 写名称 ──
-          _say('── 步骤 2/5：写名称 0xD18D = 「$testName」 ──');
-          final nameOk = await session.writePropString(0xD18D, testName);
-          _say('写入返回：${nameOk ? "OK" : "被拒"}');
-          final nameBack = await session.readProp(0xD18D);
-          _say('回读 0xD18D 原始 ${_hexBytes(nameBack?.bytes ?? Uint8List(0))} '
-              '解码「${nameBack?.value}」');
-
-          // ── 3. 写单个参数 ──
-          _say('── 步骤 3/5：写参数 0xD192（胶片模拟）= 0x13 (Reala Ace) ──');
-          final paramOk = await session.writePropU16(0xD192, 0x13);
-          _say('写入返回：${paramOk ? "OK" : "被拒"}');
-          final paramBack = await session.readProp(0xD192);
-          _say('回读 0xD192 原始 ${_hexBytes(paramBack?.bytes ?? Uint8List(0))}');
-
-          // ── 4. 回滚 ──
-          _say('── 步骤 4/5：按备份把 C$slot 完整写回 ──');
-          var restored = 0;
-          for (final e in backup.entries) {
-            if (e.value.isEmpty) continue;
-            final ok = await session.writePropRaw(e.key, e.value);
-            if (ok) {
-              restored++;
-            } else {
-              _say('⚠️ 0x${e.key.toRadixString(16).toUpperCase()} 回写被拒');
-            }
-          }
-          _say('已回写 $restored/${backup.length} 项');
-
-          // ── 5. 校验回滚 ──
-          _say('── 步骤 5/5：逐字节校验回滚结果 ──');
-          final bad = <String>[];
-          for (final e in backup.entries) {
-            final p = await session.readProp(e.key);
-            final now = p?.bytes ?? Uint8List(0);
-            if (!_sameBytes(e.value, now)) {
-              bad.add('0x${e.key.toRadixString(16).toUpperCase()}: '
-                  '备份 ${_hexBytes(e.value)} → 现在 ${_hexBytes(now)}');
-            }
-          }
-          if (bad.isEmpty) {
-            _say('✅ 回滚校验通过：C$slot 已逐字节还原');
-            if (mounted) setState(() => _result = '写入测试通过，C$slot 已还原');
-          } else {
-            _say('❌ 回滚后有 ${bad.length} 项不一致：\n${bad.join('\n')}');
-            if (mounted) setState(() => _result = '⚠️ 回滚不完整，见日志');
-          }
-        } finally {
-          if (sessionOpen) {
-            try {
-              await session.closeSession();
-            } catch (_) {}
-          }
-          await transport.close();
-          _say('已关闭连接');
-        }
-      });
+          await session.closeSession();
+        } catch (_) {}
+      }
+      await transport.close();
+      _say('已关闭连接');
+    }
+  });
 
   static bool _sameBytes(Uint8List a, Uint8List b) {
     if (a.length != b.length) return false;
@@ -372,6 +400,109 @@ class _UsbProbePageState extends State<UsbProbePage> {
     }
     return true;
   }
+
+  /// 寄存器写入探测：对同一个寄存器逐个试值，判断被拒的原因是「值域」还是别的。
+  ///
+  /// 用途：查清写入测试里 0xD190（动态范围）为何写 400 被拒。
+  /// 在**空槽 C7** 上进行，结束会还原原值。
+  Future<void> _probeRegisterWrite() => _run('寄存器写入探测（0xD190 动态范围）', () async {
+    var list = _devices;
+    if (list.isEmpty) {
+      list = await AndroidUsbTransport.listDevices();
+      if (mounted) setState(() => _devices = list);
+    }
+    if (list.isEmpty) {
+      _say('没有可连接的设备，先扫描。');
+      return;
+    }
+
+    const slot = 7;
+    const reg = 0xD190;
+    // 依次尝试：先 400（此前被拒），再降档，最后再试一次 400 看是否与顺序有关
+    const candidates = [400, 200, 100, 300, 400];
+
+    final transport = await AndroidUsbTransport.connect(list.first);
+    final ptp = PtpTransport(transport, log: _say);
+    final session = FujiSession(ptp, log: _say);
+    try {
+      await session.openSession();
+      final selOk = await session.writePropU16(0xD18C, slot);
+      if (!selOk) {
+        _say('❌ 选槽失败');
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+
+      final orig = await session.readProp(reg);
+      final origBytes = orig?.bytes ?? Uint8List(0);
+      _say('C$slot 的 0xD190 原值：${_hexBytes(origBytes)}');
+
+      for (final v in candidates) {
+        final ok = await session.writePropRaw(reg, packU16(v));
+        await Future<void>.delayed(const Duration(milliseconds: 80));
+        final back = await session.readProp(reg);
+        final backVal = back == null
+            ? null
+            : (back.bytes.length >= 2
+                  ? back.bytes[0] | (back.bytes[1] << 8)
+                  : null);
+        _say(
+          '写 0xD190 = $v → ${ok ? "接受" : "**被拒**"}；'
+          '回读 = $backVal（${_hexBytes(back?.bytes ?? Uint8List(0))}）',
+        );
+      }
+
+      // 还原
+      if (origBytes.isNotEmpty) {
+        await session.writePropRaw(reg, origBytes);
+        _say('已还原 0xD190 = ${_hexBytes(origBytes)}');
+      }
+      await session.closeSession();
+    } finally {
+      await transport.close();
+      _say('已关闭连接');
+    }
+  });
+
+  /// 读取相机声明的全部富士私有属性并打印原始值与解码值。
+  ///
+  /// 用途：识别相机的**实时拍摄状态**（ISO / 快门 / 光圈等），
+  /// 例如验证「DR400 被拒是否因为 ISO 未达 640」。
+  Future<void> _dumpAllProps() => _run('读取全部富士属性', () async {
+    var list = _devices;
+    if (list.isEmpty) {
+      list = await AndroidUsbTransport.listDevices();
+      if (mounted) setState(() => _devices = list);
+    }
+    if (list.isEmpty) {
+      _say('没有可连接的设备，先扫描。');
+      return;
+    }
+
+    final transport = await AndroidUsbTransport.connect(list.first);
+    final ptp = PtpTransport(transport, log: _say);
+    final session = FujiSession(ptp, log: _say);
+    try {
+      await session.openSession();
+      final info = await session.getDeviceInfo();
+      final fuji = info.fujiProperties;
+      _say('相机声明 ${fuji.length} 个富士私有属性，逐个读取：');
+
+      for (final id in fuji) {
+        final p = await session.readProp(id);
+        if (p == null) {
+          _say('  0x${id.toRadixString(16).toUpperCase()}：读不到');
+          continue;
+        }
+        final hex = _hexBytes(p.bytes);
+        _say('  0x${id.toRadixString(16).toUpperCase()}：$hex → ${p.value}');
+      }
+      await session.closeSession();
+    } finally {
+      await transport.close();
+      _say('已关闭连接');
+    }
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -439,12 +570,38 @@ class _UsbProbePageState extends State<UsbProbePage> {
                 Expanded(
                   child: FilledButton.icon(
                     style: FilledButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.errorContainer,
-                      foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .errorContainer,
+                      foregroundColor: Theme.of(context)
+                          .colorScheme
+                          .onErrorContainer,
                     ),
                     onPressed: _busy ? null : _writeTest,
                     icon: const Icon(Icons.edit_note),
                     label: const Text('写入测试（C7 · 含备份回滚）'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : _probeRegisterWrite,
+                    icon: const Icon(Icons.science_outlined),
+                    label: const Text('探测 0xD190 可写值'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : _dumpAllProps,
+                    icon: const Icon(Icons.list_alt),
+                    label: const Text('读全部富士属性'),
                   ),
                 ),
               ],
@@ -479,8 +636,12 @@ class _UsbProbePageState extends State<UsbProbePage> {
               child: Row(
                 children: [
                   Icon(
-                    _result!.startsWith('成功') ? Icons.check_circle : Icons.error,
-                    color: _result!.startsWith('成功') ? Colors.green : Colors.red,
+                    _result!.startsWith('成功')
+                        ? Icons.check_circle
+                        : Icons.error,
+                    color: _result!.startsWith('成功')
+                        ? Colors.green
+                        : Colors.red,
                     size: 18,
                   ),
                   const SizedBox(width: 6),

@@ -482,6 +482,15 @@ class _ImportPageState extends State<ImportPage> {
                 ),
               ),
             ),
+            // 写入前预警：动态范围与 ISO 绑定，不满足下限时该项会被拒
+            if (plan.changes.any((c) => c.propId == 0xD190)) ...[
+              const SizedBox(height: 8),
+              Text(
+                '⚠️ 动态范围与 ISO 绑定。若机身当前 ISO 不满足下限，'
+                '该项会被拒绝（其余项仍会正常写入）。',
+                style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+              ),
+            ],
           ],
         ),
       ),
@@ -584,9 +593,23 @@ class _ImportPageState extends State<ImportPage> {
                 ),
               ),
             ...r.rejected.map(
-              (x) => Text(
-                '· ${x.label} 被相机拒绝（该条件下不可写）',
-                style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+              (x) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '· ${x.label} 被相机拒绝（该条件下不可写）',
+                    style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+                  ),
+                  if (x.propId == 0xD190)
+                    Text(
+                      '   机身的动态范围与 ISO 绑定，DR200/DR400 各有 ISO 下限。'
+                      '实测该机型可写 DR100/DR200，DR400 需更高 ISO。'
+                      '请先把相机 ISO 调高再重新导入。',
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.hintColor,
+                      ),
+                    ),
+                ],
               ),
             ),
             ...r.verifyMismatches.map(
