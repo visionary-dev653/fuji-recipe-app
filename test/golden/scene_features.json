@@ -1,0 +1,688 @@
+{
+ "_meta": {
+  "generator": "tool/gen_scene_golden.js",
+  "source": "miniprogram/subpackages/capture/utils/scene-analyzer.js（computeFeatures）",
+  "note": "由原始 JS 生成，供 Dart 移植版差分比对。像素用生成器描述，Dart 侧同规则重建。勿手工编辑。"
+ },
+ "analyzeSize": 256,
+ "cases": [
+  {
+   "name": "全透明（n=0 分支）",
+   "width": 4,
+   "height": 4,
+   "gen": "const",
+   "rgba": [
+    255,
+    0,
+    0,
+    0
+   ],
+   "out": {
+    "brightnessMean": 0,
+    "darkRatio": 1,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 0
+   }
+  },
+  {
+   "name": "全透明 1px",
+   "width": 1,
+   "height": 1,
+   "gen": "const",
+   "rgba": [
+    0,
+    0,
+    0,
+    15
+   ],
+   "out": {
+    "brightnessMean": 0,
+    "darkRatio": 1,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 0
+   }
+  },
+  {
+   "name": "alpha=16 恰好计入",
+   "width": 2,
+   "height": 2,
+   "gen": "const",
+   "rgba": [
+    10,
+    20,
+    30,
+    16
+   ],
+   "out": {
+    "brightnessMean": 18.15,
+    "darkRatio": 1,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 0.333,
+    "satMean": 0.667,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 1,
+     "neutral": 0
+    },
+    "skinRatio": 0,
+    "sampleCount": 4
+   }
+  },
+  {
+   "name": "纯黑",
+   "width": 8,
+   "height": 8,
+   "gen": "const",
+   "rgba": [
+    0,
+    0,
+    0,
+    255
+   ],
+   "out": {
+    "brightnessMean": 0,
+    "darkRatio": 1,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "纯白",
+   "width": 8,
+   "height": 8,
+   "gen": "const",
+   "rgba": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "out": {
+    "brightnessMean": 255,
+    "darkRatio": 0,
+    "brightRatio": 1,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "中性灰 128",
+   "width": 8,
+   "height": 8,
+   "gen": "const",
+   "rgba": [
+    128,
+    128,
+    128,
+    255
+   ],
+   "out": {
+    "brightnessMean": 128,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "纯红（sumB=0 走极暖上界）",
+   "width": 8,
+   "height": 8,
+   "gen": "const",
+   "rgba": [
+    255,
+    0,
+    0,
+    255
+   ],
+   "out": {
+    "brightnessMean": 76.24,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 2.5,
+    "satMean": 1,
+    "hueShare": {
+     "warm": 1,
+     "green": 0,
+     "blue": 0,
+     "neutral": 0
+    },
+    "skinRatio": 0,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "纯绿",
+   "width": 8,
+   "height": 8,
+   "gen": "const",
+   "rgba": [
+    0,
+    255,
+    0,
+    255
+   ],
+   "out": {
+    "brightnessMean": 149.69,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 1,
+    "hueShare": {
+     "warm": 0,
+     "green": 1,
+     "blue": 0,
+     "neutral": 0
+    },
+    "skinRatio": 0,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "纯蓝",
+   "width": 8,
+   "height": 8,
+   "gen": "const",
+   "rgba": [
+    0,
+    0,
+    255,
+    255
+   ],
+   "out": {
+    "brightnessMean": 29.07,
+    "darkRatio": 1,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 0,
+    "satMean": 1,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 1,
+     "neutral": 0
+    },
+    "skinRatio": 0,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "暗部（y<40）",
+   "width": 6,
+   "height": 6,
+   "gen": "const",
+   "rgba": [
+    20,
+    20,
+    20,
+    255
+   ],
+   "out": {
+    "brightnessMean": 20,
+    "darkRatio": 1,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 36
+   }
+  },
+  {
+   "name": "亮部（y>220）",
+   "width": 6,
+   "height": 6,
+   "gen": "const",
+   "rgba": [
+    240,
+    240,
+    240,
+    255
+   ],
+   "out": {
+    "brightnessMean": 240,
+    "darkRatio": 0,
+    "brightRatio": 1,
+    "contrastStd": 0,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 36
+   }
+  },
+  {
+   "name": "肤色启发式命中",
+   "width": 6,
+   "height": 6,
+   "gen": "const",
+   "rgba": [
+    200,
+    150,
+    120,
+    255
+   ],
+   "out": {
+    "brightnessMean": 161.53,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 1.667,
+    "satMean": 0.4,
+    "hueShare": {
+     "warm": 1,
+     "green": 0,
+     "blue": 0,
+     "neutral": 0
+    },
+    "skinRatio": 1,
+    "sampleCount": 36
+   }
+  },
+  {
+   "name": "渐变图案 8x8",
+   "width": 8,
+   "height": 8,
+   "gen": "pattern",
+   "out": {
+    "brightnessMean": 111.86,
+    "darkRatio": 0.078,
+    "brightRatio": 0.016,
+    "contrastStd": 50.28,
+    "warmRatio": 0.921,
+    "satMean": 0.672,
+    "hueShare": {
+     "warm": 0.234,
+     "green": 0.203,
+     "blue": 0.516,
+     "neutral": 0.047
+    },
+    "skinRatio": 0.172,
+    "sampleCount": 64
+   }
+  },
+  {
+   "name": "渐变图案 33x17",
+   "width": 33,
+   "height": 17,
+   "gen": "pattern",
+   "out": {
+    "brightnessMean": 126.52,
+    "darkRatio": 0.027,
+    "brightRatio": 0.023,
+    "contrastStd": 48.66,
+    "warmRatio": 1.024,
+    "satMean": 0.67,
+    "hueShare": {
+     "warm": 0.282,
+     "green": 0.271,
+     "blue": 0.431,
+     "neutral": 0.016
+    },
+    "skinRatio": 0.212,
+    "sampleCount": 561
+   }
+  },
+  {
+   "name": "图案 + 隔行半透明",
+   "width": 16,
+   "height": 16,
+   "gen": "pattern",
+   "alpha": 8,
+   "out": {
+    "brightnessMean": 122.69,
+    "darkRatio": 0.039,
+    "brightRatio": 0.016,
+    "contrastStd": 49.96,
+    "warmRatio": 0.969,
+    "satMean": 0.672,
+    "hueShare": {
+     "warm": 0.258,
+     "green": 0.258,
+     "blue": 0.477,
+     "neutral": 0.008
+    },
+    "skinRatio": 0.18,
+    "sampleCount": 128
+   }
+  },
+  {
+   "name": "LCG seed=1 16x16",
+   "width": 16,
+   "height": 16,
+   "gen": "lcg",
+   "seed": 1,
+   "out": {
+    "brightnessMean": 134.14,
+    "darkRatio": 0.025,
+    "brightRatio": 0.03,
+    "contrastStd": 49.76,
+    "warmRatio": 0.99,
+    "satMean": 0.646,
+    "hueShare": {
+     "warm": 0.253,
+     "green": 0.287,
+     "blue": 0.439,
+     "neutral": 0.021
+    },
+    "skinRatio": 0.203,
+    "sampleCount": 237
+   }
+  },
+  {
+   "name": "LCG seed=12345 32x32",
+   "width": 32,
+   "height": 32,
+   "gen": "lcg",
+   "seed": 12345,
+   "out": {
+    "brightnessMean": 124.49,
+    "darkRatio": 0.021,
+    "brightRatio": 0.021,
+    "contrastStd": 47.71,
+    "warmRatio": 0.971,
+    "satMean": 0.68,
+    "hueShare": {
+     "warm": 0.279,
+     "green": 0.264,
+     "blue": 0.448,
+     "neutral": 0.009
+    },
+    "skinRatio": 0.206,
+    "sampleCount": 955
+   }
+  },
+  {
+   "name": "LCG seed=0xDEADBEEF 64x8",
+   "width": 64,
+   "height": 8,
+   "gen": "lcg",
+   "seed": 3735928559,
+   "out": {
+    "brightnessMean": 128.96,
+    "darkRatio": 0.036,
+    "brightRatio": 0.019,
+    "contrastStd": 49.57,
+    "warmRatio": 1.024,
+    "satMean": 0.647,
+    "hueShare": {
+     "warm": 0.254,
+     "green": 0.298,
+     "blue": 0.434,
+     "neutral": 0.015
+    },
+    "skinRatio": 0.166,
+    "sampleCount": 477
+   }
+  },
+  {
+   "name": "LCG seed=7 1x1",
+   "width": 1,
+   "height": 1,
+   "gen": "lcg",
+   "seed": 7,
+   "out": {
+    "brightnessMean": 172.79,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 0,
+    "warmRatio": 0.391,
+    "satMean": 0.738,
+    "hueShare": {
+     "warm": 0,
+     "green": 1,
+     "blue": 0,
+     "neutral": 0
+    },
+    "skinRatio": 0,
+    "sampleCount": 1
+   }
+  },
+  {
+   "name": "LCG seed=99 256x1",
+   "width": 256,
+   "height": 1,
+   "gen": "lcg",
+   "seed": 99,
+   "out": {
+    "brightnessMean": 123.49,
+    "darkRatio": 0.021,
+    "brightRatio": 0,
+    "contrastStd": 45.01,
+    "warmRatio": 0.998,
+    "satMean": 0.678,
+    "hueShare": {
+     "warm": 0.28,
+     "green": 0.243,
+     "blue": 0.461,
+     "neutral": 0.016
+    },
+    "skinRatio": 0.189,
+    "sampleCount": 243
+   }
+  },
+  {
+   "name": "显式：4 个原色各 1px",
+   "width": 2,
+   "height": 2,
+   "gen": "explicit",
+   "pixels": [
+    255,
+    0,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    0,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ],
+   "out": {
+    "brightnessMean": 127.5,
+    "darkRatio": 0.25,
+    "brightRatio": 0.25,
+    "contrastStd": 85.24,
+    "warmRatio": 1,
+    "satMean": 0.75,
+    "hueShare": {
+     "warm": 0.25,
+     "green": 0.25,
+     "blue": 0.25,
+     "neutral": 0.25
+    },
+    "skinRatio": 0,
+    "sampleCount": 4
+   }
+  },
+  {
+   "name": "显式：暗/亮/中 各 1px",
+   "width": 3,
+   "height": 1,
+   "gen": "explicit",
+   "pixels": [
+    10,
+    10,
+    10,
+    255,
+    250,
+    250,
+    250,
+    255,
+    128,
+    128,
+    128,
+    255
+   ],
+   "out": {
+    "brightnessMean": 129.33,
+    "darkRatio": 0.333,
+    "brightRatio": 0.333,
+    "contrastStd": 97.98,
+    "warmRatio": 1,
+    "satMean": 0,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 3
+   }
+  },
+  {
+   "name": "显式：接近 neutral 阈值 s=0.12",
+   "width": 4,
+   "height": 1,
+   "gen": "explicit",
+   "pixels": [
+    100,
+    100,
+    100,
+    255,
+    112,
+    100,
+    100,
+    255,
+    100,
+    112,
+    100,
+    255,
+    100,
+    100,
+    112,
+    255
+   ],
+   "out": {
+    "brightnessMean": 103,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 2.66,
+    "warmRatio": 1,
+    "satMean": 0.08,
+    "hueShare": {
+     "warm": 0,
+     "green": 0,
+     "blue": 0,
+     "neutral": 1
+    },
+    "skinRatio": 0,
+    "sampleCount": 4
+   }
+  },
+  {
+   "name": "显式：肤色边界（r>95,g>40,b>20）",
+   "width": 5,
+   "height": 1,
+   "gen": "explicit",
+   "pixels": [
+    96,
+    41,
+    21,
+    255,
+    95,
+    41,
+    21,
+    255,
+    200,
+    150,
+    120,
+    255,
+    200,
+    215,
+    120,
+    255,
+    200,
+    150,
+    121,
+    255
+   ],
+   "out": {
+    "brightnessMean": 126.58,
+    "darkRatio": 0,
+    "brightRatio": 0,
+    "contrastStd": 60.06,
+    "warmRatio": 1.963,
+    "satMean": 0.559,
+    "hueShare": {
+     "warm": 1,
+     "green": 0,
+     "blue": 0,
+     "neutral": 0
+    },
+    "skinRatio": 0.6,
+    "sampleCount": 5
+   }
+  }
+ ]
+}
