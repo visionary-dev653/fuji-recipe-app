@@ -5,6 +5,8 @@ library;
 
 import 'dart:typed_data';
 
+import 'preset_translate.dart' show RawProp, packU16;
+import 'prop_codec.dart';
 import 'ptp_constants.dart';
 import 'ptp_transport.dart';
 
@@ -17,6 +19,8 @@ class FujiDeviceInfo {
     required this.serialNumber,
     required this.operationCount,
     required this.propertyCount,
+    this.operations = const [],
+    this.properties = const [],
   });
 
   final String manufacturer;
@@ -29,6 +33,20 @@ class FujiDeviceInfo {
 
   /// 相机支持的设备属性数量。
   final int propertyCount;
+
+  /// 相机声明支持的操作码全表。
+  final List<int> operations;
+
+  /// 相机声明支持的设备属性全表。
+  ///
+  /// ⚠️ **这是判断「某个寄存器在本机型/本 USB 模式下是否可用」的权威依据**：
+  /// 若 `0xD18D`/`0xD18E` 不在此列表中，说明该寄存器块当前不可用，
+  /// 读取得到的值就没有意义。
+  final List<int> properties;
+
+  /// 富士厂商私有属性（>= 0xD000）。
+  List<int> get fujiProperties =>
+      properties.where((p) => p >= 0xD000).toList(growable: false);
 
   @override
   String toString() =>
@@ -46,72 +64,75 @@ class FujiSession {
 
   void _log(String m) => log?.call(m);
 
-  /// 建立 PTP 会话。
+  /// 建立 PTP 会话，带**泛化恢复**。
   ///
-  /// `0x201E SessionAlreadyOpen` 表示相机上残留着上一次未正常关闭的会话
-  /// （App 异常退出、或上一次连接直接拔线都会造成）。采用**两级恢复**：
+  /// 首次 OpenSession 可能失败，实测有两类原因：
+  /// - `0x201E SessionAlreadyOpen`：相机上残留着上一次未正常关闭的会话
+  ///   （App 被强杀、直接拔线都会造成）
+  /// - **完全无响应**（等满超时）：相机处于短暂未就绪状态，重试即可成功
   ///
-  /// - **阶段一**：CloseSession 清掉相机侧会话 + 事务号归零，**在现有 USB 连接上**重试。
-  /// - **阶段二**：仅当阶段一仍失败，才做 USB 层重置（release + close + reopen + reclaim）。
+  /// 两类都走同一套恢复，**优先在现有 USB 连接上重试**：
+  /// 1. CloseSession（尽力而为）+ 事务号归零 → 同连接重试
+  /// 2. 仅当仍失败，才做 USB 层重置（release + close + reopen + reclaim）
   ///
-  /// ⚠️ 为什么把阶段一放在前面（真机实测结论）：FilmKit 原版（WebUSB）的恢复顺序是
+  /// ⚠️ 为什么把同连接重试放在前面（真机实测）：FilmKit 原版（WebUSB）的恢复顺序是
   /// 「CloseSession → USB reset → 重试」。但在 **Android 上 USB close/reopen 之后
   /// 相机会不再响应任何请求**（实测：写入成功、读取等满 5 秒超时）。
-  /// 而 CloseSession 本身是成功的，因此优先用代价最小的方式恢复。
+  /// 因此把代价最小、实测有效的方式放在第一级。
   Future<void> openSession({int timeoutMs = ptpDefaultTimeoutMs}) async {
-    var result = await transport.sendCommand(
+    // ── 首次尝试 ──
+    try {
+      final r = await transport.sendCommand(
+        PtpOp.openSession,
+        [sessionId],
+        timeoutMs,
+      );
+      _log('OpenSession → ${PtpResp.name(r.code)}');
+      if (r.code == PtpResp.ok) return;
+    } catch (e) {
+      _log('OpenSession 首次失败：$e');
+    }
+
+    // ── 恢复第 1 级：同连接 ──
+    _log('执行恢复①：CloseSession + 事务号归零 + 同连接重试…');
+    try {
+      final closed = await transport.sendCommand(
+        PtpOp.closeSession,
+        const [],
+        timeoutMs,
+      );
+      _log('CloseSession → ${PtpResp.name(closed.code)}');
+    } catch (e) {
+      // 尽力而为：相机未就绪时 CloseSession 也会超时
+      _log('CloseSession 失败（忽略）：$e');
+    }
+    transport.resetTransactionId();
+
+    try {
+      final r = await transport.sendCommand(
+        PtpOp.openSession,
+        [sessionId],
+        timeoutMs,
+      );
+      _log('OpenSession 重试（同连接）→ ${PtpResp.name(r.code)}');
+      if (r.code == PtpResp.ok) return;
+    } catch (e) {
+      _log('同连接重试失败：$e');
+    }
+
+    // ── 恢复第 2 级：USB 层重置（最后手段）──
+    _log('执行恢复②：USB 层重置（close + reopen）后重试…');
+    await transport.resetConnection();
+    final r = await transport.sendCommand(
       PtpOp.openSession,
       [sessionId],
       timeoutMs,
     );
-    _log('OpenSession → ${PtpResp.name(result.code)}');
-
-    if (result.code == PtpResp.sessionAlreadyOpen) {
-      _log('检测到残留会话（0x201E），开始恢复…');
-
-      // ── 阶段一：同连接恢复 ──
-      try {
-        final closed = await transport.sendCommand(
-          PtpOp.closeSession,
-          const [],
-          timeoutMs,
-        );
-        _log('CloseSession → ${PtpResp.name(closed.code)}');
-      } catch (e) {
-        // 尽力而为：CloseSession 失败不影响后续重试
-        _log('CloseSession 失败（忽略）：$e');
-      }
-      transport.resetTransactionId();
-
-      try {
-        result = await transport.sendCommand(
-          PtpOp.openSession,
-          [sessionId],
-          timeoutMs,
-        );
-        _log('OpenSession 重试（同连接）→ ${PtpResp.name(result.code)}');
-      } catch (e) {
-        _log('同连接重试失败：$e');
-        result = PtpResult(code: 0, params: const [], data: Uint8List(0));
-      }
-
-      // ── 阶段二：USB 层重置（最后手段）──
-      if (result.code != PtpResp.ok) {
-        _log('同连接重试未成功，执行 USB 层重置（close + reopen）…');
-        await transport.resetConnection();
-        result = await transport.sendCommand(
-          PtpOp.openSession,
-          [sessionId],
-          timeoutMs,
-        );
-        _log('OpenSession 重试（USB 重置后）→ ${PtpResp.name(result.code)}');
-      }
-    }
-
-    if (result.code != PtpResp.ok) {
+    _log('OpenSession 重试（USB 重置后）→ ${PtpResp.name(r.code)}');
+    if (r.code != PtpResp.ok) {
       throw PtpException(
-        '建立 PTP 会话失败：${PtpResp.name(result.code)}',
-        responseCode: result.code,
+        '建立 PTP 会话失败：${PtpResp.name(r.code)}',
+        responseCode: r.code,
       );
     }
   }
@@ -151,6 +172,152 @@ class FujiSession {
     await closeSession(timeoutMs: timeoutMs);
     return info;
   }
+
+  // ── 设备属性读写 ────────────────────────────────────────────────────────
+  // 行为对齐 FilmKit `readProp` / `writeProp*`。
+
+  /// 读取一个设备属性的原始字节与解码值。失败返回 null（不抛异常）。
+  Future<RawProp?> readProp(int propId, {int timeoutMs = ptpDefaultTimeoutMs}) async {
+    try {
+      final r = await transport.sendCommand(
+        PtpOp.getDevicePropValue,
+        [propId],
+        timeoutMs,
+      );
+      if (r.code != PtpResp.ok || r.data.isEmpty) return null;
+      return RawProp(
+        id: propId,
+        bytes: r.data,
+        value: decodePropValue(r.data),
+      );
+    } catch (e) {
+      // 单个属性读失败不该中断整轮扫描 —— 相机对不支持的属性会直接拒绝。
+      _log('readProp 0x${propId.toRadixString(16).toUpperCase()} 失败：$e');
+      return null;
+    }
+  }
+
+  /// 写入设备属性（原始字节）。
+  Future<bool> writePropRaw(
+    int propId,
+    Uint8List bytes, {
+    int timeoutMs = ptpDefaultTimeoutMs,
+  }) async {
+    final r = await transport.sendDataCommand(
+      PtpOp.setDevicePropValue,
+      [propId],
+      bytes,
+      timeoutMs: timeoutMs,
+    );
+    return r.code == PtpResp.ok;
+  }
+
+  /// 写入 uint16 属性。
+  Future<bool> writePropU16(int propId, int value) =>
+      writePropRaw(propId, packU16(value));
+
+  /// 写入 PTP 字符串属性。
+  Future<bool> writePropString(int propId, String value) =>
+      writePropRaw(propId, packPTPString(value));
+
+  // ── 预设槽 ──────────────────────────────────────────────────────────────
+
+  /// 扫描机身预设槽，返回每个槽的名称与参数。
+  ///
+  /// ⚠️ **这不是纯只读操作**：需要写 `0xD18C`（槽位选择器）来切换相机对后续属性读取
+  /// 暴露哪个槽。该写入只改变"当前读取的槽"，**不修改任何槽内已保存的参数**；
+  /// 且扫描结束会把原值写回。除此之外全程只读（`0xD18D` 名称 + `0xD18E`–`0xD1A5` 参数）。
+  ///
+  /// 读取顺序与 FilmKit `scanPresets()` 一致：选槽 → 等 100ms → 读名称 → 逐寄存器读参数。
+  Future<List<PresetSlot>> scanPresets({
+    int slotCount = 7,
+    int timeoutMs = ptpDefaultTimeoutMs,
+  }) async {
+    // 记下当前槽，结束时还原
+    final orig = await readProp(0xD18C, timeoutMs: timeoutMs);
+    final origVal = orig?.value is num ? (orig!.value as num).toInt() : 1;
+    _log('扫描预设槽前，当前槽位 = $origVal（结束会还原）');
+
+    final slots = <PresetSlot>[];
+
+    for (var slot = 1; slot <= slotCount; slot++) {
+      final selected = await writePropU16(0xD18C, slot);
+      if (!selected) {
+        _log('C$slot：选槽写入被拒，跳过');
+        slots.add(PresetSlot(slot: slot, name: '(选槽失败)', settings: const []));
+        continue;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+
+      // ★ 回读校验：写入槽位号后立刻读回。
+      //   若回读值不等于刚写入的 slot，说明相机**接受但忽略了**这次写入，
+      //   后续读到的就都是同一个槽（表现为所有槽字节完全相同）。
+      final readBack = await readProp(0xD18C, timeoutMs: timeoutMs);
+      final readBackVal = readBack?.value;
+      final effective = readBackVal == slot;
+      _log('C$slot：选槽回读 = $readBackVal（原始 ${_hex(readBack?.bytes)}）'
+          '${effective ? " ✅ 生效" : " ⚠️ 未生效 —— 相机可能忽略了选槽写入"}');
+
+      final nameProp = await readProp(0xD18D, timeoutMs: timeoutMs);
+      final name = nameProp?.value is String
+          ? nameProp!.value as String
+          : '(槽 $slot 无名称)';
+      _log('C$slot：名称原始 ${_hex(nameProp?.bytes)} → 「$name」');
+
+      final settings = <RawProp>[];
+      for (var pid = 0xD18E; pid <= 0xD1A5; pid++) {
+        final p = await readProp(pid, timeoutMs: timeoutMs);
+        if (p != null) settings.add(p);
+      }
+
+      slots.add(PresetSlot(
+        slot: slot,
+        name: name,
+        settings: settings,
+        slotSelectEffective: effective,
+      ));
+      _log('C$slot：「$name」（读到 ${settings.length}/24 项）');
+    }
+
+    await writePropU16(0xD18C, origVal);
+    _log('已还原槽位 = $origVal');
+    return slots;
+  }
+}
+
+/// 一个机身预设槽的内容。
+class PresetSlot {
+  const PresetSlot({
+    required this.slot,
+    required this.name,
+    required this.settings,
+    this.slotSelectEffective = false,
+  });
+
+  /// 槽位号（C1–C7）。
+  final int slot;
+
+  final String name;
+
+  /// 读到的参数（`0xD18E`–`0xD1A5` 中相机实际支持的那些）。
+  final List<RawProp> settings;
+
+  /// 写入 `0xD18C` 选槽后，回读是否等于刚写入的槽号。
+  ///
+  /// 为 false 说明相机**接受但忽略了**选槽写入 —— 此时各槽读到的内容会完全相同，
+  /// 不是"槽里真的都一样"，而是"根本没切换"。
+  final bool slotSelectEffective;
+
+  /// 参数按寄存器地址索引，便于按地址取用。
+  Map<int, RawProp> get byId => {for (final s in settings) s.id: s};
+
+  @override
+  String toString() => 'C$slot「$name」(${settings.length} 项)';
+}
+
+String _hex(Uint8List? b) {
+  if (b == null) return '(null)';
+  return b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
 }
 
 /// DeviceInfo 数据集解析器。
@@ -208,6 +375,8 @@ abstract final class DeviceInfoParser {
         serialNumber: serial,
         operationCount: operations.length,
         propertyCount: properties.length,
+        operations: operations,
+        properties: properties,
       );
     } catch (e) {
       throw PtpException('DeviceInfo 解析失败：$e');

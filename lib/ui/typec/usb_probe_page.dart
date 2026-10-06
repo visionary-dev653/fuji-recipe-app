@@ -8,9 +8,13 @@
 /// 反之若卡在 claim / bulkTransfer，则整条路线都要重新评估 —— 所以先验它。
 library;
 
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
+import '../../core/ptp/fuji_enums.dart';
 import '../../core/ptp/fuji_session.dart';
+import '../../core/ptp/preset_translate.dart';
 import '../../core/ptp/ptp_transport.dart';
 import '../../platform/fuji_usb_android.dart';
 
@@ -24,6 +28,7 @@ class UsbProbePage extends StatefulWidget {
 class _UsbProbePageState extends State<UsbProbePage> {
   final List<String> _log = [];
   List<FujiUsbDevice> _devices = const [];
+  List<PresetSlot> _slots = const [];
   bool _busy = false;
   String? _result;
 
@@ -103,6 +108,22 @@ class _UsbProbePageState extends State<UsbProbePage> {
           _say('④ GetDeviceInfo…');
           final info = await session.getDeviceInfo();
           _say('✅ 握手成功：$info');
+
+          // ★ 关键判据：相机声明支持哪些富士私有属性。
+          //   预设寄存器若不在其中，说明当前机型/USB 模式下该寄存器块不可用，
+          //   读出来的值没有意义。
+          final fuji = info.fujiProperties;
+          _say('相机声明的富士私有属性（${fuji.length} 个）：'
+              '${fuji.map((p) => '0x${p.toRadixString(16).toUpperCase()}').join(' ')}');
+          for (final reg in const [0xD18C, 0xD18D, 0xD18E, 0xD1A5]) {
+            final ok = info.properties.contains(reg);
+            _say('  ${ok ? "✅" : "❌"} 0x${reg.toRadixString(16).toUpperCase()} '
+                '${ok ? "在支持列表中" : "**不在**支持列表中"}');
+          }
+
+          _say('支持的操作码：'
+              '${info.operations.map((p) => '0x${p.toRadixString(16).toUpperCase()}').join(' ')}');
+
           if (mounted) setState(() => _result = '成功：${info.model}');
           await session.closeSession();
         } finally {
@@ -110,6 +131,71 @@ class _UsbProbePageState extends State<UsbProbePage> {
           _say('⑤ 已关闭连接');
         }
       });
+
+  /// 只读扫描机身预设槽，并按寄存器表解码 —— 验证寄存器表在 X-T30 III 上是否成立。
+  Future<void> _scanSlots() => _run('扫描预设槽（只读）', () async {
+        var list = _devices;
+        if (list.isEmpty) {
+          list = await AndroidUsbTransport.listDevices();
+          if (mounted) setState(() => _devices = list);
+        }
+        if (list.isEmpty) {
+          _say('没有可连接的设备，先扫描。');
+          return;
+        }
+
+        _say('目标：${list.first}');
+        final transport = await AndroidUsbTransport.connect(list.first);
+        _say('已打开并 claim 接口（OUT=#${transport.epOut}, IN=#${transport.epIn}）');
+        final ptp = PtpTransport(transport, log: _say);
+        final session = FujiSession(ptp, log: _say);
+        try {
+          await session.openSession();
+          _say('开始扫描槽位。注意：需临时写 0xD18C 切换读取的槽（结束会还原），'
+              '不修改任何已保存的槽内参数。');
+          final slots = await session.scanPresets();
+          if (mounted) setState(() => _slots = slots);
+          _decodeSlots(slots);
+          await session.closeSession();
+        } finally {
+          await transport.close();
+          _say('已关闭连接');
+        }
+      });
+
+  /// 用寄存器表把每个槽的原始字节解码成可读参数。
+  ///
+  /// 这是**寄存器表是否适用于本机型的判据**：表若成立，解出的胶片模拟、白平衡、
+  /// 影调等应当是合理的已知值；若不成立，会立刻出现越界数值或未知枚举。
+  ///
+  /// 同时把**原始字节**打出来 —— 只有原始字节能区分「表不适用」与
+  /// 「相机根本没返回该槽的数据（例如槽位选择没生效）」。
+  void _decodeSlots(List<PresetSlot> slots) {
+    for (final s in slots) {
+      if (s.settings.isEmpty) continue;
+
+      // 原始字节（这是判断"槽位是否真的切换了"的唯一依据）
+      final raw = s.settings
+          .map((p) =>
+              '${p.id.toRadixString(16).toUpperCase()}=${_hexBytes(p.bytes)}')
+          .join(' ');
+      _say('C${s.slot} 原始 ${s.settings.length} 项：$raw');
+
+      final v = translatePresetToUI(s.settings);
+      final sim = filmSimLabels[v.filmSimulation] ??
+          '?(0x${v.filmSimulation.toRadixString(16)})';
+      final wb = wbModeLabels[v.whiteBalance] ??
+          '0x${v.whiteBalance.toRadixString(16)}';
+      _say('C${s.slot} 解码 → $sim | DR${v.dynamicRange} | '
+          '颗粒=0x${v.grainEffect.toRadixString(16)} | WB=$wb | '
+          '高光=${v.highlightTone} 阴影=${v.shadowTone} | 色彩=${v.color} | '
+          '锐度=${v.sharpness} | 降噪=${v.noiseReduction} | 清晰=${v.clarity} | '
+          'R=${v.wbShiftR} B=${v.wbShiftB}');
+    }
+  }
+
+  static String _hexBytes(Uint8List b) =>
+      b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +213,7 @@ class _UsbProbePageState extends State<UsbProbePage> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
             child: Row(
               children: [
                 Expanded(
@@ -148,7 +234,43 @@ class _UsbProbePageState extends State<UsbProbePage> {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: _busy ? null : _scanSlots,
+                    icon: const Icon(Icons.grid_view),
+                    label: const Text('扫描预设槽（只读）'),
+                  ),
+                ),
+              ],
+            ),
+          ),
           if (_busy) const LinearProgressIndicator(),
+          if (_slots.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final s in _slots)
+                      Chip(
+                        visualDensity: VisualDensity.compact,
+                        label: Text(
+                          'C${s.slot} ${s.name.isEmpty ? '(无名)' : s.name}'
+                          ' · ${s.settings.length}项',
+                          style: const TextStyle(fontSize: 11),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           if (_result != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
