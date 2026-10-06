@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/favorites_repository.dart';
 import '../../core/recipe_repository.dart';
-import '../app_scope.dart';
 import '../favorites/favorites_page.dart';
 import '../library/library_page.dart';
 
@@ -32,45 +31,43 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScope(
-      repository: widget.repository,
-      favorites: widget.favorites,
-      child: Scaffold(
-        body: IndexedStack(
-          index: _index,
-          children: [
-            LibraryPage(repository: widget.repository),
-            FavoritesPage(
-              repository: widget.repository,
-              favorites: widget.favorites,
-              onBrowse: () => setState(() => _index = 0),
+    // 注意：AppScope 由 main.dart 的 MaterialApp.builder 统一提供，
+    // 这里不再包一层 —— 否则 push 出来的路由仍取不到作用域。
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: [
+          LibraryPage(repository: widget.repository),
+          FavoritesPage(
+            repository: widget.repository,
+            favorites: widget.favorites,
+            onBrowse: () => setState(() => _index = 0),
+          ),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: [
+          const NavigationDestination(
+            icon: Icon(Icons.grid_view_outlined),
+            selectedIcon: Icon(Icons.grid_view),
+            label: '配方库',
+          ),
+          NavigationDestination(
+            icon: Badge(
+              isLabelVisible: widget.favorites.count > 0,
+              label: Text('${widget.favorites.count}'),
+              child: const Icon(Icons.bookmark_border),
             ),
-          ],
-        ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (i) => setState(() => _index = i),
-          destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.grid_view_outlined),
-              selectedIcon: Icon(Icons.grid_view),
-              label: '配方库',
+            selectedIcon: Badge(
+              isLabelVisible: widget.favorites.count > 0,
+              label: Text('${widget.favorites.count}'),
+              child: const Icon(Icons.bookmark),
             ),
-            NavigationDestination(
-              icon: Badge(
-                isLabelVisible: widget.favorites.count > 0,
-                label: Text('${widget.favorites.count}'),
-                child: const Icon(Icons.bookmark_border),
-              ),
-              selectedIcon: Badge(
-                isLabelVisible: widget.favorites.count > 0,
-                label: Text('${widget.favorites.count}'),
-                child: const Icon(Icons.bookmark),
-              ),
-              label: '我的配方',
-            ),
-          ],
-        ),
+            label: '我的配方',
+          ),
+        ],
       ),
     );
   }

@@ -9,16 +9,17 @@ import 'package:flutter/material.dart';
 
 import 'core/favorites_repository.dart';
 import 'core/recipe_repository.dart';
+import 'ui/app_scope.dart';
 import 'ui/home/home_shell.dart';
 
 void main() {
   runApp(const FilmRecipeAdvisorApp());
 }
 
-class FilmRecipeAdvisorApp extends StatelessWidget {
+class FilmRecipeAdvisorApp extends StatefulWidget {
   const FilmRecipeAdvisorApp({super.key, this.repository, this.favoritesStore});
 
-  /// 已加载的数据仓库。生产环境为 null，由 [BootstrapScreen] 自行加载；
+  /// 已加载的数据仓库。生产环境为 null，由本组件自行加载；
   /// 测试可注入，以避开 `testWidgets` 的 fake-async 时区（真实 assets I/O
   /// 在该时区下不会完成，会让 FutureBuilder 永远停留在加载态）。
   final RecipeRepository? repository;
@@ -30,21 +31,14 @@ class FilmRecipeAdvisorApp extends StatelessWidget {
   /// 主色取自胶片暖棕调。
   static const Color seedColor = Color(0xFF6D4C41);
 
+  /// 全应用统一主题（`MaterialApp` 每次重建都复用同一实例）。
+  static final ThemeData theme = ThemeData(
+    colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
+    useMaterial3: true,
+  );
+
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: '胶片配方顾问',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
-        useMaterial3: true,
-      ),
-      home: BootstrapScreen(
-        repository: repository,
-        favoritesStore: favoritesStore,
-      ),
-    );
-  }
+  State<FilmRecipeAdvisorApp> createState() => _FilmRecipeAdvisorAppState();
 }
 
 /// 启动时一次性装配好的依赖。
@@ -55,21 +49,7 @@ class _Bootstrapped {
   final FavoritesRepository favorites;
 }
 
-/// 启动屏：加载 664KB 内置资产与本地收藏后再进入主界面。
-///
-/// 资产在本地，正常情况下几十毫秒完成；但仍显式处理失败分支 ——
-/// 资产缺失属于构建配置错误，必须报错而不是静默空白页。
-class BootstrapScreen extends StatefulWidget {
-  const BootstrapScreen({super.key, this.repository, this.favoritesStore});
-
-  final RecipeRepository? repository;
-  final FavoritesStore? favoritesStore;
-
-  @override
-  State<BootstrapScreen> createState() => _BootstrapScreenState();
-}
-
-class _BootstrapScreenState extends State<BootstrapScreen> {
+class _FilmRecipeAdvisorAppState extends State<FilmRecipeAdvisorApp> {
   late Future<_Bootstrapped> _future;
 
   @override
@@ -93,43 +73,58 @@ class _BootstrapScreenState extends State<BootstrapScreen> {
     return FutureBuilder<_Bootstrapped>(
       future: _future,
       builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Scaffold(
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(
-                      Icons.error_outline,
-                      size: 48,
-                      color: Colors.red,
-                    ),
-                    const SizedBox(height: 12),
-                    const Text('配方数据加载失败'),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${snapshot.error}',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
+        final data = snapshot.data;
+        return MaterialApp(
+          title: '胶片配方顾问',
+          debugShowCheckedModeBanner: false,
+          theme: FilmRecipeAdvisorApp.theme,
+          // ⚠️ AppScope 必须挂在 `builder` 里，不能挂在 `home` 里。
+          //    `builder` 包裹的是整个 Navigator，因此 **push 出来的路由**
+          //    （如配方详情页）也在作用域内；挂在 `home` 里则只有首页能取到，
+          //    详情页会拿不到收藏仓储 —— 真机上的表现是收藏按钮凭空消失。
+          builder: data == null
+              ? null
+              : (context, child) => AppScope(
+                  repository: data.repository,
+                  favorites: data.favorites,
+                  child: child ?? const SizedBox.shrink(),
                 ),
-              ),
-            ),
-          );
-        }
-        if (!snapshot.hasData) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        return HomeShell(
-          repository: snapshot.data!.repository,
-          favorites: snapshot.data!.favorites,
+          home: _home(snapshot),
         );
       },
+    );
+  }
+
+  Widget _home(AsyncSnapshot<_Bootstrapped> snapshot) {
+    if (snapshot.hasError) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                const SizedBox(height: 12),
+                const Text('配方数据加载失败'),
+                const SizedBox(height: 8),
+                Text(
+                  '${snapshot.error}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    if (!snapshot.hasData) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return HomeShell(
+      repository: snapshot.data!.repository,
+      favorites: snapshot.data!.favorites,
     );
   }
 }

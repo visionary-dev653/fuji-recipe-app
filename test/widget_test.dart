@@ -9,6 +9,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:film_recipe_advisor/core/favorites_repository.dart';
 import 'package:film_recipe_advisor/core/recipe_repository.dart';
 import 'package:film_recipe_advisor/main.dart';
+import 'package:film_recipe_advisor/ui/app_scope.dart';
+import 'package:film_recipe_advisor/ui/library/library_page.dart';
+
+/// 探针：只报告「push 出来的路由能否取到 AppScope」。
+class ScopeProbe extends StatelessWidget {
+  const ScopeProbe({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final ok = AppScope.maybeOf(context) != null;
+    return Scaffold(
+      body: Center(child: Text(ok ? 'SCOPE_OK' : 'SCOPE_MISSING')),
+    );
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -68,6 +83,26 @@ void main() {
 
     expect(find.text('没有匹配的配方'), findsOneWidget);
     expect(find.text('0 / 358'), findsOneWidget);
+  });
+
+  testWidgets('★ AppScope 必须覆盖 push 出来的路由（回归测试）', (tester) async {
+    // 曾经的 bug：AppScope 挂在 home 里，而 push 出来的详情页挂在 Navigator 下，
+    // 不是 AppScope 的后代 → 详情页取不到收藏仓储，收藏按钮直接消失。
+    // 真机验证才暴露出来，单元测试完全看不见。此用例把它锁死。
+    await pumpApp(tester);
+
+    final ctx = tester.element(find.byType(LibraryPage));
+    Navigator.of(ctx)
+        .push(MaterialPageRoute<void>(builder: (_) => const ScopeProbe()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(
+      find.text('SCOPE_OK'),
+      findsOneWidget,
+      reason: 'AppScope 必须挂在 MaterialApp.builder 上，否则二级页面取不到',
+    );
+    expect(find.text('SCOPE_MISSING'), findsNothing);
   });
 
   testWidgets('分类筛选可切换并清空', (tester) async {

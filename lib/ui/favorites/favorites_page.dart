@@ -34,24 +34,49 @@ class FavoritesPage extends StatelessWidget {
     return AnimatedBuilder(
       animation: favorites,
       builder: (context, _) {
-        if (!favorites.isLoaded) {
-          return const Center(child: CircularProgressIndicator());
-        }
+        // ⚠️ 必须带 AppBar：没有它时列表会顶到状态栏下面（截图实测过）。
+        //    配方库页有自己的 AppBar，这里保持一致。
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('我的配方'),
+            actions: [
+              if (favorites.count > 0)
+                Padding(
+                  padding: const EdgeInsets.only(right: 14),
+                  child: Center(
+                    child: Text(
+                      '${favorites.count} 条',
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.hintColor,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          body: Builder(
+            builder: (context) {
+              if (!favorites.isLoaded) {
+                return const Center(child: CircularProgressIndicator());
+              }
 
-        final resolved = favorites.resolved();
-        final list = resolved.list;
-        final stale = resolved.staleIds;
+              final resolved = favorites.resolved();
+              final list = resolved.list;
+              final stale = resolved.staleIds;
 
-        if (list.isEmpty && stale.isEmpty) {
-          return _empty(t);
-        }
+              if (list.isEmpty && stale.isEmpty) {
+                return _empty(t);
+              }
 
-        return ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            for (final item in list) _card(context, t, item),
-            if (stale.isNotEmpty) _staleSection(t, stale),
-          ],
+              return ListView(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  for (final item in list) _card(context, t, item),
+                  if (stale.isNotEmpty) _staleSection(t, stale),
+                ],
+              );
+            },
+          ),
         );
       },
     );
