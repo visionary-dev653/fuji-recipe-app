@@ -47,6 +47,7 @@ class RecipeLite {
     required this.models,
     required this.tags,
     required this.coverRel,
+    this.curated = false,
   });
 
   final String id;
@@ -78,8 +79,26 @@ class RecipeLite {
   /// 358/358 全部能在 `image-sizes.json` 中命中。
   final String coverRel;
 
+  /// 是否为「策展收录」条目（源实现里的 `_curated`）。
+  ///
+  /// 静态导出的 358 条**全部为 false**；只有云端收录（id 前缀 `cur-`）的条目为 true。
+  /// 推荐引擎用它做同分平局裁决，并在合集判定时豁免「标签数 ≥8」这条线。
+  final bool curated;
+
   /// 是否未标注机型（92 条）。UI 应显示为「未标注机型」而非留空或报错。
   bool get isModelUnspecified => models.isEmpty;
+
+  /// 仅用于测试构造变体（例如验证策展平局裁决）。
+  RecipeLite copyWith({bool? curated}) => RecipeLite(
+        id: id,
+        title: title,
+        titleZh: titleZh,
+        category: category,
+        models: models,
+        tags: tags,
+        coverRel: coverRel,
+        curated: curated ?? this.curated,
+      );
 
   /// 机型展示文案。
   String get modelLabel => isModelUnspecified ? '未标注机型' : models.join(' / ');
@@ -95,6 +114,8 @@ class RecipeLite {
       models: _stringList(json['models']),
       tags: _stringList(json['tags']),
       coverRel: json['coverRel'] as String? ?? '',
+      // 源实现里字段名带下划线前缀；两种写法都接受，便于对齐不同数据源。
+      curated: (json['_curated'] ?? json['curated']) == true,
     );
   }
 

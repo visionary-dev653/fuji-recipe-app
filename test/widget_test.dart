@@ -62,11 +62,13 @@ void main() {
   testWidgets('分类筛选可切换并清空', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.text('X-Trans IV'));
+    // 点 FilterChip 本体而非其内部 Text：Text 不参与命中测试，
+    // 直接 tap(find.text(...)) 会报 "would not hit test on the specified widget"。
+    await tester.tap(find.widgetWithText(FilterChip, 'X-Trans IV'));
     await tester.pump();
     expect(find.text('178 / 358'), findsOneWidget);
 
-    await tester.tap(find.text('全部'));
+    await tester.tap(find.widgetWithText(FilterChip, '全部'));
     await tester.pump();
     expect(find.text('358 / 358'), findsOneWidget);
   });

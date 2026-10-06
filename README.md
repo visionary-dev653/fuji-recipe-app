@@ -51,14 +51,31 @@ flutter run
 ```
 assets/data/          664KB 配方数据（由小程序仓库导出，sha256 见 manifest.json）
 lib/core/             纯逻辑层（零 Flutter UI 依赖）
-  models.dart           数据模型（含机型空数组语义）
-  recipe_search.dart    搜索纯函数（移植自 utils/recipeSearch.js）
-  recipe_repository.dart 资产加载与查询
+  models.dart             数据模型（含机型空数组语义、_curated 策展标记）
+  recipe_search.dart      搜索纯函数（移植自 utils/recipeSearch.js）
+  library_view.dart       配方库详情视图（移植自 detail/utils/libraryView.js）
+  recipe_explain.dart     参数解释文案（移植自 detail/utils/recipeExplain.js）
+  recipe_matcher.dart     推荐打分引擎（移植自 capture/utils/recipe-matcher.js）
+  recipe_repository.dart  资产加载与查询
 lib/ui/library/       配方库列表页
 lib/main.dart         入口
-test/                 33 项测试（数据完整性 + 搜索语义 + UI 冒烟）
+tool/gen_golden.js    差分测试黄金文件生成器（只读源仓库，见下）
+test/                 57 项测试
+  golden/                 黄金文件：由源仓库原始 JS 生成，供 Dart 移植版比对
 docs/                 迁移文档
 ```
+
+## 纯逻辑层用「差分测试」保证移植忠实
+
+移植 JS 纯函数最怕「看着对、细节错」。因此本项目把**源仓库原始 JS** 在真实数据上的输出
+固化成黄金文件，再让 Dart 移植版逐条比对 —— 期望值不是我手写的，机器判定对错。
+
+```bash
+node tool/gen_golden.js   # 重新生成黄金文件（源仓库 JS 有改动时）
+flutter test              # 57 项，含 358 条全量 + 525 个取值组合 + 63 组特征向量比对
+```
+
+细节与移植中发现的 5 个真问题见 [`docs/纯逻辑层移植记录.md`](docs/纯逻辑层移植记录.md)。
 
 ## 已知问题
 
