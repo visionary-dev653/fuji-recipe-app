@@ -55,15 +55,19 @@ class PtpResult {
   bool get isOk => code == PtpResp.ok;
 }
 
-/// 写分块大小。
-///
-/// FilmKit 用 512KB（WebUSB 能接受大缓冲）。Android 的 `bulkTransfer` 对超大单次
-/// 传输在部分主机上不稳，因此收到 16KB —— PTP 容器本身就很小（十几字节到几百字节），
-/// 分块只是为了应对未来的 RAW profile 之类大载荷。
-const int ptpWriteChunkSize = 16 * 1024;
-
 /// 读缓冲大小。
-const int ptpReadChunkSize = 64 * 1024;
+///
+/// ⚠️ **必须 ≤ 16384 字节** —— 这是 Linux `usbfs` 的 `MAX_USBFS_BUFFER_SIZE`。
+/// 超过它的 bulk 请求会被内核以 `-EINVAL` 直接拒绝，表现为 `bulkTransfer` **立即**
+/// 返回 -1（耗时 0ms，而非等到超时），且清端点 halt 无效。
+///
+/// 踩坑记录：最初照抄 FilmKit（WebUSB）的 512KB / 64KB，在 Android 上 100% 失败。
+/// WebUSB 能接受大缓冲，Android 的 usbfs 不行 —— 这是纯平台差异，不是协议问题。
+/// 容器超过 16KB 时由 [PtpTransport.recv] 循环续读。
+const int ptpReadChunkSize = 16384;
+
+/// 写分块大小。理由同上，不得超过 16384。
+const int ptpWriteChunkSize = 16384;
 
 /// 默认超时。
 const int ptpDefaultTimeoutMs = 5000;

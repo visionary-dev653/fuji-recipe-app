@@ -65,10 +65,30 @@ class FujiUsbPlugin(
         /** close 之后等待内核释放接口的时间。 */
         private const val REOPEN_SETTLE_MS = 250L
 
-        /** USB 标准请求：CLEAR_FEATURE / ENDPOINT_HALT。 */
-        private const val REQ_CLEAR_FEATURE = 0x02
+        /** USB 标准请求 CLEAR_FEATURE。⚠️ 值为 0x01 —— 0x02 是 bmRequestType 的接收方位，
+         *  曾把两者搞混，导致「清端点 stall」实际发出的是无效请求、等于没清。 */
+        private const val REQ_CLEAR_FEATURE = 0x01
+
+        /** bmRequestType：主机→设备 / 标准请求 / 接收方=端点。 */
         private const val REQ_TYPE_ENDPOINT = 0x02
+
+        /** CLEAR_FEATURE 的 wValue：ENDPOINT_HALT。 */
         private const val FEATURE_ENDPOINT_HALT = 0x00
+
+        /** bulk IN 失败后的重试节奏。端点 stall 必须清掉才能恢复。 */
+        private val IN_RETRY_DELAYS_MS = longArrayOf(0, 100, 250)
+
+        /**
+         * ⚠️ **单次 bulk 传输的硬上限：16384 字节。**
+         *
+         * 这是 Linux `usbfs` 的 `MAX_USBFS_BUFFER_SIZE`。超过它的请求会被内核直接
+         * 以 `-EINVAL` 拒绝 —— 表现为 `bulkTransfer` **立即**返回 -1（耗时 0ms），
+         * 而不是等到超时；且清端点 halt 也无效，因为端点根本没 stall。
+         *
+         * 踩坑记录：Dart 侧最初照抄 FilmKit（WebUSB）用 64KB 读缓冲，
+         * 在 Android 上 100% 失败。WebUSB 能接受大缓冲，usbfs 不行 —— 这是纯平台差异。
+         */
+        private const val MAX_BULK_BYTES = 16384
     }
 
     private val channel = MethodChannel(messenger, CHANNEL)
@@ -298,6 +318,11 @@ class FujiUsbPlugin(
         epIn = input
         deviceKey = deviceId
 
+        // 刚 claim 到手时端点可能残留上一次会话的 stall（读到一半被中断会留下 EPIPE，
+        // 之后每次读都立即返回 -1）。主动清一次，保证从干净状态开始。
+        clearHalt(conn, out)
+        clearHalt(conn, input)
+
         Log.i(
             TAG,
             "open OK: product=${device.productName} ifaces=${device.interfaceCount} " +
@@ -344,40 +369,91 @@ class FujiUsbPlugin(
         val timeout = call.intArg("timeoutMs", 5000)
         if (data.isEmpty()) throw IOException("empty data")
 
-        val written = conn.bulkTransfer(ep, data, data.size, timeout)
-        if (written < 0) {
-            // 端点可能已 stall —— 清 halt 后重试一次，这是 USB 的标准恢复动作。
-            Log.w(TAG, "bulkOut failed ($written), clearing endpoint halt and retrying")
-            clearHalt(conn, ep)
-            val retry = conn.bulkTransfer(ep, data, data.size, timeout)
-            Log.e(TAG, "bulkOut ep=#${ep.endpointNumber} len=${data.size} first=$written retry=$retry")
-            if (retry < 0) throw UsbTransferException("bulkTransferOut failed: $written (retry $retry)")
-            return mapOf("written" to retry)
+        // 超过 usbfs 上限会被内核直接拒绝，因此在原生侧就分块，调用方无需关心。
+        var offset = 0
+        var guard = 0
+        while (offset < data.size) {
+            if (++guard > 4096) throw IOException("bulkOut 分块次数异常")
+            val end = minOf(offset + MAX_BULK_BYTES, data.size)
+            val chunkLen = end - offset
+            val chunk = if (chunkLen == data.size) data else data.copyOfRange(offset, end)
+
+            val written = conn.bulkTransfer(ep, chunk, chunkLen, timeout)
+            if (written < 0) {
+                Log.w(TAG, "bulkOut 失败 ($written) @offset=$offset len=$chunkLen，清 halt 后重试")
+                clearHalt(conn, ep)
+                val retry = conn.bulkTransfer(ep, chunk, chunkLen, timeout)
+                if (retry < 0) {
+                    throw UsbTransferException(
+                        "bulkTransferOut failed: $written (retry $retry, offset=$offset, len=$chunkLen)"
+                    )
+                }
+                Log.i(TAG, "bulkOut 重试成功 @offset=$offset -> $retry")
+                offset += retry
+                continue
+            }
+            offset += written
         }
-        return mapOf("written" to written)
+
+        Log.i(TAG, "bulkOut ok: ep=#${ep.endpointNumber}/addr0x${Integer.toHexString(ep.address)} " +
+            "len=${data.size} -> $offset")
+        return mapOf("written" to offset)
     }
 
+    /**
+     * bulk IN 读取。
+     *
+     * ⚠️ 端点一旦 stall，`bulkTransfer` 会**立即**返回 -1（而不是等到超时）——
+     * 这与「相机没响应导致的超时」在返回值上无法区分，但**耗时**可以区分：
+     * 立即失败 = stall/错误，等到 timeout = 相机没回应。
+     * 因此这里在重试前会清 halt，并把每次尝试的耗时与结果都记进日志。
+     */
     private fun bulkIn(call: MethodCall): Map<String, Any?> {
         val conn = connection ?: throw UsbNotOpenException("device not open")
         val ep = epIn ?: throw UsbNotOpenException("no IN endpoint")
-        val maxLen = call.intArg("maxLen", 4096)
         val timeout = call.intArg("timeoutMs", 5000)
 
-        val buf = ByteArray(maxLen)
-        val read = conn.bulkTransfer(ep, buf, maxLen, timeout)
-        if (read < 0) {
-            Log.w(TAG, "bulkIn failed ($read), clearing endpoint halt and retrying")
-            clearHalt(conn, ep)
-            val retry = conn.bulkTransfer(ep, buf, maxLen, timeout)
-            if (retry < 0) throw UsbTransferException("bulkTransferIn failed: $read (retry $retry)")
-            return mapOf("data" to buf.copyOf(retry))
+        // 超出 usbfs 上限会被内核以 -EINVAL 直接拒绝（立即 -1），必须夹紧。
+        val requested = call.intArg("maxLen", 4096)
+        val maxLen = minOf(requested, MAX_BULK_BYTES)
+        if (requested > maxLen) {
+            Log.w(TAG, "bulkIn 请求 $requested 字节超出 usbfs 上限，已夹到 $maxLen（调用方应分块续读）")
         }
-        return mapOf("data" to buf.copyOf(read))
+
+        val buf = ByteArray(maxLen)
+        var last = -1
+
+        for ((attempt, delay) in IN_RETRY_DELAYS_MS.withIndex()) {
+            if (delay > 0) Thread.sleep(delay)
+            if (attempt > 0) clearHalt(conn, ep) // 第二次起先清 stall 再试
+
+            val startedAt = System.currentTimeMillis()
+            val read = conn.bulkTransfer(ep, buf, maxLen, timeout)
+            val elapsed = System.currentTimeMillis() - startedAt
+
+            if (read >= 0) {
+                if (attempt > 0) {
+                    Log.i(TAG, "bulkIn 第 ${attempt + 1} 次尝试成功（清 halt 后）")
+                }
+                Log.i(TAG, "bulkIn ok: ep=#${ep.endpointNumber}/addr0x${Integer.toHexString(ep.address)} " +
+                    "-> $read 字节")
+                return mapOf("data" to buf.copyOf(read))
+            }
+
+            last = read
+            Log.w(TAG, "bulkIn 第 ${attempt + 1}/${IN_RETRY_DELAYS_MS.size} 次失败：$last " +
+                "(${elapsed}ms, maxLen=$maxLen timeout=${timeout}ms) " +
+                if (elapsed < timeout / 2) "← 立即失败，疑似端点 stall/错误" else "← 接近超时，疑似相机未响应")
+        }
+
+        throw UsbTransferException(
+            "bulkTransferIn failed: $last (${IN_RETRY_DELAYS_MS.size} 次尝试, maxLen=$maxLen, timeout=${timeout}ms)"
+        )
     }
 
     /** 发送 CLEAR_FEATURE(ENDPOINT_HALT)，解除端点 stall。 */
     private fun clearHalt(conn: UsbDeviceConnection, ep: UsbEndpoint) {
-        runCatching {
+        val rc = runCatching {
             conn.controlTransfer(
                 REQ_TYPE_ENDPOINT,
                 REQ_CLEAR_FEATURE,
@@ -387,7 +463,8 @@ class FujiUsbPlugin(
                 0,
                 1000
             )
-        }
+        }.getOrDefault(-999)
+        Log.i(TAG, "clearHalt addr0x${Integer.toHexString(ep.address)} -> $rc")
     }
 
     // ── 工具 ────────────────────────────────────────────────────────────────
