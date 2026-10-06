@@ -52,6 +52,20 @@ class _ImportPageState extends State<ImportPage> {
   /// 用户对未决项的选择：参数名 → 选定值。
   final Map<String, String> _pendingChoice = {};
 
+  /// 配方未标注胶片模拟时，用户补选的值（[FilmSim] 常量）。
+  ///
+  /// 实测：358 条配方里**只有 113 条（32%）**在 `params` 里写了 `Film Simulation`，
+  /// 其余 245 条没有 —— 而胶片模拟是「整条配方的色彩地基」（小程序自己的
+  /// `recipeExplain.js` 原话），定了它色调/对比/色相基调，其余参数都是围着它微调。
+  ///
+  /// 所以缺了它却照写其余参数，得到的预设**复现不出这条配方**，而用户会以为复现了。
+  /// 这里强制用户在写入前显式决定：补选一个，或明确表示"保持机身当前设置"，
+  /// 不允许静默通过（与「成片再导入」拦截同一原则：宁可多问，不可漏问）。
+  int? _filmSimChoice;
+
+  /// 用户已明确选择「保持机身当前胶片模拟」。
+  bool _keepCameraFilmSim = false;
+
   bool _busy = false;
   String? _stage;
   bool _warrantyAccepted = false;
@@ -195,10 +209,25 @@ class _ImportPageState extends State<ImportPage> {
   /// [RecipeMappingResult.affectedPropIds]，从而进入写入计划。
   RecipeMappingResult _effectiveMapping() {
     final base = _mapping!;
-    if (_pendingChoice.isEmpty) return base;
+    final filmSim = _filmSimChoice;
+    final needsInject = !base.hasFilmSimulation && filmSim != null;
+    if (_pendingChoice.isEmpty && !needsInject) return base;
 
     final values = base.values.clone();
     final newlyMapped = <MappedField>[];
+
+    // 配方未标注胶片模拟、而用户补选了一个：并入映射。
+    // 一旦并入，0xD192 就会进入 affectedPropIds，从而进入写入计划。
+    if (needsInject) {
+      values.filmSimulation = filmSim;
+      newlyMapped.add(
+        MappedField(
+          'Film Simulation',
+          '配方未标注胶片模拟 + 用户选定「${filmSimLabels[filmSim] ?? filmSim}」→ '
+              '0x${filmSim.toRadixString(16).toUpperCase()}',
+        ),
+      );
+    }
 
     for (final e in _pendingChoice.entries) {
       if (!e.key.startsWith('Grain')) continue;
@@ -225,6 +254,42 @@ class _ImportPageState extends State<ImportPage> {
           .toList(growable: false),
     );
   }
+
+  /// 用户改动了会进入写入计划的选项后，用**已有备份**重建计划。
+  ///
+  /// 不重新读一遍槽位：备份已经在手，重建是纯计算。这样用户在页面上
+  /// 改胶片模拟时不会被迫重新选一次槽位。
+  void _replanFromBackup() {
+    final writer = _writer;
+    final backup = _backup;
+    final slot = _targetSlot;
+    if (writer == null || backup == null || slot == null) {
+      setState(() {
+        _plan = null;
+        _writeResult = null;
+      });
+      return;
+    }
+    final mapping = _effectiveMapping();
+    final plan = writer.plan(
+      slot: slot,
+      name: _presetName(),
+      values: mapping.values,
+      backup: backup,
+      onlyProps: mapping.affectedPropIds,
+    );
+    setState(() {
+      _plan = plan;
+      _writeResult = null;
+    });
+  }
+
+  /// 配方未标注胶片模拟、且用户尚未决定 → 阻塞写入。
+  bool get _needsFilmSimDecision =>
+      _mapping != null &&
+      !_mapping!.hasFilmSimulation &&
+      _filmSimChoice == null &&
+      !_keepCameraFilmSim;
 
   Future<void> _write() => _guard(() async {
     final writer = _writer;
@@ -275,6 +340,10 @@ class _ImportPageState extends State<ImportPage> {
         children: [
           _recipeCard(theme),
           const SizedBox(height: 12),
+          if (!mapping.hasFilmSimulation) ...[
+            _filmSimCard(theme),
+            const SizedBox(height: 12),
+          ],
           _mappingCard(theme, mapping),
           const SizedBox(height: 12),
           if (_session == null) _connectCard(theme) else _slotCard(theme),
@@ -314,6 +383,99 @@ class _ImportPageState extends State<ImportPage> {
       ),
     ),
   );
+
+  /// 胶片模拟缺失卡片。
+  ///
+  /// 这不是"可选优化"，而是**这条配方能不能被复现**的前提：
+  /// 胶片模拟决定色调/对比/色相基调，其余参数都是围着它微调。
+  /// 缺了它照写其余参数，得到的预设复现不出这条配方。
+  Widget _filmSimCard(ThemeData t) {
+    final decided = _filmSimChoice != null || _keepCameraFilmSim;
+    final accent = decided ? t.colorScheme.primary : t.colorScheme.error;
+
+    return Card(
+      color: accent.withValues(alpha: 0.06),
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: accent.withValues(alpha: 0.5)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  decided ? Icons.check_circle_outline : Icons.error_outline,
+                  size: 20,
+                  color: accent,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '这条配方未标注胶片模拟',
+                    style: t.textTheme.titleSmall?.copyWith(color: accent),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '胶片模拟是整条配方的色彩地基，决定色调、对比与色相基调 —— '
+              '其余参数都围着它微调。缺了它直接把别的参数写进机身，'
+              '得到的预设复现不出这条配方。\n\n'
+              '（358 条配方里有 245 条属于这种情况：原始出处就没写。）',
+              style: t.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            Text('选择一个胶片模拟写进去：', style: t.textTheme.labelMedium),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final e in filmSimLabels.entries)
+                  ChoiceChip(
+                    label: Text(e.value),
+                    selected: _filmSimChoice == e.key,
+                    onSelected: (_) {
+                      setState(() {
+                        _filmSimChoice = e.key;
+                        _keepCameraFilmSim = false;
+                      });
+                      // 改胶片模拟会连带影响条件寄存器（黑白系要跳色彩、
+                      // 单色微调等），所以已建好的计划必须重建。
+                      _replanFromBackup();
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              value: _keepCameraFilmSim,
+              onChanged: (v) {
+                setState(() {
+                  _keepCameraFilmSim = v ?? false;
+                  if (_keepCameraFilmSim) _filmSimChoice = null;
+                });
+                _replanFromBackup();
+              },
+              title: Text('保持机身当前胶片模拟（不写入此项）', style: t.textTheme.bodyMedium),
+              subtitle: Text(
+                '其余参数照写。注意：这样得到的预设会依赖机身当时的设置，'
+                '换一台相机或改了机身胶片模拟，效果就不同了。',
+                style: t.textTheme.bodySmall,
+              ),
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _mappingCard(ThemeData t, RecipeMappingResult m) {
     final pending = m.unmapped.where((u) => u.isPendingChoice).toList();
@@ -631,11 +793,18 @@ class _ImportPageState extends State<ImportPage> {
                 Expanded(
                   child: FilledButton.icon(
                     onPressed:
-                        (!_warrantyAccepted || _busy || _writeResult != null)
+                        (!_warrantyAccepted ||
+                            _busy ||
+                            _writeResult != null ||
+                            _needsFilmSimDecision)
                         ? null
                         : _write,
                     icon: const Icon(Icons.save_alt),
-                    label: Text('写入 C${plan.slot}（${plan.changes.length} 项）'),
+                    label: Text(
+                      _needsFilmSimDecision
+                          ? '请先决定胶片模拟'
+                          : '写入 C${plan.slot}（${plan.changes.length} 项）',
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
