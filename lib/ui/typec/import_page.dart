@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import '../../core/models.dart';
 import '../../core/ptp/fuji_enums.dart';
 import '../../core/ptp/fuji_session.dart';
+import '../../core/ptp/preset_translate.dart';
 import '../../core/ptp/ptp_transport.dart';
 import '../../core/ptp/recipe_to_preset.dart';
 import '../../core/typec/preset_writer.dart';
@@ -55,11 +56,23 @@ class _ImportPageState extends State<ImportPage> {
   String? _stage;
   bool _warrantyAccepted = false;
 
+  /// 是否显示 PTP 事务级日志（排查用，默认关闭）。
+  bool _verboseLog = false;
+
   final List<String> _log = [];
 
   void _say(String m) {
     debugPrint('[IMPORT] $m');
     if (mounted) setState(() => _log.add(m));
+  }
+
+  /// PTP 事务级日志：默认不显示。
+  ///
+  /// 一次导入会产生 200+ 条 `→ COMMAND / ← OK`，把里程碑信息淹没了。
+  /// 普通用户只需要看「已连接 / 已备份 / 已写入」这类节点，
+  /// 协议细节留给排查时手动打开。
+  void _trace(String m) {
+    if (_verboseLog) _say(m);
   }
 
   @override
@@ -107,13 +120,15 @@ class _ImportPageState extends State<ImportPage> {
     }
     final t = await AndroidUsbTransport.connect(devices.first);
     _transport = t;
-    final session = FujiSession(PtpTransport(t, log: _say), log: _say);
+    final session = FujiSession(PtpTransport(t, log: _trace), log: _trace);
     await session.openSession();
     _session = session;
     _writer = PresetWriter(FujiSessionPresetIo(session));
 
     _say('已连接：${devices.first.productName}');
     final slots = await session.scanPresets();
+    final readable = slots.where((s) => s.settings.isNotEmpty).length;
+    _say('已读取 $readable/${slots.length} 个预设槽');
     setState(() {
       _slots = slots;
       _stage = '已连接';
@@ -438,16 +453,109 @@ class _ImportPageState extends State<ImportPage> {
             children: _slots.map((s) {
               final selected = _targetSlot == s.slot;
               return ChoiceChip(
-                label: Text('C${s.slot} ${s.name.isEmpty ? "(空)" : s.name}'),
+                label: Text(_slotLabel(s)),
                 selected: selected,
                 onSelected: (_) => _selectSlot(s.slot),
               );
             }).toList(),
           ),
+          if (_targetSlot != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              _slotSummary(
+                _slots.firstWhere(
+                  (s) => s.slot == _targetSlot,
+                  orElse: () => PresetSlot(
+                    slot: _targetSlot!,
+                    name: '',
+                    settings: const [],
+                  ),
+                ),
+              ),
+              style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+            ),
+            if (_slotLooksOccupied(
+              _slots.firstWhere(
+                (s) => s.slot == _targetSlot,
+                orElse: () => PresetSlot(
+                  slot: _targetSlot!,
+                  name: '',
+                  settings: const [],
+                ),
+              ),
+            ))
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  '⚠️ 该槽已有内容，写入会覆盖它（已自动备份，可一键回滚）。',
+                  style: t.textTheme.bodySmall?.copyWith(
+                    color: t.colorScheme.error,
+                  ),
+                ),
+              ),
+          ],
         ],
       ),
     ),
   );
+
+  /// 槽位标签：优先用机身里的名称；**无名称时用胶片模拟**。
+  ///
+  /// 直接显示「(空)」没有信息量 —— 用户给槽存了预设但没起名字时，
+  /// 只看得到 "(空)"，根本分不清哪个槽里是什么。
+  String _slotLabel(PresetSlot s) {
+    final n = s.name;
+    if (n.isNotEmpty && !n.startsWith('0x')) return 'C${s.slot} $n';
+    final sim = _filmSimOf(s);
+    return 'C${s.slot} ${sim ?? "空"}';
+  }
+
+  String? _filmSimOf(PresetSlot s) {
+    if (s.settings.isEmpty) return null;
+    final v = translatePresetToUI(s.settings);
+    return filmSimLabels[v.filmSimulation];
+  }
+
+  /// 选中槽后的内容摘要 —— 让用户知道**将被覆盖的是什么**。
+  String _slotSummary(PresetSlot s) {
+    if (s.settings.isEmpty) return '该槽读不到内容。';
+    final v = translatePresetToUI(s.settings);
+    final sim = filmSimLabels[v.filmSimulation] ?? '未知';
+    final wb =
+        wbModeLabels[v.whiteBalance] ?? '0x${v.whiteBalance.toRadixString(16)}';
+    return '当前内容：$sim · DR${v.dynamicRange} · $wb · '
+        '高光${v.highlightTone} 阴影${v.shadowTone} 色彩${v.color} '
+        '降噪${v.noiseReduction}';
+  }
+
+  /// 该槽是否「已有内容」。
+  ///
+  /// 判据：与**多数槽的字节模式**（即出厂默认状态）不同。
+  /// 空槽在同一台相机上内容完全一致，因此取众数即可自校准，
+  /// 不需要预先知道默认值长什么样。
+  bool _slotLooksOccupied(PresetSlot s) {
+    if (s.settings.isEmpty) return false;
+    final mode = _majorityPattern();
+    if (mode == null) return false;
+    return _slotSignature(s) != mode;
+  }
+
+  String _slotSignature(PresetSlot s) =>
+      s.settings.map((p) => '${p.id}:${_hex(p.bytes)}').join('|');
+
+  String? _majorityPattern() {
+    if (_slots.length < 2) return null;
+    final counts = <String, int>{};
+    for (final s in _slots) {
+      if (s.settings.isEmpty) continue;
+      final sig = _slotSignature(s);
+      counts[sig] = (counts[sig] ?? 0) + 1;
+    }
+    if (counts.isEmpty) return null;
+    return (counts.entries.toList()..sort((a, b) => b.value.compareTo(a.value)))
+        .first
+        .key;
+  }
 
   Widget _planCard(ThemeData t) {
     final plan = _plan!;
@@ -631,6 +739,14 @@ class _ImportPageState extends State<ImportPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('过程日志', style: t.textTheme.titleSmall),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            value: _verboseLog,
+            onChanged: (v) => setState(() => _verboseLog = v),
+            title: Text('显示 PTP 事务详情', style: t.textTheme.bodySmall),
+            subtitle: Text('排查连接/写入问题时打开', style: t.textTheme.bodySmall),
+          ),
           const SizedBox(height: 6),
           ..._log.map(
             (l) => Padding(
