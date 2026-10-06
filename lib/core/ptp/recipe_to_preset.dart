@@ -19,6 +19,34 @@ library;
 import 'fuji_enums.dart';
 import 'preset_translate.dart';
 
+/// 参数名 → 它会影响到的寄存器地址集合。
+///
+/// ⚠️ **这是「只写配方明确指定的字段」的关键**。
+/// 配方里没写的项，其 `PresetUIValues` 会保持默认值；若不加区分地整块写入，
+/// 就会把相机上用户原本的设置**覆盖成默认值**（例如配方没提颗粒，
+/// 却把颗粒写成 Off）。因此写入计划只能包含这里有映射的寄存器。
+const Map<String, List<int>> _labelToPropIds = {
+  'Film Simulation': [0xD192],
+  'Dynamic Range': [0xD190],
+  'Highlight': [0xD19D],
+  'Shadow': [0xD19E],
+  'Color': [0xD19F],
+  'Sharpening': [0xD1A0],
+  'Sharpness': [0xD1A0],
+  'Noise Reduction': [0xD1A1],
+  'High ISO NR': [0xD1A1],
+  'Clarity': [0xD1A2],
+  'White Balance': [0xD199, 0xD19C, 0xD19A, 0xD19B],
+  'Grain Effect': [0xD195],
+  'Grain': [0xD195],
+  'Color Chrome Effect': [0xD196],
+  'Color Chrome Effect Blue': [0xD197],
+  'Color Chrome FX Blue': [0xD197],
+};
+
+/// 取得某个参数名影响的寄存器；未登记则返回空。
+List<int> propIdsForLabel(String label) => _labelToPropIds[label] ?? const [];
+
 /// 一个字段的映射结果。
 class MappedField {
   const MappedField(this.label, this.detail);
@@ -79,11 +107,17 @@ class RecipeMappingResult {
   final List<UnmappedField> unmapped;
 
   /// 是否映射出了胶片模拟 —— 没有它这条配方基本没有写入意义。
-  bool get hasFilmSimulation =>
-      mapped.any((m) => m.label == 'Film Simulation');
+  bool get hasFilmSimulation => mapped.any((m) => m.label == 'Film Simulation');
 
   /// 是否值得写入（至少要能定下胶片模拟）。
   bool get isUsable => hasFilmSimulation;
+
+  /// 本次映射实际影响到的寄存器集合。
+  ///
+  /// 写入计划**只能**包含这些寄存器 —— 其余寄存器保持相机当前值不动。
+  Set<int> get affectedPropIds => {
+    for (final m in mapped) ...propIdsForLabel(m.label),
+  };
 }
 
 // ── 文本归一化 ────────────────────────────────────────────────────────────
@@ -150,9 +184,10 @@ const Map<String, int> _filmSimNames = {
   final lower = s.toLowerCase();
 
   // 先处理带滤镜后缀的：Acros+G / Acros + R / Monochrome + Ye
-  final plus = RegExp(r'^(acros|monochrome)\s*\+\s*(ye|r|g)\b',
-          caseSensitive: false)
-      .firstMatch(lower);
+  final plus = RegExp(
+    r'^(acros|monochrome)\s*\+\s*(ye|r|g)\b',
+    caseSensitive: false,
+  ).firstMatch(lower);
   if (plus != null) {
     final base = plus[1]!;
     final suffix = plus[2]!.toUpperCase();
@@ -228,7 +263,10 @@ WbParsed? parseWhiteBalance(String raw) {
   int? mode;
   int? colorTemp;
 
-  final kMatch = RegExp(r'(\d{3,5})\s*K\b', caseSensitive: false).firstMatch(head);
+  final kMatch = RegExp(
+    r'(\d{3,5})\s*K\b',
+    caseSensitive: false,
+  ).firstMatch(head);
   if (kMatch != null) {
     mode = WbMode.colorTemp;
     colorTemp = int.tryParse(kMatch[1]!);
@@ -258,8 +296,14 @@ WbParsed? parseWhiteBalance(String raw) {
   }
   if (mode == null) return null;
 
-  final rMatch = RegExp(r'([+-]?\d+)\s*Red', caseSensitive: false).firstMatch(tail);
-  final bMatch = RegExp(r'([+-]?\d+)\s*Blue', caseSensitive: false).firstMatch(tail);
+  final rMatch = RegExp(
+    r'([+-]?\d+)\s*Red',
+    caseSensitive: false,
+  ).firstMatch(tail);
+  final bMatch = RegExp(
+    r'([+-]?\d+)\s*Blue',
+    caseSensitive: false,
+  ).firstMatch(tail);
   final shiftR = rMatch == null ? 0 : (int.tryParse(rMatch[1]!) ?? 0);
   final shiftB = bMatch == null ? 0 : (int.tryParse(bMatch[1]!) ?? 0);
 
@@ -308,10 +352,12 @@ GrainParse? parseGrainDetailed(String raw) {
 
   if (strong) {
     return GrainParse(
-        combined: large ? GrainEffect.strongLarge : GrainEffect.strongSmall);
+      combined: large ? GrainEffect.strongLarge : GrainEffect.strongSmall,
+    );
   }
   return GrainParse(
-      combined: large ? GrainEffect.weakLarge : GrainEffect.weakSmall);
+    combined: large ? GrainEffect.weakLarge : GrainEffect.weakSmall,
+  );
 }
 
 /// 颗粒效果：完整描述 → [GrainEffect] 组合值；只给强度时返回 null。
@@ -340,9 +386,12 @@ RecipeMappingResult mapRecipeParamsToPreset(Map<String, Object?> rawParams) {
 
   void ok(String label, String detail) =>
       mapped.add(MappedField(label, detail));
-  void no(String label, String raw, String reason,
-          {List<String> choices = const []}) =>
-      unmapped.add(UnmappedField(label, raw, reason, choices: choices));
+  void no(
+    String label,
+    String raw,
+    String reason, {
+    List<String> choices = const [],
+  }) => unmapped.add(UnmappedField(label, raw, reason, choices: choices));
 
   for (final e in rawParams.entries) {
     final key = e.key;
@@ -355,17 +404,24 @@ RecipeMappingResult mapRecipeParamsToPreset(Map<String, Object?> rawParams) {
           no(key, raw, '无法识别的胶片模拟名');
         } else {
           v.filmSimulation = r.$1;
-          ok(key, '$raw → 0x${r.$1.toRadixString(16).toUpperCase()}'
-              '${r.$2 ? "（原文列举了多个变体，落到基础型）" : ""}');
+          ok(
+            key,
+            '$raw → 0x${r.$1.toRadixString(16).toUpperCase()}'
+            '${r.$2 ? "（原文列举了多个变体，落到基础型）" : ""}',
+          );
         }
 
       case 'Dynamic Range':
         final dr = parseDynamicRange(raw);
         if (dr == null) {
-          no(key, raw, raw.toUpperCase().contains('AUTO') ||
-                  raw.toUpperCase().contains('PRIORITY')
-              ? 'DR-Auto / 范围优先 走另一个寄存器，本版不映射'
-              : '无法识别的动态范围');
+          no(
+            key,
+            raw,
+            raw.toUpperCase().contains('AUTO') ||
+                    raw.toUpperCase().contains('PRIORITY')
+                ? 'DR-Auto / 范围优先 走另一个寄存器，本版不映射'
+                : '无法识别的动态范围',
+          );
         } else {
           v.dynamicRange = dr;
           ok(key, '$raw → $dr');
@@ -453,8 +509,12 @@ RecipeMappingResult mapRecipeParamsToPreset(Map<String, Object?> rawParams) {
           ok(key, '$raw → 0x${g.combined!.toRadixString(16).toUpperCase()}');
         } else {
           // 只给强度、没给大小 —— 属于「未决项」，让用户选而不是替用户猜
-          no(key, raw, '原文只写了强度「${g.strengthOnly}」，未指定颗粒大小',
-              choices: const ['小', '大']);
+          no(
+            key,
+            raw,
+            '原文只写了强度「${g.strengthOnly}」，未指定颗粒大小',
+            choices: const ['小', '大'],
+          );
         }
 
       case 'Color Chrome Effect':

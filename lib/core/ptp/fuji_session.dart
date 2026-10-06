@@ -279,9 +279,12 @@ class FujiSession {
           '${effective ? " ✅ 生效" : " ⚠️ 未生效 —— 相机可能忽略了选槽写入"}');
 
       final nameProp = await readProp(0xD18D, timeoutMs: timeoutMs);
-      final name = nameProp?.value is String
-          ? nameProp!.value as String
-          : '(槽 $slot 无名称)';
+      // ⚠️ 名称寄存器**必然是 PTP 字符串**，直接按字符串解析。
+      //    不能走 decodePropValue 的启发式判断 —— 它要求字符数 ≥2，
+      //    而「空名称」是长度 1 的合法 PTP 字符串（01 00 00），
+      //    会被误判成普通字节并回落到十六进制显示（曾显示成 "0x010000"）。
+      final nameBytes = nameProp?.bytes ?? Uint8List(0);
+      final name = nameBytes.isEmpty ? '(空)' : parsePTPStringRaw(nameBytes);
       _log('C$slot：名称原始 ${_hex(nameProp?.bytes)} → 「$name」');
 
       final settings = <RawProp>[];

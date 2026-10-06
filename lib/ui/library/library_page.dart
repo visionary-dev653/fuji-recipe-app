@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
+import '../detail/recipe_detail_page.dart';
 import '../typec/usb_probe_page.dart';
 
 class LibraryPage extends StatefulWidget {
@@ -53,9 +54,8 @@ class _LibraryPageState extends State<LibraryPage> {
           IconButton(
             icon: const Icon(Icons.usb),
             tooltip: 'USB 通路诊断',
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const UsbProbePage()),
-            ),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const UsbProbePage())),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -90,6 +90,14 @@ class _LibraryPageState extends State<LibraryPage> {
                     itemBuilder: (context, index) => _RecipeTile(
                       recipe: results[index],
                       size: repo.coverSize(results[index]),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => RecipeDetailPage(
+                            repository: repo,
+                            recipeId: results[index].id,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
           ),
@@ -169,7 +177,8 @@ class _CategoryBar extends StatelessWidget {
           return FilterChip(
             label: Text(category.replaceAll(' Recipes', '')),
             selected: selected == category,
-            onSelected: (isSelected) => onSelected(isSelected ? category : null),
+            onSelected: (isSelected) =>
+                onSelected(isSelected ? category : null),
           );
         },
       ),
@@ -193,7 +202,11 @@ class _DataNotice extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: Row(
         children: [
-          Icon(Icons.info_outline, size: 14, color: Theme.of(context).hintColor),
+          Icon(
+            Icons.info_outline,
+            size: 14,
+            color: Theme.of(context).hintColor,
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -209,10 +222,11 @@ class _DataNotice extends StatelessWidget {
 }
 
 class _RecipeTile extends StatelessWidget {
-  const _RecipeTile({required this.recipe, required this.size});
+  const _RecipeTile({required this.recipe, required this.size, this.onTap});
 
   final RecipeLite recipe;
   final ImageSize? size;
+  final VoidCallback? onTap;
 
   /// 由分类名派生一个稳定的占位色，保证同分类视觉一致、且每次运行结果相同。
   Color get _placeholderColor {
@@ -239,55 +253,58 @@ class _RecipeTile extends StatelessWidget {
     const coverWidth = 104.0;
     final coverHeight = (coverWidth / aspect).clamp(64.0, 120.0);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _CoverPlaceholder(
-            width: coverWidth,
-            height: coverHeight,
-            color: _placeholderColor,
-            label: recipe.titleZh,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  recipe.titleZh,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  recipe.modelLabel,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontStyle: recipe.isModelUnspecified
-                            ? FontStyle.italic
-                            : FontStyle.normal,
-                        color: recipe.isModelUnspecified
-                            ? Theme.of(context).hintColor
-                            : null,
-                      ),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: recipe.tags
-                      .take(3)
-                      .map((tag) => _TagChip(label: tag))
-                      .toList(growable: false),
-                ),
-              ],
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _CoverPlaceholder(
+              width: coverWidth,
+              height: coverHeight,
+              color: _placeholderColor,
+              label: recipe.titleZh,
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    recipe.titleZh,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    recipe.modelLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontStyle: recipe.isModelUnspecified
+                          ? FontStyle.italic
+                          : FontStyle.normal,
+                      color: recipe.isModelUnspecified
+                          ? Theme.of(context).hintColor
+                          : null,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: recipe.tags
+                        .take(3)
+                        .map((tag) => _TagChip(label: tag))
+                        .toList(growable: false),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
