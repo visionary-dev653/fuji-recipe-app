@@ -26,6 +26,21 @@ import 'package:path_provider/path_provider.dart';
 import '../../core/watermark.dart';
 import 'watermark_painter.dart';
 
+/// 成片的文件名前缀。
+///
+/// 保存时固定用它，**导入时也用它判断"这张是不是本应用的成片"** ——
+/// 用户很容易把自己的成片再选进来，那样会套出两层水印。
+const String outputBaseName = 'film_recipe';
+
+/// 成片写入系统相册时的相册名。
+const String outputAlbum = '胶片配方顾问';
+
+/// 该文件名是否像本应用的成片。
+bool isOwnOutputName(String name) {
+  final lower = name.toLowerCase();
+  return lower.startsWith(outputBaseName) && lower.endsWith('.png');
+}
+
 class ImportPage extends StatefulWidget {
   const ImportPage({super.key, this.picker});
 
@@ -165,6 +180,15 @@ class _ImportPageState extends State<ImportPage> {
     try {
       final picked = await _picker.pickImage(source: ImageSource.gallery);
       if (picked == null) return;
+
+      // ⚠️ 用户很容易把**本应用的成片**再选进来，那样会套出两层水印。
+      //    成片的文件名由本应用固定生成（见 _save 的 outputBaseName），
+      //    所以文件名是可靠的判据 —— 命中就明确问一句，而不是默默叠上去。
+      if (isOwnOutputName(picked.name)) {
+        final go = await _confirmRewatermark();
+        if (go != true) return;
+      }
+
       final bytes = await picked.readAsBytes();
       _photoBytes = bytes;
       _photoDecodedFor = null;
@@ -184,6 +208,28 @@ class _ImportPageState extends State<ImportPage> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// 成片导入前的二次确认。
+  Future<bool?> _confirmRewatermark() => showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('这张已经是成片了'),
+      content: const Text(
+        '它在文件名上与「导入照片」的成片一致，里面可能已经带了一层水印边框。'
+        '再加一层会出现两条水印。\n\n确定仍要继续吗？',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: const Text('换一张'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: const Text('继续加边框'),
+        ),
+      ],
+    ),
+  );
 
   void _rebuildPlan() {
     final img = _photo;
@@ -245,7 +291,7 @@ class _ImportPageState extends State<ImportPage> {
       //    即便相册写入被拒，成片也不会凭空消失。
       final dir = await getApplicationDocumentsDirectory();
       final file = File(
-        '${dir.path}/film_recipe_${DateTime.now().millisecondsSinceEpoch}.png',
+        '${dir.path}/${outputBaseName}_${DateTime.now().millisecondsSinceEpoch}.png',
       );
       await file.writeAsBytes(bytes, flush: true);
 
@@ -257,7 +303,13 @@ class _ImportPageState extends State<ImportPage> {
       try {
         final granted = await Gal.hasAccess(toAlbum: true);
         if (!granted) await Gal.requestAccess(toAlbum: true);
-        await Gal.putImageBytes(bytes, name: 'film_recipe');
+        // 落到独立相册：既方便用户区分自己的照片，也降低"把成片再选进来"
+        // 的概率（相册分组后一眼能看出这是应用产出）
+        await Gal.putImageBytes(
+          bytes,
+          name: outputBaseName,
+          album: outputAlbum,
+        );
         inGallery = true;
       } on GalException catch (e) {
         galleryError = switch (e.type) {
