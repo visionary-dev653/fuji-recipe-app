@@ -1,6 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- USB Host：Type-C 直连富士相机。
+         required=false 是刻意的 —— 声明成 true 会让不支持 USB Host 的设备
+         在应用商店被直接过滤掉，而这个功能只是锦上添花。 -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
     <application
-        android:label="film_recipe_advisor"
+        android:label="胶片配方顾问"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -24,6 +31,16 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+
+            <!-- 插上富士相机时系统可直接拉起本 App。
+                 这是可选路径（锦上添花）：主路径始终是 App 内 requestPermission()
+                 弹系统授权框。filter 与 meta-data 必须挂在同一个 activity 节点上。 -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

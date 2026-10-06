@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
+import '../typec/usb_probe_page.dart';
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key, required this.repository});
@@ -48,6 +49,14 @@ class _LibraryPageState extends State<LibraryPage> {
       appBar: AppBar(
         title: const Text('配方库'),
         actions: [
+          // USB 通路诊断入口（Type-C 直连富士相机的可行性验证）
+          IconButton(
+            icon: const Icon(Icons.usb),
+            tooltip: 'USB 通路诊断',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const UsbProbePage()),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(

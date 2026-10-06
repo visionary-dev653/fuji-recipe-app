@@ -1,0 +1,405 @@
+package com.filmrecipeadvisor.film_recipe_advisor.usb
+
+import android.app.Activity
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.usb.UsbConstants
+import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbDeviceConnection
+import android.hardware.usb.UsbEndpoint
+import android.hardware.usb.UsbInterface
+import android.hardware.usb.UsbManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import io.flutter.plugin.common.BinaryMessenger
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+import java.io.IOException
+import java.util.concurrent.Executors
+
+/**
+ * 富士相机 USB Host 通道（Android 侧）。
+ *
+ * 设计原则 —— 只做「USB 字节搬运」，**不含任何 PTP 协议逻辑**：
+ * PTP 容器封包/解包、会话、寄存器表全部在 Dart 侧（lib/core/ptp/），
+ * 这样 Android 与 iOS 共用同一份协议实现，平台层尽量薄。
+ *
+ * ⚠️ 这里是踩过坑之后重写的版本，针对已知失败模式做了防护：
+ *  1. **`claimInterface` 的返回值必须检查**。它是 boolean，失败时不会抛异常。
+ *     旧实现丢弃返回值并照报成功，导致后续每次 bulkTransfer 都返回 -1(EIO)
+ *     却定位不到原因。这里失败会重试并按错误上报。
+ *  2. **重新打开时强制刷新 UsbDevice**。不能复用 close 之前的缓存对象 ——
+ *     Android 的 UsbDevice 在设备重新枚举后会失效，用它 openDevice 得到的是坏连接。
+ *  3. **close → reopen 之间加延时**。内核释放接口有延迟，立即重开会 claim 失败。
+ *  4. **bulkTransfer 出错时清除端点 halt**。USB 端点一旦 stall，后续传输会持续 EIO，
+ *     必须发 CLEAR_FEATURE(ENDPOINT_HALT) 才能恢复。
+ *  5. 所有 USB I/O 在单线程 executor 上串行执行，绝不占用主线程（bulkTransfer 会阻塞）。
+ */
+class FujiUsbPlugin(
+    private val activity: Activity,
+    messenger: BinaryMessenger,
+) : MethodChannel.MethodCallHandler {
+
+    companion object {
+        const val CHANNEL = "app.filmrecipe/fuji_usb"
+
+        /** 富士（Fujifilm）USB 厂商 ID。 */
+        const val FUJI_VENDOR_ID = 0x04CB
+
+        private const val TAG = "FujiUsb"
+        private const val PERM_ACTION = "com.filmrecipeadvisor.film_recipe_advisor.USB_PERMISSION"
+
+        /** PTP 接口特征：Still Image class / subclass / protocol。 */
+        private const val PTP_CLASS = 6
+        private const val PTP_SUBCLASS = 1
+        private const val PTP_PROTOCOL = 1
+
+        /** claim 失败时的重试节奏（毫秒）。 */
+        private val CLAIM_RETRY_DELAYS_MS = longArrayOf(0, 150, 300, 600)
+
+        /** close 之后等待内核释放接口的时间。 */
+        private const val REOPEN_SETTLE_MS = 250L
+
+        /** USB 标准请求：CLEAR_FEATURE / ENDPOINT_HALT。 */
+        private const val REQ_CLEAR_FEATURE = 0x02
+        private const val REQ_TYPE_ENDPOINT = 0x02
+        private const val FEATURE_ENDPOINT_HALT = 0x00
+    }
+
+    private val channel = MethodChannel(messenger, CHANNEL)
+    private val usbIo = Executors.newSingleThreadExecutor { r -> Thread(r, "fuji-usb-io") }
+    private val main = Handler(Looper.getMainLooper())
+
+    private var connection: UsbDeviceConnection? = null
+    private var iface: UsbInterface? = null
+    private var epOut: UsbEndpoint? = null
+    private var epIn: UsbEndpoint? = null
+    private var deviceKey: Int = -1
+
+    private var permReceiver: BroadcastReceiver? = null
+    private var pendingPermResult: MethodChannel.Result? = null
+
+    fun attach() {
+        channel.setMethodCallHandler(this)
+    }
+
+    fun detach() {
+        channel.setMethodCallHandler(null)
+        releaseConnection(settle = false)
+        unregisterPermReceiver()
+        usbIo.shutdown()
+    }
+
+    private fun manager(): UsbManager =
+        activity.getSystemService(Context.USB_SERVICE) as UsbManager
+
+    // ── 方法分发 ────────────────────────────────────────────────────────────
+
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "listDevices" -> listDevices(result)
+            "requestPermission" -> requestPermission(call, result)
+            "open" -> runAsync(result) { open(call.intArg("deviceId", -1)) }
+            "bulkTransferOut" -> runAsync(result) { bulkOut(call) }
+            "bulkTransferIn" -> runAsync(result) { bulkIn(call) }
+            "close" -> runAsync(result) { releaseConnection(settle = false); null }
+            "isCameraStillAttached" -> isCameraStillAttached(result)
+            else -> result.notImplemented()
+        }
+    }
+
+    /** 所有会阻塞的 USB 操作都在 io 线程执行，完成后回主线程 reply。 */
+    private fun runAsync(result: MethodChannel.Result, block: () -> Any?) {
+        usbIo.execute {
+            try {
+                val value = block()
+                main.post { result.success(value) }
+            } catch (t: Throwable) {
+                Log.e(TAG, "call failed", t)
+                main.post { result.error(errorCode(t), t.message, null) }
+            }
+        }
+    }
+
+    private fun errorCode(t: Throwable): String = when (t) {
+        is UsbClaimException -> "CLAIM_FAILED"
+        is UsbPermissionException -> "NO_PERMISSION"
+        is UsbTransferException -> "TRANSFER_FAILED"
+        is UsbNotOpenException -> "NOT_OPEN"
+        is IOException -> "IO_ERROR"
+        else -> "UNKNOWN"
+    }
+
+    // ── 枚举 ────────────────────────────────────────────────────────────────
+
+    private fun listDevices(result: MethodChannel.Result) {
+        try {
+            val out = ArrayList<Map<String, Any?>>()
+            for (d in manager().deviceList.values) {
+                if (d.vendorId != FUJI_VENDOR_ID) continue
+                out.add(
+                    mapOf(
+                        "deviceId" to d.deviceId,
+                        "vendorId" to d.vendorId,
+                        "productId" to d.productId,
+                        "productName" to (runCatching { d.productName }.getOrNull() ?: ""),
+                        "manufacturerName" to (runCatching { d.manufacturerName }.getOrNull() ?: ""),
+                        "hasPermission" to manager().hasPermission(d),
+                        "interfaceCount" to d.interfaceCount,
+                    )
+                )
+            }
+            result.success(out)
+        } catch (t: Throwable) {
+            result.error("LIST_FAILED", t.message, null)
+        }
+    }
+
+    private fun isCameraStillAttached(result: MethodChannel.Result) {
+        try {
+            val stillThere = manager().deviceList.values.any { it.deviceId == deviceKey && it.vendorId == FUJI_VENDOR_ID }
+            result.success(stillThere)
+        } catch (t: Throwable) {
+            result.error("LIST_FAILED", t.message, null)
+        }
+    }
+
+    // ── 权限 ────────────────────────────────────────────────────────────────
+
+    private fun requestPermission(call: MethodCall, result: MethodChannel.Result) {
+        val deviceId = call.intArg("deviceId", -1)
+        val device = findDevice(deviceId)
+        if (device == null) {
+            result.error("DEVICE_NOT_FOUND", "deviceId=$deviceId", null)
+            return
+        }
+        if (manager().hasPermission(device)) {
+            result.success(true)
+            return
+        }
+
+        pendingPermResult = result
+        registerPermReceiver()
+
+        val intent = Intent(PERM_ACTION).setPackage(activity.packageName)
+        var flags = PendingIntent.FLAG_UPDATE_CURRENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            flags = flags or PendingIntent.FLAG_MUTABLE
+        }
+        val pi = PendingIntent.getBroadcast(activity, 0, intent, flags)
+        manager().requestPermission(device, pi)
+
+        // 用户不回应时兜底，避免 Flutter 侧永久 await
+        main.postDelayed({
+            val r = pendingPermResult
+            if (r != null) {
+                pendingPermResult = null
+                r.success(false)
+            }
+        }, 20_000L)
+    }
+
+    private fun registerPermReceiver() {
+        if (permReceiver != null) return
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (intent.action != PERM_ACTION) return
+                val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
+                val r = pendingPermResult
+                pendingPermResult = null
+                r?.success(granted)
+            }
+        }
+        permReceiver = receiver
+        val filter = IntentFilter(PERM_ACTION)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            activity.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            activity.registerReceiver(receiver, filter)
+        }
+    }
+
+    private fun unregisterPermReceiver() {
+        permReceiver?.let { runCatching { activity.unregisterReceiver(it) } }
+        permReceiver = null
+    }
+
+    // ── 打开 / 关闭 ─────────────────────────────────────────────────────────
+
+    /**
+     * 打开设备并 claim PTP 接口。
+     *
+     * **关键**：每次都从 UsbManager 重新取 UsbDevice，不使用缓存 —— 重新枚举后旧对象会失效。
+     */
+    private fun open(deviceId: Int): Map<String, Any?> {
+        releaseConnection(settle = true)
+
+        val device = findDevice(deviceId) ?: throw IOException("device not found: $deviceId")
+        if (!manager().hasPermission(device)) {
+            throw UsbPermissionException("no USB permission for deviceId=$deviceId")
+        }
+
+        val conn = manager().openDevice(device) ?: throw IOException("openDevice returned null")
+        var chosenIface: UsbInterface? = null
+        var out: UsbEndpoint? = null
+        var input: UsbEndpoint? = null
+
+        for (i in 0 until device.interfaceCount) {
+            val itf = device.getInterface(i)
+            var eo: UsbEndpoint? = null
+            var ei: UsbEndpoint? = null
+            for (j in 0 until itf.endpointCount) {
+                val ep = itf.getEndpoint(j)
+                if (ep.type != UsbConstants.USB_ENDPOINT_XFER_BULK) continue
+                if (ep.direction == UsbConstants.USB_DIR_OUT) eo = ep else ei = ep
+            }
+            if (eo == null || ei == null) continue
+            chosenIface = itf; out = eo; input = ei
+            if (itf.interfaceClass == PTP_CLASS &&
+                itf.interfaceSubclass == PTP_SUBCLASS &&
+                itf.interfaceProtocol == PTP_PROTOCOL
+            ) break
+        }
+
+        if (chosenIface == null || out == null || input == null) {
+            runCatching { conn.close() }
+            throw IOException("no bulk in/out endpoint pair (interfaces=${device.interfaceCount})")
+        }
+
+        // ★ 核心修复：claim 的返回值必须检查。失败时重试，仍失败则明确报错，
+        //   绝不带着未 claim 的连接继续（那会让后续 bulkTransfer 全部返回 -1）。
+        var claimed = false
+        var lastAttempt = 0
+        for ((attempt, delay) in CLAIM_RETRY_DELAYS_MS.withIndex()) {
+            if (delay > 0) Thread.sleep(delay)
+            claimed = conn.claimInterface(chosenIface, true)
+            lastAttempt = attempt + 1
+            if (claimed) break
+            Log.w(TAG, "claimInterface failed, attempt=${attempt + 1}")
+        }
+        if (!claimed) {
+            runCatching { conn.close() }
+            throw UsbClaimException(
+                "claimInterface failed after $lastAttempt attempts " +
+                    "(iface class=${chosenIface.interfaceClass} sub=${chosenIface.interfaceSubclass}). " +
+                    "接口可能仍被内核或其它 App 占用。"
+            )
+        }
+
+        connection = conn
+        iface = chosenIface
+        epOut = out
+        epIn = input
+        deviceKey = deviceId
+
+        Log.i(
+            TAG,
+            "open OK: product=${device.productName} ifaces=${device.interfaceCount} " +
+                "picked=cls${chosenIface.interfaceClass}/${chosenIface.interfaceSubclass}/${chosenIface.interfaceProtocol} " +
+                "epOut=#${out.endpointNumber}/addr0x${Integer.toHexString(out.address)} maxPkt=${out.maxPacketSize} " +
+                "epIn=#${input.endpointNumber}/addr0x${Integer.toHexString(input.address)} maxPkt=${input.maxPacketSize}"
+        )
+
+        return mapOf(
+            "epOut" to out.endpointNumber,
+            "epIn" to input.endpointNumber,
+            "epOutAddress" to out.address,
+            "epInAddress" to input.address,
+            "epOutMaxPacket" to out.maxPacketSize,
+            "epInMaxPacket" to input.maxPacketSize,
+            "productName" to (runCatching { device.productName }.getOrNull() ?: ""),
+            "vendorId" to device.vendorId,
+            "productId" to device.productId,
+        )
+    }
+
+    private fun releaseConnection(settle: Boolean) {
+        val conn = connection
+        val itf = iface
+        connection = null
+        iface = null
+        epOut = null
+        epIn = null
+        deviceKey = -1
+        if (conn != null) {
+            itf?.let { runCatching { conn.releaseInterface(it) } }
+            runCatching { conn.close() }
+        }
+        // 内核释放接口需要时间；立即重开会 claim 失败（旧实现踩过）。
+        if (settle) Thread.sleep(REOPEN_SETTLE_MS)
+    }
+
+    // ── bulk 传输 ───────────────────────────────────────────────────────────
+
+    private fun bulkOut(call: MethodCall): Map<String, Any?> {
+        val conn = connection ?: throw UsbNotOpenException("device not open")
+        val ep = epOut ?: throw UsbNotOpenException("no OUT endpoint")
+        val data = call.argument<ByteArray>("data") ?: throw IOException("missing data")
+        val timeout = call.intArg("timeoutMs", 5000)
+        if (data.isEmpty()) throw IOException("empty data")
+
+        val written = conn.bulkTransfer(ep, data, data.size, timeout)
+        if (written < 0) {
+            // 端点可能已 stall —— 清 halt 后重试一次，这是 USB 的标准恢复动作。
+            Log.w(TAG, "bulkOut failed ($written), clearing endpoint halt and retrying")
+            clearHalt(conn, ep)
+            val retry = conn.bulkTransfer(ep, data, data.size, timeout)
+            Log.e(TAG, "bulkOut ep=#${ep.endpointNumber} len=${data.size} first=$written retry=$retry")
+            if (retry < 0) throw UsbTransferException("bulkTransferOut failed: $written (retry $retry)")
+            return mapOf("written" to retry)
+        }
+        return mapOf("written" to written)
+    }
+
+    private fun bulkIn(call: MethodCall): Map<String, Any?> {
+        val conn = connection ?: throw UsbNotOpenException("device not open")
+        val ep = epIn ?: throw UsbNotOpenException("no IN endpoint")
+        val maxLen = call.intArg("maxLen", 4096)
+        val timeout = call.intArg("timeoutMs", 5000)
+
+        val buf = ByteArray(maxLen)
+        val read = conn.bulkTransfer(ep, buf, maxLen, timeout)
+        if (read < 0) {
+            Log.w(TAG, "bulkIn failed ($read), clearing endpoint halt and retrying")
+            clearHalt(conn, ep)
+            val retry = conn.bulkTransfer(ep, buf, maxLen, timeout)
+            if (retry < 0) throw UsbTransferException("bulkTransferIn failed: $read (retry $retry)")
+            return mapOf("data" to buf.copyOf(retry))
+        }
+        return mapOf("data" to buf.copyOf(read))
+    }
+
+    /** 发送 CLEAR_FEATURE(ENDPOINT_HALT)，解除端点 stall。 */
+    private fun clearHalt(conn: UsbDeviceConnection, ep: UsbEndpoint) {
+        runCatching {
+            conn.controlTransfer(
+                REQ_TYPE_ENDPOINT,
+                REQ_CLEAR_FEATURE,
+                FEATURE_ENDPOINT_HALT,
+                ep.address,
+                null,
+                0,
+                1000
+            )
+        }
+    }
+
+    // ── 工具 ────────────────────────────────────────────────────────────────
+
+    private fun findDevice(deviceId: Int): UsbDevice? =
+        manager().deviceList.values.firstOrNull { it.deviceId == deviceId }
+
+    private fun MethodCall.intArg(name: String, fallback: Int): Int =
+        argument<Int>(name) ?: fallback
+}
+
+class UsbClaimException(message: String) : IOException(message)
+class UsbPermissionException(message: String) : IOException(message)
+class UsbTransferException(message: String) : IOException(message)
+class UsbNotOpenException(message: String) : IOException(message)
