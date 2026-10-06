@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:film_recipe_advisor/core/frame_layouts.g.dart' as gen;
 import 'package:film_recipe_advisor/core/watermark.dart';
 
 Object? canon(Object? v) {
@@ -54,6 +55,20 @@ void main() {
         expect(artFrames[i].label, g['label']);
         expect(artFrames[i].file, g['file']);
         expect(artFrames[i].dot, g['dot']);
+      }
+    });
+
+    test('★★ 生成的 Dart 布局常量必须与源布局逐字段一致', () {
+      // frame_layouts.g.dart 由 tool/gen_frame_layouts.js 从源仓库生成；
+      // 这条断言把它与「直接来自源 JS」的黄金布局表锁在一起 ——
+      // 生成器写错、或有人手改生成文件，都会当场暴露。
+      expect(gen.artFrameLayouts.length, layoutsRaw.length);
+      for (final e in layoutsRaw.entries) {
+        expect(
+          sig(gen.artFrameLayouts[e.key]),
+          sig(e.value),
+          reason: '布局 ${e.key} 与源仓库不一致',
+        );
       }
     });
 

@@ -75,6 +75,12 @@ flutter:
     # 品牌商标：来源 miniprogram/assets/brand/fujifilm-logo.png
     # （源实现注明「商标素材使用用户声明的授权范围」）
     - assets/brand/
+    # 边框素材（合计约 7MB）：来源小程序仓库
+    #   scripts/art_frames_assets/（6 款艺术边框）
+    #   scripts/social_frames_assets/（38 款社交/拍立得）
+    # 源实现里它们在云存储按需下载；APP 侧直接内置，省掉下载与缓存链路。
+    - assets/frames/art/
+    - assets/frames/social/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

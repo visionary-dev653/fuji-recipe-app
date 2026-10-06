@@ -10,6 +10,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:film_recipe_advisor/core/frame_layouts.g.dart' as gen;
 import 'package:film_recipe_advisor/core/watermark.dart';
 
 Object? canon(Object? v) {
@@ -60,6 +61,17 @@ void main() {
       // 其后应全是拍立得款，且 pol1/pol2 紧随其后
       expect(keys[idx + 1], 'pol1-foil');
       expect(keys[idx + 2], 'pol2-classic');
+    });
+
+    test('★★ 生成的 Dart 布局常量必须与源布局逐字段一致', () {
+      expect(gen.socialFrameLayouts.length, layouts.length);
+      for (final e in layouts.entries) {
+        expect(
+          sig(gen.socialFrameLayouts[e.key]),
+          sig(e.value),
+          reason: '布局 ${e.key} 与源仓库不一致',
+        );
+      }
     });
 
     test('布局表逐款可解析', () {
