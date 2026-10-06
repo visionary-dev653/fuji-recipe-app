@@ -25,6 +25,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/frame_layouts.g.dart';
+import '../../core/output_registry.dart';
 import '../../core/watermark.dart';
 import 'frame_painter.dart';
 import 'watermark_painter.dart';
@@ -149,6 +150,9 @@ class _ImportPageState extends State<ImportPage> {
   /// 解码竞态令牌：慢的那次解码回来时若已过期就丢弃。
   int _decodeToken = 0;
 
+  /// 成片尺寸记录（用于识别「把自己的成片再导入」）。
+  final OutputRegistry _outputs = OutputRegistry();
+
   String _borderWidth = 'medium';
 
   /// 边框内照片的拖动选位（-0.5 ~ 0.5，仅可拖动款生效）。
@@ -185,6 +189,7 @@ class _ImportPageState extends State<ImportPage> {
   void initState() {
     super.initState();
     _loadLogo();
+    _outputs.load();
   }
 
   @override
@@ -284,25 +289,37 @@ class _ImportPageState extends State<ImportPage> {
       final picked = await _picker.pickImage(source: ImageSource.gallery);
       if (picked == null) return;
 
-      // ⚠️ 用户很容易把**本应用的成片**再选进来，那样会套出两层水印。
-      //    成片的文件名由本应用固定生成（见 _save 的 outputBaseName），
-      //    所以文件名是可靠的判据 —— 命中就明确问一句，而不是默默叠上去。
-      if (isOwnOutputName(picked.name)) {
-        final go = await _confirmRewatermark();
-        if (go != true) return;
-      }
+      // 选择器返回的 name 因平台而异（Android 实测给的是 MediaStore 的 ID 名，
+      // 如 1000079626.png，**不是**展示名）—— 所以文件名只当作辅助判据。
+      debugPrint('[IMPORT] 选择器返回 name="${picked.name}" path="${picked.path}"');
 
       final bytes = await picked.readAsBytes();
-      _photoBytes = bytes;
-      _photoDecodedFor = null;
-
-      // 先按原尺寸解一张，才能算出计划；随后 _rebuildPlan 会按窗口尺寸重解
+      // 先按原尺寸解一张，才能算出计划与判断尺寸；随后会按窗口尺寸重解
       final img = await _decodeAt(bytes, null);
-      _photo?.dispose();
       if (!mounted) {
         img.dispose();
         return;
       }
+
+      // ⚠️ 成片识别必须**在解码之后**做尺寸判据 —— 文件名在 Android 上不可靠。
+      //    两条判据任一命中就问一句；误判代价只是多问一次，不会损坏任何东西。
+      final byName = isOwnOutputName(picked.name);
+      final bySize = _outputs.matches(img.width, img.height);
+      debugPrint(
+        '[IMPORT] 成片判据：文件名=$byName 尺寸=$bySize '
+        '(${img.width}x${img.height})',
+      );
+      if (byName || bySize) {
+        final go = await _confirmRewatermark();
+        if (go != true) {
+          img.dispose();
+          return;
+        }
+      }
+
+      _photoBytes = bytes;
+      _photoDecodedFor = null;
+      _photo?.dispose();
       setState(() {
         _photo = img;
         _sourceWidth = img.width;
@@ -322,8 +339,9 @@ class _ImportPageState extends State<ImportPage> {
     builder: (ctx) => AlertDialog(
       title: const Text('这张已经是成片了'),
       content: const Text(
-        '它在文件名上与「导入照片」的成片一致，里面可能已经带了一层水印边框。'
-        '再加一层会出现两条水印。\n\n确定仍要继续吗？',
+        '它看起来是本应用导出的成片（文件名或尺寸与本机记录一致），'
+        '里面可能已经带了一层水印边框。再加一层会出现两条水印。\n\n'
+        '确定仍要继续吗？',
       ),
       actions: [
         TextButton(
@@ -563,6 +581,9 @@ class _ImportPageState extends State<ImportPage> {
       } catch (_) {
         galleryError = '相册写入失败';
       }
+
+      // 记下这次成片的尺寸，供「再导入自己的成片」识别用
+      await _outputs.remember(_canvasWidth.round(), _canvasHeight.round());
 
       if (mounted) {
         setState(() {
