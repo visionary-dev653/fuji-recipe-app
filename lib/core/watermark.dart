@@ -599,3 +599,301 @@ FooterLayout buildFooterLayout(WatermarkPlan plan) {
     qrSize: plan.qrSize,
   );
 }
+
+// ── 艺术边框（整幅贴图）─────────────────────────────────────────────────
+
+/// 艺术边框款式。
+class ArtFrame {
+  const ArtFrame({
+    required this.key,
+    required this.label,
+    required this.file,
+    required this.dot,
+  });
+
+  final String key;
+  final String label;
+  final String file;
+  final String dot;
+}
+
+/// 六款艺术边框（源实现 `ART_FRAMES`，顺序即选择器顺序）。
+const List<ArtFrame> artFrames = [
+  ArtFrame(
+    key: 'frame1-yellow',
+    label: '黄·涂鸦',
+    file: 'art-frame-1-yellow.jpg',
+    dot: '#E8C33A',
+  ),
+  ArtFrame(
+    key: 'frame2-stickers',
+    label: '贴纸拼贴',
+    file: 'art-frame-2-stickers.jpg',
+    dot: '#3A3D44',
+  ),
+  ArtFrame(
+    key: 'frame3-chalk',
+    label: '黑·粉笔',
+    file: 'art-frame-3-black-chalk.jpg',
+    dot: '#191410',
+  ),
+  ArtFrame(
+    key: 'frame4-minimal',
+    label: '深灰·极简',
+    file: 'art-frame-4-dark-minimal.jpg',
+    dot: '#1E1F1A',
+  ),
+  ArtFrame(
+    key: 'frame5-sketch',
+    label: '白·速写',
+    file: 'art-frame-5-white-sketch.jpg',
+    dot: '#F4F0E4',
+  ),
+  ArtFrame(
+    key: 'frame6-red',
+    label: '红·地图',
+    file: 'art-frame-6-red-map.jpg',
+    dot: '#CE2022',
+  ),
+];
+
+/// 素材上的照片窗口矩形（素材像素坐标）。
+class ArtFrameWindow {
+  const ArtFrameWindow({
+    required this.x,
+    required this.y,
+    required this.w,
+    required this.h,
+    required this.corner,
+  });
+
+  final double x;
+  final double y;
+  final double w;
+  final double h;
+  final double corner;
+
+  /// 从 `artFrameLayouts` 的 JSON 形态解析。
+  static ArtFrameWindow fromJson(Map<String, Object?> j) => ArtFrameWindow(
+    x: (j['x'] as num).toDouble(),
+    y: (j['y'] as num).toDouble(),
+    w: (j['w'] as num).toDouble(),
+    h: (j['h'] as num).toDouble(),
+    corner: (j['corner'] as num?)?.toDouble() ?? 0,
+  );
+
+  Map<String, Object?> toJson() => {
+    'x': x,
+    'y': y,
+    'w': w,
+    'h': h,
+    'corner': corner,
+  };
+}
+
+/// 一款艺术边框的几何。
+class ArtFrameLayout {
+  const ArtFrameLayout({
+    required this.canvasWidth,
+    required this.canvasHeight,
+    required this.win,
+    required this.bg,
+  });
+
+  final double canvasWidth;
+  final double canvasHeight;
+  final ArtFrameWindow win;
+  final String bg;
+
+  /// 从 `{canvas:[w,h], win:{...}, bg:'#...'}` 解析。
+  static ArtFrameLayout fromJson(Map<String, Object?> j) {
+    final canvas = (j['canvas'] as List).cast<num>();
+    return ArtFrameLayout(
+      canvasWidth: canvas[0].toDouble(),
+      canvasHeight: canvas[1].toDouble(),
+      win: ArtFrameWindow.fromJson((j['win'] as Map).cast<String, Object?>()),
+      bg: '${j['bg'] ?? '#000000'}',
+    );
+  }
+}
+
+/// 艺术边框绘制计划。
+class ArtFramePlan {
+  const ArtFramePlan(this._f);
+
+  final Map<String, Object?> _f;
+
+  Map<String, Object?> toJson() => _f;
+
+  double get canvasWidth => _f['canvasWidth']! as double;
+  double get canvasHeight => _f['canvasHeight']! as double;
+  double get outputScale => _f['outputScale']! as double;
+  double get photoRatio => _f['photoRatio']! as double;
+  double get photoX => _f['photoX']! as double;
+  double get photoY => _f['photoY']! as double;
+  double get photoWidth => _f['photoWidth']! as double;
+  double get photoHeight => _f['photoHeight']! as double;
+}
+
+/// 构建艺术边框计划。
+///
+/// 源实现（决策 11）：整幅素材**非等比**映射到照片窗口，全图一次 drawImage ——
+/// 四条带同源同变换，从构造上消除带间拼接痕迹与黑带。
+/// 窗口比例随照片夹逼在 0.75~1.33：常规比例不裁切，极端比例轻微裁边（用户拍板）。
+ArtFramePlan buildArtFramePlan(Map<String, Object?> options) {
+  final frameKey = options['frameKey'];
+  final frame = artFrames.where((f) => f.key == frameKey).firstOrNull;
+  if (frame == null) {
+    throw const FormatException('艺术边框样式无效');
+  }
+
+  final sourceWidth = _jsNumber(options['sourceWidth']);
+  final sourceHeight = _jsNumber(options['sourceHeight']);
+  if (!sourceWidth.isFinite ||
+      !sourceHeight.isFinite ||
+      sourceWidth <= 0 ||
+      sourceHeight <= 0) {
+    throw const FormatException('照片尺寸无效');
+  }
+
+  final orientationRaw = options['sourceOrientation'];
+  final sourceOrientation = _orientations.contains(orientationRaw)
+      ? orientationRaw! as String
+      : 'up';
+  final rotated = const [
+    'right',
+    'left',
+    'right-mirrored',
+    'left-mirrored',
+  ].contains(sourceOrientation);
+  final visibleWidth = rotated ? sourceHeight : sourceWidth;
+  final visibleHeight = rotated ? sourceWidth : sourceHeight;
+
+  final layoutRaw = options['frameLayout'];
+  if (layoutRaw is! Map) {
+    throw const FormatException('艺术边框布局无效');
+  }
+  final layoutMap = layoutRaw.cast<String, Object?>();
+  if (layoutMap['canvas'] is! List || layoutMap['win'] is! Map) {
+    throw const FormatException('艺术边框布局无效');
+  }
+  final layout = ArtFrameLayout.fromJson(layoutMap);
+
+  final artW = layout.canvasWidth;
+  final artH = layout.canvasHeight;
+  final win = layout.win;
+  final windowMode = options['windowMode'] == 'square' ? 'square' : 'adaptive';
+
+  // JS `Number(v) || 0`：NaN / 0 都落到 0，再夹逼到 [-0.5, 0.5]
+  double panOf(Object? v) {
+    final n = _jsNumber(v);
+    final x = (!n.isFinite || n == 0) ? 0.0 : n;
+    return math.min(0.5, math.max(-0.5, x));
+  }
+
+  final panX = panOf(options['panX']);
+  final panY = panOf(options['panY']);
+
+  // 窗口短边 = 照片短边（照片 1:1 完整绘制）；窗口比例 = 照片比例（夹逼 0.75~1.33）
+  final shortSide = math.min(win.w, win.h);
+  var k = math.min(visibleWidth, visibleHeight) / shortSide;
+  final pRatio = visibleWidth / visibleHeight;
+  final windowRatio = windowMode == 'square'
+      ? 1.0
+      : math.min(1.33, math.max(0.75, pRatio));
+
+  double winW;
+  double winH;
+  if (windowRatio <= 1) {
+    winW = shortSide * k;
+    winH = winW / windowRatio;
+  } else {
+    winH = shortSide * k;
+    winW = winH * windowRatio;
+  }
+  var drawW = winW;
+  var drawH = winH;
+
+  var scaleX = winW / win.w;
+  var scaleY = winH / win.h;
+  var canvasWidth = _jsRound(artW * scaleX);
+  var canvasHeight = _jsRound(artH * scaleY);
+
+  var outputScale = 1.0;
+  final limitScale = math.min(
+    math.min(
+      maxCanvasDimension / canvasWidth,
+      maxCanvasDimension / canvasHeight,
+    ),
+    math.sqrt(maxCanvasPixels / (canvasWidth * canvasHeight)),
+  );
+  if (limitScale < 1) {
+    outputScale = limitScale * scaleSafety;
+    k *= outputScale; // k 统一缩放，天然收敛
+    if (windowRatio <= 1) {
+      winW = shortSide * k;
+      winH = winW / windowRatio;
+    } else {
+      winH = shortSide * k;
+      winW = winH * windowRatio;
+    }
+    drawW = winW;
+    drawH = winH;
+    scaleX = winW / win.w;
+    scaleY = winH / win.h;
+    canvasWidth = _jsRound(artW * scaleX);
+    canvasHeight = _jsRound(artH * scaleY);
+  }
+
+  final winX = win.x * scaleX;
+  final winY = win.y * scaleY;
+  // 兼容字段：边带目标尺寸（决策 11 起仅用于校验与断言，绘制不再分带）
+  final bandL = win.x * scaleX;
+  final bandT = win.y * scaleY;
+  final bandB = (artH - win.y - win.h) * scaleY;
+
+  return ArtFramePlan({
+    'mode': 'art',
+    'canvasWidth': canvasWidth,
+    'canvasHeight': canvasHeight,
+    'outputScale': outputScale,
+    'windowMode': windowMode,
+    'panX': panX,
+    'panY': panY,
+    'photoRatio': windowRatio,
+    'fileType': 'jpg',
+    'sourceType': _truthy(options['sourceType']) ? options['sourceType'] : '',
+    'sourceOrientation': sourceOrientation,
+    'sourcePixelWidth': sourceWidth,
+    'sourcePixelHeight': sourceHeight,
+    'orientationTransform': getOrientationTransform(
+      sourceOrientation,
+      sourceWidth,
+      sourceHeight,
+    ),
+    'frameKey': frame.key,
+    'bg': layout.bg,
+    'artScale': k,
+    'artW': artW,
+    'artH': artH,
+    'scaleX': scaleX,
+    'scaleY': scaleY,
+    'topX': 0,
+    'winX': winX,
+    'winY': winY,
+    'winW': _jsRound(winW),
+    'winH': _jsRound(winH),
+    'bandL': bandL,
+    'bandT': bandT,
+    'bandB': bandB,
+    'corner': math.max(2, _jsRound(win.corner * math.min(scaleX, scaleY))),
+    'cornerX': math.max(2, win.corner * scaleX),
+    'cornerY': math.max(2, win.corner * scaleY),
+    'photoX': winX,
+    'photoY': winY,
+    'photoWidth': math.max(1, _jsRound(drawW)),
+    'photoHeight': math.max(1, _jsRound(drawH)),
+    'visibleWidth': visibleWidth,
+    'visibleHeight': visibleHeight,
+  });
+}

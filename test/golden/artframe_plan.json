@@ -1,0 +1,3951 @@
+{
+ "_meta": {
+  "generator": "tool/gen_artframe_golden.js",
+  "source": "miniprogram/utils/watermark.js（buildArtFramePlan）+ artFrameLayouts.js",
+  "note": "由原始 JS 生成，供 Dart 移植版差分比对。勿手工编辑。"
+ },
+ "constants": {
+  "MAX_CANVAS_DIMENSION": 8192,
+  "MAX_CANVAS_PIXELS": 12000000
+ },
+ "frames": [
+  {
+   "key": "frame1-yellow",
+   "label": "黄·涂鸦",
+   "file": "art-frame-1-yellow.jpg",
+   "dot": "#E8C33A"
+  },
+  {
+   "key": "frame2-stickers",
+   "label": "贴纸拼贴",
+   "file": "art-frame-2-stickers.jpg",
+   "dot": "#3A3D44"
+  },
+  {
+   "key": "frame3-chalk",
+   "label": "黑·粉笔",
+   "file": "art-frame-3-black-chalk.jpg",
+   "dot": "#191410"
+  },
+  {
+   "key": "frame4-minimal",
+   "label": "深灰·极简",
+   "file": "art-frame-4-dark-minimal.jpg",
+   "dot": "#1E1F1A"
+  },
+  {
+   "key": "frame5-sketch",
+   "label": "白·速写",
+   "file": "art-frame-5-white-sketch.jpg",
+   "dot": "#F4F0E4"
+  },
+  {
+   "key": "frame6-red",
+   "label": "红·地图",
+   "file": "art-frame-6-red-map.jpg",
+   "dot": "#CE2022"
+  }
+ ],
+ "layouts": {
+  "frame1-yellow": {
+   "canvas": [
+    1376,
+    1624
+   ],
+   "win": {
+    "x": 137,
+    "y": 184,
+    "w": 1097,
+    "h": 1109,
+    "corner": 40
+   },
+   "strips": {
+    "top": {
+     "sx": 0,
+     "sy": 0,
+     "sw": 1376,
+     "sh": 184
+    },
+    "bottom": {
+     "sx": 0,
+     "sy": 1293,
+     "sw": 1376,
+     "sh": 331
+    },
+    "left": {
+     "sx": 0,
+     "sy": 184,
+     "sw": 137,
+     "sh": 1109
+    },
+    "right": {
+     "sx": 1234,
+     "sy": 184,
+     "sw": 142,
+     "sh": 1109
+    }
+   },
+   "bg": "#000000"
+  },
+  "frame2-stickers": {
+   "canvas": [
+    1372,
+    1630
+   ],
+   "win": {
+    "x": 136,
+    "y": 186,
+    "w": 1100,
+    "h": 1110,
+    "corner": 40
+   },
+   "strips": {
+    "top": {
+     "sx": 0,
+     "sy": 0,
+     "sw": 1372,
+     "sh": 186
+    },
+    "bottom": {
+     "sx": 0,
+     "sy": 1296,
+     "sw": 1372,
+     "sh": 334
+    },
+    "left": {
+     "sx": 0,
+     "sy": 186,
+     "sw": 136,
+     "sh": 1110
+    },
+    "right": {
+     "sx": 1236,
+     "sy": 186,
+     "sw": 136,
+     "sh": 1110
+    }
+   },
+   "bg": "#18181A"
+  },
+  "frame3-chalk": {
+   "canvas": [
+    1376,
+    1620
+   ],
+   "win": {
+    "x": 135,
+    "y": 187,
+    "w": 1099,
+    "h": 1111,
+    "corner": 40
+   },
+   "strips": {
+    "top": {
+     "sx": 0,
+     "sy": 0,
+     "sw": 1376,
+     "sh": 187
+    },
+    "bottom": {
+     "sx": 0,
+     "sy": 1298,
+     "sw": 1376,
+     "sh": 322
+    },
+    "left": {
+     "sx": 0,
+     "sy": 187,
+     "sw": 135,
+     "sh": 1111
+    },
+    "right": {
+     "sx": 1234,
+     "sy": 187,
+     "sw": 142,
+     "sh": 1111
+    }
+   },
+   "bg": "#000000"
+  },
+  "frame4-minimal": {
+   "canvas": [
+    1404,
+    1640
+   ],
+   "win": {
+    "x": 147,
+    "y": 183,
+    "w": 1101,
+    "h": 1114,
+    "corner": 40
+   },
+   "strips": {
+    "top": {
+     "sx": 0,
+     "sy": 0,
+     "sw": 1404,
+     "sh": 183
+    },
+    "bottom": {
+     "sx": 0,
+     "sy": 1297,
+     "sw": 1404,
+     "sh": 343
+    },
+    "left": {
+     "sx": 0,
+     "sy": 183,
+     "sw": 147,
+     "sh": 1114
+    },
+    "right": {
+     "sx": 1248,
+     "sy": 183,
+     "sw": 156,
+     "sh": 1114
+    }
+   },
+   "bg": "#000000"
+  },
+  "frame5-sketch": {
+   "canvas": [
+    1362,
+    1624
+   ],
+   "win": {
+    "x": 125,
+    "y": 180,
+    "w": 1098,
+    "h": 1110,
+    "corner": 40
+   },
+   "strips": {
+    "top": {
+     "sx": 0,
+     "sy": 0,
+     "sw": 1362,
+     "sh": 180
+    },
+    "bottom": {
+     "sx": 0,
+     "sy": 1290,
+     "sw": 1362,
+     "sh": 334
+    },
+    "left": {
+     "sx": 0,
+     "sy": 180,
+     "sw": 125,
+     "sh": 1110
+    },
+    "right": {
+     "sx": 1223,
+     "sy": 180,
+     "sw": 139,
+     "sh": 1110
+    }
+   },
+   "bg": "#E8E0C0"
+  },
+  "frame6-red": {
+   "canvas": [
+    1380,
+    1632
+   ],
+   "win": {
+    "x": 139,
+    "y": 187,
+    "w": 1104,
+    "h": 1115,
+    "corner": 40
+   },
+   "strips": {
+    "top": {
+     "sx": 0,
+     "sy": 0,
+     "sw": 1380,
+     "sh": 187
+    },
+    "bottom": {
+     "sx": 0,
+     "sy": 1302,
+     "sw": 1380,
+     "sh": 330
+    },
+    "left": {
+     "sx": 0,
+     "sy": 187,
+     "sw": 139,
+     "sh": 1115
+    },
+    "right": {
+     "sx": 1243,
+     "sy": 187,
+     "sw": 137,
+     "sh": 1115
+    }
+   },
+   "bg": "#000000"
+  }
+ },
+ "cases": [
+  {
+   "name": "款 frame1-yellow",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "款 frame2-stickers",
+   "options": {
+    "frameKey": "frame2-stickers",
+    "frameLayout": {
+     "canvas": [
+      1372,
+      1630
+     ],
+     "win": {
+      "x": 136,
+      "y": 186,
+      "w": 1100,
+      "h": 1110,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1372,
+       "sh": 186
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1296,
+       "sw": 1372,
+       "sh": 334
+      },
+      "left": {
+       "sx": 0,
+       "sy": 186,
+       "sw": 136,
+       "sh": 1110
+      },
+      "right": {
+       "sx": 1236,
+       "sy": 186,
+       "sw": 136,
+       "sh": 1110
+      }
+     },
+     "bg": "#18181A"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3678,
+    "canvasHeight": 3256,
+    "outputScale": 0.7390934176929833,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame2-stickers",
+    "bg": "#18181A",
+    "artScale": 2.0157093209808634,
+    "artW": 1372,
+    "artH": 1630,
+    "scaleX": 2.680893396904549,
+    "scaleY": 1.9975497775486035,
+    "topX": 0,
+    "winX": 364.6015019790187,
+    "winY": 371.54425862404025,
+    "winW": 2949,
+    "winH": 2217,
+    "bandL": 364.6015019790187,
+    "bandT": 371.54425862404025,
+    "bandB": 667.1816257012335,
+    "corner": 80,
+    "cornerX": 107.23573587618196,
+    "cornerY": 79.90199110194413,
+    "photoX": 364.6015019790187,
+    "photoY": 371.54425862404025,
+    "photoWidth": 2949,
+    "photoHeight": 2217,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "款 frame3-chalk",
+   "options": {
+    "frameKey": "frame3-chalk",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1620
+     ],
+     "win": {
+      "x": 135,
+      "y": 187,
+      "w": 1099,
+      "h": 1111,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 187
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1298,
+       "sw": 1376,
+       "sh": 322
+      },
+      "left": {
+       "sx": 0,
+       "sy": 187,
+       "sw": 135,
+       "sh": 1111
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 187,
+       "sw": 142,
+       "sh": 1111
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3698,
+    "canvasHeight": 3238,
+    "outputScale": 0.7402961777184829,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame3-chalk",
+    "bg": "#000000",
+    "artScale": 2.020826690769289,
+    "artW": 1376,
+    "artH": 1620,
+    "scaleX": 2.687699498723154,
+    "scaleY": 1.9989995797978832,
+    "topX": 0,
+    "winX": 362.8394323276258,
+    "winY": 373.81292142220417,
+    "winW": 2954,
+    "winH": 2221,
+    "bandL": 362.8394323276258,
+    "bandT": 373.81292142220417,
+    "bandB": 643.6778646949184,
+    "corner": 80,
+    "cornerX": 107.50797994892616,
+    "cornerY": 79.95998319191533,
+    "photoX": 362.8394323276258,
+    "photoY": 373.81292142220417,
+    "photoWidth": 2954,
+    "photoHeight": 2221,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "款 frame4-minimal",
+   "options": {
+    "frameKey": "frame4-minimal",
+    "frameLayout": {
+     "canvas": [
+      1404,
+      1640
+     ],
+     "win": {
+      "x": 147,
+      "y": 183,
+      "w": 1101,
+      "h": 1114,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1404,
+       "sh": 183
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1297,
+       "sw": 1404,
+       "sh": 343
+      },
+      "left": {
+       "sx": 0,
+       "sy": 183,
+       "sw": 147,
+       "sh": 1114
+      },
+      "right": {
+       "sx": 1248,
+       "sy": 183,
+       "sw": 156,
+       "sh": 1114
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3714,
+    "canvasHeight": 3224,
+    "outputScale": 0.7299932767849887,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame4-minimal",
+    "bg": "#000000",
+    "artScale": 1.9890824980517403,
+    "artW": 1404,
+    "artH": 1640,
+    "scaleX": 2.6454797224088145,
+    "scaleY": 1.9658705838015853,
+    "topX": 0,
+    "winX": 388.8855191940957,
+    "winY": 359.75431683569013,
+    "winW": 2913,
+    "winH": 2190,
+    "bandL": 388.8855191940957,
+    "bandT": 359.75431683569013,
+    "bandB": 674.2936102439437,
+    "corner": 79,
+    "cornerX": 105.81918889635259,
+    "cornerY": 78.6348233520634,
+    "photoX": 388.8855191940957,
+    "photoY": 359.75431683569013,
+    "photoWidth": 2913,
+    "photoHeight": 2190,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "款 frame5-sketch",
+   "options": {
+    "frameKey": "frame5-sketch",
+    "frameLayout": {
+     "canvas": [
+      1362,
+      1624
+     ],
+     "win": {
+      "x": 125,
+      "y": 180,
+      "w": 1098,
+      "h": 1110,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1362,
+       "sh": 180
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1290,
+       "sw": 1362,
+       "sh": 334
+      },
+      "left": {
+       "sx": 0,
+       "sy": 180,
+       "sw": 125,
+       "sh": 1110
+      },
+      "right": {
+       "sx": 1223,
+       "sy": 180,
+       "sw": 139,
+       "sh": 1110
+      }
+     },
+     "bg": "#E8E0C0"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3675,
+    "canvasHeight": 3259,
+    "outputScale": 0.74253100709679,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame5-sketch",
+    "bg": "#E8E0C0",
+    "artScale": 2.0287732434338523,
+    "artW": 1362,
+    "artH": 1624,
+    "scaleX": 2.698268413767024,
+    "scaleY": 2.006840559721054,
+    "topX": 0,
+    "winX": 337.283551720878,
+    "winY": 361.2313007497897,
+    "winW": 2963,
+    "winH": 2228,
+    "bandL": 337.283551720878,
+    "bandT": 361.2313007497897,
+    "bandB": 670.284746946832,
+    "corner": 80,
+    "cornerX": 107.93073655068096,
+    "cornerY": 80.27362238884216,
+    "photoX": 337.283551720878,
+    "photoY": 361.2313007497897,
+    "photoWidth": 2963,
+    "photoHeight": 2228,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "款 frame6-red",
+   "options": {
+    "frameKey": "frame6-red",
+    "frameLayout": {
+     "canvas": [
+      1380,
+      1632
+     ],
+     "win": {
+      "x": 139,
+      "y": 187,
+      "w": 1104,
+      "h": 1115,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1380,
+       "sh": 187
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1302,
+       "sw": 1380,
+       "sh": 330
+      },
+      "left": {
+       "sx": 0,
+       "sy": 187,
+       "sw": 139,
+       "sh": 1115
+      },
+      "right": {
+       "sx": 1243,
+       "sy": 187,
+       "sw": 137,
+       "sh": 1115
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3688,
+    "canvasHeight": 3247,
+    "outputScale": 0.7394540131769199,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame6-red",
+    "bg": "#000000",
+    "artScale": 2.0093859053720653,
+    "artW": 1380,
+    "artH": 1632,
+    "scaleX": 2.6724832541448476,
+    "scaleY": 1.9895623672921616,
+    "topX": 0,
+    "winX": 371.4751723261338,
+    "winY": 372.04816268363425,
+    "winW": 2950,
+    "winH": 2218,
+    "bandL": 371.4751723261338,
+    "bandT": 372.04816268363425,
+    "bandB": 656.5555812064133,
+    "corner": 80,
+    "cornerX": 106.8993301657939,
+    "cornerY": 79.58249469168646,
+    "photoX": 371.4751723261338,
+    "photoY": 372.04816268363425,
+    "photoWidth": 2950,
+    "photoHeight": 2218,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "超宽 3:1 6000x2000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 6000,
+    "sourceHeight": 2000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3337,
+    "canvasHeight": 2929,
+    "outputScale": 1,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 6000,
+    "sourcePixelHeight": 2000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 1.8231540565177757,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.4247948951686418,
+    "scaleY": 1.8034265103697025,
+    "topX": 0,
+    "winX": 332.1969006381039,
+    "winY": 331.8304779080253,
+    "winW": 2660,
+    "winH": 2000,
+    "bandL": 332.1969006381039,
+    "bandT": 331.8304779080253,
+    "bandB": 596.9341749323715,
+    "corner": 72,
+    "cornerX": 96.99179580674567,
+    "cornerY": 72.1370604147881,
+    "photoX": 332.1969006381039,
+    "photoY": 331.8304779080253,
+    "photoWidth": 2660,
+    "photoHeight": 2000,
+    "visibleWidth": 6000,
+    "visibleHeight": 2000
+   }
+  },
+  {
+   "name": "宽 4:3 4000x3000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "方 1:1 3000x3000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 3000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3203,
+    "canvasHeight": 3739,
+    "outputScale": 0.8511545017268086,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 3000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.327678673819896,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.327678673819896,
+    "scaleY": 2.3024918892519617,
+    "topX": 0,
+    "winX": 318.89197831332575,
+    "winY": 423.65850762236096,
+    "winW": 2553,
+    "winH": 2553,
+    "bandL": 318.89197831332575,
+    "bandT": 423.65850762236096,
+    "bandB": 762.1248153423993,
+    "corner": 92,
+    "cornerX": 93.10714695279584,
+    "cornerY": 92.09967557007846,
+    "photoX": 318.89197831332575,
+    "photoY": 423.65850762236096,
+    "photoWidth": 2553,
+    "photoHeight": 2553,
+    "visibleWidth": 3000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "竖 3:4 3000x4000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 3000,
+    "sourceHeight": 4000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 2774,
+    "canvasHeight": 4317,
+    "outputScale": 0.737079475986039,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 0.75,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 3000,
+    "sourcePixelHeight": 4000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.015714154929915,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.015714154929915,
+    "scaleY": 2.6585373344852625,
+    "topX": 0,
+    "winX": 276.1528392253984,
+    "winY": 489.1708695452883,
+    "winW": 2211,
+    "winH": 2948,
+    "bandL": 276.1528392253984,
+    "bandT": 489.1708695452883,
+    "bandB": 879.975857714622,
+    "corner": 81,
+    "cornerX": 80.6285661971966,
+    "cornerY": 106.34149337941051,
+    "photoX": 276.1528392253984,
+    "photoY": 489.1708695452883,
+    "photoWidth": 2211,
+    "photoHeight": 2948,
+    "visibleWidth": 3000,
+    "visibleHeight": 4000
+   }
+  },
+  {
+   "name": "超竖 1:3 2000x6000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 2000,
+    "sourceHeight": 6000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 2509,
+    "canvasHeight": 3905,
+    "outputScale": 1,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 0.75,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 2000,
+    "sourcePixelHeight": 6000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 1.8231540565177757,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 1.8231540565177757,
+    "scaleY": 2.4045686804929365,
+    "topX": 0,
+    "winX": 249.77210574293528,
+    "winY": 442.4406372107003,
+    "winW": 2000,
+    "winH": 2667,
+    "bandL": 249.77210574293528,
+    "bandT": 442.4406372107003,
+    "bandB": 795.912233243162,
+    "corner": 73,
+    "cornerX": 72.92616226071102,
+    "cornerY": 96.18274721971746,
+    "photoX": 249.77210574293528,
+    "photoY": 442.4406372107003,
+    "photoWidth": 2000,
+    "photoHeight": 2667,
+    "visibleWidth": 2000,
+    "visibleHeight": 6000
+   }
+  },
+  {
+   "name": "极小 40x30 40x30",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 40,
+    "sourceHeight": 30
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 50,
+    "canvasHeight": 44,
+    "outputScale": 1,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 40,
+    "sourcePixelHeight": 30,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 0.027347310847766638,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 0.03637192342752963,
+    "scaleY": 0.027051397655545536,
+    "topX": 0,
+    "winX": 4.982953509571559,
+    "winY": 4.977457168620378,
+    "winW": 40,
+    "winH": 30,
+    "bandL": 4.982953509571559,
+    "bandT": 4.977457168620378,
+    "bandB": 8.954012623985573,
+    "corner": 2,
+    "cornerX": 2,
+    "cornerY": 2,
+    "photoX": 4.982953509571559,
+    "photoY": 4.977457168620378,
+    "photoWidth": 40,
+    "photoHeight": 30,
+    "visibleWidth": 40,
+    "visibleHeight": 30
+   }
+  },
+  {
+   "name": "1x1 1x1",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 1,
+    "sourceHeight": 1
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 1,
+    "canvasHeight": 1,
+    "outputScale": 1,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 1,
+    "sourcePixelHeight": 1,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 0.0009115770282588879,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 0.0009115770282588879,
+    "scaleY": 0.0009017132551848512,
+    "topX": 0,
+    "winX": 0.12488605287146763,
+    "winY": 0.1659152389540126,
+    "winW": 1,
+    "winH": 1,
+    "bandL": 0.12488605287146763,
+    "bandT": 0.1659152389540126,
+    "bandB": 0.2984670874661857,
+    "corner": 2,
+    "cornerX": 2,
+    "cornerY": 2,
+    "photoX": 0.12488605287146763,
+    "photoY": 0.1659152389540126,
+    "photoWidth": 1,
+    "photoHeight": 1,
+    "visibleWidth": 1,
+    "visibleHeight": 1
+   }
+  },
+  {
+   "name": "windowMode=\"square\"",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "windowMode": "square"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3203,
+    "canvasHeight": 3739,
+    "outputScale": 0.8511545017268086,
+    "windowMode": "square",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.327678673819896,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.327678673819896,
+    "scaleY": 2.3024918892519617,
+    "topX": 0,
+    "winX": 318.89197831332575,
+    "winY": 423.65850762236096,
+    "winW": 2553,
+    "winH": 2553,
+    "bandL": 318.89197831332575,
+    "bandT": 423.65850762236096,
+    "bandB": 762.1248153423993,
+    "corner": 92,
+    "cornerX": 93.10714695279584,
+    "cornerY": 92.09967557007846,
+    "photoX": 318.89197831332575,
+    "photoY": 423.65850762236096,
+    "photoWidth": 2553,
+    "photoHeight": 2553,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "windowMode=\"adaptive\"",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "windowMode": "adaptive"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "windowMode=\"weird\"",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "windowMode": "weird"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "windowMode=undefined",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "pan #0 pan=(0,0)",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "panX": 0,
+    "panY": 0
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "pan #1 pan=(0.25,-0.25)",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "panX": 0.25,
+    "panY": -0.25
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0.25,
+    "panY": -0.25,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "pan #2 pan=(0.9,-0.9)",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "panX": 0.9,
+    "panY": -0.9
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0.5,
+    "panY": -0.5,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "pan #3 pan=(-2,5)",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "panX": -2,
+    "panY": 5
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": -0.5,
+    "panY": 0.5,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "pan #4 pan=(\"abc\",null)",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "panX": "abc",
+    "panY": null
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "pan #5 pan=(undefined,undefined)",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "方向 up",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "方向 up-mirrored",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     -1,
+     0,
+     0,
+     1,
+     4000,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "方向 down",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "down"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "down",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     -1,
+     0,
+     0,
+     -1,
+     4000,
+     3000
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "方向 down-mirrored",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "down-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "down-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     -1,
+     0,
+     3000
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "方向 right",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "right"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 2774,
+    "canvasHeight": 4317,
+    "outputScale": 0.737079475986039,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 0.75,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "right",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     1,
+     -1,
+     0,
+     3000,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.015714154929915,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.015714154929915,
+    "scaleY": 2.6585373344852625,
+    "topX": 0,
+    "winX": 276.1528392253984,
+    "winY": 489.1708695452883,
+    "winW": 2211,
+    "winH": 2948,
+    "bandL": 276.1528392253984,
+    "bandT": 489.1708695452883,
+    "bandB": 879.975857714622,
+    "corner": 81,
+    "cornerX": 80.6285661971966,
+    "cornerY": 106.34149337941051,
+    "photoX": 276.1528392253984,
+    "photoY": 489.1708695452883,
+    "photoWidth": 2211,
+    "photoHeight": 2948,
+    "visibleWidth": 3000,
+    "visibleHeight": 4000
+   }
+  },
+  {
+   "name": "方向 left",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "left"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 2774,
+    "canvasHeight": 4317,
+    "outputScale": 0.737079475986039,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 0.75,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "left",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     -1,
+     1,
+     0,
+     0,
+     4000
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.015714154929915,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.015714154929915,
+    "scaleY": 2.6585373344852625,
+    "topX": 0,
+    "winX": 276.1528392253984,
+    "winY": 489.1708695452883,
+    "winW": 2211,
+    "winH": 2948,
+    "bandL": 276.1528392253984,
+    "bandT": 489.1708695452883,
+    "bandB": 879.975857714622,
+    "corner": 81,
+    "cornerX": 80.6285661971966,
+    "cornerY": 106.34149337941051,
+    "photoX": 276.1528392253984,
+    "photoY": 489.1708695452883,
+    "photoWidth": 2211,
+    "photoHeight": 2948,
+    "visibleWidth": 3000,
+    "visibleHeight": 4000
+   }
+  },
+  {
+   "name": "方向 right-mirrored",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "right-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 2774,
+    "canvasHeight": 4317,
+    "outputScale": 0.737079475986039,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 0.75,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "right-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     -1,
+     -1,
+     0,
+     3000,
+     4000
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.015714154929915,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.015714154929915,
+    "scaleY": 2.6585373344852625,
+    "topX": 0,
+    "winX": 276.1528392253984,
+    "winY": 489.1708695452883,
+    "winW": 2211,
+    "winH": 2948,
+    "bandL": 276.1528392253984,
+    "bandT": 489.1708695452883,
+    "bandB": 879.975857714622,
+    "corner": 81,
+    "cornerX": 80.6285661971966,
+    "cornerY": 106.34149337941051,
+    "photoX": 276.1528392253984,
+    "photoY": 489.1708695452883,
+    "photoWidth": 2211,
+    "photoHeight": 2948,
+    "visibleWidth": 3000,
+    "visibleHeight": 4000
+   }
+  },
+  {
+   "name": "方向 left-mirrored",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "left-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 2774,
+    "canvasHeight": 4317,
+    "outputScale": 0.737079475986039,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 0.75,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "left-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.015714154929915,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.015714154929915,
+    "scaleY": 2.6585373344852625,
+    "topX": 0,
+    "winX": 276.1528392253984,
+    "winY": 489.1708695452883,
+    "winW": 2211,
+    "winH": 2948,
+    "bandL": 276.1528392253984,
+    "bandT": 489.1708695452883,
+    "bandB": 879.975857714622,
+    "corner": 81,
+    "cornerX": 80.6285661971966,
+    "cornerY": 106.34149337941051,
+    "photoX": 276.1528392253984,
+    "photoY": 489.1708695452883,
+    "photoWidth": 2211,
+    "photoHeight": 2948,
+    "visibleWidth": 3000,
+    "visibleHeight": 4000
+   }
+  },
+  {
+   "name": "★ 非法方向回落 up",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "sideways"
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 4000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "★ 巨图 20000x3000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 20000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.7380290704380503,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 20000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.018311040395762,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.6843536837263637,
+    "scaleY": 1.9964717865772326,
+    "topX": 0,
+    "winX": 367.75645467051186,
+    "winY": 367.3508087302108,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.75645467051186,
+    "bandT": 367.3508087302108,
+    "bandB": 660.832161357064,
+    "corner": 80,
+    "cornerX": 107.37414734905455,
+    "cornerY": 79.8588714630893,
+    "photoX": 367.75645467051186,
+    "photoY": 367.3508087302108,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 20000,
+    "visibleHeight": 3000
+   }
+  },
+  {
+   "name": "★ 巨图 8000x8000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 8000,
+    "sourceHeight": 8000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3203,
+    "canvasHeight": 3739,
+    "outputScale": 0.3191730960412997,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 8000,
+    "sourcePixelHeight": 8000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.3276068991161325,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.3276068991161325,
+    "scaleY": 2.30242089119062,
+    "topX": 0,
+    "winX": 318.88214517891015,
+    "winY": 423.6454439790741,
+    "winW": 2553,
+    "winH": 2553,
+    "bandL": 318.88214517891015,
+    "bandT": 423.6454439790741,
+    "bandB": 762.1013149840952,
+    "corner": 92,
+    "cornerX": 93.1042759646453,
+    "cornerY": 92.0968356476248,
+    "photoX": 318.88214517891015,
+    "photoY": 423.6454439790741,
+    "photoWidth": 2553,
+    "photoHeight": 2553,
+    "visibleWidth": 8000,
+    "visibleHeight": 8000
+   }
+  },
+  {
+   "name": "★ 巨图 12000x9000",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 12000,
+    "sourceHeight": 9000
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3694,
+    "canvasHeight": 3242,
+    "outputScale": 0.24601788268611086,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1.33,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 12000,
+    "sourcePixelHeight": 9000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.0183782535779375,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.684443077258657,
+    "scaleY": 1.9965382724752005,
+    "topX": 0,
+    "winX": 367.76870158443603,
+    "winY": 367.3630421354369,
+    "winW": 2945,
+    "winH": 2214,
+    "bandL": 367.76870158443603,
+    "bandT": 367.3630421354369,
+    "bandB": 660.8541681892914,
+    "corner": 80,
+    "cornerX": 107.37772309034628,
+    "cornerY": 79.86153089900802,
+    "photoX": 367.76870158443603,
+    "photoY": 367.3630421354369,
+    "photoWidth": 2945,
+    "photoHeight": 2214,
+    "visibleWidth": 12000,
+    "visibleHeight": 9000
+   }
+  },
+  {
+   "name": "★ 刚好不触发 4096x4096",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 4096,
+    "sourceHeight": 4096
+   },
+   "threw": false,
+   "result": {
+    "mode": "art",
+    "canvasWidth": 3203,
+    "canvasHeight": 3739,
+    "outputScale": 0.6233842572928442,
+    "windowMode": "adaptive",
+    "panX": 0,
+    "panY": 0,
+    "photoRatio": 1,
+    "fileType": "jpg",
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4096,
+    "sourcePixelHeight": 4096,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "frameKey": "frame1-yellow",
+    "bg": "#000000",
+    "artScale": 2.3276043007032725,
+    "artW": 1376,
+    "artH": 1624,
+    "scaleX": 2.3276043007032725,
+    "scaleY": 2.3024183208940396,
+    "topX": 0,
+    "winX": 318.88178919634834,
+    "winY": 423.6449710445033,
+    "winW": 2553,
+    "winH": 2553,
+    "bandL": 318.88178919634834,
+    "bandT": 423.6449710445033,
+    "bandB": 762.1004642159271,
+    "corner": 92,
+    "cornerX": 93.1041720281309,
+    "cornerY": 92.09673283576159,
+    "photoX": 318.88178919634834,
+    "photoY": 423.6449710445033,
+    "photoWidth": 2553,
+    "photoHeight": 2553,
+    "visibleWidth": 4096,
+    "visibleHeight": 4096
+   }
+  },
+  {
+   "name": "★ frameKey 无效 → 抛错",
+   "options": {
+    "frameKey": "nope",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 100,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "艺术边框样式无效"
+  },
+  {
+   "name": "★ frameLayout 缺失 → 抛错",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "sourceWidth": 100,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "艺术边框布局无效"
+  },
+  {
+   "name": "★ frameLayout 缺 win → 抛错",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      10,
+      10
+     ]
+    },
+    "sourceWidth": 100,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "艺术边框布局无效"
+  },
+  {
+   "name": "★ 尺寸缺失 → 抛错",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    }
+   },
+   "threw": true,
+   "error": "照片尺寸无效"
+  },
+  {
+   "name": "★ 尺寸为 0 → 抛错",
+   "options": {
+    "frameKey": "frame1-yellow",
+    "frameLayout": {
+     "canvas": [
+      1376,
+      1624
+     ],
+     "win": {
+      "x": 137,
+      "y": 184,
+      "w": 1097,
+      "h": 1109,
+      "corner": 40
+     },
+     "strips": {
+      "top": {
+       "sx": 0,
+       "sy": 0,
+       "sw": 1376,
+       "sh": 184
+      },
+      "bottom": {
+       "sx": 0,
+       "sy": 1293,
+       "sw": 1376,
+       "sh": 331
+      },
+      "left": {
+       "sx": 0,
+       "sy": 184,
+       "sw": 137,
+       "sh": 1109
+      },
+      "right": {
+       "sx": 1234,
+       "sy": 184,
+       "sw": 142,
+       "sh": 1109
+      }
+     },
+     "bg": "#000000"
+    },
+    "sourceWidth": 0,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "照片尺寸无效"
+  }
+ ]
+}
