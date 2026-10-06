@@ -28,6 +28,14 @@ export ANDROID_SDK_ROOT="$ANDROID_HOME"
 # 模拟器 AVD 也放外置盘（单个 AVD 8~16GB）
 export ANDROID_AVD_HOME="$FR_EXT/dev-cache/avd"
 
+# ⚠️ 绕开死锁的 root adb server。
+#    本机 5037 端口上有一个 **root 权限**的 adb server（pid 可变，父进程 launchd，
+#    自 2026-10-04 起一直挂着），任何 `adb` 命令连上它都会永久卡住，
+#    而我们以普通用户身份 kill 不掉（Operation not permitted）。
+#    改用 5038 端口另起一个属于当前用户的 server，adb / flutter 都会跟随此变量。
+#    彻底修复：`sudo kill -9 <那个 adb 进程>`，然后删掉本行即可回到默认 5037。
+export ANDROID_ADB_SERVER_PORT=5038
+
 # ---- JDK ----
 # ⚠️ brew 的 openjdk@17 是 keg-only，不在 PATH 上，直接跑 gradlew 会报
 #    "Unable to locate a Java Runtime"。必须显式导出 JAVA_HOME。
