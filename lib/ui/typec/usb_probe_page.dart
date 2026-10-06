@@ -197,6 +197,63 @@ class _UsbProbePageState extends State<UsbProbePage> {
   static String _hexBytes(Uint8List b) =>
       b.map((x) => x.toRadixString(16).padLeft(2, '0')).join();
 
+  /// 读取关键属性的**描述符**（相机自己声明的类型/可写性/取值范围）。
+  ///
+  /// 价值：胶片模拟、白平衡、高ISO降噪等枚举由**相机**给出，
+  /// 是验证寄存器表（X100VI 逆向所得）是否适用于本机型的独立依据。
+  Future<void> _readDescriptors() => _run('读取属性描述符', () async {
+        var list = _devices;
+        if (list.isEmpty) {
+          list = await AndroidUsbTransport.listDevices();
+          if (mounted) setState(() => _devices = list);
+        }
+        if (list.isEmpty) {
+          _say('没有可连接的设备，先扫描。');
+          return;
+        }
+
+        final transport = await AndroidUsbTransport.connect(list.first);
+        final ptp = PtpTransport(transport, log: _say);
+        final session = FujiSession(ptp, log: _say);
+        try {
+          await session.openSession();
+
+          const targets = <int, String>{
+            0xD18C: '槽位选择',
+            0xD18D: '预设名称',
+            0xD192: '胶片模拟',
+            0xD199: '白平衡',
+            0xD195: '颗粒效果',
+            0xD1A1: '高ISO降噪',
+          };
+
+          for (final e in targets.entries) {
+            final d = await session.getPropDesc(e.key);
+            if (d == null) {
+              _say('0x${e.key.toRadixString(16).toUpperCase()}（${e.value}）：读取失败');
+              continue;
+            }
+            _say('0x${d.code.toRadixString(16).toUpperCase()}（${e.value}）：$d');
+            if (d.isEnumeration) {
+              // 枚举值转成可读名（能认出来的部分）
+              final named = d.enumValues!.map((v) {
+                final n = v is int ? v : null;
+                if (n == null) return '$v';
+                if (d.code == 0xD192) return '$n=${filmSimLabels[n] ?? "?"}';
+                if (d.code == 0xD199) return '$n=${wbModeLabels[n] ?? "?"}';
+                return '$n';
+              }).join(', ');
+              _say('  ↳ $named');
+            }
+          }
+
+          await session.closeSession();
+        } finally {
+          await transport.close();
+          _say('已关闭连接');
+        }
+      });
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -243,6 +300,14 @@ class _UsbProbePageState extends State<UsbProbePage> {
                     onPressed: _busy ? null : _scanSlots,
                     icon: const Icon(Icons.grid_view),
                     label: const Text('扫描预设槽（只读）'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: _busy ? null : _readDescriptors,
+                    icon: const Icon(Icons.description_outlined),
+                    label: const Text('读取属性描述'),
                   ),
                 ),
               ],

@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import 'preset_translate.dart' show RawProp, packU16;
 import 'prop_codec.dart';
+import 'prop_desc.dart';
 import 'ptp_constants.dart';
 import 'ptp_transport.dart';
 
@@ -219,6 +220,25 @@ class FujiSession {
   /// 写入 PTP 字符串属性。
   Future<bool> writePropString(int propId, String value) =>
       writePropRaw(propId, packPTPString(value));
+
+  /// 读取一个设备属性的**描述符**（数据类型 / 可写性 / 取值范围）。
+  ///
+  /// 这是相机**自己声明**的元数据，用来独立验证寄存器表：
+  /// 例如 `0xD192` 的枚举列表就是这台相机实际支持的胶片模拟集合。
+  Future<PropDesc?> getPropDesc(int propId, {int timeoutMs = ptpDefaultTimeoutMs}) async {
+    try {
+      final r = await transport.sendCommand(
+        PtpOp.getDevicePropDesc,
+        [propId],
+        timeoutMs,
+      );
+      if (r.code != PtpResp.ok || r.data.isEmpty) return null;
+      return PropDescParser.parse(r.data);
+    } catch (e) {
+      _log('getPropDesc 0x${propId.toRadixString(16).toUpperCase()} 失败：$e');
+      return null;
+    }
+  }
 
   // ── 预设槽 ──────────────────────────────────────────────────────────────
 
