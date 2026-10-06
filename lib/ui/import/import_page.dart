@@ -15,6 +15,7 @@
 library;
 
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -23,7 +24,9 @@ import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/frame_layouts.g.dart';
 import '../../core/watermark.dart';
+import 'frame_painter.dart';
 import 'watermark_painter.dart';
 
 /// 成片的文件名前缀。
@@ -34,6 +37,75 @@ const String outputBaseName = 'film_recipe';
 
 /// 成片写入系统相册时的相册名。
 const String outputAlbum = '胶片配方顾问';
+
+/// 风格分组。与源实现 `import.js` 的 four 组一致：
+/// classic 经典白边 / art 艺术边框 / social 社交卡（soc*）/ polaroid 拍立得（pol*）。
+const List<({String key, String label})> styleGroups = [
+  (key: 'classic', label: '经典白边'),
+  (key: 'art', label: '艺术边框'),
+  (key: 'social', label: '社交卡'),
+  (key: 'polaroid', label: '拍立得'),
+];
+
+/// 分组 → 卡片清单。
+///
+/// 源实现在模块层按 key 前缀切分：`pol*` 归拍立得，其余归社交卡。
+/// 进页默认选**拍立得**（2026-09-30 拍板），且默认款 = 该组第一张卡
+/// （新增款一律排该组第一位，故新款自动成为默认款）。
+List<({String key, String label})> framesOf(String group) {
+  switch (group) {
+    case 'art':
+      return [for (final f in artFrames) (key: f.key, label: f.label)];
+    case 'social':
+      return [
+        for (final f in socialFrames)
+          if (!f.key.startsWith('pol')) (key: f.key, label: f.label),
+      ];
+    case 'polaroid':
+      return [
+        for (final f in socialFrames)
+          if (f.key.startsWith('pol')) (key: f.key, label: f.label),
+      ];
+    default:
+      return const [];
+  }
+}
+
+/// 默认分组与默认款（与源实现一致）。
+const String defaultStyleGroup = 'polaroid';
+
+String defaultFrameKeyOf(String group) {
+  final list = framesOf(group);
+  return list.isEmpty ? '' : list.first.key;
+}
+
+/// 某款素材图的 asset 路径。
+///
+/// ⚠️ 手写拍立得（8 款）在 `SOCIAL_FRAMES` 里的 file 字段写的是 `pol-write-base.jpg`
+/// （只是备注名，文件不存在），真正的底图由布局表的 `baseFile` 指定
+/// （`pol-write-base-2.jpg`）。**以布局表为准**，否则这 8 款会加载失败。
+String? spriteAssetOf(String group, String frameKey) {
+  if (group == 'art') {
+    final f = artFrames.where((x) => x.key == frameKey).firstOrNull;
+    return f == null ? null : 'assets/frames/art/${f.file}';
+  }
+  final f = socialFrames.where((x) => x.key == frameKey).firstOrNull;
+  if (f == null) return null;
+  final layout = socialFrameLayouts[frameKey];
+  final base = layout?['baseFile'];
+  return 'assets/frames/social/${base is String && base.isNotEmpty ? base : f.file}';
+}
+
+/// 某款的手写文字条 asset 路径；无文字层返回 null。
+String? textAssetOf(String frameKey) {
+  final layout = socialFrameLayouts[frameKey];
+  final tl = layout?['textLayer'];
+  if (tl is! Map) return null;
+  final file = tl['file'];
+  return file is String && file.isNotEmpty
+      ? 'assets/frames/social/$file'
+      : null;
+}
 
 /// 该文件名是否像本应用的成片。
 bool isOwnOutputName(String name) {
@@ -65,17 +137,44 @@ class _ImportPageState extends State<ImportPage> {
   Uint8List? _photoBytes;
   int? _photoDecodedFor;
 
+  /// **原始**照片尺寸。
+  ///
+  /// ⚠️ 必须与 `_photo` 分开保存。`_ensurePhotoFor` 会把 `_photo` 重解码成
+  /// 「绘制尺寸」，若计划仍从 `_photo.width/height` 取源尺寸，就会形成反馈环：
+  /// 每重建一次计划都把上一次的绘制尺寸当成新的源尺寸 → 照片越缩越小
+  /// （实测多次切组/拖动后收敛到 100×88）。
+  int _sourceWidth = 0;
+  int _sourceHeight = 0;
+
   /// 解码竞态令牌：慢的那次解码回来时若已过期就丢弃。
   int _decodeToken = 0;
 
   String _borderWidth = 'medium';
+
+  /// 边框内照片的拖动选位（-0.5 ~ 0.5，仅可拖动款生效）。
+  double _panX = 0;
+  double _panY = 0;
   bool _showTime = true;
   bool _showParams = true;
   String _author = '';
   String _cameraModel = '';
   String _paramsText = '';
 
+  /// 当前分组与选中款。
+  String _styleGroup = defaultStyleGroup;
+  late String _frameKey = defaultFrameKeyOf(defaultStyleGroup);
+
+  /// 素材图（边框 sprite）与手写文字条。
+  ui.Image? _sprite;
+  ui.Image? _textImage;
+  int _spriteToken = 0;
+
+  /// 经典白边的计划；非经典分组为 null。
   WatermarkPlan? _plan;
+
+  /// 边框分组的计划（三个分组共用同一结构）。
+  Map<String, Object?>? _framePlan;
+
   String? _savedPath;
   bool _savedInGallery = false;
   String? _galleryError;
@@ -92,6 +191,8 @@ class _ImportPageState extends State<ImportPage> {
   void dispose() {
     _photo?.dispose();
     _logo?.dispose();
+    _sprite?.dispose();
+    _textImage?.dispose();
     super.dispose();
   }
 
@@ -150,7 +251,9 @@ class _ImportPageState extends State<ImportPage> {
   Future<void> _ensurePhotoFor(double drawnWidth, {bool force = false}) async {
     final bytes = _photoBytes;
     if (bytes == null || drawnWidth <= 0) return;
-    final want = drawnWidth.ceil();
+    // 目标宽度上限 = 源宽：**绝不放大**，否则会虚构分辨率（源实现同理）
+    final want = math.min(drawnWidth.ceil(), _sourceWidth);
+    if (want <= 0) return;
     if (!force &&
         _photoDecodedFor != null &&
         (_photoDecodedFor! - want).abs() <= (_photoDecodedFor! * 0.15)) {
@@ -200,7 +303,11 @@ class _ImportPageState extends State<ImportPage> {
         img.dispose();
         return;
       }
-      setState(() => _photo = img);
+      setState(() {
+        _photo = img;
+        _sourceWidth = img.width;
+        _sourceHeight = img.height;
+      });
       _rebuildPlan();
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
@@ -231,32 +338,168 @@ class _ImportPageState extends State<ImportPage> {
     ),
   );
 
+  /// 切换风格分组。切组时选中该组第一张卡（源实现口径）。
+  void _selectGroup(String group) {
+    if (group == _styleGroup) return;
+    setState(() {
+      _styleGroup = group;
+      _frameKey = defaultFrameKeyOf(group);
+    });
+    _loadSprite();
+    _rebuildPlan();
+  }
+
+  /// 选择某一款。
+  void _selectFrame(String key) {
+    if (key == _frameKey) return;
+    setState(() => _frameKey = key);
+    _loadSprite();
+    _rebuildPlan();
+  }
+
+  /// 加载当前款的素材图（以及手写文字条）。
+  ///
+  /// 源实现在云存储按需下载 + 本地缓存；APP 侧素材内置，直接读 asset。
+  Future<void> _loadSprite() async {
+    if (_styleGroup == 'classic') return;
+    final path = spriteAssetOf(_styleGroup, _frameKey);
+    if (path == null) return;
+    final token = ++_spriteToken;
+    try {
+      final data = await DefaultAssetBundle.of(context).load(path);
+      final img = await _decodeAt(data.buffer.asUint8List(), null);
+      if (!mounted || token != _spriteToken) {
+        img.dispose();
+        return;
+      }
+
+      ui.Image? text;
+      final textPath = textAssetOf(_frameKey);
+      if (textPath != null) {
+        try {
+          final tb = await DefaultAssetBundle.of(context).load(textPath);
+          text = await _decodeAt(tb.buffer.asUint8List(), null);
+        } catch (_) {
+          // 文字条缺失不该让整款不可用：源实现按"素材失败"处理并提示，
+          // 这里退化为不画文字条（底图仍在），并在界面上标注。
+        }
+      }
+
+      if (!mounted || token != _spriteToken) {
+        img.dispose();
+        text?.dispose();
+        return;
+      }
+      setState(() {
+        _sprite?.dispose();
+        _sprite = img;
+        _textImage?.dispose();
+        _textImage = text;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = '边框素材加载失败：$e');
+    }
+  }
+
   void _rebuildPlan() {
-    final img = _photo;
-    if (img == null) return;
-    final plan = buildWatermarkPlan({
-      'borderWidth': _borderWidth,
-      'sourceWidth': img.width,
-      'sourceHeight': img.height,
-      'authorName': _author,
-      'cameraModel': _cameraModel,
-      'paramsText': _paramsText,
-      'showTime': _showTime,
-      'showParams': _showParams,
+    if (_photo == null || _sourceWidth <= 0 || _sourceHeight <= 0) return;
+
+    // ⚠️ 一律用**原始**尺寸构建计划，绝不能用 _photo 的当前尺寸（它是绘制尺寸）
+    final imgW = _sourceWidth;
+    final imgH = _sourceHeight;
+
+    if (_styleGroup == 'classic') {
+      final plan = buildWatermarkPlan({
+        'borderWidth': _borderWidth,
+        'sourceWidth': imgW,
+        'sourceHeight': imgH,
+        'authorName': _author,
+        'cameraModel': _cameraModel,
+        'paramsText': _paramsText,
+        'showTime': _showTime,
+        'showParams': _showParams,
+        'sourceType': 'jpg',
+        'sourceOrientation': 'up',
+      });
+      setState(() {
+        _plan = plan;
+        _framePlan = null;
+      });
+      // 解析度对齐：按计划里的实际绘制尺寸重新解码，
+      // 避免 drawImageRect 做大幅降采样而糊掉（见 _decodeAt 注释）。
+      _ensureLogoFor(plan.brandLogoWidth);
+      _ensurePhotoFor(plan.photoWidth);
+      return;
+    }
+
+    final layout = _styleGroup == 'art'
+        ? artFrameLayouts[_frameKey]
+        : socialFrameLayouts[_frameKey];
+    if (layout == null) return;
+
+    final opts = <String, Object?>{
+      'frameKey': _frameKey,
+      'frameLayout': layout,
+      'sourceWidth': imgW,
+      'sourceHeight': imgH,
       'sourceType': 'jpg',
       'sourceOrientation': 'up',
-    });
-    setState(() => _plan = plan);
+      'panX': _panX,
+      'panY': _panY,
+    };
+    try {
+      final plan = _styleGroup == 'art'
+          ? buildArtFramePlan(opts).toJson()
+          : buildSocialFramePlan(opts).toJson();
+      setState(() {
+        _plan = null;
+        _framePlan = plan;
+      });
+      final pw = (plan['photoWidth'] as num).toDouble();
+      _ensurePhotoFor(pw);
+    } on FormatException catch (e) {
+      setState(() => _error = '${e.message}（款式 $_frameKey）');
+    }
+  }
 
-    // 解析度对齐：按计划里的实际绘制尺寸重新解码，
-    // 避免 drawImageRect 做大幅降采样而糊掉（见 _decodeAt 注释）。
-    _ensureLogoFor(plan.brandLogoWidth);
-    _ensurePhotoFor(plan.photoWidth);
+  /// 当前计划的画布尺寸（经典与边框两种来源）。
+  double get _canvasWidth =>
+      _plan?.canvasWidth ??
+      ((_framePlan?['canvasWidth'] as num?)?.toDouble() ?? 0);
+  double get _canvasHeight =>
+      _plan?.canvasHeight ??
+      ((_framePlan?['canvasHeight'] as num?)?.toDouble() ?? 0);
+
+  bool get _hasPlan => _plan != null || _framePlan != null;
+
+  /// 当前款是否允许拖动选位（计划里由布局的 draggablePhoto 决定）。
+  bool get _panEnabled =>
+      _framePlan != null && _framePlan!['panEnabled'] == true;
+
+  double get _outputScale =>
+      _plan?.outputScale ??
+      ((_framePlan?['outputScale'] as num?)?.toDouble() ?? 1);
+
+  /// 预览与导出**共用同一个画笔**，保证所见即所得。
+  CustomPainter _painterFor(
+    WatermarkPlan? classic,
+    Map<String, Object?>? frame,
+  ) {
+    if (classic != null) {
+      return WatermarkPainter(plan: classic, photo: _photo, brandLogo: _logo);
+    }
+    return FramePainter(
+      plan: frame!,
+      photo: _photo,
+      sprite: _sprite,
+      textImage: _textImage,
+    );
   }
 
   Future<void> _save() async {
-    final plan = _plan;
-    if (plan == null) return;
+    final classic = _plan;
+    final frame = _framePlan;
+    if (classic == null && frame == null) return;
     setState(() {
       _busy = true;
       _error = null;
@@ -270,13 +513,12 @@ class _ImportPageState extends State<ImportPage> {
       // 预览是按容器宽度缩放显示的，用 `RepaintBoundary.toImage(pixelRatio:)`
       // 反推会引入 ±1px 的取整误差（实测 860×764 的计划出成 860×765）。
       // 两者的版面都来自同一个 plan + painter，内容一致。
-      final w = plan.canvasWidth.round();
-      final h = plan.canvasHeight.round();
+      final w = _canvasWidth.round();
+      final h = _canvasHeight.round();
       final recorder = ui.PictureRecorder();
-      WatermarkPainter(
-        plan: plan,
-        photo: _photo,
-        brandLogo: _logo,
+      _painterFor(
+        classic,
+        frame,
       ).paint(Canvas(recorder), Size(w.toDouble(), h.toDouble()));
       final picture = recorder.endRecording();
       final out = await picture.toImage(w, h);
@@ -339,7 +581,6 @@ class _ImportPageState extends State<ImportPage> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final plan = _plan;
 
     return Scaffold(
       appBar: AppBar(title: const Text('导入照片')),
@@ -352,7 +593,7 @@ class _ImportPageState extends State<ImportPage> {
           ),
           const SizedBox(height: 14),
 
-          if (plan == null)
+          if (!_hasPlan)
             FilledButton.icon(
               onPressed: _busy ? null : _pick,
               icon: const Icon(Icons.photo_library_outlined),
@@ -360,52 +601,141 @@ class _ImportPageState extends State<ImportPage> {
             )
           else ...[
             // ── 预览 ──
+            // 可拖动款（悬浮出框 / 带 draggablePhoto 的款）支持拖动选位：
+            // 源实现口径是「方窗 + 非方图时有裁切余量，由用户选择保留哪一块」。
             Center(
-              child: RepaintBoundary(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: AspectRatio(
-                    aspectRatio: plan.canvasWidth / plan.canvasHeight,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: AspectRatio(
+                  aspectRatio: _canvasWidth / _canvasHeight,
+                  child: GestureDetector(
+                    onPanUpdate: _panEnabled
+                        ? (d) {
+                            final size = context.size;
+                            final w = size?.width ?? 1;
+                            final h = size?.height ?? 1;
+                            setState(() {
+                              _panX = (_panX - d.delta.dx / w).clamp(-0.5, 0.5);
+                              _panY = (_panY - d.delta.dy / h).clamp(-0.5, 0.5);
+                            });
+                            _rebuildPlan();
+                          }
+                        : null,
                     child: CustomPaint(
-                      painter: WatermarkPainter(
-                        plan: plan,
-                        photo: _photo,
-                        brandLogo: _logo,
-                      ),
-                      size: Size(plan.canvasWidth, plan.canvasHeight),
+                      painter: _painterFor(_plan, _framePlan),
+                      size: Size(_canvasWidth, _canvasHeight),
                     ),
                   ),
                 ),
               ),
             ),
+            if (_panEnabled)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Center(
+                  child: Text(
+                    '可拖动画面选择保留的位置',
+                    style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+                  ),
+                ),
+              ),
             const SizedBox(height: 8),
             Center(
               child: Text(
-                '${plan.canvasWidth.round()} × ${plan.canvasHeight.round()} px'
-                '${plan.outputScale < 1 ? "（已按画布上限等比缩小）" : ""}',
+                '${_canvasWidth.round()} × ${_canvasHeight.round()} px'
+                '${_outputScale < 1 ? "（已按画布上限等比缩小）" : ""}',
                 style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
               ),
             ),
             const SizedBox(height: 16),
 
-            // ── 选项 ──
-            Text('边框', style: t.textTheme.titleSmall),
+            // ── 风格分组 ──
+            Text('风格', style: t.textTheme.titleSmall),
             const SizedBox(height: 6),
             Wrap(
               spacing: 8,
-              children: borderWidths.entries
-                  .map(
-                    (e) => ChoiceChip(
-                      label: Text(e.value.label),
-                      selected: _borderWidth == e.key,
-                      onSelected: (_) {
-                        _borderWidth = e.key;
-                        _rebuildPlan();
-                      },
-                    ),
-                  )
-                  .toList(),
+              children: [
+                for (final g in styleGroups)
+                  ChoiceChip(
+                    label: Text(g.label),
+                    selected: _styleGroup == g.key,
+                    onSelected: (_) => _selectGroup(g.key),
+                  ),
+              ],
             ),
+            const SizedBox(height: 12),
+
+            // ── 款式（仅边框分组）──
+            if (_styleGroup != 'classic') ...[
+              Text('款式', style: t.textTheme.titleSmall),
+              const SizedBox(height: 6),
+              SizedBox(
+                height: 86,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: framesOf(_styleGroup).length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  itemBuilder: (context, i) {
+                    final f = framesOf(_styleGroup)[i];
+                    final selected = f.key == _frameKey;
+                    return InkWell(
+                      onTap: () => _selectFrame(f.key),
+                      child: Container(
+                        width: 76,
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            width: selected ? 2 : 1,
+                            color: selected
+                                ? t.colorScheme.primary
+                                : t.dividerColor,
+                          ),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Expanded(
+                              child: Center(
+                                child: Text(
+                                  f.label,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: t.textTheme.labelSmall,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+
+            // ── 经典白边专属选项 ──
+            if (_styleGroup == 'classic') ...[
+              Text('边框', style: t.textTheme.titleSmall),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: borderWidths.entries
+                    .map(
+                      (e) => ChoiceChip(
+                        label: Text(e.value.label),
+                        selected: _borderWidth == e.key,
+                        onSelected: (_) {
+                          _borderWidth = e.key;
+                          _rebuildPlan();
+                        },
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
             const SizedBox(height: 12),
 
             SwitchListTile(
