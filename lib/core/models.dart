@@ -1,0 +1,191 @@
+/// 配方数据模型。
+///
+/// 数据来源：微信小程序「胶片配方顾问」导出的 JSON 资产（见 assets/data/manifest.json）。
+/// 导出采用「保持源结构、不做语义加工」原则，因此模型层必须忠实还原源数据的**真实语义**，
+/// 尤其是下面反复强调的 `models` 空数组问题。
+library;
+
+/// 数据集元信息，对应 JSON 顶层的 `meta`。
+class RecipesMeta {
+  const RecipesMeta({
+    required this.source,
+    required this.snapshot,
+    required this.count,
+    this.note = '',
+  });
+
+  /// 数据来源站点，例如 "Fuji X Weekly (https://fujixweekly.com/)"。
+  final String source;
+
+  /// 源数据快照日期，例如 "2026-08-30"。
+  final String snapshot;
+
+  /// 条目数。应与实际解析出的条数一致（当前 358）。
+  final int count;
+
+  final String note;
+
+  factory RecipesMeta.fromJson(Map<String, dynamic> json) {
+    return RecipesMeta(
+      source: json['source'] as String? ?? '',
+      snapshot: json['snapshot'] as String? ?? '',
+      count: (json['count'] as num?)?.toInt() ?? 0,
+      note: json['note'] as String? ?? '',
+    );
+  }
+}
+
+/// 配方轻量索引条目，对应 `recipes-lite.json` 的 `recipes[]`。
+///
+/// 列表页 / 搜索 / 收藏只依赖本模型，不加载 12,157 行的全量库，保持首屏轻量。
+class RecipeLite {
+  const RecipeLite({
+    required this.id,
+    required this.title,
+    required this.titleZh,
+    required this.category,
+    required this.models,
+    required this.tags,
+    required this.coverRel,
+  });
+
+  final String id;
+
+  /// 英文原标题（来自 Fuji X Weekly）。
+  final String title;
+
+  /// 中文标题，列表页展示用。
+  final String titleZh;
+
+  /// 分类，例如 "X-Trans IV Recipes"。
+  final String category;
+
+  /// 适用机型。
+  ///
+  /// ⚠️ **空列表是合法值**：源库 358 条中有 **92 条**为 `[]`，表示「未标注机型」，
+  /// 不是字段缺失、也不是数据损坏。真实分布（全量库与轻量索引完全一致）：
+  /// `[1项]` 235 条 / `[]` 92 条 / `[2项]` 25 条 / `[3项]` 4 条 / `[5项]` 1 条 / `[7项]` 1 条。
+  ///
+  /// 因此本字段是**非空 List**（不是 `List?`）。判断是否标注请用 [isModelUnspecified]，
+  /// 且**不得**因为机型为空就把这些配方从列表 / 搜索结果中剔除。
+  final List<String> models;
+
+  /// 标签，形如 "风格 · 颗粒感"、"胶片·富士 Provia"。全库共 75 种。
+  /// 源库中有 1 条配方无标签（appalachian-negative-…），因此允许为空。
+  final List<String> tags;
+
+  /// 封面在图片尺寸表中的相对路径（相对于源项目云存储根）。
+  /// 358/358 全部能在 `image-sizes.json` 中命中。
+  final String coverRel;
+
+  /// 是否未标注机型（92 条）。UI 应显示为「未标注机型」而非留空或报错。
+  bool get isModelUnspecified => models.isEmpty;
+
+  /// 机型展示文案。
+  String get modelLabel => isModelUnspecified ? '未标注机型' : models.join(' / ');
+
+  factory RecipeLite.fromJson(Map<String, dynamic> json) {
+    return RecipeLite(
+      id: json['id'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      titleZh: json['titleZh'] as String? ?? '',
+      category: json['category'] as String? ?? '',
+      // 用 ?? const [] 兜底：即使未来字段真的缺失，也退化成同一套「未标注」语义，
+      // 而不是抛异常或产生 null 传播。
+      models: _stringList(json['models']),
+      tags: _stringList(json['tags']),
+      coverRel: json['coverRel'] as String? ?? '',
+    );
+  }
+
+  static List<String> _stringList(Object? value) {
+    if (value is! List) return const <String>[];
+    return value.whereType<String>().toList(growable: false);
+  }
+}
+
+/// 全量配方条目，对应 `recipes.json` 的 `recipes[]`。详情页使用。
+class Recipe {
+  const Recipe({
+    required this.id,
+    required this.title,
+    required this.titleZh,
+    required this.category,
+    required this.date,
+    required this.url,
+    required this.models,
+    required this.tags,
+    required this.params,
+    required this.images,
+  });
+
+  final String id;
+  final String title;
+  final String titleZh;
+  final String category;
+
+  /// 原文发布日期。
+  final String date;
+
+  /// Fuji X Weekly 原文链接。详情页须标注来源并提供该链接（版权要求，见迁移文档 §9.1）。
+  final String url;
+
+  /// 同 [RecipeLite.models]：空列表 = 未标注机型，是合法值。
+  final List<String> models;
+  final List<String> tags;
+
+  /// 六层参数（实际 9 个键）：Dynamic Range / Highlight / Shadow / Color /
+  /// Noise Reduction / Sharpening / White Balance / ISO / Exposure Compensation。
+  final Map<String, String> params;
+
+  /// 图片相对路径列表。**仅路径字符串，不含图片二进制**。
+  /// 源项目通过 `toFileID()` 拼成微信 `cloud://` 文件 ID，APP 无法直接访问（待决策项 4）。
+  final List<String> images;
+
+  bool get isModelUnspecified => models.isEmpty;
+
+  String get modelLabel => isModelUnspecified ? '未标注机型' : models.join(' / ');
+
+  factory Recipe.fromJson(Map<String, dynamic> json) {
+    final rawParams = json['params'];
+    final params = <String, String>{};
+    if (rawParams is Map) {
+      rawParams.forEach((key, value) {
+        params['$key'] = value == null ? '' : '$value';
+      });
+    }
+    return Recipe(
+      id: json['id'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      titleZh: json['titleZh'] as String? ?? '',
+      category: json['category'] as String? ?? '',
+      date: json['date'] as String? ?? '',
+      url: json['url'] as String? ?? '',
+      models: RecipeLite._stringList(json['models']),
+      tags: RecipeLite._stringList(json['tags']),
+      params: params,
+      images: RecipeLite._stringList(json['images']),
+    );
+  }
+}
+
+/// 图片原始尺寸，对应 `image-sizes.json`（960 个键，形如 `[宽, 高]`）。
+///
+/// 用途：在图片尚未加载时按真实宽高比占位，避免首屏布局抖动。
+/// APP 目前拿不到图片二进制（见迁移文档 §9.1 / 决策项 4），
+/// 所以这个尺寸表在原型阶段反而更有价值 —— 占位块能与真实图片排版一致。
+class ImageSize {
+  const ImageSize(this.width, this.height);
+
+  final int width;
+  final int height;
+
+  double get aspectRatio => height == 0 ? 1.0 : width / height;
+
+  factory ImageSize.fromJson(List<dynamic> json) {
+    return ImageSize(
+      (json.isNotEmpty ? json[0] as num? : null)?.toInt() ?? 0,
+      (json.length > 1 ? json[1] as num? : null)?.toInt() ?? 0,
+    );
+  }
+}

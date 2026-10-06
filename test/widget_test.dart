@@ -1,0 +1,73 @@
+/// 配方库列表页冒烟测试：验证「仓库 → 渲染 → 搜索 → 空状态」全链路。
+///
+/// 资产在 `setUpAll`（真实异步）里预加载后注入 App —— `testWidgets` 的 fake-async
+/// 时区下真实 assets I/O 不会完成，直接让 App 自己加载会永久停在加载态。
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:film_recipe_advisor/core/recipe_repository.dart';
+import 'package:film_recipe_advisor/main.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late RecipeRepository repo;
+
+  setUpAll(() async {
+    repo = await RecipeRepository.load();
+  });
+
+  Future<void> pumpApp(WidgetTester tester) async {
+    await tester.pumpWidget(FilmRecipeAdvisorApp(repository: repo));
+    await tester.pump();
+  }
+
+  testWidgets('渲染配方库列表页，并展示真实数据规模', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.text('配方库'), findsOneWidget);
+    // 结果计数形如 "358 / 358"
+    expect(find.text('358 / 358'), findsOneWidget);
+    // 92 条未标注机型必须显式展示，而不是被静默吞掉
+    expect(find.textContaining('92 条未标注机型'), findsOneWidget);
+  });
+
+  testWidgets('搜索能过滤列表', (tester) async {
+    await pumpApp(tester);
+
+    await tester.enterText(find.byType(TextField), '黑白');
+    await tester.pump();
+
+    expect(find.text('358 / 358'), findsNothing);
+    final counter = find.textContaining(' / 358');
+    expect(counter, findsOneWidget);
+    // 结果数应严格小于全量
+    final label = tester.widget<Text>(counter).data!;
+    final matched = int.parse(label.split(' / ').first);
+    expect(matched, greaterThan(0));
+    expect(matched, lessThan(358));
+  });
+
+  testWidgets('搜索无结果时展示空状态', (tester) async {
+    await pumpApp(tester);
+
+    await tester.enterText(find.byType(TextField), 'zzz-不存在的配方-zzz');
+    await tester.pump();
+
+    expect(find.text('没有匹配的配方'), findsOneWidget);
+    expect(find.text('0 / 358'), findsOneWidget);
+  });
+
+  testWidgets('分类筛选可切换并清空', (tester) async {
+    await pumpApp(tester);
+
+    await tester.tap(find.text('X-Trans IV'));
+    await tester.pump();
+    expect(find.text('178 / 358'), findsOneWidget);
+
+    await tester.tap(find.text('全部'));
+    await tester.pump();
+    expect(find.text('358 / 358'), findsOneWidget);
+  });
+}
