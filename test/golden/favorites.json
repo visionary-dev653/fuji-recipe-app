@@ -1,0 +1,1019 @@
+{
+ "_meta": {
+  "generator": "tool/gen_favorites_golden.js",
+  "source": "miniprogram/utils/favorites.js（S6-5 纯函数，无 wx 依赖）",
+  "note": "由原始 JS 生成，供 Dart 移植版差分比对。勿手工编辑。"
+ },
+ "cases": {
+  "normalizeList": [
+   {
+    "name": "空数组",
+    "input": [],
+    "out": []
+   },
+   {
+    "name": "非数组",
+    "input": null,
+    "out": []
+   },
+   {
+    "name": "非数组(对象)",
+    "input": {
+     "a": 1
+    },
+    "out": []
+   },
+   {
+    "name": "缺 id 的条目被丢弃",
+    "input": [
+     {
+      "type": "library"
+     },
+     {
+      "id": "x",
+      "type": "library"
+     }
+    ],
+    "out": [
+     {
+      "id": "x",
+      "type": "library",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "null 元素被丢弃",
+    "input": [
+     null,
+     {
+      "id": "y",
+      "type": "engine"
+     }
+    ],
+    "out": [
+     {
+      "id": "y",
+      "type": "engine",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "library 条目保留 type/savedAt/recipe/snap",
+    "input": [
+     {
+      "id": "a",
+      "type": "library",
+      "savedAt": 123,
+      "recipe": null,
+      "snap": {
+       "titleZh": "T"
+      }
+     }
+    ],
+    "out": [
+     {
+      "id": "a",
+      "type": "library",
+      "savedAt": 123,
+      "recipe": null,
+      "snap": {
+       "titleZh": "T"
+      }
+     }
+    ]
+   },
+   {
+    "name": "engine 条目保留 recipe",
+    "input": [
+     {
+      "id": "b",
+      "type": "engine",
+      "savedAt": 456,
+      "recipe": {
+       "id": "b",
+       "name": "N"
+      },
+      "snap": null
+     }
+    ],
+    "out": [
+     {
+      "id": "b",
+      "type": "engine",
+      "savedAt": 456,
+      "recipe": {
+       "id": "b",
+       "name": "N"
+      },
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "★ 旧结构（无 type）→ 视为 engine 且整条即 recipe，savedAt 归零",
+    "input": [
+     {
+      "id": "old",
+      "name": "旧配方"
+     }
+    ],
+    "out": [
+     {
+      "id": "old",
+      "type": "engine",
+      "savedAt": 0,
+      "recipe": {
+       "id": "old",
+       "name": "旧配方"
+      },
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "savedAt 非法 → 归零",
+    "input": [
+     {
+      "id": "c",
+      "type": "library",
+      "savedAt": "abc"
+     },
+     {
+      "id": "d",
+      "type": "library",
+      "savedAt": null
+     }
+    ],
+    "out": [
+     {
+      "id": "c",
+      "type": "library",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     },
+     {
+      "id": "d",
+      "type": "library",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "未知 type → 走旧结构分支",
+    "input": [
+     {
+      "id": "e",
+      "type": "weird",
+      "name": "X"
+     }
+    ],
+    "out": [
+     {
+      "id": "e",
+      "type": "engine",
+      "savedAt": 0,
+      "recipe": {
+       "id": "e",
+       "type": "weird",
+       "name": "X"
+      },
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "snap/recipe 缺省 → null",
+    "input": [
+     {
+      "id": "f",
+      "type": "library"
+     }
+    ],
+    "out": [
+     {
+      "id": "f",
+      "type": "library",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     }
+    ]
+   }
+  ],
+  "buildSnapshot": [
+   {
+    "name": "null",
+    "input": null,
+    "out": null
+   },
+   {
+    "name": "非对象",
+    "input": "x",
+    "out": null
+   },
+   {
+    "name": "只取白名单字段",
+    "input": {
+     "id": "z",
+     "titleZh": "中文名",
+     "title": "EN",
+     "name": "N",
+     "coverRel": "p/c.jpg",
+     "category": "C",
+     "filmSimulation": "Provia",
+     "models": [
+      "X-T5"
+     ],
+     "无关字段": "不该出现",
+     "params": {
+      "a": 1
+     }
+    },
+    "out": {
+     "titleZh": "中文名",
+     "title": "EN",
+     "name": "N",
+     "coverRel": "p/c.jpg",
+     "category": "C",
+     "filmSimulation": "Provia",
+     "models": [
+      "X-T5"
+     ]
+    }
+   },
+   {
+    "name": "models 截断到 8 个",
+    "input": {
+     "id": "z",
+     "titleZh": "T",
+     "models": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j"
+     ]
+    },
+    "out": {
+     "titleZh": "T",
+     "models": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+     ]
+    }
+   },
+   {
+    "name": "★ coverRel 缺失时用 images[0] 兜底",
+    "input": {
+     "id": "z",
+     "titleZh": "T",
+     "images": [
+      "recipes/x/y.jpg",
+      "second.jpg"
+     ]
+    },
+    "out": {
+     "titleZh": "T",
+     "coverRel": "recipes/x/y.jpg"
+    }
+   },
+   {
+    "name": "coverRel 已存在则不覆盖",
+    "input": {
+     "id": "z",
+     "coverRel": "keep.jpg",
+     "images": [
+      "other.jpg"
+     ]
+    },
+    "out": {
+     "coverRel": "keep.jpg"
+    }
+   },
+   {
+    "name": "无可渲染字段 → null（不写空对象占位）",
+    "input": {
+     "id": "z"
+    },
+    "out": null
+   },
+   {
+    "name": "null 值字段不写入快照",
+    "input": {
+     "id": "z",
+     "titleZh": null,
+     "title": "",
+     "coverRel": null
+    },
+    "out": null
+   }
+  ],
+  "toCardFields": [
+   {
+    "name": "null recipe",
+    "recipe": null,
+    "id": "abc",
+    "out": {
+     "title": "abc",
+     "meta": "通用"
+    }
+   },
+   {
+    "name": "titleZh 优先",
+    "recipe": {
+     "titleZh": "中",
+     "title": "EN",
+     "name": "N"
+    },
+    "id": "i",
+    "out": {
+     "title": "中",
+     "meta": "通用"
+    }
+   },
+   {
+    "name": "退到 title",
+    "recipe": {
+     "title": "EN",
+     "name": "N"
+    },
+    "id": "i",
+    "out": {
+     "title": "EN",
+     "meta": "通用"
+    }
+   },
+   {
+    "name": "退到 name",
+    "recipe": {
+     "name": "N"
+    },
+    "id": "i",
+    "out": {
+     "title": "N",
+     "meta": "通用"
+    }
+   },
+   {
+    "name": "退到 id",
+    "recipe": {},
+    "id": "i",
+    "out": {
+     "title": "i",
+     "meta": "通用"
+    }
+   },
+   {
+    "name": "models 数组 join",
+    "recipe": {
+     "titleZh": "中",
+     "models": [
+      "A",
+      "B"
+     ]
+    },
+    "id": "i",
+    "out": {
+     "title": "中",
+     "meta": "A / B"
+    }
+   },
+   {
+    "name": "models 字符串",
+    "recipe": {
+     "titleZh": "中",
+     "models": "X-T5"
+    },
+    "id": "i",
+    "out": {
+     "title": "中",
+     "meta": "X-T5"
+    }
+   },
+   {
+    "name": "退到 category",
+    "recipe": {
+     "titleZh": "中",
+     "category": "C"
+    },
+    "id": "i",
+    "out": {
+     "title": "中",
+     "meta": "C"
+    }
+   },
+   {
+    "name": "退到 filmSimulation",
+    "recipe": {
+     "titleZh": "中",
+     "filmSimulation": "Provia"
+    },
+    "id": "i",
+    "out": {
+     "title": "中",
+     "meta": "Provia"
+    }
+   },
+   {
+    "name": "全空 → 通用",
+    "recipe": {
+     "titleZh": "中"
+    },
+    "id": "i",
+    "out": {
+     "title": "中",
+     "meta": "通用"
+    }
+   }
+  ],
+  "hasId": [
+   {
+    "name": "命中",
+    "raw": [
+     {
+      "id": "a",
+      "type": "library"
+     }
+    ],
+    "id": "a",
+    "out": true
+   },
+   {
+    "name": "未命中",
+    "raw": [
+     {
+      "id": "a",
+      "type": "library"
+     }
+    ],
+    "id": "b",
+    "out": false
+   },
+   {
+    "name": "空",
+    "raw": [],
+    "id": "a",
+    "out": false
+   },
+   {
+    "name": "旧结构也算命中",
+    "raw": [
+     {
+      "id": "old"
+     }
+    ],
+    "id": "old",
+    "out": true
+   }
+  ],
+  "addEntry": [
+   {
+    "name": "新增 library 条目（不带 recipe）",
+    "raw": [],
+    "id": "a",
+    "type": "library",
+    "recipe": null,
+    "snap": {
+     "titleZh": "T"
+    },
+    "savedAt": 111,
+    "out": {
+     "list": [
+      {
+       "id": "a",
+       "type": "library",
+       "savedAt": 111,
+       "snap": {
+        "titleZh": "T"
+       }
+      }
+     ],
+     "added": true
+    }
+   },
+   {
+    "name": "新增 engine 条目（带 recipe）",
+    "raw": [],
+    "id": "b",
+    "type": "engine",
+    "recipe": {
+     "id": "b",
+     "name": "N"
+    },
+    "snap": null,
+    "savedAt": 222,
+    "out": {
+     "list": [
+      {
+       "id": "b",
+       "type": "engine",
+       "savedAt": 222,
+       "recipe": {
+        "id": "b",
+        "name": "N"
+       }
+      }
+     ],
+     "added": true
+    }
+   },
+   {
+    "name": "★ 重复收藏 → added=false 且列表不变",
+    "raw": [
+     {
+      "id": "a",
+      "type": "library",
+      "savedAt": 1
+     }
+    ],
+    "id": "a",
+    "type": "library",
+    "recipe": null,
+    "snap": null,
+    "savedAt": 999,
+    "out": {
+     "list": [
+      {
+       "id": "a",
+       "type": "library",
+       "savedAt": 1,
+       "recipe": null,
+       "snap": null
+      }
+     ],
+     "added": false
+    }
+   },
+   {
+    "name": "library 不带 snap → 条目里没有 snap 字段",
+    "raw": [],
+    "id": "c",
+    "type": "library",
+    "recipe": null,
+    "snap": null,
+    "savedAt": 333,
+    "out": {
+     "list": [
+      {
+       "id": "c",
+       "type": "library",
+       "savedAt": 333
+      }
+     ],
+     "added": true
+    }
+   }
+  ],
+  "removeByIds": [
+   {
+    "name": "删单个",
+    "raw": [
+     {
+      "id": "a"
+     },
+     {
+      "id": "b"
+     }
+    ],
+    "ids": [
+     "a"
+    ],
+    "out": [
+     {
+      "id": "b",
+      "type": "engine",
+      "savedAt": 0,
+      "recipe": {
+       "id": "b"
+      },
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "删多个",
+    "raw": [
+     {
+      "id": "a"
+     },
+     {
+      "id": "b"
+     },
+     {
+      "id": "c"
+     }
+    ],
+    "ids": [
+     "a",
+     "c"
+    ],
+    "out": [
+     {
+      "id": "b",
+      "type": "engine",
+      "savedAt": 0,
+      "recipe": {
+       "id": "b"
+      },
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "ids 为空 → 原样（但会归一化）",
+    "raw": [
+     {
+      "id": "a",
+      "type": "library"
+     }
+    ],
+    "ids": [],
+    "out": [
+     {
+      "id": "a",
+      "type": "library",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "ids 为 null",
+    "raw": [
+     {
+      "id": "a",
+      "type": "library"
+     }
+    ],
+    "ids": null,
+    "out": [
+     {
+      "id": "a",
+      "type": "library",
+      "savedAt": 0,
+      "recipe": null,
+      "snap": null
+     }
+    ]
+   },
+   {
+    "name": "删不存在的 id",
+    "raw": [
+     {
+      "id": "a"
+     }
+    ],
+    "ids": [
+     "zzz"
+    ],
+    "out": [
+     {
+      "id": "a",
+      "type": "engine",
+      "savedAt": 0,
+      "recipe": {
+       "id": "a"
+      },
+      "snap": null
+     }
+    ]
+   }
+  ],
+  "resolveList": [
+   {
+    "name": "库配方走静态索引",
+    "raw": [
+     {
+      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+      "type": "library",
+      "savedAt": 10
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+       "type": "library",
+       "savedAt": 10,
+       "recipe": {
+        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Analog Cool",
+        "titleZh": "Bayer · X-T200 · 仿胶片·冷调",
+        "category": "Bayer Recipes",
+        "models": [
+         "X-T200"
+        ],
+        "tags": [
+         "场景 · 夜景",
+         "胶片·富士 Provia"
+        ],
+        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool/50298927168_8e879be5db_c.jpg"
+       }
+      }
+     ],
+     "staleIds": []
+    }
+   },
+   {
+    "name": "引擎配方走存下的 recipe",
+    "raw": [
+     {
+      "id": "eng-1",
+      "type": "engine",
+      "savedAt": 20,
+      "recipe": {
+       "id": "eng-1",
+       "name": "E"
+      }
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "eng-1",
+       "type": "engine",
+       "savedAt": 20,
+       "recipe": {
+        "id": "eng-1",
+        "name": "E"
+       }
+      }
+     ],
+     "staleIds": []
+    }
+   },
+   {
+    "name": "★ 云收录配方（不在索引）走 snap 快照 —— 绝不能判为失效",
+    "raw": [
+     {
+      "id": "cur-abc",
+      "type": "library",
+      "savedAt": 30,
+      "snap": {
+       "titleZh": "云收录",
+       "coverRel": "c.jpg"
+      }
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "cur-abc",
+       "type": "library",
+       "savedAt": 30,
+       "recipe": {
+        "titleZh": "云收录",
+        "coverRel": "c.jpg"
+       }
+      }
+     ],
+     "staleIds": []
+    }
+   },
+   {
+    "name": "★ 三者皆无 → staleIds（但不得据此删除）",
+    "raw": [
+     {
+      "id": "ghost",
+      "type": "library",
+      "savedAt": 40
+     }
+    ],
+    "out": {
+     "list": [],
+     "staleIds": [
+      "ghost"
+     ]
+    }
+   },
+   {
+    "name": "★ 混合：索引 + snap + stale 同时存在",
+    "raw": [
+     {
+      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+      "type": "library",
+      "savedAt": 1
+     },
+     {
+      "id": "cur-x",
+      "type": "library",
+      "savedAt": 2,
+      "snap": {
+       "titleZh": "S"
+      }
+     },
+     {
+      "id": "ghost",
+      "type": "library",
+      "savedAt": 3
+     },
+     {
+      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+      "type": "library",
+      "savedAt": 4
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+       "type": "library",
+       "savedAt": 4,
+       "recipe": {
+        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Golden Negative",
+        "titleZh": "Bayer · X-T200 · 金色负片",
+        "category": "Bayer Recipes",
+        "models": [
+         "X-T200"
+        ],
+        "tags": [
+         "风格 · 低对比"
+        ],
+        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative/50278298143_3799e7c7c2_c.jpg"
+       }
+      },
+      {
+       "id": "cur-x",
+       "type": "library",
+       "savedAt": 2,
+       "recipe": {
+        "titleZh": "S"
+       }
+      },
+      {
+       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+       "type": "library",
+       "savedAt": 1,
+       "recipe": {
+        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Analog Cool",
+        "titleZh": "Bayer · X-T200 · 仿胶片·冷调",
+        "category": "Bayer Recipes",
+        "models": [
+         "X-T200"
+        ],
+        "tags": [
+         "场景 · 夜景",
+         "胶片·富士 Provia"
+        ],
+        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool/50298927168_8e879be5db_c.jpg"
+       }
+      }
+     ],
+     "staleIds": [
+      "ghost"
+     ]
+    }
+   },
+   {
+    "name": "★ 按 savedAt 倒序",
+    "raw": [
+     {
+      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+      "type": "library",
+      "savedAt": 100
+     },
+     {
+      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+      "type": "library",
+      "savedAt": 300
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+       "type": "library",
+       "savedAt": 300,
+       "recipe": {
+        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Golden Negative",
+        "titleZh": "Bayer · X-T200 · 金色负片",
+        "category": "Bayer Recipes",
+        "models": [
+         "X-T200"
+        ],
+        "tags": [
+         "风格 · 低对比"
+        ],
+        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative/50278298143_3799e7c7c2_c.jpg"
+       }
+      },
+      {
+       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+       "type": "library",
+       "savedAt": 100,
+       "recipe": {
+        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Analog Cool",
+        "titleZh": "Bayer · X-T200 · 仿胶片·冷调",
+        "category": "Bayer Recipes",
+        "models": [
+         "X-T200"
+        ],
+        "tags": [
+         "场景 · 夜景",
+         "胶片·富士 Provia"
+        ],
+        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool/50298927168_8e879be5db_c.jpg"
+       }
+      }
+     ],
+     "staleIds": []
+    }
+   },
+   {
+    "name": "空列表",
+    "raw": [],
+    "out": {
+     "list": [],
+     "staleIds": []
+    }
+   },
+   {
+    "name": "旧结构（整条即 recipe）也能渲染",
+    "raw": [
+     {
+      "id": "old-1",
+      "name": "旧收藏"
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "old-1",
+       "type": "engine",
+       "savedAt": 0,
+       "recipe": {
+        "id": "old-1",
+        "name": "旧收藏"
+       }
+      }
+     ],
+     "staleIds": []
+    }
+   },
+   {
+    "name": "★ 索引缺失时退到存下的 recipe（library 类型）",
+    "raw": [
+     {
+      "id": "lib-gone",
+      "type": "library",
+      "savedAt": 5,
+      "recipe": {
+       "id": "lib-gone",
+       "name": "R"
+      }
+     }
+    ],
+    "out": {
+     "list": [
+      {
+       "id": "lib-gone",
+       "type": "library",
+       "savedAt": 5,
+       "recipe": {
+        "id": "lib-gone",
+        "name": "R"
+       }
+      }
+     ],
+     "staleIds": []
+    }
+   }
+  ],
+  "clearList": [
+   {
+    "name": "清空 → 空数组",
+    "out": []
+   }
+  ]
+ },
+ "meta": {
+  "recipeCount": 358,
+  "firstLibId": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+  "secondLibId": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative"
+ }
+}
