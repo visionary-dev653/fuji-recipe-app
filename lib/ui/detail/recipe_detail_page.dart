@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../../core/library_view.dart';
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
+import '../app_scope.dart';
 import '../typec/import_page.dart';
 
 class RecipeDetailPage extends StatefulWidget {
@@ -85,7 +86,10 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('配方详情')),
+      appBar: AppBar(
+        title: const Text('配方详情'),
+        actions: [_favoriteAction(context, r)],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -181,6 +185,42 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
           ),
         ],
       ),
+    );
+  }
+
+  /// 收藏按钮。
+  ///
+  /// 收藏必须带**最小渲染快照**（[FavoritesRepository.snapshotOf]）——
+  /// 云收录配方不在本机索引里，只存 id 的引用式收藏在读取端判不出实体，
+  /// 源项目曾因此把它们当失效条目静默删除。
+  Widget _favoriteAction(BuildContext context, Recipe r) {
+    final scope = AppScope.maybeOf(context);
+    if (scope == null) return const SizedBox.shrink();
+    final fav = scope.favorites;
+
+    return AnimatedBuilder(
+      animation: fav,
+      builder: (context, _) {
+        final on = fav.isFavorite(r.id);
+        return IconButton(
+          tooltip: on ? '取消收藏' : '收藏',
+          icon: Icon(on ? Icons.bookmark : Icons.bookmark_border),
+          onPressed: () async {
+            final lite = scope.repository.findLiteById(r.id);
+            final messenger = ScaffoldMessenger.of(context);
+            if (lite == null) {
+              messenger.showSnackBar(
+                const SnackBar(content: Text('该配方不在本机索引内，暂不能收藏')),
+              );
+              return;
+            }
+            final added = await fav.toggle(lite);
+            messenger.showSnackBar(
+              SnackBar(content: Text(added ? '已加入「我的配方」' : '已从「我的配方」移除')),
+            );
+          },
+        );
+      },
     );
   }
 }

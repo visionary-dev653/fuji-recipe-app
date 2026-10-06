@@ -39,7 +39,8 @@ class RecipeRepository {
   List<Recipe>? _fullCache;
 
   /// 分类列表，按条目数降序（与列表页筛选器展示顺序一致）。
-  late final List<String> categories = _countBy((r) => r.category).keys.toList();
+  late final List<String> categories = _countBy((r) => r.category).keys
+      .toList();
 
   /// 标签列表，按出现次数降序。全库共 75 种。
   late final List<String> tags = (() {
@@ -58,8 +59,9 @@ class RecipeRepository {
   })();
 
   /// 未标注机型的配方条数（当前 92）。用于在 UI 上诚实地展示数据状况。
-  late final int unspecifiedModelCount =
-      recipes.where((r) => r.isModelUnspecified).length;
+  late final int unspecifiedModelCount = recipes
+      .where((r) => r.isModelUnspecified)
+      .length;
 
   Map<String, int> _countBy(String Function(RecipeLite) key) {
     final counts = <String, int>{};
@@ -87,7 +89,9 @@ class RecipeRepository {
         .map(RecipeLite.fromJson)
         .toList(growable: false);
 
-    final sizesRaw = jsonDecode(await rootBundle.loadString(imageSizesAssetPath));
+    final sizesRaw = jsonDecode(
+      await rootBundle.loadString(imageSizesAssetPath),
+    );
     final sizes = <String, ImageSize>{};
     (sizesRaw as Map<String, dynamic>).forEach((key, value) {
       if (value is List) sizes[key] = ImageSize.fromJson(value);
@@ -117,16 +121,24 @@ class RecipeRepository {
   }) {
     var result = search(keyword);
     if (category != null) {
-      result = result.where((r) => r.category == category).toList(growable: false);
+      result = result
+          .where((r) => r.category == category)
+          .toList(growable: false);
     }
     if (tag != null) {
-      result = result.where((r) => r.tags.contains(tag)).toList(growable: false);
+      result = result
+          .where((r) => r.tags.contains(tag))
+          .toList(growable: false);
     }
     if (model != null) {
-      result = result.where((r) => r.models.contains(model)).toList(growable: false);
+      result = result
+          .where((r) => r.models.contains(model))
+          .toList(growable: false);
     }
     if (onlyUnspecifiedModel) {
-      result = result.where((r) => r.isModelUnspecified).toList(growable: false);
+      result = result
+          .where((r) => r.isModelUnspecified)
+          .toList(growable: false);
     }
     return result;
   }
@@ -143,12 +155,20 @@ class RecipeRepository {
   /// 取封面原始尺寸；命中率 358/358，理论上不会返回 null，但仍允许兜底。
   ImageSize? coverSize(RecipeLite recipe) => imageSizes[recipe.coverRel];
 
+  /// id → 轻量索引条目。首次访问时构建，供「我的配方」等按 id 回查。
+  late final Map<String, RecipeLite> _byId = {for (final r in recipes) r.id: r};
+
+  /// 按 id 取轻量索引条目；不在索引里（如云端收录 `cur-`）返回 null。
+  RecipeLite? findLiteById(String id) => _byId[id];
+
   /// 按 id 取全量配方（首次调用会解析 381KB JSON 并缓存）。
   Future<Recipe?> findFullById(String id) async {
     final cached = _fullCache;
     if (cached == null) {
       final raw = jsonDecode(await rootBundle.loadString(fullAssetPath));
-      final list = (raw as Map<String, dynamic>)['recipes'] as List<dynamic>? ?? const [];
+      final list =
+          (raw as Map<String, dynamic>)['recipes'] as List<dynamic>? ??
+          const [];
       _fullCache = list
           .whereType<Map<String, dynamic>>()
           .map(Recipe.fromJson)

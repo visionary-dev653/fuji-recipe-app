@@ -6,6 +6,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:film_recipe_advisor/core/favorites_repository.dart';
 import 'package:film_recipe_advisor/core/recipe_repository.dart';
 import 'package:film_recipe_advisor/main.dart';
 
@@ -19,14 +20,24 @@ void main() {
   });
 
   Future<void> pumpApp(WidgetTester tester) async {
-    await tester.pumpWidget(FilmRecipeAdvisorApp(repository: repo));
+    // 注入内存收藏存储：测试环境没有 shared_preferences 插件通道，
+    // 用真实实现会让启动流程抛错、页面停在错误态。
+    await tester.pumpWidget(
+      FilmRecipeAdvisorApp(
+        repository: repo,
+        favoritesStore: InMemoryFavoritesStore(),
+      ),
+    );
+    // 两次 pump：第一次建 FutureBuilder，第二次消费 favorites.load() 的结果
+    await tester.pump();
     await tester.pump();
   }
 
   testWidgets('渲染配方库列表页，并展示真实数据规模', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('配方库'), findsOneWidget);
+    // 「配方库」现在同时出现在 AppBar 标题与底部导航，共 2 处
+    expect(find.text('配方库'), findsNWidgets(2));
     // 结果计数形如 "358 / 358"
     expect(find.text('358 / 358'), findsOneWidget);
     // 92 条未标注机型必须显式展示，而不是被静默吞掉
