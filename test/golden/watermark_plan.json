@@ -1,0 +1,2252 @@
+{
+ "_meta": {
+  "generator": "tool/gen_watermark_golden.js",
+  "source": "miniprogram/utils/watermark.js（buildWatermarkPlan）",
+  "note": "由原始 JS 生成，供 Dart 移植版差分比对。日期已固定为本地 2026-10-06 23:45:07。勿手工编辑。"
+ },
+ "fixedDate": {
+  "y": 2026,
+  "m": 10,
+  "d": 6,
+  "hh": 23,
+  "mm": 45,
+  "ss": 7
+ },
+ "constants": {
+  "CARD_WIDTH": 600,
+  "MAX_CANVAS_DIMENSION": 8192,
+  "MAX_CANVAS_PIXELS": 12000000,
+  "TARGET_PAGE": "pages/library/library",
+  "OUTPUT_FILE_TYPES": {
+   "jpg": "jpg",
+   "jpeg": "jpg",
+   "png": "png"
+  },
+  "BORDER_WIDTHS": {
+   "narrow": {
+    "label": "窄边框",
+    "padding": 18
+   },
+   "medium": {
+    "label": "中边框",
+    "padding": 30
+   },
+   "wide": {
+    "label": "宽边框",
+    "padding": 46
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "横图 4000x3000 中边框",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "authorName": "张三",
+    "cameraModel": "X-T30 III",
+    "paramsText": "Provia · DR400",
+    "showTime": true,
+    "showParams": true,
+    "sourceType": "jpg",
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "jpg",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "jpg",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "张三",
+    "cameraModel": "X-T30 III",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "Provia · DR400",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "竖图 3000x4000 窄边框",
+   "options": {
+    "borderWidth": "narrow",
+    "sourceWidth": 3000,
+    "sourceHeight": 4000,
+    "authorName": "A",
+    "cameraModel": "X100VI",
+    "paramsText": "Classic Chrome"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 2856,
+    "canvasHeight": 4186,
+    "photoRatio": 0.7499304589707928,
+    "outputScale": 0.8989790954419479,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 3000,
+    "sourcePixelHeight": 4000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 80,
+    "photoX": 80,
+    "photoY": 80,
+    "photoWidth": 2696,
+    "photoHeight": 3595,
+    "qrSize": 197,
+    "bottom": 431,
+    "author": "A",
+    "cameraModel": "X100VI",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "Classic Chrome",
+    "hasFooterInfo": true,
+    "modelFontSize": 80,
+    "metaFontSize": 58,
+    "lineGap": 53,
+    "footerContentH": 191,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 593,
+    "brandLogoHeight": 112,
+    "authorFontSize": 67,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方图 2000x2000 宽边框",
+   "options": {
+    "borderWidth": "wide",
+    "sourceWidth": 2000,
+    "sourceHeight": 2000
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 2306,
+    "canvasHeight": 2759,
+    "photoRatio": 1,
+    "outputScale": 1,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 2000,
+    "sourcePixelHeight": 2000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 153,
+    "photoX": 153,
+    "photoY": 153,
+    "photoWidth": 2000,
+    "photoHeight": 2000,
+    "qrSize": 147,
+    "bottom": 453,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 60,
+    "metaFontSize": 43,
+    "lineGap": 40,
+    "footerContentH": 143,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 440,
+    "brandLogoHeight": 83,
+    "authorFontSize": 50,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "小图 600x600 窄边框（designScale=1）",
+   "options": {
+    "borderWidth": "narrow",
+    "sourceWidth": 600,
+    "sourceHeight": 600
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 636,
+    "canvasHeight": 732,
+    "photoRatio": 1,
+    "outputScale": 1,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 600,
+    "sourcePixelHeight": 600,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 18,
+    "photoX": 18,
+    "photoY": 18,
+    "photoWidth": 600,
+    "photoHeight": 600,
+    "qrSize": 44,
+    "bottom": 96,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 18,
+    "metaFontSize": 13,
+    "lineGap": 12,
+    "footerContentH": 43,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 132,
+    "brandLogoHeight": 25,
+    "authorFontSize": 15,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "极小图 100x80（触发各最小尺寸下限）",
+   "options": {
+    "borderWidth": "wide",
+    "sourceWidth": 100,
+    "sourceHeight": 80
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 112,
+    "canvasHeight": 132,
+    "photoRatio": 1.25,
+    "outputScale": 1,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 100,
+    "sourcePixelHeight": 80,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 6,
+    "photoX": 6,
+    "photoY": 6,
+    "photoWidth": 100,
+    "photoHeight": 80,
+    "qrSize": 28,
+    "bottom": 40,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 14,
+    "metaFontSize": 11,
+    "lineGap": 2,
+    "footerContentH": 27,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 48,
+    "brandLogoHeight": 10,
+    "authorFontSize": 12,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "1x1（极端）",
+   "options": {
+    "borderWidth": "narrow",
+    "sourceWidth": 1,
+    "sourceHeight": 1
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3,
+    "canvasHeight": 33,
+    "photoRatio": 1,
+    "outputScale": 1,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 1,
+    "sourcePixelHeight": 1,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 1,
+    "photoX": 1,
+    "photoY": 1,
+    "photoWidth": 1,
+    "photoHeight": 1,
+    "qrSize": 28,
+    "bottom": 30,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 14,
+    "metaFontSize": 11,
+    "lineGap": 1,
+    "footerContentH": 26,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 48,
+    "brandLogoHeight": 10,
+    "authorFontSize": 12,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 up",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 up-mirrored",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "up-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     -1,
+     0,
+     0,
+     1,
+     4000,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 down",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "down"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "down",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     -1,
+     0,
+     0,
+     -1,
+     4000,
+     3000
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 down-mirrored",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "down-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "down-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     -1,
+     0,
+     3000
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 right",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "right"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 2863,
+    "canvasHeight": 4181,
+    "photoRatio": 0.7501440922190201,
+    "outputScale": 0.867712037230604,
+    "sourceType": "",
+    "sourceOrientation": "right",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     1,
+     -1,
+     0,
+     3000,
+     0
+    ],
+    "fileType": "",
+    "padding": 130,
+    "photoX": 130,
+    "photoY": 130,
+    "photoWidth": 2603,
+    "photoHeight": 3470,
+    "qrSize": 190,
+    "bottom": 451,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 78,
+    "metaFontSize": 56,
+    "lineGap": 52,
+    "footerContentH": 186,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 572,
+    "brandLogoHeight": 108,
+    "authorFontSize": 65,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 left",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "left"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 2863,
+    "canvasHeight": 4181,
+    "photoRatio": 0.7501440922190201,
+    "outputScale": 0.867712037230604,
+    "sourceType": "",
+    "sourceOrientation": "left",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     -1,
+     1,
+     0,
+     0,
+     4000
+    ],
+    "fileType": "",
+    "padding": 130,
+    "photoX": 130,
+    "photoY": 130,
+    "photoWidth": 2603,
+    "photoHeight": 3470,
+    "qrSize": 190,
+    "bottom": 451,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 78,
+    "metaFontSize": 56,
+    "lineGap": 52,
+    "footerContentH": 186,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 572,
+    "brandLogoHeight": 108,
+    "authorFontSize": 65,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 right-mirrored",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "right-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 2863,
+    "canvasHeight": 4181,
+    "photoRatio": 0.7501440922190201,
+    "outputScale": 0.867712037230604,
+    "sourceType": "",
+    "sourceOrientation": "right-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     -1,
+     -1,
+     0,
+     3000,
+     4000
+    ],
+    "fileType": "",
+    "padding": 130,
+    "photoX": 130,
+    "photoY": 130,
+    "photoWidth": 2603,
+    "photoHeight": 3470,
+    "qrSize": 190,
+    "bottom": 451,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 78,
+    "metaFontSize": 56,
+    "lineGap": 52,
+    "footerContentH": 186,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 572,
+    "brandLogoHeight": 108,
+    "authorFontSize": 65,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "方向 left-mirrored",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "left-mirrored"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 2863,
+    "canvasHeight": 4181,
+    "photoRatio": 0.7501440922190201,
+    "outputScale": 0.867712037230604,
+    "sourceType": "",
+    "sourceOrientation": "left-mirrored",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 130,
+    "photoX": 130,
+    "photoY": 130,
+    "photoWidth": 2603,
+    "photoHeight": 3470,
+    "qrSize": 190,
+    "bottom": 451,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 78,
+    "metaFontSize": 56,
+    "lineGap": 52,
+    "footerContentH": 186,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 572,
+    "brandLogoHeight": 108,
+    "authorFontSize": 65,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 非法方向回落 up",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceOrientation": "sideways"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "隐藏时间",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "showTime": false
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": false,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": false,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "隐藏参数",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "showParams": false
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": false,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "全隐藏 + 无相机无作者 → hasFooterInfo=false",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "showTime": false,
+    "showParams": false
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": false,
+    "showParams": false,
+    "paramsText": "",
+    "hasFooterInfo": false,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 长文本按上限截断（作者 20 / 机型 20 / 参数 40）",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "authorName": "一二三四五六七八九十一二三四五六七八九十一二三四五",
+    "cameraModel": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "paramsText": "参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "一二三四五六七八九十一二三四五六七八九十",
+    "cameraModel": "ABCDEFGHIJKLMNOPQRST",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数参数",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 空白折叠与去首尾空格",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "authorName": "  张   三  ",
+    "cameraModel": "\tX-T30\n III "
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "张 三",
+    "cameraModel": "X-T30 III",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "空字符串与 null/undefined",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "authorName": "",
+    "cameraModel": null
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"jpg\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": "jpg"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "jpg",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "jpg",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"jpeg\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": "jpeg"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "jpeg",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "jpg",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"png\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": "png"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "png",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "png",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"JPG\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": "JPG"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "JPG",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "jpg",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"PNG\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": "PNG"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "PNG",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "png",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"webp\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": "webp"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "webp",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=\"\"",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": ""
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=undefined",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "sourceType=null",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4000,
+    "sourceHeight": 3000,
+    "sourceType": null
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3671,
+    "canvasHeight": 3261,
+    "photoRatio": 1.333463490823897,
+    "outputScale": 0.8538669461451389,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3415,
+    "photoHeight": 2561,
+    "qrSize": 187,
+    "bottom": 444,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 巨图触发单边上限（20000x3000）",
+   "options": {
+    "borderWidth": "narrow",
+    "sourceWidth": 20000,
+    "sourceHeight": 3000
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 8125,
+    "canvasHeight": 1473,
+    "photoRatio": 6.666390728476821,
+    "outputScale": 0.4026752969312217,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 20000,
+    "sourcePixelHeight": 3000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 36,
+    "photoX": 36,
+    "photoY": 36,
+    "photoWidth": 8053,
+    "photoHeight": 1208,
+    "qrSize": 88,
+    "bottom": 193,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 36,
+    "metaFontSize": 26,
+    "lineGap": 24,
+    "footerContentH": 86,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 265,
+    "brandLogoHeight": 50,
+    "authorFontSize": 30,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 巨图触发面积上限（8000x8000）",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 8000,
+    "sourceHeight": 8000
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3216,
+    "canvasHeight": 3722,
+    "photoRatio": 1,
+    "outputScale": 0.3655035690542654,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 8000,
+    "sourcePixelHeight": 8000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 146,
+    "photoX": 146,
+    "photoY": 146,
+    "photoWidth": 2924,
+    "photoHeight": 2924,
+    "qrSize": 214,
+    "bottom": 506,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 87,
+    "metaFontSize": 63,
+    "lineGap": 58,
+    "footerContentH": 208,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 643,
+    "brandLogoHeight": 121,
+    "authorFontSize": 73,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 巨图触发面积上限（12000x9000 宽边框）",
+   "options": {
+    "borderWidth": "wide",
+    "sourceWidth": 12000,
+    "sourceHeight": 9000
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3591,
+    "canvasHeight": 3333,
+    "photoRatio": 1.3331953642384107,
+    "outputScale": 0.268452378765121,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 12000,
+    "sourcePixelHeight": 9000,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 185,
+    "photoX": 185,
+    "photoY": 185,
+    "photoWidth": 3221,
+    "photoHeight": 2416,
+    "qrSize": 177,
+    "bottom": 547,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 72,
+    "metaFontSize": 52,
+    "lineGap": 48,
+    "footerContentH": 172,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 531,
+    "brandLogoHeight": 100,
+    "authorFontSize": 60,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 刚好不触发（4096x4096 窄边框）",
+   "options": {
+    "borderWidth": "narrow",
+    "sourceWidth": 4096,
+    "sourceHeight": 4096
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3225,
+    "canvasHeight": 3711,
+    "photoRatio": 1,
+    "outputScale": 0.7429447651415632,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4096,
+    "sourcePixelHeight": 4096,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 91,
+    "photoX": 91,
+    "photoY": 91,
+    "photoWidth": 3043,
+    "photoHeight": 3043,
+    "qrSize": 222,
+    "bottom": 486,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 91,
+    "metaFontSize": 66,
+    "lineGap": 60,
+    "footerContentH": 217,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 669,
+    "brandLogoHeight": 127,
+    "authorFontSize": 75,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 非整数尺寸",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 4001.7,
+    "sourceHeight": 2999.2
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 3672,
+    "canvasHeight": 3259,
+    "photoRatio": 1.334375,
+    "outputScale": 0.8537876150497355,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 4001.7,
+    "sourcePixelHeight": 2999.2,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 128,
+    "photoX": 128,
+    "photoY": 128,
+    "photoWidth": 3416,
+    "photoHeight": 2560,
+    "qrSize": 187,
+    "bottom": 443,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 76,
+    "metaFontSize": 55,
+    "lineGap": 51,
+    "footerContentH": 182,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 563,
+    "brandLogoHeight": 106,
+    "authorFontSize": 64,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 边框无效 → 抛错",
+   "options": {
+    "borderWidth": "xlarge",
+    "sourceWidth": 100,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "水印边框无效"
+  },
+  {
+   "name": "★ 尺寸缺失 → 抛错",
+   "options": {
+    "borderWidth": "medium"
+   },
+   "threw": true,
+   "error": "照片尺寸无效"
+  },
+  {
+   "name": "★ 尺寸为 0 → 抛错",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": 0,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "照片尺寸无效"
+  },
+  {
+   "name": "★ 尺寸为负 → 抛错",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": -5,
+    "sourceHeight": 100
+   },
+   "threw": true,
+   "error": "照片尺寸无效"
+  },
+  {
+   "name": "★ 尺寸为字符串数字 → 可接受",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": "1200",
+    "sourceHeight": "900"
+   },
+   "threw": false,
+   "result": {
+    "canvasWidth": 1290,
+    "canvasHeight": 1146,
+    "photoRatio": 1.3333333333333333,
+    "outputScale": 1,
+    "sourceType": "",
+    "sourceOrientation": "up",
+    "sourcePixelWidth": 1200,
+    "sourcePixelHeight": 900,
+    "orientationTransform": [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "fileType": "",
+    "padding": 45,
+    "photoX": 45,
+    "photoY": 45,
+    "photoWidth": 1200,
+    "photoHeight": 900,
+    "qrSize": 66,
+    "bottom": 156,
+    "author": "",
+    "cameraModel": "",
+    "showTime": true,
+    "showParams": true,
+    "paramsText": "",
+    "hasFooterInfo": true,
+    "modelFontSize": 27,
+    "metaFontSize": 20,
+    "lineGap": 18,
+    "footerContentH": 65,
+    "brandLogo": "/assets/brand/fujifilm-logo.png",
+    "brandLogoWidth": 198,
+    "brandLogoHeight": 38,
+    "authorFontSize": 23,
+    "dateText": "2026.10.06",
+    "dateTimeText": "2026.10.06 23:45:07",
+    "target": {
+     "page": "pages/library/library",
+     "scene": "q="
+    }
+   }
+  },
+  {
+   "name": "★ 尺寸为 NaN 字符串 → 抛错",
+   "options": {
+    "borderWidth": "medium",
+    "sourceWidth": "abc",
+    "sourceHeight": 900
+   },
+   "threw": true,
+   "error": "照片尺寸无效"
+  }
+ ],
+ "orientationTransforms": [
+  {
+   "o": "up",
+   "t": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "o": "up-mirrored",
+   "t": [
+    -1,
+    0,
+    0,
+    1,
+    400,
+    0
+   ]
+  },
+  {
+   "o": "down",
+   "t": [
+    -1,
+    0,
+    0,
+    -1,
+    400,
+    300
+   ]
+  },
+  {
+   "o": "down-mirrored",
+   "t": [
+    1,
+    0,
+    0,
+    -1,
+    0,
+    300
+   ]
+  },
+  {
+   "o": "right",
+   "t": [
+    0,
+    1,
+    -1,
+    0,
+    300,
+    0
+   ]
+  },
+  {
+   "o": "left",
+   "t": [
+    0,
+    -1,
+    1,
+    0,
+    0,
+    400
+   ]
+  },
+  {
+   "o": "right-mirrored",
+   "t": [
+    0,
+    -1,
+    -1,
+    0,
+    300,
+    400
+   ]
+  },
+  {
+   "o": "left-mirrored",
+   "t": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "o": "unknown",
+   "t": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "shareTarget": {
+  "page": "pages/library/library",
+  "scene": "q="
+ },
+ "decodedScenes": [
+  {
+   "scene": "q=%E4%B8%AD%E6%96%87",
+   "out": {
+    "ok": true,
+    "value": "中文"
+   }
+  },
+  {
+   "scene": "a=1&q=hello+world&b=2",
+   "out": {
+    "ok": true,
+    "value": "hello world"
+   }
+  },
+  {
+   "scene": "q=",
+   "out": {
+    "ok": true,
+    "value": ""
+   }
+  }
+ ],
+ "decodeSceneErrors": [
+  {
+   "scene": "no-code",
+   "out": {
+    "ok": false,
+    "error": "分享码参数无效"
+   }
+  },
+  {
+   "scene": "",
+   "out": {
+    "ok": false,
+    "error": "分享码参数无效"
+   }
+  }
+ ]
+}

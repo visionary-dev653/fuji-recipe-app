@@ -1,0 +1,421 @@
+/// 极简水印边框**版面计算**（watermark-only）。
+///
+/// 逐行移植自小程序 `miniprogram/utils/watermark.js` 的 `buildWatermarkPlan`
+/// 及其依赖的纯工具函数。该模块**只产出受控绘制参数**，实际绘制在小程序侧由
+/// canvas 完成；Flutter 侧对应 `lib/ui/import/watermark_painter.dart`。
+///
+/// 正确性由 `test/watermark_plan_golden_test.dart` 对原始 JS 做差分比对保证。
+///
+/// ⚠️ **最大的坑不是算法，而是画布面积上限**（源实现注释里的「最贵的静默事故」）：
+/// iOS 上 canvas 面积过线**不报错，而是静默失效** —— 绘制被丢弃、读回像素全 0，
+/// 随后导出必然失败，用户只看到「生成失败」。源实现在**真机**上实测出硬线是
+/// **面积 16,777,216 px**（不是单边！4096×4096 可用、4096×4097 即失效），
+/// 于是取 12MP 为上限留约 28% 余量。
+/// 缩放时必须**同时缩小照片与边框/页脚等所有几何量** —— 只缩照片会导致
+/// 重新计算的画布再次超限（夹逼不收敛），导出随即失败。
+library;
+
+import 'dart:math' as math;
+
+/// 设计稿卡片宽度（缩放基准）。
+const int cardWidth = 600;
+
+/// 单边兜底：只对极端长条有意义，真正的硬约束是面积上限。
+const int maxCanvasDimension = 8192;
+
+/// 画布面积硬上限（真机实测硬线 16,777,216 px，取 12MP 留余量）。
+const int maxCanvasPixels = 12 * 1000 * 1000;
+
+/// 缩放后取整会引入最多 1px 级误差，用 0.999 吸收。
+const double scaleSafety = 0.999;
+
+/// 品牌 logo 资源路径（源实现的包内路径；Flutter 侧换成 assets 路径）。
+const String brandLogo = '/assets/brand/fujifilm-logo.png';
+
+/// 分享码目标页。
+const String targetPage = 'pages/library/library';
+
+/// 边框档位 → 设计稿内边距。
+const Map<String, ({String label, int padding})> borderWidths = {
+  'narrow': (label: '窄边框', padding: 18),
+  'medium': (label: '中边框', padding: 30),
+  'wide': (label: '宽边框', padding: 46),
+};
+
+/// 输出文件类型归一化。
+const Map<String, String> outputFileTypes = {
+  'jpg': 'jpg',
+  'jpeg': 'jpg',
+  'png': 'png',
+};
+
+const List<String> _orientations = [
+  'up',
+  'up-mirrored',
+  'down',
+  'down-mirrored',
+  'right',
+  'left',
+  'right-mirrored',
+  'left-mirrored',
+];
+
+/// 方向 → 仿射变换 `[a, b, c, d, e, f]`。
+List<double> getOrientationTransform(
+  String orientation,
+  num sourceWidth,
+  num sourceHeight,
+) {
+  switch (orientation) {
+    case 'up-mirrored':
+      return [-1, 0, 0, 1, sourceWidth.toDouble(), 0];
+    case 'down':
+      return [-1, 0, 0, -1, sourceWidth.toDouble(), sourceHeight.toDouble()];
+    case 'down-mirrored':
+      return [1, 0, 0, -1, 0, sourceHeight.toDouble()];
+    case 'right':
+      return [0, 1, -1, 0, sourceHeight.toDouble(), 0];
+    case 'left':
+      return [0, -1, 1, 0, 0, sourceWidth.toDouble()];
+    case 'right-mirrored':
+      return [0, -1, -1, 0, sourceHeight.toDouble(), sourceWidth.toDouble()];
+    case 'left-mirrored':
+      return [0, 1, 1, 0, 0, 0];
+    default:
+      return [1, 0, 0, 1, 0, 0];
+  }
+}
+
+/// JS 真值：null/undefined/''/0/NaN/false 为假。
+bool _truthy(Object? v) {
+  if (v == null) return false;
+  if (v is bool) return v;
+  if (v is num) return v != 0 && !v.isNaN;
+  if (v is String) return v.isNotEmpty;
+  return true;
+}
+
+/// 清洗文本：折叠空白、去首尾、按 UTF-16 码元截断。
+///
+/// ⚠️ 源实现是 `String(value || '')` —— 注意 **`0` 也是假值**，
+/// 传数字 0 会得到空串而不是 `"0"`。此处保持同样的语义。
+String cleanText(Object? value, int maxLength) {
+  final s = _truthy(value) ? '$value' : '';
+  final collapsed = s.replaceAll(RegExp(r'\s+'), ' ').trim();
+  return collapsed.length <= maxLength
+      ? collapsed
+      : collapsed.substring(0, maxLength);
+}
+
+/// JS `Number()` 的常用子集。
+///
+/// ⚠️ JSON 无法区分「键不存在」与「值为 null」，而 JS 里
+/// `Number(undefined) === NaN`、`Number(null) === 0`。这里把 null 按
+/// **undefined** 处理（JSON 场景下更常见），两者在源实现的校验里
+/// 都会导致抛错，结果一致。
+double _jsNumber(Object? v) {
+  if (v == null) return double.nan;
+  if (v is num) return v.toDouble();
+  if (v is bool) return v ? 1 : 0;
+  if (v is String) {
+    final s = v.trim();
+    if (s.isEmpty) return 0;
+    final d = double.tryParse(s);
+    if (d != null) return d;
+    final i = int.tryParse(s);
+    if (i != null) return i.toDouble();
+    return double.nan;
+  }
+  return double.nan;
+}
+
+/// JS `Math.round`：向 +∞ 取半。
+double _jsRound(double v) => (v + 0.5).floorToDouble();
+
+/// 分享目标。
+({String page, String scene}) buildShareTarget() =>
+    (page: targetPage, scene: 'q=');
+
+/// 解析分享码里的 `q=` 参数。无效时抛 [FormatException]。
+String decodeScene(Object? scene) {
+  final normalized = cleanText(scene, 64);
+  final matched = RegExp(r'(?:^|&)q=([^&]*)').firstMatch(normalized);
+  if (matched == null) {
+    throw const FormatException('分享码参数无效');
+  }
+  return Uri.decodeComponent(matched[1]!.replaceAll('+', '%20'));
+}
+
+String _pad2(int v) => v.toString().padLeft(2, '0');
+
+/// `2026.10.06 23:45:07`
+String formatDateTime(DateTime d) =>
+    '${d.year}.${_pad2(d.month)}.${_pad2(d.day)} '
+    '${_pad2(d.hour)}:${_pad2(d.minute)}:${_pad2(d.second)}';
+
+/// `2026.10.06`
+String formatDate(DateTime d) => '${d.year}.${_pad2(d.month)}.${_pad2(d.day)}';
+
+/// 水印边框绘制计划。
+class WatermarkPlan {
+  const WatermarkPlan({
+    required this.canvasWidth,
+    required this.canvasHeight,
+    required this.photoRatio,
+    required this.outputScale,
+    required this.sourceType,
+    required this.sourceOrientation,
+    required this.sourcePixelWidth,
+    required this.sourcePixelHeight,
+    required this.orientationTransform,
+    required this.fileType,
+    required this.padding,
+    required this.photoX,
+    required this.photoY,
+    required this.photoWidth,
+    required this.photoHeight,
+    required this.qrSize,
+    required this.bottom,
+    required this.author,
+    required this.cameraModel,
+    required this.showTime,
+    required this.showParams,
+    required this.paramsText,
+    required this.hasFooterInfo,
+    required this.modelFontSize,
+    required this.metaFontSize,
+    required this.lineGap,
+    required this.footerContentH,
+    required this.brandLogo,
+    required this.brandLogoWidth,
+    required this.brandLogoHeight,
+    required this.authorFontSize,
+    required this.dateText,
+    required this.dateTimeText,
+    required this.target,
+  });
+
+  final double canvasWidth;
+  final double canvasHeight;
+  final double photoRatio;
+  final double outputScale;
+  final Object? sourceType;
+  final String sourceOrientation;
+  final double sourcePixelWidth;
+  final double sourcePixelHeight;
+  final List<double> orientationTransform;
+  final String fileType;
+  final double padding;
+  final double photoX;
+  final double photoY;
+  final double photoWidth;
+  final double photoHeight;
+  final double qrSize;
+  final double bottom;
+  final String author;
+  final String cameraModel;
+  final bool showTime;
+  final bool showParams;
+  final String paramsText;
+  final bool hasFooterInfo;
+  final double modelFontSize;
+  final double metaFontSize;
+  final double lineGap;
+  final double footerContentH;
+  final String brandLogo;
+  final double brandLogoWidth;
+  final double brandLogoHeight;
+  final double authorFontSize;
+  final String dateText;
+  final String dateTimeText;
+  final ({String page, String scene}) target;
+
+  Map<String, Object?> toJson() => {
+    'canvasWidth': canvasWidth,
+    'canvasHeight': canvasHeight,
+    'photoRatio': photoRatio,
+    'outputScale': outputScale,
+    'sourceType': sourceType,
+    'sourceOrientation': sourceOrientation,
+    'sourcePixelWidth': sourcePixelWidth,
+    'sourcePixelHeight': sourcePixelHeight,
+    'orientationTransform': orientationTransform,
+    'fileType': fileType,
+    'padding': padding,
+    'photoX': photoX,
+    'photoY': photoY,
+    'photoWidth': photoWidth,
+    'photoHeight': photoHeight,
+    'qrSize': qrSize,
+    'bottom': bottom,
+    'author': author,
+    'cameraModel': cameraModel,
+    'showTime': showTime,
+    'showParams': showParams,
+    'paramsText': paramsText,
+    'hasFooterInfo': hasFooterInfo,
+    'modelFontSize': modelFontSize,
+    'metaFontSize': metaFontSize,
+    'lineGap': lineGap,
+    'footerContentH': footerContentH,
+    'brandLogo': brandLogo,
+    'brandLogoWidth': brandLogoWidth,
+    'brandLogoHeight': brandLogoHeight,
+    'authorFontSize': authorFontSize,
+    'dateText': dateText,
+    'dateTimeText': dateTimeText,
+    'target': {'page': target.page, 'scene': target.scene},
+  };
+}
+
+/// 构建水印边框计划。
+///
+/// [now] 用来替代源实现内部的 `new Date()` —— 让差分测试可复现；
+/// 生产环境不传即为当前时间。
+WatermarkPlan buildWatermarkPlan(
+  Map<String, Object?> options, {
+  DateTime? now,
+}) {
+  final border = borderWidths[options['borderWidth']];
+  if (border == null) {
+    throw const FormatException('水印边框无效');
+  }
+
+  final sourceWidth = _jsNumber(options['sourceWidth']);
+  final sourceHeight = _jsNumber(options['sourceHeight']);
+  if (!sourceWidth.isFinite ||
+      !sourceHeight.isFinite ||
+      sourceWidth <= 0 ||
+      sourceHeight <= 0) {
+    throw const FormatException('照片尺寸无效');
+  }
+
+  final author = cleanText(options['authorName'], 20);
+  final cameraModel = cleanText(options['cameraModel'], 20);
+  final showTime = options['showTime'] != false;
+  final showParams = options['showParams'] != false;
+  final paramsText = cleanText(options['paramsText'], 40);
+  final rawType = _truthy(options['sourceType'])
+      ? '${options['sourceType']}'
+      : '';
+  final fileType = outputFileTypes[rawType.toLowerCase()] ?? '';
+  final orientationRaw = options['sourceOrientation'];
+  final sourceOrientation = _orientations.contains(orientationRaw)
+      ? orientationRaw! as String
+      : 'up';
+  final orientationTransform = getOrientationTransform(
+    sourceOrientation,
+    sourceWidth,
+    sourceHeight,
+  );
+  final rotatedOrientation = const [
+    'right',
+    'left',
+    'right-mirrored',
+    'left-mirrored',
+  ].contains(sourceOrientation);
+
+  var photoWidth = rotatedOrientation ? sourceHeight : sourceWidth;
+  var photoHeight = rotatedOrientation ? sourceWidth : sourceHeight;
+
+  final designScale = math.min(sourceWidth, sourceHeight) / cardWidth;
+  double scaledSize(num value) =>
+      math.max(1, _jsRound(value * designScale)).toDouble();
+
+  var padding = scaledSize(border.padding);
+  var qrSize = math.max(28, scaledSize(44)).toDouble();
+  var modelFontSize = math.max(14, scaledSize(18)).toDouble();
+  var metaFontSize = math.max(11, scaledSize(13)).toDouble();
+  var brandLogoWidth = math.max(48, scaledSize(132)).toDouble();
+  var brandLogoHeight = math.max(10, scaledSize(25)).toDouble();
+  var authorFontSize = math.max(12, scaledSize(15)).toDouble();
+  var footerTextH = modelFontSize + metaFontSize + scaledSize(12);
+  var lineGap = scaledSize(12);
+  var bottom = math
+      .max(
+        qrSize + padding * 2,
+        math.max(scaledSize(96), footerTextH + scaledSize(16)),
+      )
+      .toDouble();
+
+  final t = now ?? DateTime.now();
+  final dateTimeText = formatDateTime(t);
+
+  // 外扩式相纸：画布 = 原图 + 边框带 + 底部页脚带，边框不覆盖照片像素
+  var canvasWidth = photoWidth + padding * 2;
+  var canvasHeight = photoHeight + padding * 2 + bottom;
+
+  // 超大照片自动等比缩小（保留视觉比例，不报错拒绝）。
+  // 关键：必须同时缩小照片与边框/页脚等**所有**几何量，否则夹逼不收敛。
+  var outputScale = 1.0;
+  final limitScale = math.min(
+    math.min(
+      maxCanvasDimension / canvasWidth,
+      maxCanvasDimension / canvasHeight,
+    ),
+    math.sqrt(maxCanvasPixels / (canvasWidth * canvasHeight)),
+  );
+  if (limitScale < 1) {
+    outputScale = limitScale * scaleSafety;
+    double shrink(num value) =>
+        math.max(1, (value * outputScale).floorToDouble()).toDouble();
+    photoWidth = shrink(photoWidth);
+    photoHeight = shrink(photoHeight);
+    padding = shrink(padding);
+    bottom = shrink(bottom);
+    qrSize = math.max(8, shrink(qrSize)).toDouble();
+    modelFontSize = math.max(10, shrink(modelFontSize)).toDouble();
+    metaFontSize = math.max(8, shrink(metaFontSize)).toDouble();
+    lineGap = shrink(lineGap);
+    brandLogoWidth = math.max(16, shrink(brandLogoWidth)).toDouble();
+    brandLogoHeight = math.max(4, shrink(brandLogoHeight)).toDouble();
+    authorFontSize = math.max(8, shrink(authorFontSize)).toDouble();
+    footerTextH = modelFontSize + metaFontSize + shrink(scaledSize(12));
+    canvasWidth = photoWidth + padding * 2;
+    canvasHeight = photoHeight + padding * 2 + bottom;
+  }
+
+  final hasFooterInfo =
+      cameraModel.isNotEmpty ||
+      (showTime && dateTimeText.isNotEmpty) ||
+      (showParams && paramsText.isNotEmpty) ||
+      author.isNotEmpty;
+
+  return WatermarkPlan(
+    canvasWidth: canvasWidth,
+    canvasHeight: canvasHeight,
+    photoRatio: photoWidth / photoHeight,
+    outputScale: outputScale,
+    // 源实现是 `options.sourceType || ''`：假值（undefined/null/'')都归一为空串
+    sourceType: _truthy(options['sourceType']) ? options['sourceType'] : '',
+    sourceOrientation: sourceOrientation,
+    sourcePixelWidth: sourceWidth,
+    sourcePixelHeight: sourceHeight,
+    orientationTransform: orientationTransform,
+    fileType: fileType,
+    padding: padding,
+    photoX: padding,
+    photoY: padding,
+    photoWidth: photoWidth,
+    photoHeight: photoHeight,
+    qrSize: qrSize,
+    bottom: bottom,
+    author: author,
+    cameraModel: cameraModel,
+    showTime: showTime,
+    showParams: showParams,
+    paramsText: paramsText,
+    hasFooterInfo: hasFooterInfo,
+    modelFontSize: modelFontSize,
+    metaFontSize: metaFontSize,
+    lineGap: lineGap,
+    footerContentH: footerTextH,
+    brandLogo: brandLogo,
+    brandLogoWidth: brandLogoWidth,
+    brandLogoHeight: brandLogoHeight,
+    authorFontSize: authorFontSize,
+    dateText: formatDate(t),
+    dateTimeText: dateTimeText,
+    target: buildShareTarget(),
+  );
+}
