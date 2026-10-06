@@ -11,6 +11,7 @@ import '../../core/favorites_repository.dart';
 import '../../core/recipe_repository.dart';
 import '../favorites/favorites_page.dart';
 import '../library/library_page.dart';
+import '../play/play_page.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({
@@ -38,6 +39,7 @@ class _HomeShellState extends State<HomeShell> {
         index: _index,
         children: [
           LibraryPage(repository: widget.repository),
+          PlayPage(repository: widget.repository),
           FavoritesPage(
             repository: widget.repository,
             favorites: widget.favorites,
@@ -53,6 +55,11 @@ class _HomeShellState extends State<HomeShell> {
             icon: Icon(Icons.grid_view_outlined),
             selectedIcon: Icon(Icons.grid_view),
             label: '配方库',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.auto_awesome_outlined),
+            selectedIcon: Icon(Icons.auto_awesome),
+            label: '玩法',
           ),
           NavigationDestination(
             icon: Badge(

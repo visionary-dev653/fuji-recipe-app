@@ -85,6 +85,23 @@ void main() {
     expect(find.text('0 / 358'), findsOneWidget);
   });
 
+  testWidgets('★ 底部导航项数量必须与页面数量一致（回归测试）', (tester) async {
+    // 实际发生过的 bug：往 IndexedStack 加了「玩法」页面，却忘了给
+    // NavigationBar 加对应目的地 → 点第 2 个 tab 显示的是第 3 个页面，
+    // 而底部标签还写着别的名字。两者长度必须相等。
+    await pumpApp(tester);
+
+    final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
+    final nav = tester.widget<NavigationBar>(find.byType(NavigationBar));
+
+    expect(
+      nav.destinations.length,
+      stack.children.length,
+      reason: '导航项与页面数量不一致会导致「点 A 显示 B」',
+    );
+    expect(stack.children.length, 3, reason: '配方库 / 玩法 / 我的配方');
+  });
+
   testWidgets('★ AppScope 必须覆盖 push 出来的路由（回归测试）', (tester) async {
     // 曾经的 bug：AppScope 挂在 home 里，而 push 出来的详情页挂在 Navigator 下，
     // 不是 AppScope 的后代 → 详情页取不到收藏仓储，收藏按钮直接消失。

@@ -8,6 +8,11 @@
 library;
 
 import 'models.dart';
+// 画面特征类型统一由 scene_analyzer 提供：它才是**产出方**。
+// 早先本文件自行定义了一套同名的精简版 SceneFeatures/HueShare，
+// 与产出方并存会造成「同名不同型」的隐患（传参会静默错配），故合并。
+// 规则只读取其中的一个子集，行为不变。
+import 'scene_analyzer.dart';
 
 /// 单条 1.5 分信号（海滨/冷调/人像/Gold）视为有效输出；
 /// ≤1.4（如单条街拍 1 分）视为无信号，走兜底。
@@ -19,48 +24,6 @@ const int aggregateTagMin = 8;
 
 /// 标题模式线（连发/合集/N 款/转盘设置——全库命中 6 条经人工复核均为合集类，零误伤）。
 final RegExp aggregateTitle = RegExp('连发|合集|款新配方|\\d+\\s*款|转盘设置');
-
-/// 色相占比。
-class HueShare {
-  const HueShare({this.green = 0, this.blue = 0, this.neutral = 0});
-
-  final double green;
-  final double blue;
-  final double neutral;
-}
-
-/// 画面统计特征，由 `scene-analyzer` 产出。
-class SceneFeatures {
-  const SceneFeatures({
-    this.darkRatio = 0,
-    this.satMean = 0,
-    this.skinRatio = 0,
-    this.contrastStd = 0,
-    this.brightRatio = 0,
-    this.warmRatio = 0,
-    this.hueShare = const HueShare(),
-  });
-
-  /// 暗部像素占比。
-  final double darkRatio;
-
-  /// 平均饱和度。
-  final double satMean;
-
-  /// 肤色像素占比。
-  final double skinRatio;
-
-  /// 对比度标准差。
-  final double contrastStd;
-
-  /// 亮部像素占比。
-  final double brightRatio;
-
-  /// 暖色比（>1 偏暖，<1 偏冷）。
-  final double warmRatio;
-
-  final HueShare hueShare;
-}
 
 /// 一条加权规则：特征满足 [when] 时，给 [tags] 各加 [w] 分。
 class MatchRule {
@@ -77,26 +40,46 @@ class MatchRule {
 /// **顺序与源实现一致**；虽然各规则彼此独立累加、顺序不影响结果，仍按原序保留便于对照。
 final List<MatchRule> matchRules = [
   MatchRule(when: (f) => f.darkRatio > 0.45, tags: ['场景 · 夜景'], w: 4),
-  MatchRule(when: (f) => f.darkRatio > 0.45 && f.satMean > 0.30, tags: ['风格 · 霓虹夜色'], w: 2),
+  MatchRule(
+    when: (f) => f.darkRatio > 0.45 && f.satMean > 0.30,
+    tags: ['风格 · 霓虹夜色'],
+    w: 2,
+  ),
   // 弱线索，防误判压低权重
   MatchRule(when: (f) => f.skinRatio > 0.25, tags: ['场景 · 人像'], w: 1.5),
   MatchRule(when: (f) => f.contrastStd > 65, tags: ['风格 · 高对比'], w: 2),
   MatchRule(when: (f) => f.contrastStd < 40, tags: ['风格 · 低对比'], w: 2),
   MatchRule(when: (f) => f.satMean > 0.38, tags: ['风格 · 高饱和'], w: 2),
-  MatchRule(when: (f) => f.satMean < 0.20 && f.satMean >= 0.08, tags: ['风格 · 低饱和'], w: 2),
+  MatchRule(
+    when: (f) => f.satMean < 0.20 && f.satMean >= 0.08,
+    tags: ['风格 · 低饱和'],
+    w: 2,
+  ),
   MatchRule(
     when: (f) => f.satMean < 0.08,
     tags: ['胶片·富士 Acros', '胶片·柯达 Tri-X', '胶片·柯达 T-Max', '胶片·Ilford'],
     w: 3,
   ),
   MatchRule(when: (f) => f.brightRatio > 0.30, tags: ['风格 · 明亮'], w: 1.5),
-  MatchRule(when: (f) => f.brightRatio > 0.5 && f.warmRatio < 0.95, tags: ['场景 · 雪景'], w: 2),
-  MatchRule(when: (f) => f.warmRatio > 1.25 && f.satMean < 0.30, tags: ['风格 · 怀旧泛黄'], w: 2),
+  MatchRule(
+    when: (f) => f.brightRatio > 0.5 && f.warmRatio < 0.95,
+    tags: ['场景 · 雪景'],
+    w: 2,
+  ),
+  MatchRule(
+    when: (f) => f.warmRatio > 1.25 && f.satMean < 0.30,
+    tags: ['风格 · 怀旧泛黄'],
+    w: 2,
+  ),
   MatchRule(when: (f) => f.warmRatio > 1.10, tags: ['胶片·柯达 Portra'], w: 1),
   MatchRule(when: (f) => f.warmRatio > 1.10, tags: ['胶片·柯达 Gold'], w: 1.5),
   // 冷调（样图实测：蓝调场景 warmRatio 0.68~0.92）
   MatchRule(when: (f) => f.warmRatio < 0.90, tags: ['胶片·富士 Reala'], w: 1.5),
-  MatchRule(when: (f) => f.hueShare.green > 0.45, tags: ['胶片·富士 Velvia'], w: 1.5),
+  MatchRule(
+    when: (f) => f.hueShare.green > 0.45,
+    tags: ['胶片·富士 Velvia'],
+    w: 1.5,
+  ),
   MatchRule(when: (f) => f.hueShare.green > 0.45, tags: ['场景 · 风光'], w: 1),
   MatchRule(when: (f) => f.hueShare.green > 0.45, tags: ['场景 · 花卉'], w: 1),
   MatchRule(when: (f) => f.hueShare.blue > 0.40, tags: ['场景 · 海滨'], w: 2),
@@ -109,7 +92,8 @@ bool isAggregate(RecipeLite recipe) {
   // 策展收录条目豁免条数线（合并特征标签后单配方 tags 可达 8+，非合集）；
   // 标题模式线仍适用 —— 用户收录合集文时标题同样带「合集/N款」字样。
   if (recipe.curated) return aggregateTitle.hasMatch(title);
-  return recipe.tags.length >= aggregateTagMin || aggregateTitle.hasMatch(title);
+  return recipe.tags.length >= aggregateTagMin ||
+      aggregateTitle.hasMatch(title);
 }
 
 /// 汇总激活标签：标签 → 累计权重。
@@ -167,7 +151,11 @@ class _Scored {
   final List<String> matchedTags;
 }
 
-RecipeMatch _toMatch(RecipeLite recipe, double score, List<String> matchedTags) {
+RecipeMatch _toMatch(
+  RecipeLite recipe,
+  double score,
+  List<String> matchedTags,
+) {
   return RecipeMatch(
     id: recipe.id,
     titleZh: recipe.titleZh.isNotEmpty
@@ -221,8 +209,9 @@ MatchResult matchRecipes(SceneFeatures features, List<RecipeLite> recipes) {
     final byCurated =
         (b.value.recipe.curated ? 1 : 0) - (a.value.recipe.curated ? 1 : 0);
     if (byCurated != 0) return byCurated;
-    final byTagCount =
-        b.value.matchedTags.length.compareTo(a.value.matchedTags.length);
+    final byTagCount = b.value.matchedTags.length.compareTo(
+      a.value.matchedTags.length,
+    );
     if (byTagCount != 0) return byTagCount;
     return a.key.compareTo(b.key);
   });

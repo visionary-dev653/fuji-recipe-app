@@ -38,6 +38,9 @@ dependencies:
   # 「我的配方」本地收藏存储（对应小程序的 wx.setStorageSync）
   shared_preferences: ^2.3.2
 
+  # 玩法 · 取景分析：选/拍一张照片做本地画面特征统计
+  image_picker: ^1.1.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
