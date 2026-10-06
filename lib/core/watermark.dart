@@ -897,3 +897,742 @@ ArtFramePlan buildArtFramePlan(Map<String, Object?> options) {
     'visibleHeight': visibleHeight,
   });
 }
+
+// ── 社交卡 / 拍立得边框 ─────────────────────────────────────────────────
+
+/// 社交边框款式。
+class SocialFrame {
+  const SocialFrame({
+    required this.key,
+    required this.label,
+    required this.file,
+    required this.dot,
+  });
+
+  final String key;
+  final String label;
+  final String file;
+  final String dot;
+}
+
+/// 社交卡与拍立得款式表（源实现 `SOCIAL_FRAMES`，顺序即选择器顺序）。
+///
+/// ⚠️ 拍立得区段的排序规则（源实现 2026-09-30 拍板）：**新增款插到本区段最前**，
+/// 旧款相对顺序不动。选择器卡片顺序 = 本清单顺序。
+const List<SocialFrame> socialFrames = [
+  SocialFrame(
+    key: 'soc1-pink',
+    label: '粉·经典',
+    file: 'soc1-pink.jpg',
+    dot: '#F6C6C2',
+  ),
+  SocialFrame(
+    key: 'soc2-bw',
+    label: '黑白·HAPPINESS',
+    file: 'soc2-bw.jpg',
+    dot: '#9A9AA0',
+  ),
+  SocialFrame(
+    key: 'soc3-blue',
+    label: '蓝·经典',
+    file: 'soc3-blue.jpg',
+    dot: '#5B7FD4',
+  ),
+  SocialFrame(
+    key: 'soc4-darkfoot',
+    label: '蓝·黑底',
+    file: 'soc4-darkfoot.jpg',
+    dot: '#141414',
+  ),
+  SocialFrame(
+    key: 'soc5-teal',
+    label: '青·HAPPINESS',
+    file: 'soc5-teal.jpg',
+    dot: '#8FD9DC',
+  ),
+  SocialFrame(
+    key: 'soc6-moments',
+    label: '相册页头',
+    file: 'soc6-moments.jpg',
+    dot: '#3F3F3F',
+  ),
+  SocialFrame(
+    key: 'soc7-yellow',
+    label: '黄·经典',
+    file: 'soc7-yellow.jpg',
+    dot: '#F5C400',
+  ),
+  SocialFrame(
+    key: 'soc8-blue1314',
+    label: '蓝·1314',
+    file: 'soc8-blue1314.jpg',
+    dot: '#5B7FD4',
+  ),
+  SocialFrame(
+    key: 'soc9-modern',
+    label: '白卡·渐变',
+    file: 'soc9-modern.jpg',
+    dot: '#F2506E',
+  ),
+  SocialFrame(
+    key: 'soc10-tags',
+    label: '白卡·话题',
+    file: 'soc10-tags.jpg',
+    dot: '#55565A',
+  ),
+  SocialFrame(
+    key: 'pol28-square-white',
+    label: '悬浮·净白',
+    file: 'pol28-square-white.jpg',
+    dot: '#F7F7F5',
+  ),
+  SocialFrame(
+    key: 'pol1-foil',
+    label: '拍立得·锡纸',
+    file: 'pol1-foil.jpg',
+    dot: '#D8D8D6',
+  ),
+  SocialFrame(
+    key: 'pol2-classic',
+    label: '拍立得·白边',
+    file: 'pol2-classic.jpg',
+    dot: '#FAFAF8',
+  ),
+  SocialFrame(
+    key: 'pol4-white-write',
+    label: '白·写字',
+    file: 'pol4-white-write.jpg',
+    dot: '#F7F7F7',
+  ),
+  SocialFrame(
+    key: 'pol5-torn-white',
+    label: '撕边·白窗',
+    file: 'pol5-torn-white.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol6-white-heart',
+    label: '白·心愿',
+    file: 'pol6-white-heart.jpg',
+    dot: '#F7F7F7',
+  ),
+  SocialFrame(
+    key: 'pol7-purple-write',
+    label: '紫红·手写',
+    file: 'pol7-purple-write.jpg',
+    dot: '#4B1F34',
+  ),
+  SocialFrame(
+    key: 'pol8-blue-write',
+    label: '蓝·即刻',
+    file: 'pol8-blue-write.jpg',
+    dot: '#7EB8D6',
+  ),
+  SocialFrame(
+    key: 'pol9-green-write',
+    label: '绿·如果',
+    file: 'pol9-green-write.jpg',
+    dot: '#6E9F5A',
+  ),
+  SocialFrame(
+    key: 'pol10-slide-frame',
+    label: '底片·孔窗',
+    file: 'pol10-slide-frame.jpg',
+    dot: '#F1EDE4',
+  ),
+  SocialFrame(
+    key: 'pol11-dark-color',
+    label: '深色·COLOR',
+    file: 'pol11-dark-color.jpg',
+    dot: '#2B2620',
+  ),
+  SocialFrame(
+    key: 'pol12-green-think',
+    label: '绿·想到你',
+    file: 'pol12-green-think.jpg',
+    dot: '#6E9F5A',
+  ),
+  SocialFrame(
+    key: 'pol13-kunst',
+    label: '米黄·KUNST',
+    file: 'pol13-kunst.jpg',
+    dot: '#F1EDE4',
+  ),
+  SocialFrame(
+    key: 'pol14-coral-write',
+    label: '珊瑚·手写',
+    file: 'pol14-coral-write.jpg',
+    dot: '#E0746C',
+  ),
+  SocialFrame(
+    key: 'pol15-yellow-window',
+    label: '黄·窗外',
+    file: 'pol15-yellow-window.jpg',
+    dot: '#E3D24C',
+  ),
+  SocialFrame(
+    key: 'pol16-black-think',
+    label: '黑·想到',
+    file: 'pol16-black-think.jpg',
+    dot: '#1B1B1B',
+  ),
+  SocialFrame(
+    key: 'pol17-orange-write',
+    label: '橙·喜欢',
+    file: 'pol17-orange-write.jpg',
+    dot: '#F0A45B',
+  ),
+  SocialFrame(
+    key: 'pol18-blue-flight',
+    label: '蓝·飞船',
+    file: 'pol18-blue-flight.jpg',
+    dot: '#6A6FB4',
+  ),
+  SocialFrame(
+    key: 'pol19-wide-tape',
+    label: '宽幅·胶带',
+    file: 'pol19-wide-tape.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol20-write-dingge',
+    label: '手写·定格幸福',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol21-write-yujian',
+    label: '手写·遇见幸运',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol22-write-yuzhou',
+    label: '手写·宇宙余晖',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol23-write-yuanfen',
+    label: '手写·缘分生根',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol24-write-cike',
+    label: '手写·此刻最好',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol25-write-qiadao',
+    label: '手写·恰好幸福',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol26-write-dangxia',
+    label: '手写·当下唯一',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+  SocialFrame(
+    key: 'pol27-write-jingqi',
+    label: '手写·惊奇际遇',
+    file: 'pol-write-base.jpg',
+    dot: '#F4F4F4',
+  ),
+];
+
+/// 社交边框绘制计划（三种 layoutMode 共用，字段按模式不同）。
+class SocialFramePlan {
+  const SocialFramePlan(this._f);
+
+  final Map<String, Object?> _f;
+
+  Map<String, Object?> toJson() => _f;
+
+  double get canvasWidth => _f['canvasWidth']! as double;
+  double get canvasHeight => _f['canvasHeight']! as double;
+  double get outputScale => _f['outputScale']! as double;
+  double get photoRatio => _f['photoRatio']! as double;
+  double get photoX => _f['photoX']! as double;
+  double get photoY => _f['photoY']! as double;
+  double get photoWidth => _f['photoWidth']! as double;
+  double get photoHeight => _f['photoHeight']! as double;
+}
+
+/// 不透明矩形（overlay / 文字层等）。
+Map<String, Object?> _rect(
+  double x,
+  double y,
+  double w,
+  double h, [
+  Map<String, Object?>? extra,
+]) => {'x': x, 'y': y, 'w': w, 'h': h, ...?extra};
+
+/// 构建社交卡 / 拍立得边框计划。
+///
+/// 三种模式（源实现 S7-4）：
+/// - **bands**（旧社交卡）：分区贴图，`k = 照片可见宽 / 窗口宽`（水平等比），窗高随照片比例。
+/// - **fixed**（拍立得）：整幅素材等比贴图，照片按素材窗口 cover 裁切，
+///   保留纸纹/撕边/胶带/手写文字，不整图拉伸或重绘。
+/// - **float**（悬浮出框）：画布 = 照片本身（固定 3:4），背景为同图轻微虚化铺满，
+///   相纸按 `cardScale` 居中悬浮、**窗口固定不随照片变化**，窗内 cover 居中裁切 + 可拖动选位。
+SocialFramePlan buildSocialFramePlan(Map<String, Object?> options) {
+  final frameKey = options['frameKey'];
+  final frame = socialFrames.where((f) => f.key == frameKey).firstOrNull;
+  if (frame == null) {
+    throw const FormatException('社交边框样式无效');
+  }
+
+  final sourceWidth = _jsNumber(options['sourceWidth']);
+  final sourceHeight = _jsNumber(options['sourceHeight']);
+  if (!sourceWidth.isFinite ||
+      !sourceHeight.isFinite ||
+      sourceWidth <= 0 ||
+      sourceHeight <= 0) {
+    throw const FormatException('照片尺寸无效');
+  }
+
+  final orientationRaw = options['sourceOrientation'];
+  final sourceOrientation = _orientations.contains(orientationRaw)
+      ? orientationRaw! as String
+      : 'up';
+  final rotated = const [
+    'right',
+    'left',
+    'right-mirrored',
+    'left-mirrored',
+  ].contains(sourceOrientation);
+  var visibleWidth = rotated ? sourceHeight : sourceWidth;
+  var visibleHeight = rotated ? sourceWidth : sourceHeight;
+
+  double panOf(Object? v) {
+    final n = _jsNumber(v);
+    final x = (!n.isFinite || n == 0) ? 0.0 : n;
+    return math.min(0.5, math.max(-0.5, x));
+  }
+
+  final panX = panOf(options['panX']);
+  final panY = panOf(options['panY']);
+
+  final layoutRaw = options['frameLayout'];
+  if (layoutRaw is! Map) {
+    throw const FormatException('社交边框布局无效');
+  }
+  final layout = layoutRaw.cast<String, Object?>();
+  if (layout['canvas'] is! List || layout['win'] is! Map) {
+    throw const FormatException('社交边框布局无效');
+  }
+  final canvasList = (layout['canvas'] as List).cast<num>();
+  final artW = canvasList[0].toDouble();
+  final artH = canvasList[1].toDouble();
+  final winRaw = (layout['win'] as Map).cast<String, Object?>();
+  final win = ArtFrameWindow.fromJson(winRaw);
+
+  if (![artW, artH, win.x, win.y, win.w, win.h].every((v) => v.isFinite) ||
+      artW <= 0 ||
+      artH <= 0 ||
+      win.x < 0 ||
+      win.y < 0 ||
+      win.w <= 0 ||
+      win.h <= 0 ||
+      win.x + win.w > artW ||
+      win.y + win.h > artH) {
+    throw const FormatException('社交边框布局无效');
+  }
+
+  if (_truthy(layout['overlayFrame'])) {
+    final bleed = _jsNumber(layout['overlayBleed']);
+    final radius = _jsNumber(layout['overlayCornerRadius']);
+    if (!bleed.isFinite ||
+        bleed < 0 ||
+        bleed > 6 ||
+        !radius.isFinite ||
+        radius < 0 ||
+        radius * 2 > math.min(win.w, win.h)) {
+      throw const FormatException('社交边框 overlay 布局无效');
+    }
+  }
+
+  final common = <String, Object?>{
+    'mode': 'social',
+    'fileType': 'jpg',
+    'sourceType': _truthy(options['sourceType']) ? options['sourceType'] : '',
+    'sourceOrientation': sourceOrientation,
+    'sourcePixelWidth': sourceWidth,
+    'sourcePixelHeight': sourceHeight,
+    'orientationTransform': getOrientationTransform(
+      sourceOrientation,
+      sourceWidth,
+      sourceHeight,
+    ),
+    'frameKey': frame.key,
+    'artW': artW,
+    'artH': artH,
+    'topX': 0,
+    'corner': 0,
+    'cornerX': 0,
+    'cornerY': 0,
+    'srcWinX': win.x,
+    'srcWinY': win.y,
+    'srcWinW': win.w,
+    'srcWinH': win.h,
+  };
+
+  // ── float：悬浮出框 ──────────────────────────────────────────────────
+  if (layout['layoutMode'] == 'float') {
+    final cardScale = _jsNumber(layout['cardScale']);
+    final blurRatio = _jsNumber(layout['bgBlur']);
+    final dim = _jsNumber(layout['bgDim']);
+    final maxCardHeight = _jsNumber(layout['maxCardHeight']);
+    final floatValid =
+        cardScale.isFinite &&
+        cardScale > 0 &&
+        cardScale <= 1 &&
+        blurRatio.isFinite &&
+        blurRatio > 0 &&
+        blurRatio <= 0.1 &&
+        dim.isFinite &&
+        dim > 0 &&
+        dim <= 1 &&
+        maxCardHeight.isFinite &&
+        maxCardHeight > 0.2 &&
+        maxCardHeight <= 1;
+    if (!floatValid) {
+      throw const FormatException('社交边框悬浮布局无效');
+    }
+
+    // 画布**固定 3:4**：不管导入方图还是长图，输出构图完全一致；
+    // 窗内照片统一按方形 cover 裁切，用户拖动即选择保留哪一块。
+    final photoW = visibleWidth;
+    final photoH = visibleHeight;
+    const canvasAspect = 4 / 3; // 高 / 宽
+    var canvasWidth = math
+        .max(1, _jsRound(math.sqrt((photoW * photoH) / canvasAspect)))
+        .toDouble();
+    var canvasHeight = math
+        .max(1, _jsRound(canvasWidth * canvasAspect))
+        .toDouble();
+    var outputScale = 1.0;
+    final limitScale = math.min(
+      math.min(
+        maxCanvasDimension / canvasWidth,
+        maxCanvasDimension / canvasHeight,
+      ),
+      math.sqrt(maxCanvasPixels / (canvasWidth * canvasHeight)),
+    );
+    if (limitScale < 1) {
+      outputScale = limitScale * scaleSafety;
+      canvasWidth = math.max(1, _jsRound(canvasWidth * outputScale)).toDouble();
+      canvasHeight = math
+          .max(1, _jsRound(canvasHeight * outputScale))
+          .toDouble();
+    }
+
+    // 照片 → 画布的 cover 比例：背景与窗口内裁切共用同一比例（等比不拉伸）
+    final coverScale = math.max(canvasWidth / photoW, canvasHeight / photoH);
+    final scaledPhotoW = math.max(1, _jsRound(photoW * coverScale)).toDouble();
+    final scaledPhotoH = math.max(1, _jsRound(photoH * coverScale)).toDouble();
+
+    // 相纸等比缩放：宽先取「画布宽 × cardScale」，再按「相纸高 ≤ 画布高 × maxCardHeight」
+    // 收缩 —— 极端比例照片下相纸变小，但**窗口形状永不改变**。
+    final cardAspect = artH / artW;
+    var cardW = math.max(1, _jsRound(canvasWidth * cardScale)).toDouble();
+    final cardLimitH = canvasHeight * maxCardHeight;
+    if (cardW * cardAspect > cardLimitH) {
+      cardW = math.max(1, (cardLimitH / cardAspect).floorToDouble()).toDouble();
+    }
+    final cardH = math.max(1, _jsRound(cardW * cardAspect)).toDouble();
+    final cardX = _jsRound((canvasWidth - cardW) / 2);
+    final cardY = _jsRound((canvasHeight - cardH) / 2);
+    final cs = cardW / artW;
+    final winX = cardX + _jsRound(win.x * cs);
+    final winY = cardY + _jsRound(win.y * cs);
+    final winW = math.max(1, _jsRound(win.w * cs)).toDouble();
+    final winH = math.max(1, _jsRound(win.h * cs)).toDouble();
+    final draggable = layout['draggablePhoto'] == true;
+
+    return SocialFramePlan({
+      ...common,
+      'layoutMode': 'float',
+      'canvasWidth': canvasWidth,
+      'canvasHeight': canvasHeight,
+      'outputScale': outputScale,
+      'photoRatio': canvasWidth / canvasHeight,
+      'bg': _truthy(layout['bg']) ? layout['bg'] : '#F7F7F5',
+      'artScale': cs,
+      'scaleX': cs,
+      'scaleY': cs,
+      'cardX': cardX,
+      'cardY': cardY,
+      'cardW': cardW,
+      'cardH': cardH,
+      'bgBlur': blurRatio,
+      'bgDim': dim,
+      // 示例图的相纸外缘只有一道真实高光，没有投影 —— 不画程序化投影
+      'cardShadow': 0,
+      'winX': winX,
+      'winY': winY,
+      'winW': winW,
+      'winH': winH,
+      'bandL': winX,
+      'bandT': winY,
+      'bandB': math.max(0, canvasHeight - winY - winH),
+      'topBandH': 0,
+      'bottomBandH': math.max(0, canvasHeight - winY - winH),
+      'sideLW': winX,
+      'sideRW': math.max(0, canvasWidth - winX - winW),
+      'photoX': winX,
+      'photoY': winY,
+      'photoWidth': winW,
+      'photoHeight': winH,
+      'visibleWidth': scaledPhotoW,
+      'visibleHeight': scaledPhotoH,
+      'panEnabled': draggable,
+      'panX': draggable ? panX : 0,
+      'panY': draggable ? panY : 0,
+    });
+  }
+
+  // ── fixed：拍立得整幅贴图 ────────────────────────────────────────────
+  if (layout['layoutMode'] == 'fixed') {
+    if (_truthy(layout['windowPolygon'])) {
+      final points = layout['windowPolygon'] as List;
+      final valid =
+          points.length == 4 &&
+          points.every(
+            (p) =>
+                p is List &&
+                p.length == 2 &&
+                _jsNumber(p[0]).isFinite &&
+                _jsNumber(p[1]).isFinite,
+          );
+      if (!valid) {
+        throw const FormatException('社交边框四边形窗口无效');
+      }
+    }
+    // 批注修复（图层顺序）：窗口内压在照片之上的边框装饰（如左上角胶带）轮廓
+    if (_truthy(layout['occluderPolygon'])) {
+      final points = layout['occluderPolygon'] as List;
+      final valid =
+          points.length >= 3 &&
+          points.every(
+            (p) =>
+                p is List &&
+                p.length == 2 &&
+                _jsNumber(p[0]).isFinite &&
+                _jsNumber(p[1]).isFinite,
+          );
+      if (!valid) {
+        throw const FormatException('社交边框遮挡轮廓无效');
+      }
+    }
+    // S7-8 textLayer（手写文字拍立得）：底图 + 文字条两层，文字条随 artScale 缩放
+    final textLayer = layout['textLayer'];
+    if (_truthy(textLayer)) {
+      final tl = (textLayer as Map).cast<String, Object?>();
+      final file = tl['file'];
+      final nums = [
+        tl['x'],
+        tl['y'],
+        tl['w'],
+        tl['h'],
+      ].map(_jsNumber).toList(growable: false);
+      final valid =
+          file is String &&
+          file.isNotEmpty &&
+          nums.every((v) => v.isFinite) &&
+          nums[2] > 0 &&
+          nums[3] > 0 &&
+          nums[0] >= 0 &&
+          nums[1] >= 0 &&
+          nums[0] + nums[2] <= artW &&
+          nums[1] + nums[3] <= artH;
+      if (!valid) {
+        throw const FormatException('社交边框文字层布局无效');
+      }
+      final baseFile = layout['baseFile'];
+      if (baseFile is! String || baseFile.isEmpty) {
+        throw const FormatException('社交边框文字层缺少底图文件');
+      }
+    }
+    if (_truthy(layout['baseFile']) && !_truthy(layout['textLayer'])) {
+      throw const FormatException('社交边框底图文件缺少文字层');
+    }
+
+    var k = math.min(visibleWidth / win.w, visibleHeight / win.h);
+    var canvasWidth = math.max(1, _jsRound(artW * k)).toDouble();
+    var canvasHeight = math.max(1, _jsRound(artH * k)).toDouble();
+    var outputScale = 1.0;
+    final limitScale = math.min(
+      math.min(
+        maxCanvasDimension / canvasWidth,
+        maxCanvasDimension / canvasHeight,
+      ),
+      math.sqrt(maxCanvasPixels / (canvasWidth * canvasHeight)),
+    );
+    if (limitScale < 1) {
+      outputScale = limitScale * scaleSafety;
+      k *= outputScale;
+      canvasWidth = math.max(1, _jsRound(artW * k)).toDouble();
+      canvasHeight = math.max(1, _jsRound(artH * k)).toDouble();
+    }
+
+    final winX = _jsRound(win.x * k);
+    final winY = _jsRound(win.y * k);
+    final winW = math.max(1, _jsRound(win.w * k)).toDouble();
+    final winH = math.max(1, _jsRound(win.h * k)).toDouble();
+
+    final out = <String, Object?>{
+      ...common,
+      'layoutMode': 'fixed',
+      'canvasWidth': canvasWidth,
+      'canvasHeight': canvasHeight,
+      'outputScale': outputScale,
+      'photoRatio': winW / winH,
+      'bg': _truthy(layout['bg']) ? layout['bg'] : '#FFFFFF',
+      'artScale': k,
+      'scaleX': k,
+      'scaleY': k,
+      'winX': winX,
+      'winY': winY,
+      'winW': winW,
+      'winH': winH,
+      'bandL': winX,
+      'bandT': winY,
+      'bandB': math.max(0, canvasHeight - winY - winH),
+      'topBandH': 0,
+      'bottomBandH': math.max(0, canvasHeight - winY - winH),
+      'sideLW': winX,
+      'sideRW': math.max(0, canvasWidth - winX - winW),
+      'photoX': winX,
+      'photoY': winY,
+      'photoWidth': winW,
+      'photoHeight': winH,
+      'visibleWidth': visibleWidth,
+      'visibleHeight': visibleHeight,
+    };
+
+    if (_truthy(layout['overlayFrame'])) {
+      final bleedPx = _jsRound(_jsNumber(layout['overlayBleed']) * k);
+      final radiusPx = _jsRound(_jsNumber(layout['overlayCornerRadius']) * k);
+      out.addAll({
+        'overlayFrame': true,
+        'overlayBleed': bleedPx,
+        'overlayHoleX': winX,
+        'overlayHoleY': winY,
+        'overlayHoleWidth': winW,
+        'overlayHoleHeight': winH,
+        'overlayHoleCornerRadius': radiusPx,
+        'photoClipX': math.max(0, winX - bleedPx),
+        'photoClipY': math.max(0, winY - bleedPx),
+        'photoClipWidth': winW + bleedPx * 2,
+        'photoClipHeight': winH + bleedPx * 2,
+        'photoClipCornerRadius': radiusPx,
+      });
+    }
+
+    final draggable = layout['draggablePhoto'] == true;
+    out['panEnabled'] = draggable;
+    out['panX'] = draggable ? panX : 0;
+    out['panY'] = draggable ? panY : 0;
+
+    if (_truthy(layout['windowPolygon'])) {
+      out['windowPolygon'] = [
+        for (final p in layout['windowPolygon'] as List)
+          {
+            'x': _jsRound(_jsNumber((p as List)[0]) * k),
+            'y': _jsRound(_jsNumber(p[1]) * k),
+          },
+      ];
+    }
+    // 遮挡轮廓保持浮点（clip 路径允许小数，避免取整把装饰边缘切掉 1px）
+    if (_truthy(layout['occluderPolygon'])) {
+      out['occluderPolygon'] = [
+        for (final p in layout['occluderPolygon'] as List)
+          {'x': _jsNumber((p as List)[0]) * k, 'y': _jsNumber(p[1]) * k},
+      ];
+    }
+    if (_truthy(textLayer)) {
+      final tl = (textLayer as Map).cast<String, Object?>();
+      out['frameBaseFile'] = layout['baseFile'];
+      out['textLayer'] = _rect(
+        _jsRound(_jsNumber(tl['x']) * k),
+        _jsRound(_jsNumber(tl['y']) * k),
+        math.max(1, _jsRound(_jsNumber(tl['w']) * k)).toDouble(),
+        math.max(1, _jsRound(_jsNumber(tl['h']) * k)).toDouble(),
+        {'file': tl['file']},
+      );
+    }
+    return SocialFramePlan(out);
+  }
+
+  // ── bands：分区贴图（旧社交卡）──────────────────────────────────────
+  // k = 照片可见宽度 / 窗口宽度（水平等比），窗口高度随照片比例
+  var k = visibleWidth / win.w;
+  var topBandH = _jsRound(win.y * k);
+  var bottomBandH = _jsRound((artH - win.y - win.h) * k);
+  var canvasWidth = _jsRound(artW * k);
+  var canvasHeight = topBandH + visibleHeight + bottomBandH;
+  var outputScale = 1.0;
+  final limitScale = math.min(
+    math.min(
+      maxCanvasDimension / canvasWidth,
+      maxCanvasDimension / canvasHeight,
+    ),
+    math.sqrt(maxCanvasPixels / (canvasWidth * canvasHeight)),
+  );
+  if (limitScale < 1) {
+    outputScale = limitScale * scaleSafety;
+    visibleWidth = math.max(1, _jsRound(visibleWidth * outputScale)).toDouble();
+    visibleHeight = math
+        .max(1, _jsRound(visibleHeight * outputScale))
+        .toDouble();
+    k = visibleWidth / win.w;
+    topBandH = _jsRound(win.y * k);
+    bottomBandH = _jsRound((artH - win.y - win.h) * k);
+    canvasWidth = _jsRound(artW * k);
+    canvasHeight = topBandH + visibleHeight + bottomBandH;
+  }
+
+  return SocialFramePlan({
+    ...common,
+    'canvasWidth': canvasWidth,
+    'canvasHeight': canvasHeight,
+    'outputScale': outputScale,
+    'photoRatio': visibleWidth / visibleHeight,
+    'bg': _truthy(layout['bg']) ? layout['bg'] : '#FFFFFF',
+    'artScale': k,
+    'scaleX': k,
+    'scaleY': k,
+    'winX': win.x * k,
+    'winY': topBandH,
+    'winW': visibleWidth,
+    'winH': visibleHeight,
+    'bandL': win.x * k,
+    'bandT': topBandH,
+    'bandB': bottomBandH,
+    'topBandH': topBandH,
+    'bottomBandH': bottomBandH,
+    'sideLW': win.x * k,
+    'sideRW': (artW - win.x - win.w) * k,
+    'photoX': win.x * k,
+    'photoY': topBandH,
+    'photoWidth': visibleWidth,
+    'photoHeight': visibleHeight,
+    'visibleWidth': visibleWidth,
+    'visibleHeight': visibleHeight,
+  });
+}
+
+/// 规范化水印选项（源实现 `normalizeWatermarkOptions`）。
+({String borderWidth, String authorName}) normalizeWatermarkOptions(
+  Map<String, Object?> value,
+) => (
+  borderWidth: borderWidths.containsKey(value['borderWidth'])
+      ? '${value['borderWidth']}'
+      : 'medium',
+  authorName: cleanText(value['authorName'], 20),
+);
