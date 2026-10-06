@@ -6,14 +6,16 @@
 /// `drawArtFramePhoto` / `drawPhotoCoverRect` / `drawSocialFrameOverlay` /
 /// `drawSocialTextLayer`。
 ///
-/// **尚未迁移的绘制能力**（诚实标注，见文末清单）：
-/// - float 悬浮款的**虚化背景**：源实现用「离屏小画布多级放大 + 多层偏移叠加」
-///   等效实现模糊（因为小程序 canvas 2d 不支持 ctx.filter），约 60 行且强依赖
-///   真机插值行为。Flutter 可直接用 `ImageFilter.blur`，但两侧观感无法逐像素比对，
-///   故本轮未做 —— float 款暂按「相纸 + 窗口照片」渲染，背景留底色。
-/// - 四边形窗口（windowPolygon）与遮挡轮廓（occluderPolygon）的仿射/差集裁剪：
-///   当前 43 款布局里 windowPolygon 已无款使用（唯一那款已下线），
-///   occluderPolygon 仅 pol19 一款使用。
+/// **仍未迁移的绘制能力**（诚实标注）：
+/// - 四边形窗口（windowPolygon）的**仿射三分片映射**：源实现用
+///   `solveAffineForTriangle` + `expandTriangleForSeamlessJoin` 把照片按三角形贴合
+///   到歪斜窗口。当前 43 款布局里已无款使用该字段（唯一那款 pol3-tape-dark 已下线），
+///   故未移植；若将来重新启用歪斜窗口款，需补上。
+///
+/// 已补齐（曾标注为未做）：
+/// - float 悬浮款的虚化背景 → 用 `ui.ImageFilter.blur`（源实现因小程序 canvas 无
+///   `ctx.filter` 才手写模糊金字塔；Flutter 原生支持，一层 saveLayer 即可）
+/// - occluderPolygon 差集裁剪 → `Path.combine(PathOperation.difference, ...)`
 library;
 
 import 'dart:math' as math;
@@ -75,23 +77,40 @@ class FramePainter extends CustomPainter {
 
   void _backdrop(Canvas canvas, double cw, double ch) {
     if (plan['layoutMode'] != 'float') return;
-    // ⚠️ 源实现在这里是「照片的虚化版铺满」，本实现暂用底色代替（见文件头说明）。
-    //    注意 float 款**不能**在 _base 里铺底色 —— 那会盖掉背景。
+    // 注意 float 款**不能**在 _base 里铺底色 —— 铺了就把这块背景盖掉
+    // （这是 float 与其余款的唯一绘制差异，源实现注释里专门写了）。
     canvas.drawRect(
       Rect.fromLTWH(0, 0, cw, ch),
       Paint()..color = _parseColor(_s('bg', '#F7F7F5')),
     );
-    if (photo != null) {
-      _drawPhotoCover(canvas, 0, 0, cw, ch, withPan: true);
-      // 背景压暗：源实现按 bgDim 叠一层黑
-      final dim = _d('bgDim', 1);
-      if (dim < 1) {
-        canvas.drawRect(
-          Rect.fromLTWH(0, 0, cw, ch),
-          Paint()
-            ..color = Colors.black.withValues(alpha: (1 - dim).clamp(0, 1)),
-        );
-      }
+    if (photo == null) return;
+
+    // 源实现当年因为小程序 canvas 2d **不支持 ctx.filter**，才用「离屏小画布多级放大
+    // + 多层偏移叠加」手写等效模糊（还踩过"超大倍率放大退化成最近邻 → 马赛克"的坑）。
+    // Flutter 原生支持图像滤镜，一层 saveLayer 即可，不必复刻那套金字塔。
+    //
+    // 模糊量口径沿用源实现：`bgBlur` = 模糊半径 / 画布短边
+    //（源注释「小画布短边 = 1/(2×bgBlur)」），故 sigma = 短边 × bgBlur。
+    final sigma = math.max(1.0, math.min(cw, ch) * _d('bgBlur', 0.006));
+    canvas.saveLayer(
+      Rect.fromLTWH(0, 0, cw, ch),
+      Paint()
+        ..imageFilter = ui.ImageFilter.blur(
+          sigmaX: sigma,
+          sigmaY: sigma,
+          tileMode: TileMode.clamp,
+        ),
+    );
+    _drawPhotoCover(canvas, 0, 0, cw, ch, withPan: true);
+    canvas.restore();
+
+    // 背景压暗：源实现按 bgDim 叠一层黑（当前布局 bgDim=1，即不压暗）
+    final dim = _d('bgDim', 1);
+    if (dim < 1) {
+      canvas.drawRect(
+        Rect.fromLTWH(0, 0, cw, ch),
+        Paint()..color = Colors.black.withValues(alpha: (1 - dim).clamp(0, 1)),
+      );
     }
   }
 
@@ -228,22 +247,44 @@ class FramePainter extends CustomPainter {
 
     if (plan['mode'] == 'art') {
       // 艺术边框：窗口圆角（整幅非等比贴图后圆角椭圆化）后 cover 贴入
-      final cx = _d('cornerX');
-      final cy = _d('cornerY');
+      // 圆角上限：源实现 traceWindowPath 显式取 min(corner, 边/2)。
+      // Skia 的 RRect 内部也会归一化过大的圆角，但**显式写出来**语义更清楚，
+      // 也避免依赖框架内部行为（独立审计提出的差异点，已对齐）。
+      final cx = math.min(_d('cornerX'), pw / 2);
+      final cy = math.min(_d('cornerY'), ph / 2);
       canvas.save();
+      Path window = Path();
       if (cx > 0 || cy > 0) {
-        final rrect = RRect.fromRectAndCorners(
-          Rect.fromLTWH(px, py, pw, ph),
-          topLeft: Radius.elliptical(cx, cy),
-          topRight: Radius.elliptical(cx, cy),
-          bottomLeft: Radius.elliptical(cx, cy),
-          bottomRight: Radius.elliptical(cx, cy),
+        window.addRRect(
+          RRect.fromRectAndCorners(
+            Rect.fromLTWH(px, py, pw, ph),
+            topLeft: Radius.elliptical(cx, cy),
+            topRight: Radius.elliptical(cx, cy),
+            bottomLeft: Radius.elliptical(cx, cy),
+            bottomRight: Radius.elliptical(cx, cy),
+          ),
         );
-        canvas.clipRRect(rrect);
       } else {
-        canvas.clipRect(Rect.fromLTWH(px, py, pw, ph));
+        window.addRect(Rect.fromLTWH(px, py, pw, ph));
       }
-      _drawPhotoCover(canvas, px, py, pw, ph, withPan: _b('panEnabled'));
+
+      // 批注修复（图层顺序）：窗口内压在照片之上的边框装饰（如左上角胶带）要从
+      // 窗口路径里**挖掉** —— 照片不覆盖装饰，素材里的胶带就显示在照片之上。
+      // 比「补画一层边框」更精确：装饰保持素材原像素、边缘无接缝。
+      final occ = plan['occluderPolygon'];
+      if (occ is List && occ.length >= 3) {
+        final occPath = Path()
+          ..addPolygon([
+            for (final p in occ)
+              Offset(
+                ((p as Map)['x'] as num).toDouble(),
+                (p['y'] as num).toDouble(),
+              ),
+          ], true);
+        window = Path.combine(PathOperation.difference, window, occPath);
+      }
+      canvas.clipPath(window);
+      _drawWindowPhoto(canvas, px, py, pw, ph);
       canvas.restore();
       return;
     }
@@ -252,24 +293,74 @@ class FramePainter extends CustomPainter {
       // 悬浮款：窗口固定，窗内 cover 居中裁切 + 可拖动选位
       canvas.save();
       canvas.clipRect(Rect.fromLTWH(px, py, pw, ph));
-      _drawPhotoCover(canvas, px, py, pw, ph, withPan: _b('panEnabled'));
+      _drawWindowPhoto(canvas, px, py, pw, ph);
       canvas.restore();
       return;
     }
 
-    // fixed / bands：直接贴入窗口（窗口几何已按照片比例算好）
-    canvas.drawImageRect(
-      photo!,
-      Rect.fromLTWH(0, 0, photo!.width.toDouble(), photo!.height.toDouble()),
-      Rect.fromLTWH(px, py, pw, ph),
-      Paint()..filterQuality = FilterQuality.high,
-    );
+    // fixed / bands：**按 cover 比例裁切**贴入窗口。
+    //
+    // ⚠️ 这里曾经写成「直接 drawImageRect 拉伸填满」—— 错的。
+    // 源实现 `drawArtFramePhoto` 的常规路径（import.js 1166-1177）是：
+    //   fit = max(photoWidth/visibleWidth, photoHeight/visibleHeight)
+    //   再按 fit 放大、居中裁掉溢出部分（panX/panY 调偏移）。
+    // 原因：**窗口比例不等于照片比例**——
+    //   · bands 款的窗口就是「照片可见尺寸」，fit 恒为 1，两种写法恰好等价
+    //     （所以只测 bands 发现不了）；
+    //   · fixed 款的窗口是**素材自带的窗口**（如 pol4-white-write 为 0.652），
+    //     与照片比例差得远，直接贴入会把照片拉伸变形。
+    // 实测多款 fit 落在 1.06–2.09，故 fixed 款此前是**肉眼可见的变形**。
+    // 独立审计（Codex）指出此点，已对照源实现核实并修正。
+    canvas.save();
+    canvas.clipRect(Rect.fromLTWH(px, py, pw, ph));
+    _drawWindowPhoto(canvas, px, py, pw, ph);
+    canvas.restore();
   }
 
-  /// 按 cover 比例把照片铺进目标矩形，可带拖动选位。
+  /// **窗口内**照片：转写自源实现 `drawArtFramePhoto` 的常规路径
+  /// （import.js 1166-1177）。
   ///
-  /// 转写自源实现 `drawPhotoCoverRect`：先算 cover 比例 fit，
-  /// 再按 pan 从裁切余量里取偏移。
+  /// ⚠️ 别和下面那个 [\_drawPhotoCover] 混用 —— 源实现有**两套** cover 公式：
+  /// - 窗口内照片（本函数）：`translate(photoX - cropOffset) → scale(fit) → drawImage`
+  /// - 悬浮款背景（[\_drawPhotoCover]）：`translate(中心) → scale(fit) → translate(-srcW/2 + cropX)`
+  ///
+  /// 两者并**不等价**（差一个 (fit+1) 因子）。我最初把背景那套用到了窗口上，
+  /// 结果裁切偏到右侧：实测「居中白方块」跑到窗口右缘并被切掉一半。
+  /// 修复后两端各归其位 —— 这是独立审计 + 像素测量一起定位出来的。
+  void _drawWindowPhoto(
+    Canvas canvas,
+    double px,
+    double py,
+    double pw,
+    double ph,
+  ) {
+    final img = photo;
+    if (img == null) return;
+    final srcW = _d('visibleWidth', img.width.toDouble());
+    final srcH = _d('visibleHeight', img.height.toDouble());
+    if (srcW <= 0 || srcH <= 0) return;
+
+    final fit = math.max(pw / srcW, ph / srcH);
+    final overflowX = srcW - pw / fit;
+    final overflowY = srcH - ph / fit;
+    final cropOffsetX = overflowX / 2 * (1 - 2 * _d('panX'));
+    final cropOffsetY = overflowY / 2 * (1 - 2 * _d('panY'));
+
+    canvas.save();
+    canvas.translate(px - cropOffsetX, py - cropOffsetY);
+    canvas.scale(fit, fit);
+    canvas.drawImageRect(
+      img,
+      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+      Rect.fromLTWH(0, 0, srcW, srcH),
+      Paint()..filterQuality = FilterQuality.high,
+    );
+    canvas.restore();
+  }
+
+  /// 按 cover 比例把照片铺进目标矩形（**悬浮款背景专用**）。
+  ///
+  /// 转写自源实现 `drawPhotoCoverRect`。
   void _drawPhotoCover(
     Canvas canvas,
     double dx,
