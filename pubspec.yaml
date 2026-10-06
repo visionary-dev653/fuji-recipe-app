@@ -44,6 +44,9 @@ dependencies:
   # 玩法 · 导入照片：把水印成片落到本机目录
   path_provider: ^2.1.4
 
+  # 玩法 · 导入照片：把成片写入系统相册（Android MediaStore / iOS Photos）
+  gal: ^2.3.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

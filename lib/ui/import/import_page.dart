@@ -19,7 +19,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -38,7 +38,6 @@ class ImportPage extends StatefulWidget {
 
 class _ImportPageState extends State<ImportPage> {
   late final ImagePicker _picker = widget.picker ?? ImagePicker();
-  final GlobalKey _boundaryKey = GlobalKey();
 
   ui.Image? _photo;
   ui.Image? _logo;
@@ -63,6 +62,8 @@ class _ImportPageState extends State<ImportPage> {
 
   WatermarkPlan? _plan;
   String? _savedPath;
+  bool _savedInGallery = false;
+  String? _galleryError;
   bool _busy = false;
   String? _error;
 
@@ -208,29 +209,74 @@ class _ImportPageState extends State<ImportPage> {
   }
 
   Future<void> _save() async {
-    final boundary =
-        _boundaryKey.currentContext?.findRenderObject()
-            as RenderRepaintBoundary?;
-    if (boundary == null) return;
+    final plan = _plan;
+    if (plan == null) return;
     setState(() {
       _busy = true;
       _error = null;
+      // 清掉上一次的结果，避免把旧状态当成本次结果
+      _savedPath = null;
+      _savedInGallery = false;
+      _galleryError = null;
     });
     try {
-      // 以计划里的画布像素尺寸出图（预览是缩放显示的）
-      final plan = _plan!;
-      final scale = plan.canvasWidth / boundary.size.width;
-      final out = await boundary.toImage(pixelRatio: scale);
+      // **离屏按精确画布尺寸渲染**，而不是截取预览控件：
+      // 预览是按容器宽度缩放显示的，用 `RepaintBoundary.toImage(pixelRatio:)`
+      // 反推会引入 ±1px 的取整误差（实测 860×764 的计划出成 860×765）。
+      // 两者的版面都来自同一个 plan + painter，内容一致。
+      final w = plan.canvasWidth.round();
+      final h = plan.canvasHeight.round();
+      final recorder = ui.PictureRecorder();
+      WatermarkPainter(
+        plan: plan,
+        photo: _photo,
+        brandLogo: _logo,
+      ).paint(Canvas(recorder), Size(w.toDouble(), h.toDouble()));
+      final picture = recorder.endRecording();
+      final out = await picture.toImage(w, h);
+      picture.dispose();
       final data = await out.toByteData(format: ui.ImageByteFormat.png);
       out.dispose();
       if (data == null) throw StateError('编码失败');
 
+      final bytes = data.buffer.asUint8List();
+
+      // 1) 落一份到 App 文档目录：作为**不依赖权限**的兜底，
+      //    即便相册写入被拒，成片也不会凭空消失。
       final dir = await getApplicationDocumentsDirectory();
       final file = File(
         '${dir.path}/film_recipe_${DateTime.now().millisecondsSinceEpoch}.png',
       );
-      await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
-      if (mounted) setState(() => _savedPath = file.path);
+      await file.writeAsBytes(bytes, flush: true);
+
+      // 2) 写系统相册，用户才真正拿得到。
+      //    失败不当作致命错误：给明确的下一步（去设置里开权限），
+      //    同时把兜底路径也告诉用户。
+      var inGallery = false;
+      String? galleryError;
+      try {
+        final granted = await Gal.hasAccess(toAlbum: true);
+        if (!granted) await Gal.requestAccess(toAlbum: true);
+        await Gal.putImageBytes(bytes, name: 'film_recipe');
+        inGallery = true;
+      } on GalException catch (e) {
+        galleryError = switch (e.type) {
+          GalExceptionType.accessDenied => '没有相册写入权限',
+          GalExceptionType.notEnoughSpace => '设备存储空间不足',
+          GalExceptionType.notSupportedFormat => '该格式相册不支持',
+          _ => '相册写入失败',
+        };
+      } catch (_) {
+        galleryError = '相册写入失败';
+      }
+
+      if (mounted) {
+        setState(() {
+          _savedPath = file.path;
+          _savedInGallery = inGallery;
+          _galleryError = galleryError;
+        });
+      }
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
     } finally {
@@ -264,7 +310,6 @@ class _ImportPageState extends State<ImportPage> {
             // ── 预览 ──
             Center(
               child: RepaintBoundary(
-                key: _boundaryKey,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
                   child: AspectRatio(
@@ -395,13 +440,29 @@ class _ImportPageState extends State<ImportPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      children: const [
-                        Icon(Icons.check_circle, size: 18, color: Colors.green),
-                        SizedBox(width: 6),
-                        Text('已保存到本机'),
+                      children: [
+                        Icon(
+                          _savedInGallery
+                              ? Icons.check_circle
+                              : Icons.info_outline,
+                          size: 18,
+                          color: _savedInGallery
+                              ? Colors.green
+                              : t.colorScheme.tertiary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(_savedInGallery ? '已保存到系统相册' : '已保存到本机（未写入相册）'),
                       ],
                     ),
+                    if (_galleryError != null) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        '$_galleryError。可在系统设置里为本应用开启相册权限后重试。',
+                        style: t.textTheme.bodySmall,
+                      ),
+                    ],
                     const SizedBox(height: 6),
+                    Text('文件位置', style: t.textTheme.labelSmall),
                     SelectableText(
                       _savedPath!,
                       style: const TextStyle(

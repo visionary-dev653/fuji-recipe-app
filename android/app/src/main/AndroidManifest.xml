@@ -6,6 +6,14 @@
         android:name="android.hardware.usb.host"
         android:required="false" />
 
+    <!-- 「导入照片」把成片写入系统相册。
+         Android 10（API 29）起走 MediaStore 分区存储，**不需要**该权限；
+         仅 9 及以下需要，故用 maxSdkVersion 限定，避免在新系统上多要一个
+         用不上的敏感权限。 -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
     <application
         android:label="胶片配方顾问"
         android:name="${applicationName}"
