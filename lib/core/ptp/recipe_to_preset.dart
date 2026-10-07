@@ -17,6 +17,7 @@
 library;
 
 import 'fuji_enums.dart';
+import 'param_keys.dart';
 import 'preset_translate.dart';
 
 /// 参数名 → 它会影响到的寄存器地址集合。
@@ -176,6 +177,16 @@ const Map<String, int> _filmSimNames = {
   'classic neg.': FilmSim.classicNeg,
   'classic neg': FilmSim.classicNeg,
   'classic negative': FilmSim.classicNeg,
+
+  // ── 以下为「配方收录」实际出现过的写法（用户手工填写，非官方名）──
+  // 依据：小程序 curated-pool.js 的 FILM_SIM_TAG 归一表 + 收录数据实测。
+  // 注：'cc' 小程序自己**漏了**（表里没有），但收录里出现 2 次
+  //     （「CC直闪人像」「CC 模仿理光」），语义无歧义，故本项目补上。
+  'cc': FilmSim.classicChrome,
+  'neo classic': FilmSim.classicChrome,
+  'nostalgic': FilmSim.nostalgicNeg,
+  'nc': FilmSim.classicNeg,
+  'reala': FilmSim.realaAce,
 };
 
 /// 解析胶片模拟。返回 (枚举值, 是否属于模糊匹配)。
@@ -223,12 +234,23 @@ const Map<String, int> _filmSimNames = {
 
 /// 动态范围 → UI 枚举。
 int? parseDynamicRange(String raw) {
-  final s = normalizeParamText(raw).toUpperCase();
-  if (s.contains('DR400')) return DynRange.dr400;
-  if (s.contains('DR200')) return DynRange.dr200;
-  if (s.contains('DR100')) return DynRange.dr100;
-  // DR-Auto / D-Range Priority 走的是另一个寄存器（dRangePriority，数值未经真机确认），
+  // 去空格：收录里有 `DR 200` 这种写法
+  final s = normalizeParamText(raw).toUpperCase().replaceAll(' ', '');
+  // DR-P / 范围优先走的是另一个寄存器（dRangePriority，数值未经真机确认），
   // 这里**不**强行映射成 DR 枚举。
+  if (s.contains('DR-P') || s.contains('DRP') || s.contains('范围优先')) {
+    return null;
+  }
+  // 收录里还有纯数字写法：`400` / `400%` / `200` / `200%`
+  if (s.contains('DR400') || s.contains('400%') || s == '400') {
+    return DynRange.dr400;
+  }
+  if (s.contains('DR200') || s.contains('200%') || s == '200') {
+    return DynRange.dr200;
+  }
+  if (s.contains('DR100') || s.contains('100%') || s == '100') {
+    return DynRange.dr100;
+  }
   return null;
 }
 
@@ -247,13 +269,58 @@ class WbParsed {
   final int? colorTemp;
 }
 
-/// 解析白平衡字符串，形如：
+/// 白平衡模式名的识别表（中英双语）。
+///
+/// 收录配方是**手工填写**的，模式名用中文（`自动` / `荧光灯` / `白色优先`…），
+/// 静态库则用英文（`Auto` / `Daylight`…）。两张表都要认。
+///
+/// ⚠️ `白色优先`（White Priority）**故意不映射** —— 富士的白平衡模式寄存器里
+/// 没有经过真机确认的对应值，猜一个写进相机比不写更糟。
+const Map<String, int?> _wbModeNames = {
+  'auto': WbMode.auto,
+  '自动': WbMode.auto,
+  'daylight': WbMode.daylight,
+  '日光': WbMode.daylight,
+  '晴天': WbMode.daylight,
+  'shade': WbMode.shade,
+  '阴天': WbMode.shade,
+  '阴影': WbMode.shade,
+  'incandescent': WbMode.incandescent,
+  '白炽灯': WbMode.incandescent,
+  'underwater': WbMode.underwater,
+  '水下': WbMode.underwater,
+  '荧光灯': WbMode.fluorescent1,
+  '白色优先': null, // 未经真机确认，不猜
+};
+
+/// 解析白平衡字符串。**格式来源有两套**，都要认：
+///
+/// 静态库（英文，来自 Fuji X Weekly）：
 /// - `Auto, +1 Red & -2 Blue`
 /// - `Daylight, +4 Red & -5 Blue`
 /// - `3200K, +8 Red & -8 Blue`
 /// - `Auto`
+///
+/// 配方收录（中文，用户手写，格式很松散 —— 全部为实测值）：
+/// - `自动` / `自动，R+1，B-2` / `自动（R：-2，B：2）`
+/// - `白色优先, R-2, B+1`
+/// - `荧光灯，-2R，-4B`（偏移写在数字后面，顺序与前者相反）
+/// - `R0，B-2`（**只写了偏移，没写模式**）
+/// - `5100-5300，R-2/3，B+2/3`（色温是区间、偏移是分数）
 WbParsed? parseWhiteBalance(String raw) {
-  final s = normalizeParamText(raw);
+  // 全角标点统一：收录里混用「，」「：」「（）」
+  final s = normalizeParamText(raw)
+      .replaceAll('，', ',')
+      .replaceAll('；', ',')
+      .replaceAll('：', ':')
+      // 括号当**分隔符**处理：`自动（R：-2，B：2）` 里括号内含逗号，
+      // 若只把括号换成半角，逗号会把「自动(R:-2」整体当成模式段，
+      // 偏移就全丢了（实测踩到）。
+      .replaceAll('（', ',')
+      .replaceAll('）', ',')
+      .replaceAll('(', ',')
+      .replaceAll(')', ',')
+      .replaceAll(RegExp(r',{2,}'), ',');
   if (s.isEmpty) return null;
 
   final parts = s.split(',');
@@ -263,49 +330,59 @@ WbParsed? parseWhiteBalance(String raw) {
   int? mode;
   int? colorTemp;
 
+  // 色温：`5180K`；或区间 `5100-5300`（取区间下界，并在详情里如实显示原值）；
+  // 或收录里的 `K 值 5900` / `色温 5900`（**数字写在 K 后面**，实测有这种写法）
   final kMatch = RegExp(
     r'(\d{3,5})\s*K\b',
     caseSensitive: false,
   ).firstMatch(head);
+  final kValueMatch = RegExp(
+    r'(?:K\s*值?|色温)\s*[:：]?\s*(\d{3,5})',
+    caseSensitive: false,
+  ).firstMatch(head);
+  final rangeMatch = RegExp(r'(\d{4})\s*[-~－]\s*(\d{4})').firstMatch(head);
   if (kMatch != null) {
     mode = WbMode.colorTemp;
     colorTemp = int.tryParse(kMatch[1]!);
+  } else if (kValueMatch != null) {
+    mode = WbMode.colorTemp;
+    colorTemp = int.tryParse(kValueMatch[1]!);
+  } else if (rangeMatch != null) {
+    mode = WbMode.colorTemp;
+    colorTemp = int.tryParse(rangeMatch[1]!); // 下界
   } else {
-    final h = head.toLowerCase();
-    if (h.startsWith('auto')) {
-      mode = h.contains('ambience') ? WbMode.ambiencePriority : WbMode.auto;
-    } else if (h.startsWith('daylight')) {
-      mode = WbMode.daylight;
-    } else if (h.startsWith('shade')) {
-      mode = WbMode.shade;
-    } else if (h.startsWith('incandescent')) {
-      mode = WbMode.incandescent;
-    } else if (h.startsWith('underwater')) {
-      mode = WbMode.underwater;
-    } else if (h.startsWith('fluorescent')) {
+    final h = head.toLowerCase().trim();
+    if (h.contains('ambience') || h.contains('氛围')) {
+      mode = WbMode.ambiencePriority;
+    } else if (h.startsWith('fluorescent') || h.contains('荧光')) {
       final n = RegExp(r'(\d)').firstMatch(h)?.group(1);
       mode = switch (n) {
-        '1' => WbMode.fluorescent1,
         '2' => WbMode.fluorescent2,
         '3' => WbMode.fluorescent3,
-        _ => null,
+        _ => WbMode.fluorescent1,
       };
-    } else if (h.startsWith('custom')) {
+    } else if (h.startsWith('custom') || h.contains('自定义')) {
       mode = WbMode.asShot; // 自定义 WB 无法从文本判定具体色温
+    } else {
+      // 中英模式名：取最先命中的那个（长名优先，避免「自动」吃掉「自动氛围优先」）
+      final keys = _wbModeNames.keys.toList()
+        ..sort((a, b) => b.length.compareTo(a.length));
+      for (final k in keys) {
+        if (h.contains(k)) {
+          mode = _wbModeNames[k];
+          break;
+        }
+      }
     }
   }
+
+  // 只写了偏移、没写模式：**不猜**。
+  // 实测收录里有 `R0，B-2` 这种写法 —— 模式缺失时写进去等于把机身白平衡
+  // 改成一个未知档位，比不写危险。
   if (mode == null) return null;
 
-  final rMatch = RegExp(
-    r'([+-]?\d+)\s*Red',
-    caseSensitive: false,
-  ).firstMatch(tail);
-  final bMatch = RegExp(
-    r'([+-]?\d+)\s*Blue',
-    caseSensitive: false,
-  ).firstMatch(tail);
-  final shiftR = rMatch == null ? 0 : (int.tryParse(rMatch[1]!) ?? 0);
-  final shiftB = bMatch == null ? 0 : (int.tryParse(bMatch[1]!) ?? 0);
+  final shiftR = _parseWbShift(tail, 'R', 'Red');
+  final shiftB = _parseWbShift(tail, 'B', 'Blue');
 
   return WbParsed(
     mode: mode,
@@ -313,6 +390,48 @@ WbParsed? parseWhiteBalance(String raw) {
     shiftB: shiftB,
     colorTemp: colorTemp,
   );
+}
+
+/// 解析白平衡偏移。支持收录里的四种写法（全部实测）：
+/// `R+1` / `-2R`（数字在前或在后）、`R：-2`（冒号）、`R-2/3`（分数）。
+///
+/// 偏移寄存器是整数，故分数按四舍五入取整（`-2/3` → `-1`），
+/// 原值仍会在映射详情里显示给用户。
+int _parseWbShift(String tail, String letter, String word) {
+  // 数字在字母后：R+1 / R：-2 / Red +1
+  final after = RegExp(
+    '$letter\\s*:?\\s*([+-]?\\d+(?:\\s*/\\s*\\d+)?)',
+    caseSensitive: false,
+  ).firstMatch(tail);
+  // 数字在字母前：-2R
+  final before = RegExp(
+    '([+-]?\\d+(?:\\s*/\\s*\\d+)?)\\s*$letter',
+    caseSensitive: false,
+  ).firstMatch(tail);
+  // 英文全称
+  final full = RegExp(
+    '([+-]?\\d+(?:\\s*/\\s*\\d+)?)\\s*$word',
+    caseSensitive: false,
+  ).firstMatch(tail);
+
+  final raw = full?[1] ?? after?[1] ?? before?[1];
+  if (raw == null) return 0;
+  return _roundShift(raw);
+}
+
+/// `-2/3` 这类分数 → 四舍五入到整数；整数原样返回。
+int _roundShift(String raw) {
+  final t = raw.replaceAll(' ', '');
+  if (t.contains('/')) {
+    final p = t.split('/');
+    final a = double.tryParse(p[0]);
+    final b = p.length > 1 ? double.tryParse(p[1]) : null;
+    if (a == null || b == null || b == 0) return 0;
+    final v = a / b;
+    // 四舍五入（远离 0），避免 -0.67 变成 0
+    return v >= 0 ? (v + 0.5).floor() : (v - 0.5).ceil();
+  }
+  return int.tryParse(t) ?? 0;
 }
 
 /// 颗粒解析结果。
@@ -384,6 +503,11 @@ RecipeMappingResult mapRecipeParamsToPreset(Map<String, Object?> rawParams) {
   final mapped = <MappedField>[];
   final unmapped = <UnmappedField>[];
 
+  // 入口先做一次键名归一：静态库是英文键，配方收录是中文键（且写法不统一）。
+  // 不归一的话，27 条收录配方**一条都映射不出来**（实测 0/27）。
+  // 归一后下游的分支全部沿用静态库的英文规范名，无需改动。
+  final params = canonicalizeParams(rawParams);
+
   void ok(String label, String detail) =>
       mapped.add(MappedField(label, detail));
   void no(
@@ -393,7 +517,7 @@ RecipeMappingResult mapRecipeParamsToPreset(Map<String, Object?> rawParams) {
     List<String> choices = const [],
   }) => unmapped.add(UnmappedField(label, raw, reason, choices: choices));
 
-  for (final e in rawParams.entries) {
+  for (final e in params.entries) {
     final key = e.key;
     final raw = e.value == null ? '' : '${e.value}';
 
@@ -417,8 +541,11 @@ RecipeMappingResult mapRecipeParamsToPreset(Map<String, Object?> rawParams) {
           no(
             key,
             raw,
-            raw.toUpperCase().contains('AUTO') ||
-                    raw.toUpperCase().contains('PRIORITY')
+            raw.contains('自动') ||
+                    raw.toUpperCase().contains('AUTO') ||
+                    raw.toUpperCase().contains('PRIORITY') ||
+                    raw.toUpperCase().contains('DR-P') ||
+                    raw.contains('范围优先')
                 ? 'DR-Auto / 范围优先 走另一个寄存器，本版不映射'
                 : '无法识别的动态范围',
           );
