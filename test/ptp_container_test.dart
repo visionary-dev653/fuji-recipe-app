@@ -22,64 +22,76 @@ void main() {
       //   [6-7]  0x1002   → 02 10
       //   [8-11] 事务号 1 → 01 00 00 00
       //   [12+]  参数 1   → 01 00 00 00
-      final packed = packContainer(const PtpContainer(
-        type: ContainerType.command,
-        code: PtpOp.openSession,
-        transactionId: 1,
-        params: [1],
-      ));
+      final packed = packContainer(
+        const PtpContainer(
+          type: ContainerType.command,
+          code: PtpOp.openSession,
+          transactionId: 1,
+          params: [1],
+        ),
+      );
       expect(packed, hasLength(16));
       expect(hex(packed), '10 00 00 00 01 00 02 10 01 00 00 00 01 00 00 00');
     });
 
     test('无参数的命令只有 12 字节头', () {
-      final packed = packContainer(const PtpContainer(
-        type: ContainerType.command,
-        code: PtpOp.getDeviceInfo,
-        transactionId: 7,
-      ));
+      final packed = packContainer(
+        const PtpContainer(
+          type: ContainerType.command,
+          code: PtpOp.getDeviceInfo,
+          transactionId: 7,
+        ),
+      );
       expect(packed, hasLength(12));
       expect(hex(packed), '0c 00 00 00 01 00 01 10 07 00 00 00');
     });
 
     test('RESPONSE OK 容器', () {
-      final packed = packContainer(const PtpContainer(
-        type: ContainerType.response,
-        code: PtpResp.ok,
-        transactionId: 1,
-      ));
+      final packed = packContainer(
+        const PtpContainer(
+          type: ContainerType.response,
+          code: PtpResp.ok,
+          transactionId: 1,
+        ),
+      );
       expect(hex(packed), '0c 00 00 00 03 00 01 20 01 00 00 00');
     });
 
     test('DATA 容器载荷跟在头之后', () {
-      final packed = packContainer(const PtpContainer(
-        type: ContainerType.data,
-        code: PtpOp.setDevicePropValue,
-        transactionId: 2,
-        data: [0xAA, 0xBB],
-      ));
+      final packed = packContainer(
+        const PtpContainer(
+          type: ContainerType.data,
+          code: PtpOp.setDevicePropValue,
+          transactionId: 2,
+          data: [0xAA, 0xBB],
+        ),
+      );
       expect(packed, hasLength(14));
       expect(hex(packed), '0e 00 00 00 02 00 16 10 02 00 00 00 aa bb');
     });
 
     test('参数超过 5 个时只取前 5 个（PTP 规范限制）', () {
-      final packed = packContainer(const PtpContainer(
-        type: ContainerType.command,
-        code: PtpOp.openSession,
-        transactionId: 1,
-        params: [1, 2, 3, 4, 5, 6, 7],
-      ));
+      final packed = packContainer(
+        const PtpContainer(
+          type: ContainerType.command,
+          code: PtpOp.openSession,
+          transactionId: 1,
+          params: [1, 2, 3, 4, 5, 6, 7],
+        ),
+      );
       expect(packed, hasLength(12 + 5 * 4));
     });
 
     test('总长字段含头与实际载荷（含参数的字节）', () {
-      final packed = packContainer(const PtpContainer(
-        type: ContainerType.command,
-        code: PtpOp.setDevicePropValue,
-        transactionId: 3,
-        params: [0xD192],
-        data: [1, 0],
-      ));
+      final packed = packContainer(
+        const PtpContainer(
+          type: ContainerType.command,
+          code: PtpOp.setDevicePropValue,
+          transactionId: 3,
+          params: [0xD192],
+          data: [1, 0],
+        ),
+      );
       expect(containerLength(packed), 12 + 4 + 2);
       expect(containerLength(packed), packed.length);
     });
@@ -152,7 +164,10 @@ void main() {
       expect(parsed.transactionId, original.transactionId);
       // 注意：COMMAND 容器解包时不把参数区当 params 解析（只对 RESPONSE 解析参数），
       // 这是源实现的语义 —— 这里断言的是「数据区完整」。
-      expect(containerLength(packContainer(original)), packContainer(original).length);
+      expect(
+        containerLength(packContainer(original)),
+        packContainer(original).length,
+      );
     });
   });
 

@@ -1,7 +1,19 @@
 /// 「配方未标注胶片模拟」这条数据现实，以及它必须导致的写入行为。
 ///
 /// 背景（用户在真机上发现）：358 条配方里**只有 113 条**在 `params` 里写了
-/// `Film Simulation`，其余 245 条没有 —— 原始出处（Fuji X Weekly）就没写。
+/// `Film Simulation`，其余 245 条没有。
+///
+/// ⚠️ 注意区分「原文没写」与「解析器没提出来」—— 实测是**后者**：
+/// 原始 DB 的 `body`（文章正文）里，配方卡的**加粗标题行**就是胶片模拟：
+/// ```
+/// **Provia**
+/// **Dynamic Range: DR400**
+/// ```
+/// 当初的解析器只认 `Film Simulation: X` 这种行，漏掉了标题行写法。
+/// 现已由 `tool/extract_film_sim.py` 提取（对已知 113 条独立交叉校验 111/111 一致）
+/// 并经 `tool/apply_film_sim.py` 合并回数据：**113 → 269 条**。
+///
+/// 本文件把「补全后的现状」与「仍未补全的那部分为何如此」都钉住。
 /// 而胶片模拟是整条配方的**色彩地基**（小程序自己的 `recipeExplain.js` 原话）：
 /// 它决定色调、对比与色相基调，其余参数都围着它微调。
 ///
@@ -26,22 +38,32 @@ void main() {
   final recipes = (data['recipes'] as List).cast<Map<String, dynamic>>();
 
   group('★ 数据现实：胶片模拟的覆盖率', () {
-    test('全量 358 条，只有约三分之一标注了胶片模拟', () {
+    test('★ 补全后：358 条里 269 条有胶片模拟（补全前只有 113）', () {
       final withFs = recipes
           .where((r) => recipeParams(r)['Film Simulation'] != null)
           .length;
       expect(recipes.length, 358);
       expect(
         withFs,
-        113,
+        269,
         reason:
-            '这个数字是"必须让用户补选"这条设计的依据；'
-            '若源数据补全了，应同步调整（而不是让 UI 一直拦）',
+            '从原文正文的配方卡标题行补全（tool/extract_film_sim.py）。'
+            '若日后源数据补齐或提取规则改进，应同步更新这个数字',
       );
+      expect(recipes.length - withFs, 89);
+    });
+
+    test('★ 补全值来自独立提取，且只接受 high confidence', () {
+      final meta = data['meta'] as Map<String, dynamic>;
+      final fb = meta['filmSimulationBackfill'] as Map<String, dynamic>?;
+      expect(fb, isNotNull, reason: '补全必须在 meta 里留痕');
+      expect(fb!['addedTotal'], 156);
       expect(
-        recipes.length - withFs,
-        245,
-        reason: '68% 的配方缺胶片模拟 —— 占绝大多数，不能当边缘情况处理',
+        fb['acceptedConfidence'],
+        ['high'],
+        reason:
+            '合集文章里挑不准是哪套配方时**刻意跳过** —— '
+            '写错会把错误的胶片模拟写进相机，比不写更糟',
       );
     });
 
@@ -54,13 +76,25 @@ void main() {
         return p['Film Simulation'] == null &&
             tags.any((t) => t.startsWith('胶片'));
       }).length;
+      // ⚠️ 补全前是 200+ 条；补全后很多配方有了胶片模拟，这个数自然下降到 64。
+      //    断言的是「仍有一批配方带胶片标签却没有胶片模拟参数」这个**事实**，
+      //    故取一个宽松但仍有意义的下限。
       expect(
         tagOnly,
-        greaterThan(150),
+        greaterThan(40),
         reason:
-            '有大量配方带"胶片·"标签却没有胶片模拟参数 —— '
+            '有一批配方带"胶片·"标签却没有胶片模拟参数 —— '
             '若把标签当胶片模拟用，会写出错误的基础色调',
       );
+    });
+
+    test('★ 模板：仍未补全的 89 条标注为"未标注"而非乱猜', () {
+      final missing = recipes
+          .where((r) => recipeParams(r)['Film Simulation'] == null)
+          .toList();
+      expect(missing, hasLength(89));
+      // 这些是正文里确实找不到可确定胶片模拟的（或合集文章歧义）
+      // 正确做法是留空 + 让用户在导入前选，而不是猜一个
     });
 
     test('标题里能看出胶片模拟的只是少数（不能靠猜）', () {

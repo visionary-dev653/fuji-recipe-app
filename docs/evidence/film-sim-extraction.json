@@ -1,0 +1,2898 @@
+{
+ "meta": {
+  "generator": "tool/extract_film_sim.py",
+  "source_db": "/Users/xingchen/Desktop/DeepSeek harness/fuji-x-weekly/fuji_recipes_db.json",
+  "note": "从正文配方卡提取胶片模拟。校验是**独立**的：一律从正文重新提取再与已知 113 条比对，绝不回显 existing_fs。",
+  "total_recipes": 358,
+  "extracted_count": 274,
+  "null_count": 84,
+  "multi_card_count": 78,
+  "confidence_distribution": {
+   "high": 267,
+   "null": 84,
+   "low": 7
+  },
+  "known_count": 113,
+  "known_compared": 111,
+  "independent_match_count": 111,
+  "independent_match_rate": 98.23,
+  "mismatch_count": 0
+ },
+ "mismatches": [],
+ "not_a_film_sim": [
+  {
+   "recipe_id": "fujifilm-x-t50-film-dial-settings-14-new-film-simulation-recipes-yes-14",
+   "value": "Any"
+  },
+  {
+   "recipe_id": "universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14",
+   "value": "Any"
+  }
+ ],
+ "results": [
+  {
+   "recipe_id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-xf10-film-simulation-recipes",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "golden-negative-fujifilm-xf1-exr-cmos-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "provia-std-fujifilm-xf1-exr-cmos-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "aerochrome-v1-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "aerochrome-v2-fujifilm-x-t3-x-t30-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "aerochrome-v2-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "aerochrome-v3-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "agfa-400s-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Acros+R",
+   "extracted": "Acros+R",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "citruschrome-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Astia",
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 4,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "cotton-candy-chrome-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "purplechrome-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujifilm-gfx-50s-film-simulation-recipe-classic-negative-industrial",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-gfx-50s-film-simulation-recipe-ektachrome",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-gfx-50s-film-simulation-recipe-provia-400",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "chrome-color-a-video-recipe-for-fujifilm-cameras",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "natural-negative-a-video-recipe-for-fujifilm-cameras",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "nostalgic-color-a-video-recipe-for-fujifilm-cameras",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "reala-color-a-video-recipe-for-fujifilm-cameras",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "retro-fujicolor-a-video-recipe-for-fujifilm-cameras",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "vivid-fujichrome-a-video-recipe-for-fujifilm-cameras",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-m1-x-trans-i-film-simulation-recipe-classic-analog",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-m1-x-trans-i-film-simulation-recipe-monochrome",
+   "existing_fs": null,
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-m1-x-trans-i-film-simulation-recipe-vivid-color",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-m1-x-trans-i-film-simulation-recipe-winter-blue",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-pro1-x-e1-film-simulation-recipe-color-analog",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-pro1-x-trans-i-film-simulation-recipe-kodachrome-i",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-i-film-simulation-recipe-color-negative-film",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-i-film-simulation-recipe-faux-classic-chrome",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-i-film-simulation-recipe-superia-xtra-400",
+   "existing_fs": null,
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-i-x-e1-x-pro1-film-simulation-recipe-ektachrome",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-i-x-pro1-x-e1-film-simulation-recipe-kodachrome-ii",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-i-x-pro1-x-e1-x-m1-film-simulation-recipe-provia",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "reminiscent-print-fujifilm-x-m1-x-trans-i-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "first-fujifilm-x-t1-film-simulation-recipes",
+   "existing_fs": "Monochrome (+Y, +R, +G)",
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-agfa-optima-provia-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-ektachrome-100sw-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-faded-monochrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-cinestill-800t",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-color-negative-film",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-eterna",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "low",
+   "card_count": 7,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-jons-classic-chrome",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-kodacolor-200",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-porto-200",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-scanned-negative",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-film-simulation-recipe-winter-slide",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t1-x-trans-ii-kodachrome-ii-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-ii-film-simulation-recipe-astia",
+   "existing_fs": null,
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-ii-film-simulation-recipe-kodak-platinum-200",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-ii-film-simulation-recipe-portra-v2",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-ii-film-simulation-recipe-provia-negative",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-ii-film-simulation-recipe-yosemite-velvia",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x70-x-trans-ii-film-simulation-recipe-classic-kodak-chrome",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x70-x-trans-ii-film-simulation-recipe-fujichrome-slide",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x70-x-trans-ii-film-simulation-recipe-kodak-color-negative",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x70-x-trans-ii-film-simulation-recipe-monochrome-red",
+   "existing_fs": null,
+   "extracted": "Monochrome+R",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-xq1-x-trans-ii-film-simulation-recipe-cross-process",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "low",
+   "card_count": 8,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-xq1-x-trans-ii-film-simulation-recipe-kodachrome-without-classic-chrome",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "low",
+   "card_count": 8,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-xq1-x-trans-ii-film-simulation-recipe-lomography-color-100",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "low",
+   "card_count": 8,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t1-x-trans-ii-kodachrome-64-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t1-x-trans-ii-kodacolor-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "not-my-fujifilm-x-t1-x-trans-ii-kodak-portra-160-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "low",
+   "card_count": 7,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "pro-film-fujifilm-x70-x-trans-ii-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Hi",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "sepia-the-forgotten-film-simulation",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "a-different-approach-7-new-fujicolor-pro-160ns-film-simulation-recipes-yes-7",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Hi",
+   "confidence": "high",
+   "card_count": 7,
+   "param_hit": 7
+  },
+  {
+   "recipe_id": "fujicolor-pro-fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-provia-film-simulation-settings-or-my-agfa-optima-200-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-h1-film-simulation-recipe-kodak-gt-800-5",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-h1-x-trans-iii-film-simulation-recipe-fujicolor-npl-160-tungsten",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-h1-x-trans-iii-film-simulation-recipe-ilford-xp2-super-400",
+   "existing_fs": null,
+   "extracted": "Acros+R",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-h1-x-trans-iii-x-t3-x-30-film-simulation-recipe-improved-velvia",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-h1-x-trans-iii-x-t3-x-t30-film-simulation-recipe-analog-monochrome",
+   "existing_fs": null,
+   "extracted": "Acros+G",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-h1-x-trans-iii-x-t3-x-t30-film-simulation-recipe-everyday-astia",
+   "existing_fs": null,
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t20-x-trans-iii-film-simulation-recipe-cine-teal",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t20-x-trans-iii-x-t30-film-simulation-recipe-kodak-ultramax",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-ektachrome-e100gx",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-melancholy-blue",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-vintage-kodacolor",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-black-white-infrared",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-classic-negative-film-simulation-recipe-for-x-trans-iii",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-pro2-dramatic-classic-chrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-pro2-kodachrome-ii-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-pro2-vintage-agfacolor-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t20-aged-color-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t20-fujicolor-pro-400h-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t20-kodak-ektachrome-100sw-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodachrome-64-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodak-portra-160-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-provia-film-simulation-recipe-fujichrome-sensia-100",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-acros-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-acros-push-process-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-agfa-scala-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-astia-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-cinestill-800t-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-cross-process-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-eterna-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-fujicolor-superia-800-film-simulation-recipe-pro-neg-std",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-ilford-hp5-plus-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-kodak-ektar-100-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 3,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-kodak-portra-400-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-pro-neg-hi-film-simulation-recipe-portraits",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-velvia-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100f-vintage-kodachrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-x-t30-eterna-recipe-for-x-trans-iii",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "nostalgic-emulsion-fujifilm-x-trans-iii-plus-x-t3-x-t30-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "not-my-fujifilm-x-pro2-tri-x-push-process-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Acros (Acros+Y, Acros+R, Acros+G)",
+   "confidence": "low",
+   "card_count": 8,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "provia-slide-fujifilm-x-pro2-x-trans-iii-film-simulation-recipe",
+   "existing_fs": "Provia/STD",
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "1960-chrome-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "1981-kodak-fujifilm-x100v-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "7-new-fujicolor-pro-400h-film-simulation-recipes",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Hi",
+   "confidence": "high",
+   "card_count": 7,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "bewaremyvelvia-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "classic-color-fujifilm-x-t5-x-trans-v-and-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "eterna-bleach-bypass-fujifilm-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "eterna-summer-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "expired-ecn-2-100t-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "expired-velvia-fujifilm-x-trans-iv-x-pro3-x100v-x-t4-x-s10-x-e4-x-t30-ii-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "four-fujifilm-x-trans-iv-film-simulation-recipes-kodaneg-vc-nc",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 4,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "fujicolor-c200-v2-fujifilm-x100v-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-noir",
+   "existing_fs": null,
+   "extracted": "Acros+G",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-film-simulation-recipe-analog-gold",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-film-simulation-recipe-ektachrome-320t",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-film-simulation-recipe-fujicolor-natura-1600",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-film-simulation-recipe-kodachrome-25",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-film-simulation-recipe-old-kodak",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-arizona-analog",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-chrome-slide",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-ferrania-solaris-fg-400",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-gaf-500",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-grizzly-ride",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-kodak-high-definition-plus-200",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-kodak-max-800",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-muted-color",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-nostalgic-print",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-pacific-blues",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-portra-style",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-positive-film",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-pure-negative",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-pushed-cinestill-800t",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-santacolor",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-scanned-superia",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-september-summer",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-silver-summer",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-superia-summer",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-vibrant-velvia",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-vintage-analog",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-pro3-x-trans-iv-film-simulation-recipe-agfa-ultra-100",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-pro3-x-trans-iv-film-simulation-recipe-old-ektachrome",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-pro3-x-trans-iv-film-simulation-recipe-standard-provia",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-pro3-x-trans-iv-film-simulation-recipe-vintage-color-v2",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t3-x-t30-film-simulation-recipe-kodak-portra-400-v2",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t3-x-t30-x-h1-film-simulation-recipe-negative-print",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t30-film-simulation-recipe-eterna-v3",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t30-x-t3-film-simulation-recipe-cinematic-negative",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t30-x-t3-x-trans-iii-film-simulation-recipe-classic-kodak",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t30-x-trans-iv-film-simulation-recipe-velvia-v2",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-kodacolor-vr",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-porto-200",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t30-x-t3-film-simulation-recipe-chrome-bypass",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iii-x-t30-x-t3-film-simulation-recipe-eterna-bleach-bypass",
+   "existing_fs": null,
+   "extracted": "PRO Neg. Std",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-agfachrome-rs-100",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-bright-kodak",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-cinestill-50d",
+   "existing_fs": null,
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-creamy-color",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-elite-chrome-200",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-eterna-v2",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-fujicolor-c200",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-fujicolor-nph",
+   "existing_fs": null,
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-fujicolor-super-hg-part-1-of-3",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-fujicolor-super-hg-v2-part-2-of-3",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-ilford-hp5-plus-400",
+   "existing_fs": null,
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-kodak-brilliance",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-kodak-gold-v2",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-kodak-portra-400-warm",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-kodak-portra-800-v2",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-lomochrome-metropolis",
+   "existing_fs": null,
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-low-key",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-moody-monochrome",
+   "existing_fs": null,
+   "extracted": "Acros+Y",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-nostalgia-color",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-retro-gold-low-contrast",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-retro-gold",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-serrs-500t",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-super-hg-astia-part-3-of-3",
+   "existing_fs": null,
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-vintage-negative",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-film-simulation-recipe-vintage-vibes",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-trans-iv-x-pro3-x100v-x-t4-x-s10-x-e4-film-simulation-recipe-fujicolor-nps-160-pulled",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-kodak-portra-400",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-agfa-vista-100",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-bleach-bypass",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-bw-superia",
+   "existing_fs": null,
+   "extracted": "Acros",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-cinestill-800t",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-classic-monochrome",
+   "existing_fs": null,
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-color-negative-400",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-faded-negative",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-fujicolor-reala-100",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-fujicolor-superia-100",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-fujicolor-superia-1600",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-fujicolor-superia-800",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-ilford-ortho-plus-80",
+   "existing_fs": null,
+   "extracted": "Monochrome+G",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-ilford-pan-f-plus-50",
+   "existing_fs": null,
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodachrome-1",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodak-ektar-100",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodak-portra-400-v2",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodak-portra-800",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodak-t-max-400",
+   "existing_fs": null,
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-kodak-ultramax-400",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-nature-neon",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-preet",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-superia-premium-400",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-superia-xtra-400",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-the-rockwell-velvia",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-film-simulation-recipe-verano-tostado",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-pro3-film-simulation-recipe-pushed-cinestill",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iii-x-trans-iv-film-simulation-recipe-monochrome-negative",
+   "existing_fs": null,
+   "extracted": "Acros",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-fujichrome-provia-100f",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-fujicolor-100-gold",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-fujicolor-analog",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-fujicolor-negative",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-fujicolor-pro-400h",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-pulled-fujicolor-superia",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-timeless-negative",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-vintage-color",
+   "existing_fs": null,
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-xpro-62",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "getting-a-wes-anderson-look-from-your-fujifilm-camera-4-new-film-simulation-recipes",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 11,
+   "param_hit": 7
+  },
+  {
+   "recipe_id": "kentmere-pan-400-fujifilm-x100v-x-trans-iv-v-film-simulation-recipe",
+   "existing_fs": "Acros+G",
+   "extracted": "Acros+G",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodachrome-blue-fujifilm-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-emulsion-a-fujifilm-recipe-for-x-trans-iv-cameras",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-plus-x-125-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Acros **(including +Ye, +R, or +G)",
+   "extracted": "Acros",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-portra-160-fujifilm-x100v-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-portra-do-sol-fujifilm-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-royal-gold-400-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v",
+   "existing_fs": "Acros (**or** **Acros+Y, Acros+R, Acros+G**)",
+   "extracted": "Acros",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-vision3-250d-fujifilm-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "magenta-negative-fujifilm-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "mccurry-kodachrome-a-fujifilm-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-bleach-bypass-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-acros-film-simulation-recipe-agfa-apx-400",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-analog-color-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-classic-slide-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "low",
+   "card_count": 11,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-color-negative-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-cross-process-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-cyanotype-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-dramatic-monochrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-eterna-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-eterna-low-contrast-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-expired-eterna-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-faded-color-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-faded-monochrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 5,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-fujicolor-100-industrial-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-fujicolor-pro-400h-overexposed-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-ilford-hp5-plus-400-push-process-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-jeff-davenport-night-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodacolor-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodacolor-ii-126-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodak-elite-chrome-200-color-fade-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodak-gold-200-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodak-portra-400-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-kodak-vision3-250d-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-lomography-color-100-film-simulation-setting",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-monochrome-kodachrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-polaroid-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-polaroid-ii-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-redscale-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-split-toned-bw-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-velvia-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x-t30-vintage-color-fade-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100v-cine-teal-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "my-fujifilm-x100v-kodachrome-64-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "new-nostalgic-negative-film-simulation-x-trans-iv-nostalgic-negative-recipe",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "not-my-fujifilm-x-t30-ilford-delta-push-process-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "not-my-fujifilm-x-t30-warm-contrast-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "not-my-fujifilm-x-urban-vintage-chrome-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "not-my-fujifilm-x100v-classic-negative-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 0,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "pro-neg-fujifilm-x-t3-x-t30-x-trans-iii-film-simulation-recipe",
+   "existing_fs": "PRO Neg. Hi",
+   "extracted": "PRO Neg. Hi",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "pro-negative-160c-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v",
+   "existing_fs": "PRO Neg. Hi",
+   "extracted": "PRO Neg. Hi",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "redscale-fujifilm-x-trans-iv-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "snow-fun-with-fujifilm-x-t4-fujinon-90mm-new-film-simulation-recipe-amandas-classic-negative",
+   "existing_fs": null,
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "two-fujifilm-x-trans-iv-film-simulation-recipes-expired-slide-expired-slide-v2",
+   "existing_fs": null,
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "two-fujifilm-x-trans-iv-film-simulation-recipes-kodachrome-ii",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "using-ai-to-create-film-simulation-recipes-urban-dreams-x100v-x-trans-iv-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "vintage-eterna-fujifilm-x-trans-v-x-trans-iv-x-h1-film-simulation-recipes",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 3,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "vintage-print-fujifilm-x-e4-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "xpro-fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe",
+   "existing_fs": null,
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "1970s-summer-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 7
+  },
+  {
+   "recipe_id": "1971-kodak-a-fujifilm-recipe-for-x-trans-v-cameras",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "1976-kodak-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "agfa-scala-fujifilm-recipe-for-x-trans-v-cameras",
+   "existing_fs": "Acros **(including +Ye, +R, or +G)",
+   "extracted": "Acros",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "agfa-ultra-100-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "appalachian-negative-fujifilm-x100vi-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "california-summer-fujifilm-x100vi-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "can-ai-make-a-fujifilm-recipe-kodak-ektachrome-e100vs-two-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipes",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 3,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "cinestill-400d-v1-a-fujifilm-x-trans-iv-v-film-simulation-recipe",
+   "existing_fs": "Astia",
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "cinestill-400d-v2-a-fujifilm-x-trans-iv-v-film-simulation-recipe",
+   "existing_fs": "Astia",
+   "extracted": "Astia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "classic-amber-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "classic-bw-film-simulation-recipe",
+   "existing_fs": "Acros+G",
+   "extracted": "Acros+G",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "classic-retro-a-fujifilm-recipe-for-fifth-generation-cameras",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "copenhagen-negative-a-fujifilm-recipe-for-fifth-generation-cameras",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "creating-your-own-film-simulation-recipe-for-a-unique-look-emulsion-86-a-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "easy-reala-ace-fujifilm-x100vi-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "expired-kodak-vision2-250d-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fluorescent-night-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "frgmt-bw-a-fujifilm-film-simulation-recipe-by-hiroshi-fujiwara",
+   "existing_fs": "Acros **(including +Ye, +R, or +G)",
+   "extracted": "Acros",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujicolor-100-industrial-fujifilm-x100vi-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujicolor-film-fujifilm-x100vi-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "fujicolor-natura-1600-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujicolor-reala-100-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujicolor-super-hg-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujicolor-superia-100-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujicolor-superia-1600-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "fujifilm-negative-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "fujifilm-recipe-provia-positive",
+   "existing_fs": "Provia/STD",
+   "extracted": "Provia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "fujifilm-x-t50-film-dial-settings-14-new-film-simulation-recipes-yes-14",
+   "existing_fs": "Any** (See Below)",
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe",
+   "existing_fs": "Monochrome",
+   "extracted": "Monochrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodachrome-25-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodacolor-vr-200-fujifilm-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "kodak-farbwelt-200-expired-a-fujifilm-film-simulation-recipe-for-x-trans-v-cameras",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "kodak-gold-max-400-expired-fujifilm-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-negative-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-portra-160-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 7
+  },
+  {
+   "recipe_id": "kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-pro-400-fujifilm-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "kodak-t-max-100-hard-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-1",
+   "existing_fs": "Monochrome+G",
+   "extracted": "Monochrome+G",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-t-max-100-soft-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-2",
+   "existing_fs": "Monochrome+G",
+   "extracted": "Monochrome+G",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-ultramax-400-a-film-simulation-recipe-for-the-fujifilm-x-t5-x-trans-v",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-vericolor-iii-160-a-fujifilm-recipe-for-x-trans-v-cameras",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-vericolor-vps-fujifilm-x-e5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "kodak-vericolor-warm-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "kodak-vision3-250d-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "nostalgia-negative-my-first-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "nostalgic-air-a-fujifilm-recipe-for-x-trans-v-cameras",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "nostalgic-americana-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "pro-negative-160c-fujifilm-x100vi-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 8
+  },
+  {
+   "recipe_id": "pushed-analog-fujifilm-x-t50-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "pushed-cinestill-800t-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "reala-ace-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "reggies-superia-a-fujifilm-recipe-for-x-trans-iv-v-cameras",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 7
+  },
+  {
+   "recipe_id": "retro-slide-a-fujifilm-recipe-for-5th-gen-x-trans-v-cameras",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "summer-of-1960-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "summer-of-59-a-fujifilm-recipe-for-fifth-generation-cameras",
+   "existing_fs": "Eterna",
+   "extracted": "Eterna",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 10
+  },
+  {
+   "recipe_id": "summer-sun-fujifilm-x-e5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Reala Ace",
+   "extracted": "Reala Ace",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "superia-xtra-400-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Negative",
+   "extracted": "Classic Negative",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "texas-sun-fujifilm-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Classic Chrome",
+   "extracted": "Classic Chrome",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "thommys-ektachrome-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "timeless-negative-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg**.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "universal-negative-14-fujifilm-x100vi-x-trans-v-film-simulation-recipes-yes-14",
+   "existing_fs": "Any** (See Below)",
+   "extracted": null,
+   "confidence": "null",
+   "card_count": 2,
+   "param_hit": 7
+  },
+  {
+   "recipe_id": "vintage-bronze-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Eterna Bleach Bypass",
+   "extracted": "Eterna Bleach Bypass",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "vintage-cinema-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Nostalgic Neg.",
+   "extracted": "Nostalgic Neg.",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  },
+  {
+   "recipe_id": "vivid-chrome-a-fujifilm-recipe-for-x-and-gfx-cameras",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 1,
+   "param_hit": 0
+  },
+  {
+   "recipe_id": "vivid-velvia-fujifilm-x-e5-x-trans-v-film-simulation-recipe",
+   "existing_fs": "Velvia",
+   "extracted": "Velvia",
+   "confidence": "high",
+   "card_count": 2,
+   "param_hit": 9
+  }
+ ]
+}

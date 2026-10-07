@@ -25,7 +25,7 @@ const libraryView = require(path.join(
 const recipeExplain = require(path.join(
   SRC_ROOT, 'miniprogram/subpackages/detail/utils/recipeExplain.js'));
 
-const recipes = JSON.parse(fs.readFileSync(RECIPES_JSON, 'utf8')).recipes;
+const rawRecipes = JSON.parse(fs.readFileSync(RECIPES_JSON, 'utf8')).recipes;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -41,6 +41,29 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 //     APP 若在别处再出现偏差，测试照样抓得到。
 const LABEL_FIXES = { '颜色': '色彩' };
 const fixLabel = s => (LABEL_FIXES[s] === undefined ? s : LABEL_FIXES[s]);
+
+// ⚠️ 与 APP 侧保持同一份输入：APP 的 recipes.json 已用
+//    tool/apply_film_sim.py 从原文正文补全了 Film Simulation（113 → 269）。
+//    若这里仍用未补全的源数据，黄金文件与 APP 就会比不同输入，
+//    差分测试失去意义（表现为「展示结构不一致」，但其实是数据不同）。
+//    故在跑 JS 之前先套用同一份补全表。
+const BACKFILL = (() => {
+  const p = path.join(__dirname, '..', 'docs', 'evidence',
+    'film-sim-extraction.json');
+  if (!fs.existsSync(p)) return {};
+  const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+  const out = {};
+  for (const x of j.results) {
+    if (x.extracted && x.confidence === 'high') out[x.recipe_id] = x.extracted;
+  }
+  return out;
+})();
+
+const recipes = rawRecipes.map(r => {
+  const params = r.params || {};
+  if (params['Film Simulation'] || !BACKFILL[r.id]) return r;
+  return { ...r, params: { 'Film Simulation': BACKFILL[r.id], ...params } };
+});
 
 const libraryViews = recipes.map(r => {
   const v = libraryView.toLibraryView(r);

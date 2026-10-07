@@ -20,8 +20,11 @@ void main() {
 
   setUpAll(() {
     final file = File('test/golden/library_view.json');
-    expect(file.existsSync(), isTrue,
-        reason: '黄金文件缺失，请先运行：node tool/gen_golden.js');
+    expect(
+      file.existsSync(),
+      isTrue,
+      reason: '黄金文件缺失，请先运行：node tool/gen_golden.js',
+    );
     golden = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
   });
 
@@ -50,51 +53,81 @@ void main() {
         expect(a.url, g['url'], reason: '$where url');
         expect(a.source, g['source'], reason: '$where source');
         // 图片是相对路径 + cloud:// 拼接，这里只比对条数（APP 拿不到云存储，见文档 §6）
-        expect(a.images, hasLength(g['imageCount'] as int), reason: '$where imageCount');
+        expect(
+          a.images,
+          hasLength(g['imageCount'] as int),
+          reason: '$where imageCount',
+        );
 
-        final gParams = (g['paramList'] as List<dynamic>).cast<Map<String, dynamic>>();
+        final gParams = (g['paramList'] as List<dynamic>)
+            .cast<Map<String, dynamic>>();
         expect(a.paramList, hasLength(gParams.length), reason: '$where 参数条数');
         for (var j = 0; j < gParams.length; j++) {
-          expect(a.paramList[j].key, gParams[j]['key'], reason: '$where 参数[$j].key');
-          expect(a.paramList[j].label, gParams[j]['label'], reason: '$where 参数[$j].label');
-          expect(a.paramList[j].value, gParams[j]['value'], reason: '$where 参数[$j].value');
+          expect(
+            a.paramList[j].key,
+            gParams[j]['key'],
+            reason: '$where 参数[$j].key',
+          );
+          expect(
+            a.paramList[j].label,
+            gParams[j]['label'],
+            reason: '$where 参数[$j].label',
+          );
+          expect(
+            a.paramList[j].value,
+            gParams[j]['value'],
+            reason: '$where 参数[$j].value',
+          );
         }
       }
     });
   });
 
   group('formatParamValue 全组合比对', () {
-    test('真实数据里出现过的 525 个 (key,value) 组合全部一致', () {
-      final cases = (golden['valueCases'] as List<dynamic>).cast<Map<String, dynamic>>();
-      expect(cases, hasLength(525));
+    test('真实数据里出现过的 (key,value) 组合全部一致', () {
+      final cases = (golden['valueCases'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      // ⚠️ 不写死条数：补全 Film Simulation 后组合数会变（525 → 530）。
+      //    这里只断言「组合足够多」，逐条比对才是真正的验证。
+      expect(cases.length, greaterThan(500));
 
       final mismatches = <String>[];
       for (final c in cases) {
         final actual = formatParamValue(c['key'] as String, c['value']);
         if (actual != c['result']) {
-          mismatches.add('key=${c['key']} value=${c['value']}\n'
-              '  期望: ${c['result']}\n  实际: $actual');
+          mismatches.add(
+            'key=${c['key']} value=${c['value']}\n'
+            '  期望: ${c['result']}\n  实际: $actual',
+          );
         }
       }
-      expect(mismatches, isEmpty,
-          reason: '${mismatches.length} 个组合不一致：\n${mismatches.take(10).join('\n')}');
+      expect(
+        mismatches,
+        isEmpty,
+        reason:
+            '${mismatches.length} 个组合不一致：\n${mismatches.take(10).join('\n')}',
+      );
     });
   });
 
   group('参数排序', () {
     test('已列出的键按 LIB_PARAM_ORDER 排；未列出的键保持原顺序（稳定排序）', () {
       const params = <String, Object?>{
-        'ISO': 'x',            // 顺序表第 16 位
+        'ISO': 'x', // 顺序表第 16 位
         'Film Simulation': 'x', // 第 0 位
-        'Flash': 'x',          // 第 22 位
-        'Zzz 未列出1': 'x',      // 999
-        'Aaa 未列出2': 'x',      // 999 ← 必须排在 Zzz 之后（保持插入顺序）
-        'Highlight': 'x',      // 第 2 位
+        'Flash': 'x', // 第 22 位
+        'Zzz 未列出1': 'x', // 999
+        'Aaa 未列出2': 'x', // 999 ← 必须排在 Zzz 之后（保持插入顺序）
+        'Highlight': 'x', // 第 2 位
       };
       final view = toLibraryView(id: 't', rawParams: params);
       expect(view.paramList.map((p) => p.key).toList(), [
-        'Film Simulation', 'Highlight', 'ISO', 'Flash',
-        'Zzz 未列出1', 'Aaa 未列出2',
+        'Film Simulation',
+        'Highlight',
+        'ISO',
+        'Flash',
+        'Zzz 未列出1',
+        'Aaa 未列出2',
       ]);
     });
   });

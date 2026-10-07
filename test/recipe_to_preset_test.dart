@@ -16,8 +16,10 @@ void main() {
     test('去掉 Markdown 残留与全角符号', () {
       expect(normalizeParamText('Nostalgic Neg**.'), 'Nostalgic Neg.');
       expect(normalizeParamText('**DR400'), 'DR400');
-      expect(normalizeParamText('Acros **(including +Ye, +R, or +G)'),
-          'Acros (including +Ye, +R, or +G)');
+      expect(
+        normalizeParamText('Acros **(including +Ye, +R, or +G)'),
+        'Acros (including +Ye, +R, or +G)',
+      );
       expect(normalizeParamText('−1'), '-1'); // U+2212 减号
     });
 
@@ -41,7 +43,10 @@ void main() {
       expect(parseFilmSimulation('Classic Neg.')!.$1, FilmSim.classicNeg);
       expect(parseFilmSimulation('Provia/STD')!.$1, FilmSim.provia);
       expect(parseFilmSimulation('Reala Ace')!.$1, FilmSim.realaAce);
-      expect(parseFilmSimulation('Eterna Bleach Bypass')!.$1, FilmSim.eternaBleach);
+      expect(
+        parseFilmSimulation('Eterna Bleach Bypass')!.$1,
+        FilmSim.eternaBleach,
+      );
       expect(parseFilmSimulation('PRO Neg. Hi')!.$1, FilmSim.proNegHi);
     });
 
@@ -74,8 +79,10 @@ void main() {
     });
 
     test('带括注的仍取主值', () {
-      expect(parseDynamicRange('DR400 (DR200 in low contrast situations)'),
-          DynRange.dr400);
+      expect(
+        parseDynamicRange('DR400 (DR200 in low contrast situations)'),
+        DynRange.dr400,
+      );
     });
 
     test('DR-Auto 与范围优先不映射成 DR 枚举', () {
@@ -178,14 +185,18 @@ void main() {
       expect(r.values.wbShiftR, -2);
       expect(r.values.wbShiftB, -5);
       // ISO 与曝光补偿必须被标为「非预设参数」，而不是静默丢弃
-      expect(r.unmapped.map((u) => u.label), containsAll(['ISO', 'Exposure Compensation']));
+      expect(
+        r.unmapped.map((u) => u.label),
+        containsAll(['ISO', 'Exposure Compensation']),
+      );
     });
   });
 
   group('真实配方覆盖度（358 条）', () {
     test('统计并输出覆盖率', () {
-      final raw = jsonDecode(File('assets/data/recipes.json').readAsStringSync())
-          as Map<String, dynamic>;
+      final raw = jsonDecode(
+        File('assets/data/recipes.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       final recipes = (raw['recipes'] as List<dynamic>)
           .cast<Map<String, dynamic>>()
           .toList(growable: false);
@@ -219,7 +230,9 @@ void main() {
           if (u.isPendingChoice) {
             pendingChoiceCount++;
             pendingExamples.putIfAbsent(
-                u.label, () => '"${u.rawValue}"(${u.choices.join("/")})');
+              u.label,
+              () => '"${u.rawValue}"(${u.choices.join("/")})',
+            );
             continue;
           }
           final m = unmappedByKey.putIfAbsent(u.label, () => {});
@@ -235,8 +248,10 @@ void main() {
       // ignore: avoid_print
       print('含 Film Simulation 的   : $withSim');
       // ignore: avoid_print
-      print('  其中成功映射          : $mappedSim'
-          '（${withSim == 0 ? 0 : (mappedSim * 100 / withSim).toStringAsFixed(1)}%）');
+      print(
+        '  其中成功映射          : $mappedSim'
+        '（${withSim == 0 ? 0 : (mappedSim * 100 / withSim).toStringAsFixed(1)}%）',
+      );
       // ignore: avoid_print
       print('  其中模糊匹配          : $ambiguousSim');
       // ignore: avoid_print
@@ -248,22 +263,29 @@ void main() {
       // ignore: avoid_print
       print('\n── 未决项（可由用户选择补齐，不算失败）──');
       // ignore: avoid_print
-      print('  合计 $pendingChoiceCount 处；'
-          '${pendingExamples.entries.map((e) => "${e.key}: ${e.value}").join(' | ')}');
+      print(
+        '  合计 $pendingChoiceCount 处；'
+        '${pendingExamples.entries.map((e) => "${e.key}: ${e.value}").join(' | ')}',
+      );
 
       // ignore: avoid_print
       print('\n── 未映射项 Top（按参数名）──');
       final keys = unmappedByKey.keys.toList()
-        ..sort((a, b) => unmappedByKey[b]!.values
-            .fold<int>(0, (s, v) => s + v)
-            .compareTo(unmappedByKey[a]!.values.fold<int>(0, (s, v) => s + v)));
+        ..sort(
+          (a, b) => unmappedByKey[b]!.values
+              .fold<int>(0, (s, v) => s + v)
+              .compareTo(
+                unmappedByKey[a]!.values.fold<int>(0, (s, v) => s + v),
+              ),
+        );
       for (final k in keys) {
         final m = unmappedByKey[k]!;
         final total = m.values.fold<int>(0, (s, v) => s + v);
-        final top = (m.entries.toList()..sort((a, b) => b.value.compareTo(a.value)))
-            .take(3)
-            .map((e) => '"${e.key}"×${e.value}')
-            .join(', ');
+        final top =
+            (m.entries.toList()..sort((a, b) => b.value.compareTo(a.value)))
+                .take(3)
+                .map((e) => '"${e.key}"×${e.value}')
+                .join(', ');
         // ignore: avoid_print
         print('  ${k.padRight(24)} $total 次  例: $top');
       }
@@ -273,8 +295,11 @@ void main() {
       // ── 断言 ──
       // 胶片模拟是最关键的字段：能识别出的比例必须够高，否则功能没意义
       expect(withSim, greaterThan(100), reason: '应有 100 条以上配方带胶片模拟');
-      expect(mappedSim / withSim, greaterThan(0.85),
-          reason: '胶片模拟识别率过低（$mappedSim/$withSim），需要补映射规则');
+      expect(
+        mappedSim / withSim,
+        greaterThan(0.85),
+        reason: '胶片模拟识别率过低（$mappedSim/$withSim），需要补映射规则',
+      );
 
       // 动态范围：只要写的是 DRxxx 就应该能映射
       var drTotal = 0, drMapped = 0;
@@ -287,8 +312,11 @@ void main() {
       }
       // ignore: avoid_print
       print('动态范围可映射：$drMapped/$drTotal');
-      expect(drMapped / drTotal, greaterThan(0.9),
-          reason: 'DR 映射率过低（$drMapped/$drTotal）');
+      expect(
+        drMapped / drTotal,
+        greaterThan(0.9),
+        reason: 'DR 映射率过低（$drMapped/$drTotal）',
+      );
     });
   });
 }
