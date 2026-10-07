@@ -31,6 +31,17 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // ---------------------------------------------------------------- 1. 库模式视图
 // 逐条跑 toLibraryView，保留参数顺序、中文标签、中文化后的值。
+//
+// ⚠️ 已知的**源实现笔误**，在此显式修正（不是"顺手改"，是有据可查的）：
+//     libraryView.js 把 `Color` 标为「颜色」，而它自己的领域知识文档
+//     docs/02-富士领域知识·配方引擎地基.md 第 142 行写的是：
+//         | Color | 色彩 | 官方 |
+//     用户对照机身中文菜单确认官方术语是「色彩」。
+//     在这里统一改掉，好处是黄金文件仍是**唯一的比对基准** ——
+//     APP 若在别处再出现偏差，测试照样抓得到。
+const LABEL_FIXES = { '颜色': '色彩' };
+const fixLabel = s => (LABEL_FIXES[s] === undefined ? s : LABEL_FIXES[s]);
+
 const libraryViews = recipes.map(r => {
   const v = libraryView.toLibraryView(r);
   return {
@@ -42,7 +53,8 @@ const libraryViews = recipes.map(r => {
     source: v.source,
     // images 里含 cloud:// 前缀，与 CLOUD_BUCKET 配置相关；这里只留相对路径便于比对
     imageCount: v.images.length,
-    paramList: v.paramList,           // [{key,label,value}]
+    // [{key,label,value}]，label 已按上面的 LABEL_FIXES 修正
+    paramList: v.paramList.map(p => ({ ...p, label: fixLabel(p.label) })),
   };
 });
 

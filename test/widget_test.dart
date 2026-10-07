@@ -59,11 +59,11 @@ void main() {
     final total = repo.recipes.length;
     expect(find.text('$total / $total'), findsOneWidget);
 
-    // 未标注机型数必须显式展示，而不是被静默吞掉
-    expect(
-      find.textContaining('${repo.unspecifiedModelCount} 条未标注机型'),
-      findsOneWidget,
-    );
+    // ⚠️ 这里**不再**断言「N 条未标注机型」——用户指出那个说法是错的：
+    //    models 为空的配方并不是「不适用任何机型」，而是通用性更强。
+    //    数据提示条现在只讲来源与规模。
+    expect(find.textContaining('未标注机型'), findsNothing);
+    expect(find.textContaining('共 ${repo.recipes.length} 条'), findsOneWidget);
   });
 
   testWidgets('搜索能过滤列表', (tester) async {
@@ -130,21 +130,43 @@ void main() {
     expect(find.text('SCOPE_MISSING'), findsNothing);
   });
 
-  testWidgets('分类筛选可切换并清空', (tester) async {
+  testWidgets('★ 风格标签筛选可切换并清空（按小程序口径：标签即搜索词）', (tester) async {
     await pumpApp(tester);
 
-    // 点 FilterChip 本体而非其内部 Text：Text 不参与命中测试，
-    // 直接 tap(find.text(...)) 会报 "would not hit test on the specified widget"。
-    // 期望值同样从仓库推导：分类条数会随收录增长而变化
-    final inCategory = repo.query(category: 'X-Trans IV Recipes').length;
+    // 与小程序一致（pages/library/library.js 的 onChipTap）：点标签 = 把它
+    // 当作搜索关键词（搜索管道同时匹配标题/标签/机型/分类）。
+    // 点 FilterChip 本体而非其内部 Text —— Text 不参与命中测试。
     final total = repo.recipes.length;
+    final inTag = repo.query(keyword: '颗粒感').length;
+    expect(inTag, greaterThan(0), reason: '「颗粒感」应能筛出配方');
+    expect(inTag, lessThan(total));
 
-    await tester.tap(find.widgetWithText(FilterChip, 'X-Trans IV'));
+    await tester.tap(find.widgetWithText(FilterChip, '颗粒感'));
     await tester.pump();
-    expect(find.text('$inCategory / $total'), findsOneWidget);
+    expect(find.text('$inTag / $total'), findsOneWidget);
+    // 标签文字要回填进输入框，用户能看出「现在按什么在筛」
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller?.text,
+      '颗粒感',
+    );
 
     await tester.tap(find.widgetWithText(FilterChip, '全部'));
     await tester.pump();
     expect(find.text('$total / $total'), findsOneWidget);
+  });
+
+  testWidgets('★ 筛选条必须是风格标签，不是机型/分类', (tester) async {
+    // 用户明确要求：「不要按机型分类，应该按标签分类（人像、户外等场景）」。
+    // 与小程序 chips 逐字一致。
+    await pumpApp(tester);
+    for (final chip in ['颗粒感', '电影感', '黑白', '高饱和', '复古']) {
+      expect(
+        find.widgetWithText(FilterChip, chip),
+        findsOneWidget,
+        reason: '缺风格标签「$chip」',
+      );
+    }
+    // 不应再出现分类名（小程序口径：分类不作为快捷筛选）
+    expect(find.widgetWithText(FilterChip, 'X-Trans IV'), findsNothing);
   });
 }

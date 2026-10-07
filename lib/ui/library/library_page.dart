@@ -31,7 +31,6 @@ class _LibraryPageState extends State<LibraryPage> {
   final TextEditingController _searchController = TextEditingController();
 
   String _keyword = '';
-  String? _category;
 
   @override
   void dispose() {
@@ -39,8 +38,7 @@ class _LibraryPageState extends State<LibraryPage> {
     super.dispose();
   }
 
-  List<RecipeLite> get _results =>
-      widget.repository.query(keyword: _keyword, category: _category);
+  List<RecipeLite> get _results => widget.repository.query(keyword: _keyword);
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +73,15 @@ class _LibraryPageState extends State<LibraryPage> {
             controller: _searchController,
             onChanged: (value) => setState(() => _keyword = value),
           ),
-          _CategoryBar(
-            categories: repo.categories,
-            selected: _category,
-            onSelected: (value) => setState(() => _category = value),
+          _StyleBar(
+            selected: _keyword,
+            // 点标签 = 把标签文字当成搜索词（与小程序口径一致：
+            // 它的 onChipTap 就是把 chips[i] 塞进 keyword 走搜索管道）。
+            // 同步写回输入框，用户能一眼看出「现在按什么在筛」。
+            onSelected: (value) => setState(() {
+              _keyword = value;
+              _searchController.text = value;
+            }),
           ),
           _DataNotice(repository: repo),
           const Divider(height: 1),
@@ -146,16 +149,24 @@ class _SearchField extends StatelessWidget {
   }
 }
 
-class _CategoryBar extends StatelessWidget {
-  const _CategoryBar({
-    required this.categories,
-    required this.selected,
-    required this.onSelected,
-  });
+/// 风格标签筛选条。
+///
+/// ⚠️ 与小程序口径一致（`pages/library/library.js`）：筛选条**不是分类**，
+/// 而是「风格」标签的快捷入口，点一下等于在搜索框里输入该标签。
+/// 小程序的原文注释：「风格分类：复用现有搜索管道（关键词与标签混合匹配）」，
+/// 其 chips 也与这里逐字相同。
+///
+/// 之所以这样做而不是按机型/分类筛选：用户想找的是「拍人像用哪条」这种**场景**，
+/// 而「机型」对绝大多数配方并不构成限制（见 models 字段说明）。
+class _StyleBar extends StatelessWidget {
+  const _StyleBar({required this.selected, required this.onSelected});
 
-  final List<String> categories;
-  final String? selected;
-  final ValueChanged<String?> onSelected;
+  /// 当前搜索词；与某个快捷标签相同则视为选中。
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  /// 与小程序逐字一致的快捷标签（顺序也一致）。
+  static const List<String> chips = ['颗粒感', '电影感', '黑白', '高饱和', '复古'];
 
   @override
   Widget build(BuildContext context) {
@@ -164,22 +175,21 @@ class _CategoryBar extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: categories.length + 1,
+        itemCount: chips.length + 1,
         separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           if (index == 0) {
             return FilterChip(
               label: const Text('全部'),
-              selected: selected == null,
-              onSelected: (_) => onSelected(null),
+              selected: selected.isEmpty,
+              onSelected: (_) => onSelected(''),
             );
           }
-          final category = categories[index - 1];
+          final chip = chips[index - 1];
           return FilterChip(
-            label: Text(category.replaceAll(' Recipes', '')),
-            selected: selected == category,
-            onSelected: (isSelected) =>
-                onSelected(isSelected ? category : null),
+            label: Text(chip),
+            selected: selected == chip,
+            onSelected: (_) => onSelected(selected == chip ? '' : chip),
           );
         },
       ),
@@ -189,8 +199,10 @@ class _CategoryBar extends StatelessWidget {
 
 /// 数据状况提示条。
 ///
-/// 刻意把「92 条未标注机型」显式暴露出来 —— 它是源数据的真实状态，
-/// 不是加载失败。UI 必须让用户能区分这两者。
+/// ⚠️ 曾经在这里显示「N 条未标注机型」。用户指出这个说法是错的：
+/// 源数据里 models 为空的配方**并不是不适用任何机型**，而是这条配方的
+/// 通用性更强（对绝大多数富士机型都成立）。把「数据缺字段」说成
+/// 「配方有问题」会误导用户。故这里只讲数据来源与规模。
 class _DataNotice extends StatelessWidget {
   const _DataNotice({required this.repository});
 
@@ -215,8 +227,7 @@ class _DataNotice extends StatelessWidget {
               // 收录是持续追加的（数据来自小程序云数据库），没有统一「快照」概念。
               '共 ${repo.recipes.length} 条'
               '（收录 ${repo.curatedRecipes.length} + 静态库 ${repo.staticRecipes.length}）· '
-              '静态库快照 ${repo.meta.snapshot} · '
-              '${repo.unspecifiedModelCount} 条未标注机型',
+              '静态库快照 ${repo.meta.snapshot}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

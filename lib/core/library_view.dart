@@ -19,12 +19,29 @@ import 'package:flutter/services.dart' show rootBundle;
 
 /// 配方库参数展示顺序（富士相机菜单习惯；未列出的键按原顺序放最后）。
 const List<String> libParamOrder = [
-  'Film Simulation', 'Dynamic Range', 'Highlight', 'Shadow', 'Color',
-  'Color Chrome Effect', 'Color Chrome FX Blue', 'Color Chrome Effect Blue',
-  'Grain Effect', 'Grain',
-  'Noise Reduction', 'High ISO NR', 'Sharpening', 'Sharpness', 'Clarity',
-  'White Balance', 'ISO', 'Exposure Compensation',
-  'Toning', 'Interframe NR', 'Monochromatic Color', 'Filters', 'Flash',
+  'Film Simulation',
+  'Dynamic Range',
+  'Highlight',
+  'Shadow',
+  'Color',
+  'Color Chrome Effect',
+  'Color Chrome FX Blue',
+  'Color Chrome Effect Blue',
+  'Grain Effect',
+  'Grain',
+  'Noise Reduction',
+  'High ISO NR',
+  'Sharpening',
+  'Sharpness',
+  'Clarity',
+  'White Balance',
+  'ISO',
+  'Exposure Compensation',
+  'Toning',
+  'Interframe NR',
+  'Monochromatic Color',
+  'Filters',
+  'Flash',
 ];
 
 /// 参数名：数据键 → 富士官方中文菜单术语（docs/02 6.1）。
@@ -33,7 +50,12 @@ const Map<String, String> paramLabelsCn = {
   'Dynamic Range': '动态范围',
   'Highlight': '高光色调',
   'Shadow': '阴影色调',
-  'Color': '颜色',
+  // ⚠️ 官方中文菜单是「色彩」，不是「颜色」。
+  //    源实现 libraryView.js 这里写的是 '颜色'，与它自己的
+  //    docs/02《富士领域知识》第 142 行（`| Color | 色彩 | 官方 |`）矛盾 ——
+  //    是源实现的一处笔误，差分测试忠实照搬了过来。
+  //    用户对照机身菜单发现后修正：显示层用官方术语「色彩」。
+  'Color': '色彩',
   'Color Chrome Effect': '彩色效果',
   'Color Chrome FX Blue': '彩色FX蓝色',
   'Color Chrome Effect Blue': '彩色FX蓝色',
@@ -70,20 +92,43 @@ const Map<String, String> categoryCn = {
 
 /// 通用档位词 → 中文（值中文化用）。顺序与源实现一致，**顺序会影响结果**。
 const Map<String, String> enCn = {
-  'Off': '关', 'Weak': '弱', 'Strong': '强', 'Small': '小', 'Large': '大',
-  'Auto': '自动', 'Standard': '标准', 'Normal': '标准', 'STD': '标准',
-  'Mid': '中', 'Medium': '中', 'Medium-Soft': '中柔', 'Medium-Hard': '中硬',
-  'Medium-Low': '中低', 'Medium-High': '中高', 'Hard': '硬', 'Soft': '柔',
-  'Light': '轻', 'Low': '低', 'High': '高', 'Neutral': '中性',
-  'typically': '通常', 'N/A': '无此档',
+  'Off': '关',
+  'Weak': '弱',
+  'Strong': '强',
+  'Small': '小',
+  'Large': '大',
+  'Auto': '自动',
+  'Standard': '标准',
+  'Normal': '标准',
+  'STD': '标准',
+  'Mid': '中',
+  'Medium': '中',
+  'Medium-Soft': '中柔',
+  'Medium-Hard': '中硬',
+  'Medium-Low': '中低',
+  'Medium-High': '中高',
+  'Hard': '硬',
+  'Soft': '柔',
+  'Light': '轻',
+  'Low': '低',
+  'High': '高',
+  'Neutral': '中性',
+  'typically': '通常',
+  'N/A': '无此档',
 };
 
 /// 白平衡预设 → 中文（富士菜单口径）。
 const Map<String, String> wbCn = {
-  'Auto': '自动', 'Daylight': '日光', 'Fluorescent 1': '荧光灯1',
-  'Fluorescent 2': '荧光灯2', 'Fluorescent 3': '荧光灯3',
-  'Incandescent': '白炽灯', 'Underwater': '水下', 'Shade': '阴天',
-  'Custom': '自定义', 'Kelvin': '色温',
+  'Auto': '自动',
+  'Daylight': '日光',
+  'Fluorescent 1': '荧光灯1',
+  'Fluorescent 2': '荧光灯2',
+  'Fluorescent 3': '荧光灯3',
+  'Incandescent': '白炽灯',
+  'Underwater': '水下',
+  'Shade': '阴天',
+  'Custom': '自定义',
+  'Kelvin': '色温',
 };
 
 /// 详情页参数条目。
@@ -208,9 +253,18 @@ String zhWhiteBalance(String v) {
       .replaceAll(RegExp(r'\s*\(B/Ye\)\s*', caseSensitive: false), ' ')
       .replaceAll(RegExp(r'\s*&\s*'), ' ')
       .replaceAll(RegExp(r'\s*,\s*'), '，')
-      .replaceAllMapped(RegExp(r'([+-]?\d+)\s*Red\s*', caseSensitive: false), (m) => '红 ${m[1]} ')
-      .replaceAllMapped(RegExp(r'([+-]?\d+)\s*Blue\s*', caseSensitive: false), (m) => '蓝 ${m[1]} ')
-      .replaceAllMapped(RegExp(r'红\s*([+-]?\d+)\s*蓝\s*([+-]?\d+)'), (m) => '红 ${m[1]} · 蓝 ${m[2]}')
+      .replaceAllMapped(
+        RegExp(r'([+-]?\d+)\s*Red\s*', caseSensitive: false),
+        (m) => '红 ${m[1]} ',
+      )
+      .replaceAllMapped(
+        RegExp(r'([+-]?\d+)\s*Blue\s*', caseSensitive: false),
+        (m) => '蓝 ${m[1]} ',
+      )
+      .replaceAllMapped(
+        RegExp(r'红\s*([+-]?\d+)\s*蓝\s*([+-]?\d+)'),
+        (m) => '红 ${m[1]} · 蓝 ${m[2]}',
+      )
       .replaceAll(RegExp('[，,]+'), '，')
       .replaceAll(RegExp(r'\s*·\s*'), ' · ')
       .replaceAll(RegExp(r'[，,]\s*$'), '')
@@ -281,9 +335,17 @@ String formatParamValue(String key, Object? value) {
       return zhWhiteBalance(v);
     case 'ISO':
       v = v
-          .replaceAllMapped(RegExp(r'\bAuto\s*,?\s*(up\s+to\s+)?(ISO)?\s*(\d+)', caseSensitive: false),
-              (m) => '自动，最高 ISO ${m[3]}')
-          .replaceAllMapped(RegExp(r'\bup\s+to\s+(ISO\s*)?(\d+)', caseSensitive: false), (m) => '最高 ISO ${m[2]}')
+          .replaceAllMapped(
+            RegExp(
+              r'\bAuto\s*,?\s*(up\s+to\s+)?(ISO)?\s*(\d+)',
+              caseSensitive: false,
+            ),
+            (m) => '自动，最高 ISO ${m[3]}',
+          )
+          .replaceAllMapped(
+            RegExp(r'\bup\s+to\s+(ISO\s*)?(\d+)', caseSensitive: false),
+            (m) => '最高 ISO ${m[2]}',
+          )
           .replaceAll(RegExp(r'\bAuto\b', caseSensitive: false), '自动');
       return v;
     case 'Exposure Compensation':
@@ -295,9 +357,17 @@ String formatParamValue(String key, Object? value) {
       return zhFilters(v);
     case 'Dynamic Range':
       v = v
-          .replaceAllMapped(RegExp(r'\bD-Range Priority\s*(Auto|Strong|Weak)\b', caseSensitive: false),
-              (m) => '范围优先·${m[1]}')
-          .replaceAll(RegExp(r'\bDR-P Strong\b', caseSensitive: false), '范围优先·强');
+          .replaceAllMapped(
+            RegExp(
+              r'\bD-Range Priority\s*(Auto|Strong|Weak)\b',
+              caseSensitive: false,
+            ),
+            (m) => '范围优先·${m[1]}',
+          )
+          .replaceAll(
+            RegExp(r'\bDR-P Strong\b', caseSensitive: false),
+            '范围优先·强',
+          );
       return v;
     case 'Grain Effect':
     case 'Grain':
@@ -391,14 +461,16 @@ LibraryView toLibraryView({
     return byRank != 0 ? byRank : a.key.compareTo(b.key);
   });
 
-  final paramList = indexed.map((e) {
-    final key = e.value.key;
-    return LibraryParamEntry(
-      key: key,
-      label: paramLabelsCn[key] ?? key,
-      value: formatParamValue(key, e.value.value),
-    );
-  }).toList(growable: false);
+  final paramList = indexed
+      .map((e) {
+        final key = e.value.key;
+        return LibraryParamEntry(
+          key: key,
+          label: paramLabelsCn[key] ?? key,
+          value: formatParamValue(key, e.value.value),
+        );
+      })
+      .toList(growable: false);
 
   return LibraryView(
     id: id,
@@ -421,25 +493,32 @@ LibraryView toLibraryView({
 Future<List<LibraryView>> loadLibraryViewsFromAsset({
   String assetPath = 'assets/data/recipes.json',
 }) async {
-  final raw = jsonDecode(await rootBundle.loadString(assetPath)) as Map<String, dynamic>;
+  final raw = jsonDecode(
+    await rootBundle.loadString(assetPath),
+  ) as Map<String, dynamic>;
   final list = raw['recipes'] as List<dynamic>? ?? const [];
-  return list.whereType<Map<String, dynamic>>().map((r) {
-    final params = <String, Object?>{};
-    final rawParams = r['params'];
-    if (rawParams is Map) {
-      rawParams.forEach((k, v) => params['$k'] = v);
-    }
-    return toLibraryView(
-      id: r['id'] as String? ?? '',
-      title: r['title'] as String? ?? '',
-      titleZh: r['titleZh'] as String? ?? '',
-      category: r['category'] as String? ?? '',
-      date: r['date'] as String? ?? '',
-      url: r['url'] as String? ?? '',
-      models: (r['models'] as List?)?.whereType<String>().toList() ?? const [],
-      tags: (r['tags'] as List?)?.whereType<String>().toList() ?? const [],
-      images: (r['images'] as List?)?.whereType<String>().toList() ?? const [],
-      rawParams: params,
-    );
-  }).toList(growable: false);
+  return list
+      .whereType<Map<String, dynamic>>()
+      .map((r) {
+        final params = <String, Object?>{};
+        final rawParams = r['params'];
+        if (rawParams is Map) {
+          rawParams.forEach((k, v) => params['$k'] = v);
+        }
+        return toLibraryView(
+          id: r['id'] as String? ?? '',
+          title: r['title'] as String? ?? '',
+          titleZh: r['titleZh'] as String? ?? '',
+          category: r['category'] as String? ?? '',
+          date: r['date'] as String? ?? '',
+          url: r['url'] as String? ?? '',
+          models:
+              (r['models'] as List?)?.whereType<String>().toList() ?? const [],
+          tags: (r['tags'] as List?)?.whereType<String>().toList() ?? const [],
+          images:
+              (r['images'] as List?)?.whereType<String>().toList() ?? const [],
+          rawParams: params,
+        );
+      })
+      .toList(growable: false);
 }

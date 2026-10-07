@@ -90,18 +90,23 @@ class RecipeLite {
 
   /// 仅用于测试构造变体（例如验证策展平局裁决）。
   RecipeLite copyWith({bool? curated}) => RecipeLite(
-        id: id,
-        title: title,
-        titleZh: titleZh,
-        category: category,
-        models: models,
-        tags: tags,
-        coverRel: coverRel,
-        curated: curated ?? this.curated,
-      );
+    id: id,
+    title: title,
+    titleZh: titleZh,
+    category: category,
+    models: models,
+    tags: tags,
+    coverRel: coverRel,
+    curated: curated ?? this.curated,
+  );
 
   /// 机型展示文案。
-  String get modelLabel => isModelUnspecified ? '未标注机型' : models.join(' / ');
+  /// 机型展示文案。
+  ///
+  /// ⚠️ 源数据里 models 为空的配方**不是「未标注」**，而是通用性更强 ——
+  /// 对绝大多数富士机型都成立（用户口径）。曾经显示「未标注机型」，
+  /// 那会把「数据少一个字段」误读成「这条配方有问题」。
+  String get modelLabel => isModelUnspecified ? '适配所有机型' : models.join(' / ');
 
   factory RecipeLite.fromJson(Map<String, dynamic> json) {
     return RecipeLite(
@@ -165,7 +170,12 @@ class Recipe {
 
   bool get isModelUnspecified => models.isEmpty;
 
-  String get modelLabel => isModelUnspecified ? '未标注机型' : models.join(' / ');
+  /// 机型展示文案。
+  ///
+  /// ⚠️ 源数据里 models 为空的配方**不是「未标注」**，而是通用性更强 ——
+  /// 对绝大多数富士机型都成立（用户口径）。曾经显示「未标注机型」，
+  /// 那会把「数据少一个字段」误读成「这条配方有问题」。
+  String get modelLabel => isModelUnspecified ? '适配所有机型' : models.join(' / ');
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     final rawParams = json['params'];

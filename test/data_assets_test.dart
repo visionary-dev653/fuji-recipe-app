@@ -98,9 +98,12 @@ void main() {
       }
     });
 
-    test('未标注机型展示为「未标注机型」，而不是空白', () {
+    test('★ models 为空的配方展示为「适配所有机型」，而不是「未标注机型」', () {
+      // 用户口径：这些配方并非「不适用任何机型」，而是通用性更强 ——
+      // 对绝大多数富士机型都成立。把「数据少一个字段」说成「配方有问题」会误导。
       final unspecified = repo.recipes.firstWhere((r) => r.isModelUnspecified);
-      expect(unspecified.modelLabel, '未标注机型');
+      expect(unspecified.modelLabel, '适配所有机型');
+      expect(unspecified.modelLabel, isNot(contains('未标注')));
     });
 
     test('未标注机型的配方仍然完整保留在库中，未被过滤', () {
