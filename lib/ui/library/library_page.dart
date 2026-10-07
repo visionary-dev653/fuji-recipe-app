@@ -12,6 +12,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../core/cloud_images.dart';
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
 import '../detail/recipe_detail_page.dart';
@@ -264,11 +265,12 @@ class _RecipeTile extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _CoverPlaceholder(
+            _Cover(
               width: coverWidth,
               height: coverHeight,
               color: _placeholderColor,
               label: recipe.titleZh,
+              url: cloudImageUrl(recipe.coverRel),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -314,25 +316,50 @@ class _RecipeTile extends StatelessWidget {
   }
 }
 
-/// 图片占位块。
+/// 配方封面：**真实效果图**，取不到时退回占位块。
 ///
-/// TODO(图片方案): 决策项 4 落地后，把这里替换成真实图片加载。
-/// 当前用宽高比正确的色块，保证换真图后布局不跳。
-class _CoverPlaceholder extends StatelessWidget {
-  const _CoverPlaceholder({
+/// 图片在微信云存储，实测桶对匿名 HTTPS 公开可读（`cloud_images.dart` 有说明），
+/// 故直接 `Image.network` —— 不打包二进制（960 张共 52MB）。
+///
+/// 占位块保留为 **loading / 失败** 两种状态：
+/// 断网或某张图缺了也不能让列表开天窗，且占位块用的是尺寸表里的真实宽高比，
+/// 换真图不会跳版。这正是当初先做占位块的意义。
+class _Cover extends StatelessWidget {
+  const _Cover({
     required this.width,
     required this.height,
     required this.color,
     required this.label,
+    required this.url,
   });
 
   final double width;
   final double height;
   final Color color;
   final String label;
+  final String url;
 
   @override
   Widget build(BuildContext context) {
+    final placeholder = _placeholder(context);
+    if (url.isEmpty) return placeholder;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: Image.network(
+        url,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+        // 按显示尺寸解码，别把 800px 原图整张读进内存（列表里几百张会炸内存）
+        cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).round(),
+        loadingBuilder: (ctx, child, progress) =>
+            progress == null ? child : placeholder,
+        errorBuilder: (ctx, _, _) => placeholder,
+      ),
+    );
+  }
+
+  Widget _placeholder(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
       child: Container(

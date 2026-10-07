@@ -9,6 +9,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../core/cloud_images.dart';
 import '../../core/library_view.dart';
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
@@ -122,6 +123,15 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
           ),
           const SizedBox(height: 16),
 
+          // ── 效果图 ──
+          // 这是配方页最该先看到的东西：**这条配方拍出来是什么样**。
+          // 图片在微信云存储（匿名 HTTPS 可直取，见 cloud_images.dart），
+          // 与小程序一样是「先看效果、再看参数」。
+          if (r.images.isNotEmpty) ...[
+            _ImageGallery(images: r.images),
+            const SizedBox(height: 16),
+          ],
+
           // ── 参数（中文名 + 中文化后的值）──
           Card(
             child: Padding(
@@ -221,6 +231,163 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
           },
         );
       },
+    );
+  }
+}
+
+/// 效果图画廊：横向滚动，点开可全屏放大。
+///
+/// 用**真实宽高比**占位（尺寸表），图未到时不会跳版 —— 与列表封面同一策略。
+class _ImageGallery extends StatelessWidget {
+  const _ImageGallery({required this.images});
+
+  final List<String> images;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.photo_camera_outlined, size: 18, color: t.hintColor),
+            const SizedBox(width: 6),
+            Text('拍摄效果', style: t.textTheme.titleSmall),
+            const SizedBox(width: 6),
+            Text(
+              '共 ${images.length} 张',
+              style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 240,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: images.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (ctx, i) => _GalleryTile(
+              url: cloudImageUrl(images[i]),
+              allUrls: [for (final r in images) cloudImageUrl(r)],
+              index: i,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _GalleryTile extends StatelessWidget {
+  const _GalleryTile({
+    required this.url,
+    required this.allUrls,
+    required this.index,
+  });
+
+  final String url;
+
+  /// 全部图片地址 —— 点开全屏时用于左右切换。
+  final List<String> allUrls;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    Widget fallback() => Container(
+      width: 180,
+      color: t.colorScheme.surfaceContainerHighest,
+      alignment: Alignment.center,
+      child: Icon(Icons.image_outlined, color: t.hintColor),
+    );
+
+    return GestureDetector(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => _ImageViewerPage(
+            images: [
+              for (final r
+                  in context
+                      .findAncestorWidgetOfExactType<_ImageGallery>()!
+                      .images)
+                cloudImageUrl(r),
+            ],
+            initialIndex: index,
+          ),
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: url.isEmpty
+            ? fallback()
+            : Image.network(
+                url,
+                width: 180,
+                height: 240,
+                fit: BoxFit.cover,
+                cacheWidth: (180 * MediaQuery.devicePixelRatioOf(context))
+                    .round(),
+                loadingBuilder: (c, child, p) => p == null ? child : fallback(),
+                errorBuilder: (c, _, _) => fallback(),
+              ),
+      ),
+    );
+  }
+}
+
+/// 全屏看图（左右滑动切换、双指缩放）。
+class _ImageViewerPage extends StatefulWidget {
+  const _ImageViewerPage({required this.images, required this.initialIndex});
+
+  final List<String> images;
+  final int initialIndex;
+
+  @override
+  State<_ImageViewerPage> createState() => _ImageViewerPageState();
+}
+
+class _ImageViewerPageState extends State<_ImageViewerPage> {
+  late final PageController _controller = PageController(
+    initialPage: widget.initialIndex,
+  );
+  late int _index = widget.initialIndex;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        title: Text('${_index + 1} / ${widget.images.length}'),
+      ),
+      body: PageView.builder(
+        controller: _controller,
+        itemCount: widget.images.length,
+        onPageChanged: (i) => setState(() => _index = i),
+        itemBuilder: (ctx, i) => InteractiveViewer(
+          maxScale: 5,
+          child: Center(
+            child: Image.network(
+              widget.images[i],
+              fit: BoxFit.contain,
+              errorBuilder: (c, _, _) => const Icon(
+                Icons.broken_image_outlined,
+                color: Colors.white54,
+                size: 48,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
