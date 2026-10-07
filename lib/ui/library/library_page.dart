@@ -210,8 +210,12 @@ class _DataNotice extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              '共 ${repo.recipes.length} 条 · 快照 ${repo.meta.snapshot} · '
-              '${repo.unspecifiedModelCount} 条未标注机型（源数据如此）',
+              // 分成「收录 + 静态库」两段说明：静态库快照日期只对静态库成立，
+              // 收录是持续追加的（数据来自小程序云数据库），没有统一「快照」概念。
+              '共 ${repo.recipes.length} 条'
+              '（收录 ${repo.curatedRecipes.length} + 静态库 ${repo.staticRecipes.length}）· '
+              '静态库快照 ${repo.meta.snapshot} · '
+              '${repo.unspecifiedModelCount} 条未标注机型',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

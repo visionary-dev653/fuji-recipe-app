@@ -133,7 +133,23 @@ void main() {
       expect(snap['titleZh'], sample.titleZh);
       expect(snap['coverRel'], sample.coverRel);
       expect(snap['category'], sample.category);
-      expect(snap['models'], sample.models);
+    });
+
+    test('★ models 只在非空时写入快照（源实现语义）', () {
+      // 空数组**不写** —— 存一个空值进 storage 没有意义，
+      // 且渲染侧 [RecipeLite.isModelUnspecified] 会把它当「未标注机型」处理。
+      //
+      // 这条以前是隐式成立的（样本恰好有 models）；收录条目里有 12 条
+      // models 为空，样本一变就暴露了，故显式钉住两种情况。
+      final withModels = repo.staticRecipes.firstWhere(
+        (r) => r.models.isNotEmpty,
+      );
+      final snapA = FavoritesRepository.snapshotOf(withModels);
+      expect(snapA['models'], withModels.models);
+
+      final without = repo.recipes.firstWhere((r) => r.models.isEmpty);
+      final snapB = FavoritesRepository.snapshotOf(without);
+      expect(snapB.containsKey('models'), isFalse, reason: '空机型不该在快照里留下空值');
     });
 
     test('不含无关字段', () {

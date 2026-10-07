@@ -20,9 +20,30 @@ void main() {
   });
 
   group('资产加载', () {
-    test('配方条数为 358，且与 meta.count 一致', () {
-      expect(repo.recipes, hasLength(358));
+    // ⚠️ 静态库的完整性断言一律针对 `staticRecipes` ——
+    // `recipes` 是「收录置顶 + 静态库」的合并结果，拿它断言 358 会随收录增长而失效。
+    test('静态库 358 条，且与 meta.count 一致', () {
+      expect(repo.staticRecipes, hasLength(358));
       expect(repo.meta.count, 358);
+    });
+
+    test('★ 合并列表 = 收录置顶 + 静态库', () {
+      expect(
+        repo.recipes.length,
+        repo.curatedRecipes.length + repo.staticRecipes.length,
+      );
+      // 收录置顶（与小程序 curatedCache.js 的口径一致）
+      if (repo.curatedRecipes.isNotEmpty) {
+        expect(repo.recipes.first.curated, isTrue, reason: '收录必须排在合并列表最前');
+        expect(
+          repo.recipes.take(repo.curatedRecipes.length).every((r) => r.curated),
+          isTrue,
+        );
+      }
+      expect(
+        repo.recipes.where((r) => !r.curated).length,
+        repo.staticRecipes.length,
+      );
     });
 
     test('meta 保留了来源与快照日期（版权标注需要）', () {
@@ -32,21 +53,43 @@ void main() {
 
     test('id 全局唯一（可直接作为列表 key）', () {
       final ids = repo.recipes.map((r) => r.id).toSet();
-      expect(ids, hasLength(358));
+      expect(
+        ids,
+        hasLength(repo.recipes.length),
+        reason: '收录与静态库之间也不能撞 id —— 否则列表 key 冲突',
+      );
     });
 
-    test('图片尺寸表 960 条，且封面 358/358 全部命中', () {
-      expect(repo.imageSizes, hasLength(960));
-      final missing = repo.recipes.where((r) => repo.coverSize(r) == null);
-      expect(missing, isEmpty, reason: '封面路径必须在尺寸表中命中');
+    test('图片尺寸表：静态库 960 条 + 收录封面', () {
+      // 收录的封面尺寸单独一个资产文件，合并后总条目 = 960 + 有素材的收录数
+      expect(repo.imageSizes.length, greaterThanOrEqualTo(960));
+      final missing = repo.staticRecipes.where(
+        (r) => repo.coverSize(r) == null,
+      );
+      expect(missing, isEmpty, reason: '静态库封面 358/358 必须命中');
     });
   });
 
   group('机型字段语义（迁移文档 §5.4 的修正）', () {
     // 交接文档写「缺 models 字段 92 条」，实际是「models 为空数组 92 条」。
     // 本组测试把这 92 条的语义钉死，防止有人按「字段缺失」处理而误删这些配方。
-    test('未标注机型恰好 92 条', () {
-      expect(repo.unspecifiedModelCount, 92);
+    test('静态库未标注机型恰好 92 条', () {
+      expect(
+        repo.staticRecipes.where((r) => r.isModelUnspecified),
+        hasLength(92),
+      );
+    });
+
+    test('★ UI 口径的未标注机型数 = 整库（静态库 92 + 收录）', () {
+      // 与 query(onlyUnspecifiedModel:) 同源，避免"显示 92 却筛出 104"的自相矛盾
+      expect(
+        repo.unspecifiedModelCount,
+        repo.recipes.where((r) => r.isModelUnspecified).length,
+      );
+      expect(
+        repo.query(onlyUnspecifiedModel: true),
+        hasLength(repo.unspecifiedModelCount),
+      );
     });
 
     test('models 永远不是 null —— 空数组是合法值', () {
@@ -61,44 +104,56 @@ void main() {
     });
 
     test('未标注机型的配方仍然完整保留在库中，未被过滤', () {
-      // 这是一条防回归断言：任何"以为要过滤掉空机型"的改动都会让它失败。
-      expect(repo.recipes.where((r) => r.isModelUnspecified), hasLength(92));
+      // 防回归断言：任何"以为要过滤掉空机型"的改动都会让它失败。
+      expect(
+        repo.staticRecipes.where((r) => r.isModelUnspecified),
+        hasLength(92),
+      );
       expect(
         repo.query(onlyUnspecifiedModel: true),
-        hasLength(92),
+        hasLength(repo.unspecifiedModelCount),
       );
     });
 
-    test('已标注机型的配方为 266 条', () {
-      expect(repo.recipes.where((r) => !r.isModelUnspecified), hasLength(266));
+    test('静态库已标注机型的配方为 266 条', () {
+      expect(
+        repo.staticRecipes.where((r) => !r.isModelUnspecified),
+        hasLength(266),
+      );
     });
   });
 
   group('其它源数据缺口（源数据现状，非导出问题）', () {
-    test('恰好 1 条配方无标签', () {
-      final noTags = repo.recipes.where((r) => r.tags.isEmpty);
+    test('静态库恰好 1 条配方无标签', () {
+      final noTags = repo.staticRecipes.where((r) => r.tags.isEmpty);
       expect(noTags, hasLength(1));
       expect(noTags.first.id, contains('appalachian-negative'));
     });
   });
 
   group('筛选维度', () {
-    test('10 个分类，条目数降序', () {
-      expect(repo.categories, hasLength(10));
-      expect(repo.categories.first, 'X-Trans IV Recipes');
+    test('分类：静态库 10 个 + 收录的「我的收录」', () {
+      // 收录条目的 category 是「我的收录」，合并后多出一个分类
+      expect(repo.categories, contains('X-Trans IV Recipes'));
+      expect(repo.categories, contains('我的收录'));
+      expect(
+        repo.categories.first,
+        'X-Trans IV Recipes',
+        reason: '178 条仍是最大分类，收录 27 条不足以超过它',
+      );
       expect(repo.query(category: 'X-Trans IV Recipes'), hasLength(178));
     });
 
-    test('75 个标签', () {
-      expect(repo.tags, hasLength(75));
-      expect(repo.tags.first, '风格 · 颗粒感');
+    test('标签：静态库 75 种 + 收录自带标签', () {
+      expect(repo.tags, contains('风格 · 颗粒感'));
+      expect(repo.tags.length, greaterThanOrEqualTo(75));
     });
 
     test('分类筛选条目数之和等于总数', () {
       final sum = repo.categories
           .map((c) => repo.query(category: c).length)
           .fold<int>(0, (a, b) => a + b);
-      expect(sum, 358);
+      expect(sum, repo.recipes.length);
     });
 
     test('关键词 + 分类可组合', () {
@@ -111,9 +166,41 @@ void main() {
     });
   });
 
+  group('★ 「我的收录」资产（来自小程序云数据库）', () {
+    test('收录条数与资产一致，且全部带 curated 标志', () {
+      expect(repo.curatedRecipes, isNotEmpty);
+      expect(repo.curatedRecipes.every((r) => r.curated), isTrue);
+      expect(repo.curatedRecipes.every((r) => r.id.startsWith('cur-')), isTrue);
+    });
+
+    test('★ 收录的中文参数键能被取到，且每条都有胶片模拟', () async {
+      for (final r in repo.curatedRecipes) {
+        final full = await repo.findFullById(r.id);
+        expect(full, isNotNull, reason: '${r.id} 取不到全量配方');
+        expect(full!.params.isNotEmpty, isTrue);
+        // 收录全部是中文键（与静态库的英文键不同）
+        expect(
+          full.params.keys.any((k) => k.contains('胶片') || k.contains('色彩')),
+          isTrue,
+          reason: '${r.id} 的参数键不像收录数据',
+        );
+        // 且每条都能映射出胶片模拟（这是收录相对静态库的最大价值）
+        expect(
+          full.params['胶片模拟'],
+          isNotNull,
+          reason: '${r.id} 缺胶片模拟 —— 收录本应 100% 有',
+        );
+      }
+    });
+
+    test('收录的分类固定为「我的收录」', () {
+      expect(repo.curatedRecipes.every((r) => r.category == '我的收录'), isTrue);
+    });
+  });
+
   group('详情页全量数据', () {
     test('按 id 能取到全量配方，六层参数齐全', () async {
-      final first = repo.recipes.first;
+      final first = repo.staticRecipes.first;
       final full = await repo.findFullById(first.id);
       expect(full, isNotNull);
       expect(full!.params.keys, contains('Dynamic Range'));
@@ -123,9 +210,9 @@ void main() {
       expect(full.url, contains('fujixweekly.com'));
     });
 
-    test('全量库与轻量索引的封面一致（358/358）', () async {
-      final full = await repo.findFullById(repo.recipes[0].id);
-      expect(full!.images.first, repo.recipes[0].coverRel);
+    test('全量库与轻量索引的封面一致', () async {
+      final full = await repo.findFullById(repo.staticRecipes[0].id);
+      expect(full!.images.first, repo.staticRecipes[0].coverRel);
     });
   });
 }

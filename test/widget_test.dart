@@ -53,10 +53,17 @@ void main() {
 
     // 「配方库」现在同时出现在 AppBar 标题与底部导航，共 2 处
     expect(find.text('配方库'), findsNWidgets(2));
-    // 结果计数形如 "358 / 358"
-    expect(find.text('358 / 358'), findsOneWidget);
-    // 92 条未标注机型必须显式展示，而不是被静默吞掉
-    expect(find.textContaining('92 条未标注机型'), findsOneWidget);
+
+    // ⚠️ 期望值**从仓库真实数据推导**，不写死数字。
+    // 收录会随用户上传增长，写死 358 会让每次新增收录都把测试打挂。
+    final total = repo.recipes.length;
+    expect(find.text('$total / $total'), findsOneWidget);
+
+    // 未标注机型数必须显式展示，而不是被静默吞掉
+    expect(
+      find.textContaining('${repo.unspecifiedModelCount} 条未标注机型'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('搜索能过滤列表', (tester) async {
@@ -65,14 +72,15 @@ void main() {
     await tester.enterText(find.byType(TextField), '黑白');
     await tester.pump();
 
-    expect(find.text('358 / 358'), findsNothing);
-    final counter = find.textContaining(' / 358');
+    final total = repo.recipes.length;
+    expect(find.text('$total / $total'), findsNothing);
+    final counter = find.textContaining(' / $total');
     expect(counter, findsOneWidget);
     // 结果数应严格小于全量
     final label = tester.widget<Text>(counter).data!;
     final matched = int.parse(label.split(' / ').first);
     expect(matched, greaterThan(0));
-    expect(matched, lessThan(358));
+    expect(matched, lessThan(total));
   });
 
   testWidgets('搜索无结果时展示空状态', (tester) async {
@@ -82,7 +90,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('没有匹配的配方'), findsOneWidget);
-    expect(find.text('0 / 358'), findsOneWidget);
+    expect(find.text('0 / ${repo.recipes.length}'), findsOneWidget);
   });
 
   testWidgets('★ 底部导航项数量必须与页面数量一致（回归测试）', (tester) async {
@@ -127,12 +135,16 @@ void main() {
 
     // 点 FilterChip 本体而非其内部 Text：Text 不参与命中测试，
     // 直接 tap(find.text(...)) 会报 "would not hit test on the specified widget"。
+    // 期望值同样从仓库推导：分类条数会随收录增长而变化
+    final inCategory = repo.query(category: 'X-Trans IV Recipes').length;
+    final total = repo.recipes.length;
+
     await tester.tap(find.widgetWithText(FilterChip, 'X-Trans IV'));
     await tester.pump();
-    expect(find.text('178 / 358'), findsOneWidget);
+    expect(find.text('$inCategory / $total'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilterChip, '全部'));
     await tester.pump();
-    expect(find.text('358 / 358'), findsOneWidget);
+    expect(find.text('$total / $total'), findsOneWidget);
   });
 }

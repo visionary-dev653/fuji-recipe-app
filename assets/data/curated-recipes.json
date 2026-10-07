@@ -1,0 +1,993 @@
+{
+ "meta": {
+  "generatedAt": "2026-10-07T03:50:40Z",
+  "generator": "gen_curated_data.py",
+  "source": {
+   "project": "微信小程序「胶片配方顾问」云数据库 curatedRecipes 集合",
+   "via": "storage_453180902_o6zAJs6lzFTb67bEE-fU9fD_Oz3c.json",
+   "note": "模拟器存储里的 curatedCache = 小程序实际从云端拿到的列表"
+  },
+  "count": 27,
+  "note": "用户自己策展的配方。参数键为**中文**（与静态库的英文键不同），已由 lib/core/ptp/param_keys.dart 归一。"
+ },
+ "recipes": [
+  {
+   "id": "cur-1791104129310-rg19c",
+   "title": "CC直闪人像",
+   "titleZh": "CC直闪人像",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "CC滤镜",
+    "直闪",
+    "人像",
+    "街拍",
+    "老建筑",
+    "棕调",
+    "胶片颗粒"
+   ],
+   "coverRel": "curated-recipes/cur-1791104129310-rg19c/1791104129310-jgvqp0.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-10-04",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "闪光灯": "直闪（阳光下补光）",
+    "白平衡": "自动，R+1，B-2",
+    "色调曲线": "高光-1.5，阴影+1",
+    "色彩": "+1",
+    "锐度": "+2"
+   },
+   "images": [
+    "curated-recipes/cur-1791104129310-rg19c/1791104129310-jgvqp0.jpg",
+    "curated-recipes/cur-1791104129310-rg19c/1791104130310-tlgnjd.jpg",
+    "curated-recipes/cur-1791104129310-rg19c/1791104131310-9ob2cp.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790722151932-kpl7p",
+   "title": "美式西部牧场",
+   "titleZh": "美式西部牧场",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "人像",
+    "牧场",
+    "美式",
+    "胶片感",
+    "街拍"
+   ],
+   "coverRel": "curated-recipes/cur-1790722151932-kpl7p/1790722151933-5sxaou.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-29",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "弱",
+    "白平衡": "自动",
+    "色调曲线": "高光-1.5，阴影-1",
+    "色彩": "+1",
+    "锐度": "+1"
+   },
+   "images": [
+    "curated-recipes/cur-1790722151932-kpl7p/1790722151933-5sxaou.jpg",
+    "curated-recipes/cur-1790722151932-kpl7p/1790722152933-1p9yif.jpg",
+    "curated-recipes/cur-1790722151932-kpl7p/1790722153933-hbdd9u.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790443274842-t43xi",
+   "title": "大理的秋天",
+   "titleZh": "大理的秋天",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "人像",
+    "秋天",
+    "大理",
+    "清透",
+    "胶片感"
+   ],
+   "coverRel": "curated-recipes/cur-1790443274842-t43xi/1790443274842-pcljy1.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-26",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "色彩效果": "弱",
+    "彩色 FX 蓝色": "强",
+    "白平衡": "白色优先, R-2, B+1",
+    "动态范围": "DR400",
+    "色调曲线": "高光-2，阴影-2",
+    "色彩": "+2"
+   },
+   "images": [
+    "curated-recipes/cur-1790443274842-t43xi/1790443274842-pcljy1.jpg",
+    "curated-recipes/cur-1790443274842-t43xi/1790443275842-4hhmqd.jpg",
+    "curated-recipes/cur-1790443274842-t43xi/1790443276842-ruejq7.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790440247386-cekyw",
+   "title": "夏天的尾声",
+   "titleZh": "夏天的尾声",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "人像",
+    "夏天",
+    "街拍",
+    "日系",
+    "清透"
+   ],
+   "coverRel": "curated-recipes/cur-1790440247386-cekyw/1790440247386-ooam37.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-26",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强",
+    "光滑皮肤效果": "关",
+    "动态范围": "自动",
+    "白平衡": "5180K, R+1, B+1",
+    "色调曲线": "高光-1，阴影-0.5",
+    "色彩": "+1",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790440247386-cekyw/1790440247386-ooam37.jpg",
+    "curated-recipes/cur-1790440247386-cekyw/1790440248386-7lq4v3.jpg",
+    "curated-recipes/cur-1790440247386-cekyw/1790440249386-gdf7re.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790406567173-lfz37",
+   "title": "黎黄陂路的一日约会",
+   "titleZh": "黎黄陂路的一日约会",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "人像",
+    "街拍",
+    "武汉",
+    "暖调",
+    "中画幅"
+   ],
+   "coverRel": "curated-recipes/cur-1790406567173-lfz37/1790406567173-4ke4bw.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-26",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色FX蓝色": "关",
+    "光滑皮肤效果": "关",
+    "动态范围": "DR100",
+    "白平衡": "5580K, R+1, B-2",
+    "色调曲线": "高光-1，阴影-1",
+    "色彩": "+2",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790406567173-lfz37/1790406567173-4ke4bw.jpg",
+    "curated-recipes/cur-1790406567173-lfz37/1790406568173-566ta3.jpg",
+    "curated-recipes/cur-1790406567173-lfz37/1790406569173-4805t5.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790405838321-x84wv",
+   "title": "落叶前的晚夏",
+   "titleZh": "落叶前的晚夏",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "人像",
+    "晚夏",
+    "街拍",
+    "树荫",
+    "胶片感"
+   ],
+   "coverRel": "curated-recipes/cur-1790405838321-x84wv/1790405838321-z5kmbo.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-26",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "关",
+    "光滑皮肤效果": "关",
+    "动态范围": "DR200",
+    "白平衡": "5280K, R+1, B-1",
+    "色调曲线": "高光-1，阴影-1",
+    "色彩": "+2",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790405838321-x84wv/1790405838321-z5kmbo.jpg",
+    "curated-recipes/cur-1790405838321-x84wv/1790405839321-i3n7n6.jpg",
+    "curated-recipes/cur-1790405838321-x84wv/1790405840321-a2nvri.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790405089246-koanf",
+   "title": "秋日台剧感",
+   "titleZh": "秋日台剧感",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "人像",
+    "秋天",
+    "街拍",
+    "台剧感",
+    "清透"
+   ],
+   "coverRel": "curated-recipes/cur-1790405089246-koanf/1790405089246-75tlzj.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-26",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强",
+    "光滑皮肤效果": "关",
+    "动态范围": "自动",
+    "白平衡": "5280K, R+1, B+1",
+    "色调曲线": "高光-0.5，阴影-0.5",
+    "色彩": "+1",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790405089246-koanf/1790405089246-75tlzj.jpg",
+    "curated-recipes/cur-1790405089246-koanf/1790405090246-gcsstz.jpg",
+    "curated-recipes/cur-1790405089246-koanf/1790405091246-5ytpwg.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790404257660-tn0c1",
+   "title": "武汉轮渡",
+   "titleZh": "武汉轮渡",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "人像",
+    "轮渡",
+    "武汉",
+    "电影感",
+    "中画幅"
+   ],
+   "coverRel": "curated-recipes/cur-1790404257660-tn0c1/1790404257660-r789r3.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-26",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "关",
+    "光滑皮肤效果": "关",
+    "动态范围": "DR200",
+    "白平衡": "5180K, R-1, B+1",
+    "色调曲线": "高光-1，阴影-0.5",
+    "色彩": "+1",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790404257660-tn0c1/1790404257660-r789r3.jpg",
+    "curated-recipes/cur-1790404257660-tn0c1/1790404258660-mpmaoc.jpg",
+    "curated-recipes/cur-1790404257660-tn0c1/1790404259660-xxjhh4.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790186717391-6vzo7",
+   "title": "雨天居酒屋",
+   "titleZh": "雨天居酒屋",
+   "category": "我的收录",
+   "models": [
+    "X100VI"
+   ],
+   "tags": [
+    "人像",
+    "居酒屋",
+    "雨天",
+    "夜拍",
+    "胶片感"
+   ],
+   "coverRel": "curated-recipes/cur-1790186717391-6vzo7/1790186717391-1z9dgo.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强",
+    "光滑皮肤效果": "关",
+    "动态范围": "自动",
+    "白平衡": "5260K, R+1, B-1",
+    "色调曲线": "高光-0.5，阴影-0.5",
+    "色彩": "+1",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790186717391-6vzo7/1790186717391-1z9dgo.jpg",
+    "curated-recipes/cur-1790186717391-6vzo7/1790186718391-jedm6k.jpg",
+    "curated-recipes/cur-1790186717391-6vzo7/1790186719391-3vftqt.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790186579609-abv07",
+   "title": "和夏天告别",
+   "titleZh": "和夏天告别",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "CC滤镜",
+    "人像",
+    "夏天",
+    "中画幅",
+    "咖啡馆"
+   ],
+   "coverRel": "curated-recipes/cur-1790186579609-abv07/1790187086738-4d08s3.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强",
+    "光滑皮肤效果": "关",
+    "动态范围": "DR 200",
+    "白平衡": "5160K，R-1，B+1",
+    "色调曲线": "高光-1，阴影-0.5",
+    "色彩": "+2",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790186579609-abv07/1790187086738-4d08s3.jpg",
+    "curated-recipes/cur-1790186579609-abv07/1790186579609-es2pux.jpg",
+    "curated-recipes/cur-1790186579609-abv07/1790186581609-328ks5.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790186535180-b3e22",
+   "title": "阴天窗边木质调",
+   "titleZh": "阴天窗边木质调",
+   "category": "我的收录",
+   "models": [
+    "GFX100S II"
+   ],
+   "tags": [
+    "人像",
+    "室内",
+    "阴天",
+    "窗边",
+    "木质调"
+   ],
+   "coverRel": "curated-recipes/cur-1790186535180-b3e22/1790186535180-iz503g.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "关",
+    "光滑皮肤效果": "关",
+    "动态范围": "DR100",
+    "白平衡": "5180K, R-1, B-1",
+    "色调曲线": "高光-1，阴影-0.5",
+    "色彩": "+1",
+    "锐度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790186535180-b3e22/1790186535180-iz503g.jpg",
+    "curated-recipes/cur-1790186535180-b3e22/1790186536180-0ygfq7.jpg",
+    "curated-recipes/cur-1790186535180-b3e22/1790186537180-u6abbn.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790186271918-rxk9r",
+   "title": "海滨日落",
+   "titleZh": "海滨日落",
+   "category": "我的收录",
+   "models": [
+    "XE4"
+   ],
+   "tags": [
+    "街拍",
+    "海滨",
+    "日落",
+    "汽车"
+   ],
+   "coverRel": "curated-recipes/cur-1790186271918-rxk9r/1790186271918-fxua4h.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "关",
+    "彩色 FX 蓝色": "强",
+    "白平衡": "5150K, R+1, B-4",
+    "动态范围": "400%",
+    "色调曲线": "高光-1，阴影-1.5",
+    "色彩": "0",
+    "锐度": "-1",
+    "高 ISO 降噪": "-4"
+   },
+   "images": [
+    "curated-recipes/cur-1790186271918-rxk9r/1790186271918-fxua4h.jpg",
+    "curated-recipes/cur-1790186271918-rxk9r/1790186272918-efvg2s.jpg",
+    "curated-recipes/cur-1790186271918-rxk9r/1790186273918-r5phie.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790186045483-26ao4",
+   "title": "CC奶白咖啡馆",
+   "titleZh": "CC奶白咖啡馆",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "CC滤镜",
+    "咖啡馆",
+    "人像",
+    "奶白",
+    "浅景深"
+   ],
+   "coverRel": "curated-recipes/cur-1790186045483-26ao4/1790186045483-g16tuc.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "彩色 FX 蓝色": "关",
+    "颗粒效果": "关",
+    "色彩效果": "弱",
+    "白平衡": "3200K，R-1，B+0",
+    "动态范围": "DR 200",
+    "色调曲线": "高光-1，阴影-2",
+    "色彩": "+1",
+    "锐度": "+2",
+    "高 ISO 降噪": "-3",
+    "清晰度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790186045483-26ao4/1790186045483-g16tuc.jpg",
+    "curated-recipes/cur-1790186045483-26ao4/1790186046483-bko23c.jpg",
+    "curated-recipes/cur-1790186045483-26ao4/1790186047483-pyqf1o.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790185411699-ila0u",
+   "title": "CC暖调街拍",
+   "titleZh": "CC暖调街拍",
+   "category": "我的收录",
+   "models": [
+    "X-T5"
+   ],
+   "tags": [
+    "CC滤镜",
+    "街拍",
+    "暖调",
+    "高饱和"
+   ],
+   "coverRel": "curated-recipes/cur-1790185411699-ila0u/1790185411700-d0lky6.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "动态范围": "DR-P 强",
+    "颗粒效果": "弱/小",
+    "彩色 FX 蓝色": "强",
+    "白平衡": "4350K，R+6，B-8",
+    "色彩": "+4",
+    "高 ISO 降噪": "-4"
+   },
+   "images": [
+    "curated-recipes/cur-1790185411699-ila0u/1790185411700-d0lky6.jpg",
+    "curated-recipes/cur-1790185411699-ila0u/1790185412700-wb8js9.jpg",
+    "curated-recipes/cur-1790185411699-ila0u/1790185413700-4udo0l.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790184721455-rd6qr",
+   "title": "圣诞暖调",
+   "titleZh": "圣诞暖调",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "圣诞",
+    "暖调",
+    "静物",
+    "节庆"
+   ],
+   "coverRel": "curated-recipes/cur-1790184721455-rd6qr/1790184721455-gnsqqf.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Neg",
+    "色彩效果": "强",
+    "白平衡": "6950K，R-2，B+2",
+    "色调曲线": "高光-2，阴影-2",
+    "色彩": "+2"
+   },
+   "images": [
+    "curated-recipes/cur-1790184721455-rd6qr/1790184721455-gnsqqf.jpg",
+    "curated-recipes/cur-1790184721455-rd6qr/1790184722455-ppt530.jpg",
+    "curated-recipes/cur-1790184721455-rd6qr/1790184723455-xrn2z3.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790176623376-uutjy",
+   "title": "咖啡静物",
+   "titleZh": "咖啡静物",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "静物",
+    "咖啡",
+    "店内",
+    "低饱和"
+   ],
+   "coverRel": "curated-recipes/cur-1790176623376-uutjy/1790176623377-1hj6r9.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Neo Classic",
+    "白平衡": "AUTO 环境优先，R-3，B-2",
+    "动态范围": "200%",
+    "色彩效果": "关",
+    "彩色 FX 蓝色": "弱",
+    "高光色调": "-2",
+    "阴影色调": "-1",
+    "色彩": "0",
+    "锐度": "-2",
+    "曝光": "+1",
+    "颗粒效果": "关",
+    "清晰度": "0",
+    "高 ISO 降噪": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790176623376-uutjy/1790176623377-1hj6r9.jpg",
+    "curated-recipes/cur-1790176623376-uutjy/1790176624377-qjuw38.jpg",
+    "curated-recipes/cur-1790176623376-uutjy/1790176625377-srx6qd.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790172657265-8cmug",
+   "title": "海边白裙NC",
+   "titleZh": "海边白裙NC",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "人像",
+    "海边",
+    "白裙",
+    "NC",
+    "清爽"
+   ],
+   "coverRel": "curated-recipes/cur-1790172657265-8cmug/1790172657265-lcuq2w.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Negative",
+    "白平衡": "AUTO 白色优先",
+    "白平衡偏移": "R+2，B0",
+    "动态范围": "DR200",
+    "色彩效果": "关",
+    "颗粒效果": "关",
+    "彩色 FX 蓝色": "弱",
+    "色彩曲线": "H-1，S0",
+    "色彩": "+1",
+    "锐度": "0",
+    "清晰度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790172657265-8cmug/1790172657265-lcuq2w.jpg",
+    "curated-recipes/cur-1790172657265-8cmug/1790172658265-y9ekkr.jpg",
+    "curated-recipes/cur-1790172657265-8cmug/1790172659265-mrzzdc.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790172505583-mum98",
+   "title": "海滨游艺",
+   "titleZh": "海滨游艺",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "海滨",
+    "游艺",
+    "暖调",
+    "胶片感"
+   ],
+   "coverRel": "curated-recipes/cur-1790172505583-mum98/1790172505583-duk24e.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Nostalgic",
+    "动态范围": "DR400",
+    "颗粒效果": "强 小",
+    "白平衡": "荧光灯，-2R，-4B",
+    "色调曲线": "高光-2，阴影+1",
+    "色彩": "+4",
+    "锐度": "1",
+    "清晰度": "-3",
+    "高 ISO 降噪": "-2",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强"
+   },
+   "images": [
+    "curated-recipes/cur-1790172505583-mum98/1790172505583-duk24e.jpg",
+    "curated-recipes/cur-1790172505583-mum98/1790172506583-t9ydlw.jpg",
+    "curated-recipes/cur-1790172505583-mum98/1790172507583-stxfvb.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790170786254-pmm5c",
+   "title": "海岛饮品",
+   "titleZh": "海岛饮品",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "饮品",
+    "海岛",
+    "CC",
+    "夏日"
+   ],
+   "coverRel": "curated-recipes/cur-1790170786254-pmm5c/1790170786254-x02l3y.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "动态范围": "自动",
+    "高光": "-2",
+    "阴影": "-1",
+    "色彩": "+2",
+    "锐度": "+4",
+    "高 ISO 降噪": "+2",
+    "清晰度": "+1",
+    "彩色 FX 蓝色": "强",
+    "色彩效果": "强",
+    "白平衡": "R0，B-2"
+   },
+   "images": [
+    "curated-recipes/cur-1790170786254-pmm5c/1790170786254-x02l3y.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790169853508-d5qkg",
+   "title": "暖调窗边",
+   "titleZh": "暖调窗边",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "人像",
+    "室内",
+    "窗边",
+    "暖调"
+   ],
+   "coverRel": "curated-recipes/cur-1790169853508-d5qkg/1790169853509-tf7pz5.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Nostalgic",
+    "白平衡": "色温 5100K",
+    "白平衡偏移": "无",
+    "动态范围": "DR200",
+    "色彩效果": "弱",
+    "彩色 FX 蓝色": "弱",
+    "色彩曲线": "H-1 S-2",
+    "色彩": "+1",
+    "锐度": "0",
+    "清晰度": "+1"
+   },
+   "images": [
+    "curated-recipes/cur-1790169853508-d5qkg/1790169853509-tf7pz5.jpg",
+    "curated-recipes/cur-1790169853508-d5qkg/1790169854509-my80cl.jpg",
+    "curated-recipes/cur-1790169853508-d5qkg/1790169855509-6tgx28.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790168804338-f8mrv",
+   "title": "大海蓝调",
+   "titleZh": "大海蓝调",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "人像",
+    "海边",
+    "大海",
+    "蓝调",
+    "通透"
+   ],
+   "coverRel": "curated-recipes/cur-1790168804338-f8mrv/1790168804338-w17jm5.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "白平衡": "自动",
+    "动态范围": "DR400（保留画面高光阴影细节）",
+    "色调曲线": "高光-2，阴影-2（降低对比度，保留细节）",
+    "色彩偏移": "R-2，B+3（减去画面暖调，大海的蓝调更纯净）",
+    "色彩": "+2（CC 饱和度偏低，拍出通透蓝调的大海和天空）"
+   },
+   "images": [
+    "curated-recipes/cur-1790168804338-f8mrv/1790168804338-w17jm5.jpg",
+    "curated-recipes/cur-1790168804338-f8mrv/1790168805338-n5mvzd.jpg",
+    "curated-recipes/cur-1790168804338-f8mrv/1790168806338-ssouva.jpg"
+   ]
+  },
+  {
+   "id": "cur-1790157982956-1f502",
+   "title": "湖蓝粉调",
+   "titleZh": "湖蓝粉调",
+   "category": "我的收录",
+   "models": [
+    "X100 VI"
+   ],
+   "tags": [
+    "人像",
+    "户外",
+    "湖光",
+    "粉调",
+    "蓝调"
+   ],
+   "coverRel": "curated-recipes/cur-1790157982956-1f502/1790157982957-2pbsvg.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-23",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强",
+    "光滑皮肤效果": "弱",
+    "白平衡": "自动（R：-2，B：2）",
+    "动态范围": "DR400",
+    "色调曲线": "高光-2，阴影-2",
+    "色彩": "+2",
+    "锐度": "+1",
+    "高 ISO 降噪": "-4",
+    "清晰度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1790157982956-1f502/1790157982957-2pbsvg.jpg",
+    "curated-recipes/cur-1790157982956-1f502/1790157983957-0yr889.jpg",
+    "curated-recipes/cur-1790157982956-1f502/1790157984957-w7fzkw.jpg"
+   ]
+  },
+  {
+   "id": "cur-1789151868110-hvoq8",
+   "title": "海边白裙",
+   "titleZh": "海边白裙",
+   "category": "我的收录",
+   "models": [],
+   "tags": [
+    "人像",
+    "海边",
+    "夏日",
+    "游艇"
+   ],
+   "coverRel": "curated-recipes/cur-1789151868110-hvoq8/1789151868110-dpyfqp.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-11",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色彩效果": "强",
+    "动态范围": "自动",
+    "色彩": "+2",
+    "锐度": "+2",
+    "高 ISO 降噪": "-2"
+   },
+   "images": [
+    "curated-recipes/cur-1789151868110-hvoq8/1789151868110-dpyfqp.jpg",
+    "curated-recipes/cur-1789151868110-hvoq8/1789151869110-2lppzt.jpg",
+    "curated-recipes/cur-1789151868110-hvoq8/1789151870110-x6sxeh.jpg"
+   ]
+  },
+  {
+   "id": "cur-1789151097848-vjhsx",
+   "title": "绿意人像",
+   "titleZh": "绿意人像",
+   "category": "我的收录",
+   "models": [
+    "X-S10"
+   ],
+   "tags": [
+    "人像",
+    "户外",
+    "绿意",
+    "光影"
+   ],
+   "coverRel": "curated-recipes/cur-1789151097848-vjhsx/1789151097849-d7cgui.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-11",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "色调曲线": "高光-1.5，阴影-2",
+    "色彩": "+2",
+    "色彩效果": "强",
+    "彩色 FX 蓝色": "强",
+    "锐度": "0",
+    "高 ISO 降噪": "0",
+    "清晰度": "+1",
+    "镜头": "XF18-55mm"
+   },
+   "images": [
+    "curated-recipes/cur-1789151097848-vjhsx/1789151097849-d7cgui.jpg",
+    "curated-recipes/cur-1789151097848-vjhsx/1789151098849-saipou.jpg",
+    "curated-recipes/cur-1789151097848-vjhsx/1789151099850-xcuuf6.jpg"
+   ]
+  },
+  {
+   "id": "cur-1789149569398-q69uw",
+   "title": "理光 ②",
+   "titleZh": "CC 模仿理光 ②",
+   "category": "我的收录",
+   "models": [
+    "通用"
+   ],
+   "tags": [
+    "理光",
+    "人像",
+    "晴天",
+    "低对比"
+   ],
+   "coverRel": "curated-recipes/cur-1789149569398-q69uw/1789149570398-tocueo.jpg",
+   "curated": true,
+   "sourceName": "个人收录",
+   "date": "2026-09-11",
+   "url": "",
+   "params": {
+    "胶片模拟": "Classic Chrome",
+    "颗粒效果": "关",
+    "动态范围": "DR400",
+    "D范围优先级": "关",
+    "色调曲线": "高光-1.5，阴影-1",
+    "白平衡": "自动，R-1，B-2",
+    "色彩": "0",
+    "色彩效果": "关",
+    "彩色 FX 蓝色": "关",
+    "锐度": "-1",
+    "高 ISO 降噪": "+1",
+    "清晰度": "0"
+   },
+   "images": [
+    "curated-recipes/cur-1789149569398-q69uw/1789149570398-tocueo.jpg",
+    "curated-recipes/cur-1789149569398-q69uw/1789149571398-fp6qa5.jpg",
+    "curated-recipes/cur-1789149569398-q69uw/1789149572398-oquw26.jpg"
+   ]
+  },
+  {
+   "id": "cur-1789147602539-1lyir",
+   "title": "理光",
+   "titleZh": "CC 模仿理光",
+   "category": "我的收录",
+   "models": [
+    "通用"
+   ],
+   "tags": [
+    "理光",
+    "古早",
+    "人像",
+    "咖啡",
+    "晴天"
+   ],
+   "coverRel": "curated-recipes/cur-1789147602539-1lyir/1789147602540-951bk2.jpg",
+   "curated": true,
+   "sourceName": "小红书",
+   "date": "2026-09-11",
+   "url": "",
+   "params": {
+    "动态范围": "自动",
+    "彩色 FX蓝色": "强",
+    "曝光": "+1",
+    "白平衡": "5100-5300 ，R-2/3，B+2/3",
+    "胶片模拟": "Cc",
+    "色彩": "-2/3",
+    "色彩效果": "弱",
+    "色调曲线": "高光-2，阴影-1/2",
+    "锐度": "-2",
+    "颗粒效果": "弱/关",
+    "高 iso 降噪": "-2/4"
+   },
+   "images": [
+    "curated-recipes/cur-1789147602539-1lyir/1789147602540-951bk2.jpg",
+    "curated-recipes/cur-1789147602539-1lyir/1789147603855-za53oe.jpg",
+    "curated-recipes/cur-1789147602539-1lyir/1789147604830-ufhlfe.jpg"
+   ]
+  },
+  {
+   "id": "cur-1788561695588-ykefg",
+   "title": "草原电影色调",
+   "titleZh": "草原电影色调",
+   "category": "我的收录",
+   "models": [
+    "XT5"
+   ],
+   "tags": [
+    "草原",
+    "户外",
+    "逆光",
+    "人像",
+    "写真",
+    "故事感"
+   ],
+   "coverRel": "curated-recipes/cur-1788561695588-ykefg/1788561728659-8x6f00.jpg",
+   "curated": true,
+   "sourceName": "小红书 4280819710",
+   "date": "2026-09-04",
+   "url": "https://xhslink.cn/m/32cV8ibK8Qh",
+   "params": {
+    "动态范围": "200",
+    "彩色 FX 蓝色": "关",
+    "白平衡": "K 值 5900，R+0，B-0",
+    "胶片模拟": "Cc",
+    "色彩": "+3",
+    "色彩效果": "关",
+    "色调曲线": "H-2，S-2",
+    "锐度": "+1",
+    "颗粒效果": "关",
+    "高 ISO 降噪": "-1"
+   },
+   "images": [
+    "curated-recipes/cur-1788561695588-ykefg/1788561728659-8x6f00.jpg",
+    "curated-recipes/cur-1788561695588-ykefg/1788561729460-621g4x.jpg",
+    "curated-recipes/cur-1788561695588-ykefg/1788561730230-rz4cbf.jpg"
+   ]
+  }
+ ]
+}
