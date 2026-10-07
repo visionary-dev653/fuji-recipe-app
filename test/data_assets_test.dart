@@ -173,24 +173,48 @@ void main() {
       expect(repo.curatedRecipes.every((r) => r.id.startsWith('cur-')), isTrue);
     });
 
-    test('★ 收录的中文参数键能被取到，且每条都有胶片模拟', () async {
+    test('★★ 收录的参数键在加载时已被归一成静态库的英文键', () async {
+      // 收录原文是中文键且写法不统一（`彩色 FX 蓝色`/`彩色 FX蓝色`/`彩色FX蓝色`…）。
+      // 不归一的话，这些键全都不在 libParamOrder 里 → 并列排在最后，顺序乱。
+      //
+      // ⚠️ 归一**只对收录做**：静态库里有 27 条用 `Grain`，全局归一会把它
+      //    改成 `Grain Effect`，那是改变既有行为而不是修正。
       for (final r in repo.curatedRecipes) {
         final full = await repo.findFullById(r.id);
         expect(full, isNotNull, reason: '${r.id} 取不到全量配方');
         expect(full!.params.isNotEmpty, isTrue);
-        // 收录全部是中文键（与静态库的英文键不同）
         expect(
-          full.params.keys.any((k) => k.contains('胶片') || k.contains('色彩')),
-          isTrue,
-          reason: '${r.id} 的参数键不像收录数据',
+          full.params.keys.any((k) => k.contains('胶片')),
+          isFalse,
+          reason: '${r.id} 仍有未归一的键：${full.params.keys}',
         );
-        // 且每条都能映射出胶片模拟（这是收录相对静态库的最大价值）
+        // 归一到规范名后，显示层才能正确排序与标注
         expect(
-          full.params['胶片模拟'],
-          isNotNull,
-          reason: '${r.id} 缺胶片模拟 —— 收录本应 100% 有',
+          full.params.keys,
+          contains('Film Simulation'),
+          reason: '${r.id} 缺胶片模拟 —— 收录本应 100% 有（这是它相对静态库的价值）',
         );
       }
+    });
+
+    test('★ 静态库的键不因归一而改变（Grain 仍是 Grain）', () async {
+      // 找一条原文用 `Grain` 的静态配方，确认它没被改成 `Grain Effect`
+      final candidates = repo.staticRecipes.take(120).toList();
+      for (final r in candidates) {
+        final f = await repo.findFullById(r.id);
+        final p = f!.params;
+        if (p.containsKey('Grain')) {
+          expect(
+            p.containsKey('Grain Effect'),
+            isFalse,
+            reason: '${r.id} 的 Grain 被错误归一了 —— 静态库不该被改动',
+          );
+          return;
+        }
+      }
+      // 这批里没有 Grain 也不算失败（数据分布可能变），但要在日志里可见
+      // ignore: avoid_print
+      print('提示：前 120 条静态配方里没有使用 `Grain` 键的样本');
     });
 
     test('收录的分类固定为「我的收录」', () {

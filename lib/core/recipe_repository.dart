@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import 'models.dart';
+import 'ptp/param_keys.dart';
 import 'recipe_search.dart';
 
 class RecipeRepository {
@@ -225,7 +226,10 @@ class RecipeRepository {
     if (id.startsWith('cur-')) {
       var cached = _curatedFullCache;
       if (cached == null) {
-        cached = await _loadFull(curatedFullAssetPath);
+        cached = await _loadFull(
+          curatedFullAssetPath,
+          canonicalizeParameters: true,
+        );
         _curatedFullCache = cached;
       }
       for (final r in cached) {
@@ -245,13 +249,37 @@ class RecipeRepository {
     return null;
   }
 
-  Future<List<Recipe>> _loadFull(String assetPath) async {
+  Future<List<Recipe>> _loadFull(
+    String assetPath, {
+    bool canonicalizeParameters = false,
+  }) async {
     final raw = jsonDecode(await rootBundle.loadString(assetPath));
     final list =
         (raw as Map<String, dynamic>)['recipes'] as List<dynamic>? ?? const [];
     return list
         .whereType<Map<String, dynamic>>()
-        .map(Recipe.fromJson)
+        .map((json) {
+          final r = Recipe.fromJson(json);
+          if (!canonicalizeParameters) return r;
+          // 收录的参数键是**中文**且写法不统一（同一项最多 3 种写法），
+          // 直接进显示层会全部并列排在最后（都不在 libParamOrder 里），顺序乱。
+          // 在**入口**归一成静态库的英文键后，排序 / 标签 / 取值格式化全都沿用原有逻辑。
+          //
+          // ⚠️ 只对收录做，不碰静态库：静态库里有 27 条用 `Grain`，
+          //    全局归一会把它改成 `Grain Effect`，那是改变现有行为而非修正。
+          return Recipe(
+            id: r.id,
+            title: r.title,
+            titleZh: r.titleZh,
+            category: r.category,
+            date: r.date,
+            url: r.url,
+            models: r.models,
+            tags: r.tags,
+            params: canonicalizeParams(r.params).cast<String, String>(),
+            images: r.images,
+          );
+        })
         .toList(growable: false);
   }
 }
