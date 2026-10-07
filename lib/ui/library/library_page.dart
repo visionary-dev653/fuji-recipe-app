@@ -73,11 +73,9 @@ class _LibraryPageState extends State<LibraryPage> {
             controller: _searchController,
             onChanged: (value) => setState(() => _keyword = value),
           ),
-          _StyleBar(
+          _SceneBar(
+            scenes: repo.sceneChips,
             selected: _keyword,
-            // 点标签 = 把标签文字当成搜索词（与小程序口径一致：
-            // 它的 onChipTap 就是把 chips[i] 塞进 keyword 走搜索管道）。
-            // 同步写回输入框，用户能一眼看出「现在按什么在筛」。
             onSelected: (value) => setState(() {
               _keyword = value;
               _searchController.text = value;
@@ -149,33 +147,49 @@ class _SearchField extends StatelessWidget {
   }
 }
 
-/// 风格标签筛选条。
+/// 场景标签筛选条。
 ///
-/// ⚠️ 与小程序口径一致（`pages/library/library.js`）：筛选条**不是分类**，
-/// 而是「风格」标签的快捷入口，点一下等于在搜索框里输入该标签。
-/// 小程序的原文注释：「风格分类：复用现有搜索管道（关键词与标签混合匹配）」，
-/// 其 chips 也与这里逐字相同。
+/// ## 为什么是场景而不是机型/分类
 ///
-/// 之所以这样做而不是按机型/分类筛选：用户想找的是「拍人像用哪条」这种**场景**，
-/// 而「机型」对绝大多数配方并不构成限制（见 models 字段说明）。
-class _StyleBar extends StatelessWidget {
-  const _StyleBar({required this.selected, required this.onSelected});
+/// 用户要的是「拍人像/海边/夜景用哪条配方」这种**按用途找**的方式，
+/// 而机型对绝大多数配方并不构成限制（见 `RecipeLite.models` 的说明）。
+///
+/// ## ⚠️ 与小程序**不一致**，这是有意的
+///
+/// 小程序配方库同一位置放的是**风格**标签：
+/// `['全部','颗粒感','电影感','黑白','高饱和','复古']`
+/// （`pages/library/library.js:82`）。
+/// 但用户明确要求按场景（海滩/白天/晚上这类），故这里用 `场景 · ` 词表。
+///
+/// ## 覆盖率的取舍（必须知道）
+///
+/// 实测标签族覆盖：场景 104/385（27%）、风格 260/385（67%）、
+/// 胶片 251/385（65%）。**场景覆盖最低** —— 只放场景芯片时，
+/// 73% 的配方点任何芯片都筛不出来（但仍能用搜索框找）。
+/// 若日后想兼顾，可再加一行风格芯片。
+class _SceneBar extends StatelessWidget {
+  const _SceneBar({
+    required this.scenes,
+    required this.selected,
+    required this.onSelected,
+  });
 
-  /// 当前搜索词；与某个快捷标签相同则视为选中。
+  /// 场景标签（已去掉 `场景 · ` 前缀），由仓库按出现次数降序给出。
+  final List<String> scenes;
+
+  /// 当前搜索词；与某个场景相同则视为选中。
   final String selected;
   final ValueChanged<String> onSelected;
 
-  /// 与小程序逐字一致的快捷标签（顺序也一致）。
-  static const List<String> chips = ['颗粒感', '电影感', '黑白', '高饱和', '复古'];
-
   @override
   Widget build(BuildContext context) {
+    if (scenes.isEmpty) return const SizedBox.shrink();
     return SizedBox(
       height: 44,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: chips.length + 1,
+        itemCount: scenes.length + 1,
         separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           if (index == 0) {
@@ -185,11 +199,13 @@ class _StyleBar extends StatelessWidget {
               onSelected: (_) => onSelected(''),
             );
           }
-          final chip = chips[index - 1];
+          final scene = scenes[index - 1];
           return FilterChip(
-            label: Text(chip),
-            selected: selected == chip,
-            onSelected: (_) => onSelected(selected == chip ? '' : chip),
+            label: Text(scene),
+            selected: selected == scene,
+            // 点标签 = 把标签文字当搜索词（搜索管道同时匹配标题/标签/机型/分类），
+            // 与小程序的 onChipTap 同一思路；并回填输入框让用户看出在筛什么。
+            onSelected: (_) => onSelected(selected == scene ? '' : scene),
           );
         },
       ),

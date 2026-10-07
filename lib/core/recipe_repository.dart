@@ -196,6 +196,33 @@ class RecipeRepository {
     return result;
   }
 
+  /// 场景筛选芯片用的标签（已去掉 `场景 · ` 前缀），按出现次数降序。
+  ///
+  /// 只取出现次数 ≥ [_sceneChipMinCount] 的 —— 像「场景 · 婚礼」「场景 · 旅行」
+  /// 各只有 1 条，占一个芯片位只会让用户点了看到一条，不如不做。
+  late final List<String> sceneChips = (() {
+    const prefix = '场景 · ';
+    final counts = <String, int>{};
+    for (final r in recipes) {
+      for (final t in r.tags) {
+        if (t.startsWith(prefix)) {
+          counts[t.substring(prefix.length)] =
+              (counts[t.substring(prefix.length)] ?? 0) + 1;
+        }
+      }
+    }
+    final list =
+        counts.entries.where((e) => e.value >= _sceneChipMinCount).toList()
+          ..sort((a, b) {
+            final byCount = b.value.compareTo(a.value);
+            return byCount != 0 ? byCount : a.key.compareTo(b.key);
+          });
+    return [for (final e in list) e.key];
+  })();
+
+  /// 场景芯片的最低出现次数。低于它的标签不占芯片位。
+  static const int _sceneChipMinCount = 8;
+
   /// 全部机型（去重、排序）。
   late final List<String> allModels = (() {
     final set = <String>{};

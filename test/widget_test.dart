@@ -130,24 +130,24 @@ void main() {
     expect(find.text('SCOPE_MISSING'), findsNothing);
   });
 
-  testWidgets('★ 风格标签筛选可切换并清空（按小程序口径：标签即搜索词）', (tester) async {
+  testWidgets('★ 场景标签筛选可切换并清空（标签即搜索词）', (tester) async {
     await pumpApp(tester);
 
-    // 与小程序一致（pages/library/library.js 的 onChipTap）：点标签 = 把它
-    // 当作搜索关键词（搜索管道同时匹配标题/标签/机型/分类）。
+    // 点标签 = 把标签文字当搜索关键词（搜索管道同时匹配标题/标签/机型/分类）。
     // 点 FilterChip 本体而非其内部 Text —— Text 不参与命中测试。
     final total = repo.recipes.length;
-    final inTag = repo.query(keyword: '颗粒感').length;
-    expect(inTag, greaterThan(0), reason: '「颗粒感」应能筛出配方');
-    expect(inTag, lessThan(total));
+    final scene = repo.sceneChips.first;
+    final n = repo.query(keyword: scene).length;
+    expect(n, greaterThan(0));
+    expect(n, lessThan(total));
 
-    await tester.tap(find.widgetWithText(FilterChip, '颗粒感'));
+    await tester.tap(find.widgetWithText(FilterChip, scene));
     await tester.pump();
-    expect(find.text('$inTag / $total'), findsOneWidget);
+    expect(find.text('$n / $total'), findsOneWidget);
     // 标签文字要回填进输入框，用户能看出「现在按什么在筛」
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller?.text,
-      '颗粒感',
+      scene,
     );
 
     await tester.tap(find.widgetWithText(FilterChip, '全部'));
@@ -155,18 +155,25 @@ void main() {
     expect(find.text('$total / $total'), findsOneWidget);
   });
 
-  testWidgets('★ 筛选条必须是风格标签，不是机型/分类', (tester) async {
-    // 用户明确要求：「不要按机型分类，应该按标签分类（人像、户外等场景）」。
-    // 与小程序 chips 逐字一致。
+  testWidgets('★ 筛选条必须是场景标签，不是机型/分类/风格', (tester) async {
+    // 用户明确要求：「应该是按人像场景（比如说海滩、白天、晚上这种标签）
+    // 进行分类的，而不是按机型标签分类」。
+    //
+    // ⚠️ 这里与小程序**不一致**（小程序同一位置放的是风格标签
+    //    `['颗粒感','电影感','黑白','高饱和','复古']`），是有意为之 ——
+    //    理由与覆盖率取舍写在 lib/ui/library/library_page.dart 的 _SceneBar 注释里。
     await pumpApp(tester);
-    for (final chip in ['颗粒感', '电影感', '黑白', '高饱和', '复古']) {
+    expect(repo.sceneChips, isNotEmpty);
+    for (final chip in repo.sceneChips) {
       expect(
         find.widgetWithText(FilterChip, chip),
         findsOneWidget,
-        reason: '缺风格标签「$chip」',
+        reason: '缺场景标签「$chip」',
       );
     }
-    // 不应再出现分类名（小程序口径：分类不作为快捷筛选）
+    // 不应出现机型/分类
     expect(find.widgetWithText(FilterChip, 'X-Trans IV'), findsNothing);
+    // 也不应出现风格标签（用户要的是场景）
+    expect(find.widgetWithText(FilterChip, '颗粒感'), findsNothing);
   });
 }
