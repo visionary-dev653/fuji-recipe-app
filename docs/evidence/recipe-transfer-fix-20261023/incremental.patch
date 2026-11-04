@@ -1,0 +1,1529 @@
+--- before/lib/core/ptp/fuji_session.dart
++++ after/lib/core/ptp/fuji_session.dart
+@@ -269,6 +269,30 @@
+     int slotCount = 7,
+     int timeoutMs = ptpDefaultTimeoutMs,
+     Set<int>? supportedProperties,
++  }) => _scanPresets(
++    slotCount: slotCount,
++    timeoutMs: timeoutMs,
++    supportedProperties: supportedProperties,
++  );
++
++  /// 列表只读取名称、胶片模拟；完整参数在选定目标槽后重新读取并备份。
++  Future<List<PresetSlot>> scanPresetSummaries({
++    int slotCount = 7,
++    Set<int>? supportedProperties,
++    void Function(int completed, int total)? onProgress,
++  }) => _scanPresets(
++    slotCount: slotCount,
++    supportedProperties: supportedProperties,
++    summaryOnly: true,
++    onProgress: onProgress,
++  );
++
++  Future<List<PresetSlot>> _scanPresets({
++    required int slotCount,
++    int timeoutMs = ptpDefaultTimeoutMs,
++    Set<int>? supportedProperties,
++    bool summaryOnly = false,
++    void Function(int completed, int total)? onProgress,
+   }) async {
+     // 记下当前槽，结束时还原
+     final orig = await readProp(0xD18C, timeoutMs: timeoutMs);
+@@ -278,11 +302,13 @@
+ 
+     final slots = <PresetSlot>[];
+ 
++    onProgress?.call(0, slotCount);
+     for (var slot = 1; slot <= slotCount; slot++) {
+       final selected = await writePropU16(0xD18C, slot);
+       if (!selected) {
+         _log('C$slot：选槽写入被拒，跳过');
+         slots.add(PresetSlot(slot: slot, name: '(选槽失败)', settings: const []));
++        onProgress?.call(slot, slotCount);
+         continue;
+       }
+       await Future<void>.delayed(const Duration(milliseconds: 100));
+@@ -300,6 +326,7 @@
+ 
+       if (!effective) {
+         slots.add(PresetSlot(slot: slot, name: '(无法确认槽位)', settings: const []));
++        onProgress?.call(slot, slotCount);
+         continue;
+       }
+ 
+@@ -314,6 +341,7 @@
+ 
+       final settings = <RawProp>[];
+       for (var pid = 0xD18E; pid <= 0xD1A5; pid++) {
++        if (summaryOnly && pid != 0xD192) continue;
+         if (supportedProperties != null && !supportedProperties.contains(pid)) {
+           continue;
+         }
+@@ -327,12 +355,20 @@
+           name: name,
+           settings: settings,
+           slotSelectEffective: effective,
++          isSummary: summaryOnly,
+         ),
+       );
+-      _log('C$slot：「$name」（读到 ${settings.length}/24 项）');
+-    }
+-
+-    await writePropU16(0xD18C, origVal);
++      _log('C$slot：「$name」（读到 ${settings.length} 项）');
++      onProgress?.call(slot, slotCount);
++    }
++
++    final restored = await writePropU16(0xD18C, origVal);
++    if (summaryOnly) {
++      if (!restored ||
++          (await readProp(0xD18C, timeoutMs: timeoutMs))?.value != origVal) {
++        throw PtpException('槽位列表读取后未能还原原选择器，请重新连接相机');
++      }
++    }
+     _log('已还原槽位 = $origVal');
+     return slots;
+   }
+@@ -345,6 +381,7 @@
+     required this.name,
+     required this.settings,
+     this.slotSelectEffective = false,
++    this.isSummary = false,
+   });
+ 
+   /// 槽位号（C1–C7）。
+@@ -360,6 +397,9 @@
+   /// 为 false 说明相机**接受但忽略了**选槽写入 —— 此时各槽读到的内容会完全相同，
+   /// 不是"槽里真的都一样"，而是"根本没切换"。
+   final bool slotSelectEffective;
++
++  /// 仅供选择的列表摘要，不代表完整备份。
++  final bool isSummary;
+ 
+   /// 参数按寄存器地址索引，便于按地址取用。
+   Map<int, RawProp> get byId => {for (final s in settings) s.id: s};
+--- before/lib/core/ptp/recipe_to_preset.dart
++++ after/lib/core/ptp/recipe_to_preset.dart
+@@ -91,6 +91,14 @@
+   final List<String> choices;
+ 
+   bool get isPendingChoice => choices.isNotEmpty;
++
++  /// 拍摄或外接器材设置单独提醒，不作为预设参数缺失。
++  bool get isShootingSetting => const {
++    'ISO',
++    'Exposure Compensation',
++    'Flash',
++    'Filters',
++  }.contains(label);
+ 
+   @override
+   String toString() => '$label = "$rawValue"（$reason）';
+--- before/lib/core/typec/preset_writer.dart
++++ after/lib/core/typec/preset_writer.dart
+@@ -129,7 +129,13 @@
+   /// 所有明确指定的目标（含未变化项），用于完整回读校验。
+   final Map<int, Uint8List> targets;
+ 
+-  bool get isEmpty => changes.isEmpty && name.isEmpty;
++  bool get nameNeedsWrite =>
++      name.isNotEmpty &&
++      (sourceBackup == null ||
++          parsePTPStringRaw(sourceBackup!.props[0xD18D] ?? Uint8List(0)) !=
++              name);
++
++  bool get isEmpty => changes.isEmpty && !nameNeedsWrite;
+ 
+   @override
+   String toString() => 'C$slot「$name」：${changes.length} 项改动';
+@@ -157,6 +163,7 @@
+     required this.verified,
+     required this.verifyMismatches,
+     this.usedName = '',
++    this.nameChanged = false,
+     this.nameFallbackUsed = false,
+   });
+ 
+@@ -164,6 +171,9 @@
+   final List<PropWriteOutcome> written;
+   final List<PropWriteOutcome> rejected;
+   final bool nameWritten;
++
++  /// 名称实际发生变化并写入成功；已有相同名称时只校验。
++  final bool nameChanged;
+ 
+   /// 实际写入成功的名称（可能是回退名）。
+   final String usedName;
+@@ -345,10 +355,10 @@
+     // 名称：先写原名；被拒则退到 ASCII 安全名。
+     // 富士机身的预设名键盘字符集有限，含中文或符号的名字可能被拒，
+     // 但**名称失败不影响参数写入**，所以只降级、不中止。
+-    var nameWritten = plan.name.isEmpty;
+-    var usedName = '';
++    var nameWritten = !plan.nameNeedsWrite;
++    var usedName = nameWritten ? plan.name : '';
+     var nameFallbackUsed = false;
+-    if (plan.name.isNotEmpty) {
++    if (plan.nameNeedsWrite) {
+       nameWritten = await io.writeProp(0xD18D, packPTPString(plan.name));
+       if (nameWritten) {
+         usedName = plan.name;
+@@ -410,6 +420,7 @@
+       written: written,
+       rejected: rejected,
+       nameWritten: nameWritten,
++      nameChanged: plan.nameNeedsWrite && nameWritten,
+       verified: mismatches.isEmpty && rejected.isEmpty,
+       verifyMismatches: mismatches,
+       usedName: usedName,
+@@ -450,7 +461,7 @@
+         }
+       }
+     } catch (error) {
+-      throw PresetWritePreconditionException(error.toString());
++      throw PresetWritePreconditionException(error.toString(), cause: error);
+     }
+   }
+ 
+@@ -549,7 +560,10 @@
+ 
+ /// 前置检查已证明未开始参数写入，允许放弃旧备份后重新读取。
+ class PresetWritePreconditionException extends PresetIoException {
+-  PresetWritePreconditionException(super.message);
++  PresetWritePreconditionException(super.message, {this.cause});
++
++  /// 保留通信错误，页面可使失效连接下线；事务仍明确尚未开始写参数。
++  final Object? cause;
+ }
+ 
+ class PresetIoException implements Exception {
+--- before/lib/ui/typec/import_page.dart
++++ after/lib/ui/typec/import_page.dart
+@@ -32,6 +32,8 @@
+ import '../../core/ptp/recipe_to_preset.dart';
+ import '../../core/ptp/recipe_name.dart';
+ import '../../core/typec/preset_writer.dart';
++import '../../core/typec/preset_preview.dart';
++import '../../core/typec/preset_capabilities.dart';
+ import '../../core/typec/preset_recovery.dart';
+ import '../../platform/fuji_usb_android.dart';
+ import '../../platform/preset_recovery_store.dart';
+@@ -63,6 +65,7 @@
+   PresetWriter? _writer;
+   FujiDeviceInfo? _deviceInfo;
+   PropDesc? _whiteBalanceDesc;
++  String? _planCapabilityIssue;
+   Timer? _connectionMonitor;
+   bool _probingAttachment = false;
+   bool _wasDisconnected = false;
+@@ -95,6 +98,7 @@
+   bool _operationError = false;
+   String? _stage;
+   bool _warrantyAccepted = false;
++  bool _partialWriteAccepted = false;
+ 
+   /// 是否显示 PTP 事务级日志（排查用，默认关闭）。
+   bool _verboseLog = false;
+@@ -147,6 +151,7 @@
+     _record = null;
+     _deviceInfo = null;
+     _whiteBalanceDesc = null;
++    _planCapabilityIssue = null;
+     _slots = const [];
+     _plan = null;
+     _targetSlot = null;
+@@ -189,6 +194,12 @@
+       failed = true;
+       _say('❌ USB 错误 [${e.code}]：${e.message}');
+       _dropConnection('USB 连接不可继续使用，已停止当前任务；本地备份会保留。');
++    } on PresetWritePreconditionException catch (e) {
++      failed = true;
++      _say('❌ 写入尚未开始：${e.message}');
++      if (e.cause is FujiUsbException || e.cause is PtpException) {
++        _dropConnection('写前通信失败，尚未写入参数；请重新连接后检查保存的计划。');
++      }
+     } on PresetIoException catch (e) {
+       failed = true;
+       _say('❌ ${e.message}');
+@@ -318,21 +329,50 @@
+         !properties.any((p) => p >= 0xD18E && p <= 0xD1A5)) {
+       throw PtpException('当前相机或 USB 模式未开放预设槽。请检查「USB RAW 转换／备份恢复」模式。');
+     }
++    _session = session;
++    _deviceInfo = info;
++    _writer = PresetWriter(FujiSessionPresetIo(session));
++    _monitorConnection(epoch);
++    _say('已识别：${info.model} · 固件 ${info.deviceVersion}');
++    final recovery = await _ensureRecovery();
++    final recoveries = await recovery.pending();
++    if (!_current(epoch)) return;
++    setState(() {
++      _recoveries = recoveries;
++      _operationError = false;
++      _stage = '已连接';
++    });
++    // 恢复只依赖已识别的相机和目标槽，不能被无关槽位扫描阻断。
++    if (_hasCameraRecoveries) {
++      setState(() => _stage = '已连接，请先处理已保存的备份');
++      return;
++    }
++    await _loadSlots();
++  });
++
++  bool get _hasCameraRecoveries => _recoveries.any(
++    (r) =>
++        r.camera.model == _camera?.model &&
++        r.camera.serialNumber == _camera?.serialNumber,
++  );
++
++  Future<void> _loadSlots() async {
++    final session = _session;
++    final info = _deviceInfo;
++    if (session == null || info == null || _hasCameraRecoveries) return;
++    final epoch = _connectionEpoch;
++    final properties = info.properties.toSet();
++    setState(() => _stage = '正在读取槽位列表…');
+     final selector = await session.getPropDesc(0xD18C);
+     if (!_current(epoch)) return;
+     if (selector != null && !selector.writable) {
+-      throw PtpException('相机声明预设槽选择器只读，已停止导入。请检查相机模式。');
++      throw PresetIoException('相机声明预设槽选择器只读，已停止导入。请检查相机模式。');
+     }
+     final wbDesc = properties.contains(0xD199)
+         ? await session.getPropDesc(0xD199)
+         : null;
+     if (!_current(epoch)) return;
+-    _session = session;
+-    _deviceInfo = info;
+     _whiteBalanceDesc = wbDesc;
+-    _writer = PresetWriter(FujiSessionPresetIo(session));
+-    _monitorConnection(epoch);
+-    _say('已识别：${info.model} · 固件 ${info.deviceVersion}');
+     final maximum = selector?.range?.max;
+     final enumSlots = selector?.enumValues
+         ?.whereType<num>()
+@@ -344,32 +384,37 @@
+         : (enumSlots != null && enumSlots.isNotEmpty
+               ? enumSlots.reduce((a, b) => a > b ? a : b)
+               : 7);
+-    final slots = await session.scanPresets(
++    final slots = await session.scanPresetSummaries(
+       slotCount: slotCount,
+       supportedProperties: properties,
++      onProgress: (done, total) {
++        if (_current(epoch)) setState(() => _stage = '正在读取槽位列表（$done/$total）…');
++      },
+     );
+     if (!_current(epoch)) return;
+-    final recovery = await _ensureRecovery();
+-    final recoveries = await recovery.pending();
+-    if (!_current(epoch)) return;
+     final readable = slots
+-        .where((s) => s.slotSelectEffective && s.settings.isNotEmpty)
++        .where(
++          (s) =>
++              s.slotSelectEffective && (s.isSummary || s.settings.isNotEmpty),
++        )
+         .length;
+     _say('已读取 $readable/${slots.length} 个预设槽');
+     setState(() {
+       _slots = slots;
+-      _recoveries = recoveries;
+       _stage = '已连接';
+       _operationError = false;
+     });
+-  });
++  }
+ 
+   /// 选中目标槽并做备份 + 生成写入计划。
+   Future<void> _selectSlot(int slot) => _guard(() async {
+     final camera = _camera;
+     if (_writer == null || camera == null) return;
+     if (!_slots.any(
+-      (s) => s.slot == slot && s.slotSelectEffective && s.settings.isNotEmpty,
++      (s) =>
++          s.slot == slot &&
++          s.slotSelectEffective &&
++          (s.isSummary || s.settings.isNotEmpty),
+     )) {
+       return;
+     }
+@@ -410,12 +455,30 @@
+       onlyProps: mapping.affectedPropIds,
+     );
+     if (!_current(epoch)) return;
++    final issue = await _checkPlanCapabilities(record.plan);
++    if (!_current(epoch)) return;
+     final records = await recovery.pending();
+     if (!_current(epoch)) return;
+     setState(() {
++      _planCapabilityIssue = issue;
+       _record = record;
+       _recoveries = records;
+       _plan = record.plan;
++      _slots = [
++        for (final slotInfo in _slots)
++          if (slotInfo.slot != slot)
++            slotInfo
++          else
++            PresetSlot(
++              slot: slot,
++              name: slotInfo.name,
++              slotSelectEffective: true,
++              settings: [
++                for (final e in record.backup.props.entries)
++                  RawProp(id: e.key, bytes: e.value),
++              ],
++            ),
++      ];
+       _stage = '已保存 C$slot 原始备份（${record.backup.fieldCount} 项）';
+       _operationError = false;
+     });
+@@ -489,6 +552,7 @@
+   /// 不重新读一遍槽位：备份已经在手，重建是纯计算。这样用户在页面上
+   /// 改胶片模拟时不会被迫重新选一次槽位。
+   Future<void> _replanFromBackup() async {
++    setState(() => _partialWriteAccepted = false);
+     final record = _record;
+     if (record == null || _recovery == null) {
+       setState(() {
+@@ -507,7 +571,10 @@
+         onlyProps: mapping.affectedPropIds,
+       );
+       if (!_current(epoch)) return;
++      final issue = await _checkPlanCapabilities(updated.plan);
++      if (!_current(epoch)) return;
+       setState(() {
++        _planCapabilityIssue = issue;
+         _record = updated;
+         _plan = updated.plan;
+         _writeResult = null;
+@@ -530,7 +597,32 @@
+       _filmSimChoice == null &&
+       !_keepCameraFilmSim;
+ 
++  List<UnmappedField> get _remainingSettings => _effectiveMapping().unmapped
++      .where((u) => !u.isShootingSetting && u.label != 'Film Simulation')
++      .toList(growable: false);
++
++  bool get _needsPartialAcceptance => _remainingSettings.isNotEmpty;
++
++  String _fieldDescription(UnmappedField field) =>
++      '${paramLabelsCn[field.label] ?? field.label}：${field.rawValue}';
++
++  Future<String?> _checkPlanCapabilities(PresetWritePlan plan) async {
++    final session = _session;
++    final info = _deviceInfo;
++    if (session == null || info == null) throw PresetIoException('相机已断开，请重新连接');
++    final epoch = _connectionEpoch;
++    final descriptors = <int, PropDesc?>{};
++    for (final id in plan.changes.map((change) => change.propId).toSet()) {
++      if (!info.properties.contains(id)) continue;
++      descriptors[id] = await session.getPropDesc(id);
++      if (!_current(epoch)) throw PresetIoException('连接已变化，请重新连接相机');
++    }
++    return presetCapabilityIssue(plan, info.properties.toSet(), descriptors);
++  }
++
+   String? get _capabilityIssue {
++    // 已有计划时只检查实际拟修改项；已一致的只读字段只回读，不会重写。
++    if (_plan != null) return _planCapabilityIssue;
+     final mapping = _effectiveMapping();
+     final info = _deviceInfo;
+     if (info == null || !mapping.affectedPropIds.contains(0xD199)) return null;
+@@ -558,7 +650,9 @@
+         record == null ||
+         camera == null ||
+         plan == null ||
+-        _capabilityIssue != null) {
++        _capabilityIssue != null ||
++        _needsFilmSimDecision ||
++        (_needsPartialAcceptance && !_partialWriteAccepted)) {
+       return;
+     }
+     final epoch = _connectionEpoch;
+@@ -676,7 +770,9 @@
+   });
+ 
+   String _resultTitle(PresetWriteResult result) => result.ok
+-      ? '全部写入并回读一致'
++      ? _needsPartialAcceptance
++            ? '已写入支持项，配方仍需手动补全'
++            : '全部写入并回读一致'
+       : result.written.isEmpty && !result.nameWritten
+       ? '写入失败，原始备份已保留'
+       : '部分写入，配方未完整保存';
+@@ -899,7 +995,8 @@
+ 
+   Widget _mappingCard(ThemeData t, RecipeMappingResult m) {
+     final pending = m.unmapped.where((u) => u.isPendingChoice).toList();
+-    final notWritable = m.unmapped.where((u) => !u.isPendingChoice).toList();
++    final remaining = _remainingSettings;
++    final shooting = m.unmapped.where((u) => u.isShootingSetting).toList();
+     final sourceParams = canonicalizeParams(widget.recipe.params);
+     final defaultedGrain =
+         !sourceParams.containsKey(ParamKeys.grainSize) &&
+@@ -939,6 +1036,25 @@
+                       style: t.textTheme.bodySmall,
+                     ),
+                   ),
++                if (remaining.isNotEmpty) ...[
++                  const SizedBox(height: 12),
++                  Text(
++                    '以下 ${remaining.length} 项不会自动传输，需手动补全：',
++                    style: t.textTheme.titleSmall,
++                  ),
++                  for (final field in remaining)
++                    Text(
++                      '${_fieldDescription(field)}（${field.reason}）',
++                      style: t.textTheme.bodySmall,
++                    ),
++                ],
++                if (shooting.isNotEmpty) ...[
++                  const SizedBox(height: 8),
++                  Text(
++                    '拍摄时手动设置：${shooting.map(_fieldDescription).join('；')}',
++                    style: t.textTheme.bodySmall,
++                  ),
++                ],
+                 if (_capabilityIssue case final issue?)
+                   Padding(
+                     padding: const EdgeInsets.only(top: 8),
+@@ -979,24 +1095,6 @@
+                     ],
+                   ),
+                 ),
+-              if (notWritable.isNotEmpty) ...[
+-                const SizedBox(height: 8),
+-                Text(
+-                  '无法写入的参数（${notWritable.length} 项）',
+-                  style: t.textTheme.titleSmall,
+-                ),
+-                const SizedBox(height: 8),
+-                for (final u in notWritable)
+-                  Padding(
+-                    padding: const EdgeInsets.only(bottom: 8),
+-                    child: Text(
+-                      '${paramLabelsCn[u.label] ?? u.label}：${u.rawValue}（${u.reason}）',
+-                      style: t.textTheme.bodySmall?.copyWith(
+-                        color: t.hintColor,
+-                      ),
+-                    ),
+-                  ),
+-              ],
+             ],
+           ),
+         ],
+@@ -1173,6 +1271,14 @@
+               ),
+             ),
+           const SizedBox(height: 10),
++          if (_slots.isEmpty)
++            OutlinedButton.icon(
++              onPressed: _busy || _hasCameraRecoveries
++                  ? null
++                  : () => _guard(_loadSlots),
++              icon: const Icon(Icons.refresh),
++              label: const Text('读取槽位列表'),
++            ),
+           Wrap(
+             spacing: 8,
+             runSpacing: 8,
+@@ -1185,7 +1291,7 @@
+                     _busy ||
+                         _camera?.isComplete != true ||
+                         !s.slotSelectEffective ||
+-                        s.settings.isEmpty
++                        (!s.isSummary && s.settings.isEmpty)
+                     ? null
+                     : (_) => _selectSlot(s.slot),
+               );
+@@ -1213,25 +1319,15 @@
+               ),
+               style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+             ),
+-            if (_slotLooksOccupied(
+-              _slots.firstWhere(
+-                (s) => s.slot == _targetSlot,
+-                orElse: () => PresetSlot(
+-                  slot: _targetSlot!,
+-                  name: '',
+-                  settings: const [],
++            Padding(
++              padding: const EdgeInsets.only(top: 4),
++              child: Text(
++                '写入会修改该槽的名称或参数，原始内容已备份，可回滚。',
++                style: t.textTheme.bodySmall?.copyWith(
++                  color: t.colorScheme.error,
+                 ),
+               ),
+-            ))
+-              Padding(
+-                padding: const EdgeInsets.only(top: 4),
+-                child: Text(
+-                  '⚠️ 该槽已有内容，写入会覆盖它（已自动备份，可一键回滚）。',
+-                  style: t.textTheme.bodySmall?.copyWith(
+-                    color: t.colorScheme.error,
+-                  ),
+-                ),
+-              ),
++            ),
+           ],
+         ],
+       ),
+@@ -1250,50 +1346,17 @@
+   }
+ 
+   String? _filmSimOf(PresetSlot s) {
+-    if (s.settings.isEmpty) return null;
+-    final v = translatePresetToUI(s.settings);
+-    return filmSimLabels[v.filmSimulation];
+-  }
+-
+-  /// 选中槽后的内容摘要 —— 让用户知道**将被覆盖的是什么**。
++    final film = s.byId[0xD192];
++    return film == null ? null : presetValueLabel(film.id, film.bytes);
++  }
++
+   String _slotSummary(PresetSlot s) {
+-    if (s.settings.isEmpty) return '该槽读不到内容。';
+-    final v = translatePresetToUI(s.settings);
+-    final sim = filmSimLabels[v.filmSimulation] ?? '未知';
+-    final wb =
+-        wbModeLabels[v.whiteBalance] ?? '0x${v.whiteBalance.toRadixString(16)}';
+-    return '当前内容：$sim · DR${v.dynamicRange} · $wb · '
+-        '高光${v.highlightTone} 阴影${v.shadowTone} 色彩${v.color} '
+-        '降噪${v.noiseReduction}';
+-  }
+-
+-  /// 该槽是否「已有内容」。
+-  ///
+-  /// 判据：与**多数槽的字节模式**（即出厂默认状态）不同。
+-  /// 空槽在同一台相机上内容完全一致，因此取众数即可自校准，
+-  /// 不需要预先知道默认值长什么样。
+-  bool _slotLooksOccupied(PresetSlot s) {
+-    if (s.settings.isEmpty) return false;
+-    final mode = _majorityPattern();
+-    if (mode == null) return false;
+-    return _slotSignature(s) != mode;
+-  }
+-
+-  String _slotSignature(PresetSlot s) =>
+-      s.settings.map((p) => '${p.id}:${_hex(p.bytes)}').join('|');
+-
+-  String? _majorityPattern() {
+-    if (_slots.length < 2) return null;
+-    final counts = <String, int>{};
+-    for (final s in _slots) {
+-      if (s.settings.isEmpty) continue;
+-      final sig = _slotSignature(s);
+-      counts[sig] = (counts[sig] ?? 0) + 1;
+-    }
+-    if (counts.isEmpty) return null;
+-    return (counts.entries.toList()..sort((a, b) => b.value.compareTo(a.value)))
+-        .first
+-        .key;
++    final props = s.byId;
++    if (s.isSummary) return '槽位摘要：${_filmSimOf(s) ?? '胶片模拟未读取'}；选择后读取完整参数。';
++    return '当前内容：${[
++      for (final id in [0xD192, 0xD190, 0xD199, 0xD19D, 0xD19E, 0xD19F, 0xD1A1])
++        if (props[id] case final prop?) '${presetPropLabel(id)} ${presetValueLabel(id, prop.bytes)}',
++    ].join(' · ')}';
+   }
+ 
+   Widget _planCard(ThemeData t) {
+@@ -1310,7 +1373,7 @@
+                 const Icon(Icons.preview, size: 18),
+                 const SizedBox(width: 6),
+                 Text(
+-                  '将改动 ${plan.changes.length} 项',
++                  '将改动 ${plan.changes.length} 项参数',
+                   style: t.textTheme.titleSmall,
+                 ),
+               ],
+@@ -1321,18 +1384,38 @@
+               style: t.textTheme.bodySmall,
+             ),
+             if (plan.changes.isEmpty)
+-              Text('该槽当前内容已与配方一致，无需改动。', style: t.textTheme.bodySmall),
++              Text(
++                plan.nameNeedsWrite ? '参数已一致，仅需更新名称。' : '参数和名称均已一致，无需改动。',
++                style: t.textTheme.bodySmall,
++              ),
+             ...plan.changes.map(
+               (c) => Padding(
+                 padding: const EdgeInsets.only(bottom: 3),
+                 child: Text(
+-                  '· ${c.label}：${_hex(c.before)} → ${_hex(c.after)}',
+-                  style: t.textTheme.bodySmall?.copyWith(
+-                    fontFamily: 'monospace',
+-                  ),
++                  '${c.label}：${presetValueLabel(c.propId, c.before)} → ${presetValueLabel(c.propId, c.after)}',
++                  style: t.textTheme.bodySmall,
+                 ),
+               ),
+             ),
++            if (plan.nameNeedsWrite)
++              Text(
++                '预设名称：${presetValueLabel(0xD18D, plan.sourceBackup!.props[0xD18D]!)} → ${plan.name}',
++                style: t.textTheme.bodySmall,
++              ),
++            if (plan.changes.isNotEmpty)
++              ExpansionTile(
++                title: const Text('查看原始字节'),
++                tilePadding: EdgeInsets.zero,
++                children: [
++                  for (final change in plan.changes)
++                    Text(
++                      '${change.label}：${presetBytesLabel(change.before)} → ${presetBytesLabel(change.after)}',
++                      style: t.textTheme.bodySmall?.copyWith(
++                        fontFamily: 'monospace',
++                      ),
++                    ),
++                ],
++              ),
+             // 写入前预警：动态范围与 ISO 绑定，不满足下限时该项会被拒
+             if (plan.changes.any((c) => c.propId == 0xD190)) ...[
+               const SizedBox(height: 8),
+@@ -1370,6 +1453,16 @@
+               ),
+               controlAffinity: ListTileControlAffinity.leading,
+             ),
++            if (_needsPartialAcceptance)
++              CheckboxListTile(
++                contentPadding: EdgeInsets.zero,
++                value: _partialWriteAccepted,
++                onChanged: _canChangePlan
++                    ? (v) => setState(() => _partialWriteAccepted = v ?? false)
++                    : null,
++                title: const Text('仅写入已识别项，其余参数由我手动设置'),
++                controlAffinity: ListTileControlAffinity.leading,
++              ),
+             const SizedBox(height: 6),
+             AdaptiveActions(
+               primary: FilledButton.icon(
+@@ -1379,7 +1472,8 @@
+                         _operationError ||
+                         _writeResult != null ||
+                         _capabilityIssue != null ||
+-                        _needsFilmSimDecision)
++                        _needsFilmSimDecision ||
++                        (_needsPartialAcceptance && !_partialWriteAccepted))
+                     ? null
+                     : _write,
+                 icon: const Icon(Icons.save_alt),
+@@ -1434,9 +1528,17 @@
+             Text(
+               '已写入 ${r.written.length} 项'
+               '${r.rejected.isEmpty ? "" : "，被拒 ${r.rejected.length} 项"}'
+-              '；预设名称${r.nameWritten ? "已写入" : "未写入"}',
++              '；预设名称${r.nameWritten ? (r.nameChanged ? "已写入" : "已一致") : "未写入"}',
+               style: t.textTheme.bodySmall,
+             ),
++            if (_remainingSettings.isNotEmpty) ...[
++              const SizedBox(height: 8),
++              Text('仍需手动补全：', style: t.textTheme.titleSmall),
++              for (final field in _remainingSettings)
++                Text(_fieldDescription(field), style: t.textTheme.bodySmall),
++            ],
++            if (_keepCameraFilmSim)
++              Text('胶片模拟保持机身当前设置。', style: t.textTheme.bodySmall),
+             if (!r.nameWritten)
+               Padding(
+                 padding: const EdgeInsets.only(top: 4),
+@@ -1517,10 +1619,4 @@
+       ),
+     ),
+   );
+-
+-  static String _hex(dynamic bytes) => bytes == null
+-      ? '—'
+-      : (bytes as List)
+-            .map((b) => (b as int).toRadixString(16).padLeft(2, '0'))
+-            .join();
+ }
+--- before/test/preset_writer_test.dart
++++ after/test/preset_writer_test.dart
+@@ -132,6 +132,23 @@
+ };
+ 
+ void main() {
++  test('名称已经一致时仅校验，不重复写名称', () async {
++    final props = emptySlot()..[0xD18D] = packPTPString('SAME');
++    final io = FakePresetIo({1: props});
++    final writer = PresetWriter(io);
++    final backup = await writer.backup(1);
++    final plan = writer.plan(
++      slot: 1,
++      name: 'SAME',
++      values: PresetUIValues(filmSimulation: 1),
++      backup: backup,
++      onlyProps: {0xD192},
++    );
++    final result = await writer.write(plan);
++    expect(result.ok, isTrue);
++    expect(io.log.where((line) => line.startsWith('write')), isEmpty);
++  });
++
+   test('相机返回成功但名称未保存时，回读校验必须失败', () async {
+     final io = FakePresetIo({7: emptySlot()})..ignoreNameWrite = true;
+     final writer = PresetWriter(io);
+--- before/test/typec_import_safety_test.dart
++++ after/test/typec_import_safety_test.dart
+@@ -13,6 +13,7 @@
+ import 'package:film_recipe_advisor/core/typec/preset_recovery.dart';
+ import 'package:film_recipe_advisor/core/typec/preset_writer.dart';
+ import 'package:film_recipe_advisor/ui/typec/import_page.dart';
++import 'package:film_recipe_advisor/platform/fuji_usb_android.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_test/flutter_test.dart';
+ 
+@@ -36,7 +37,9 @@
+   final writes = <int>[];
+   int? rejectedProperty;
+   int? throwOnProperty;
++  Object? readFailure;
+   PropDesc? whiteBalanceDesc;
++  final propertyDescriptors = <int, PropDesc>{};
+   Completer<List<PresetSlot>>? pendingScan;
+   @override
+   Future<void> openSession({int timeoutMs = 5000}) async {
+@@ -54,13 +57,15 @@
+         serialNumber: serialNumber,
+         operationCount: 3,
+         propertyCount: 4,
+-        properties: [0xD18C, 0xD18D, 0xD192, 0xD199],
++        properties: {0xD18C, 0xD18D, 0xD192, 0xD199, ...props.keys}.toList(),
+       );
+   @override
+   Future<PropDesc?> getPropDesc(int propId, {int timeoutMs = 5000}) async =>
+-      propId == 0xD199 ? whiteBalanceDesc : null;
++      propertyDescriptors[propId] ??
++      (propId == 0xD199 ? whiteBalanceDesc : null);
+   @override
+   Future<RawProp?> readProp(int propId, {int timeoutMs = 5000}) async {
++    if (readFailure case final failure?) throw failure;
+     final bytes = propId == 0xD18C ? packU16(selectedSlot) : props[propId];
+     return bytes == null
+         ? null
+@@ -89,6 +94,16 @@
+     props[propId] = bytes;
+     return true;
+   }
++
++  @override
++  Future<List<PresetSlot>> scanPresetSummaries({
++    int slotCount = 7,
++    Set<int>? supportedProperties,
++    void Function(int completed, int total)? onProgress,
++  }) => scanPresets(
++    slotCount: slotCount,
++    supportedProperties: supportedProperties,
++  );
+ 
+   @override
+   Future<List<PresetSlot>> scanPresets({
+@@ -166,6 +181,19 @@
+   @override
+   Future<void> openSession({int timeoutMs = 5000}) async =>
+       throw PtpException('相机会话不可用', responseCode: PtpResp.sessionNotOpen);
++}
++
++class _ScanFailureSession extends _Session {
++  int scanAttempts = 0;
++  @override
++  Future<List<PresetSlot>> scanPresets({
++    int slotCount = 7,
++    int timeoutMs = 5000,
++    Set<int>? supportedProperties,
++  }) async {
++    scanAttempts++;
++    throw PtpException('C7 参数不可读', responseCode: PtpResp.generalError);
++  }
+ }
+ 
+ class _Store implements PresetRecoveryStore {
+@@ -620,4 +648,228 @@
+     expect(find.textContaining('写入 C1（'), findsNothing);
+     await tester.pumpWidget(const SizedBox());
+   });
++  testWidgets('关键参数未映射时须明确同意部分导入且结果列出缺项', (tester) async {
++    const incomplete = Recipe(
++      id: 'partial',
++      title: 'Partial',
++      titleZh: '白平衡待手动设置',
++      category: '',
++      date: '',
++      url: '',
++      models: [],
++      tags: [],
++      images: [],
++      params: {
++        'Film Simulation': 'Classic Chrome',
++        'White Balance': '5000K/6500K',
++      },
++    );
++    final session = _Session()..invalidSlot = false;
++    session.props[0xD192] = packU16(1);
++    final store = _Store();
++    await open(tester, session, store: store, recipe: incomplete);
++    await tester.pumpAndSettle();
++    expect(find.textContaining('白平衡：5000K/6500K'), findsOneWidget);
++    await selectAndAccept(tester);
++    var write = find.widgetWithText(FilledButton, '写入 C1（1 项）');
++    expect(tester.widget<FilledButton>(write).onPressed, isNull);
++    final partial = find.text('仅写入已识别项，其余参数由我手动设置');
++    await tester.ensureVisible(partial);
++    await tester.tap(partial);
++    await tester.pump();
++    write = find.widgetWithText(FilledButton, '写入 C1（1 项）');
++    await tester.ensureVisible(write);
++    await tester.tap(write);
++    await tester.pumpAndSettle();
++    expect(session.writes, isNot(contains(0xD199)));
++    expect(find.text('全部写入并回读一致'), findsNothing);
++    expect(find.text('已写入支持项，配方仍需手动补全'), findsWidgets);
++    expect(find.textContaining('白平衡：5000K/6500K'), findsWidgets);
++    expect(store.records.values.single.phase, PresetRecoveryPhase.written);
++    await tester.pumpWidget(const SizedBox());
++  });
++
++  testWidgets('ISO和曝光补偿作为拍摄提醒，不阻止支持项写入', (tester) async {
++    const shooting = Recipe(
++      id: 'shooting',
++      title: 'Shooting',
++      titleZh: '拍摄参数提醒',
++      category: '',
++      date: '',
++      url: '',
++      models: [],
++      tags: [],
++      images: [],
++      params: {
++        'Film Simulation': 'Classic Chrome',
++        'ISO': 'Auto up to 6400',
++        'Exposure Compensation': '+1/3',
++      },
++    );
++    final session = _Session()..invalidSlot = false;
++    session.props[0xD192] = packU16(1);
++    await open(tester, session, recipe: shooting);
++    await tester.pumpAndSettle();
++    await selectAndAccept(tester);
++    expect(find.text('仅写入已识别项，其余参数由我手动设置'), findsNothing);
++    expect(find.textContaining('拍摄时手动设置'), findsOneWidget);
++    final write = find.widgetWithText(FilledButton, '写入 C1（1 项）');
++    expect(tester.widget<FilledButton>(write).onPressed, isNotNull);
++    await tester.pumpWidget(const SizedBox());
++  });
++  for (final error in [
++    PtpException('会话失效', responseCode: PtpResp.sessionNotOpen),
++    PtpException('事务号错位', responseCode: PtpResp.invalidTransactionId),
++    FujiUsbException('TRANSFER_TIMEOUT', '读取超时'),
++  ]) {
++    testWidgets('预检通信异常保留未写计划并提供重连：$error', (tester) async {
++      final session = _Session()..invalidSlot = false;
++      session.props[0xD192] = packU16(1);
++      final store = _Store();
++      await open(tester, session, store: store);
++      await tester.pumpAndSettle();
++      await selectAndAccept(tester);
++      session.readFailure = error;
++      final write = find.text('写入 C1（1 项）');
++      await tester.ensureVisible(write);
++      await tester.tap(write);
++      await tester.pumpAndSettle();
++      expect(session.writes, isEmpty);
++      expect(store.records.values.single.phase, PresetRecoveryPhase.prepared);
++      expect((session.transport.usb as _Usb).closed, isTrue);
++      expect(find.text('重新连接并检查恢复备份'), findsOneWidget);
++      session.readFailure = null;
++      final reconnect = find.text('重新连接并检查恢复备份');
++      await tester.ensureVisible(reconnect);
++      await tester.tap(reconnect);
++      await tester.pumpAndSettle();
++      expect((session.transport.usb as _Usb).closed, isFalse);
++      expect(find.text('放弃未写入计划'), findsOneWidget);
++      await tester.pumpWidget(const SizedBox());
++    });
++  }
++  testWidgets('已有待恢复备份时跳过槽位列表扫描并能恢复目标槽', (tester) async {
++    final session = _ScanFailureSession()..invalidSlot = false;
++    final store = _Store()..records['pending'] = _pendingRecord();
++    await open(tester, session, store: store);
++    await tester.pumpAndSettle();
++    expect(session.scanAttempts, 0);
++    final restore = find.widgetWithText(OutlinedButton, '恢复 C1 原始备份');
++    expect(tester.widget<OutlinedButton>(restore).onPressed, isNotNull);
++    expect(session.writes, isEmpty);
++    await tester.ensureVisible(restore);
++    await tester.tap(restore);
++    await tester.pumpAndSettle();
++    expect(store.records, isEmpty);
++    expect(session.props[0xD192], orderedEquals(packU16(1)));
++    expect(session.scanAttempts, 0);
++    expect(find.text('读取槽位列表'), findsOneWidget);
++    await tester.pumpWidget(const SizedBox());
++  });
++  testWidgets('参数预览用菜单值展示名称和白平衡漂移', (tester) async {
++    final session = _Session()..invalidSlot = false;
++    session.props.addAll({
++      0xD192: packU16(1),
++      0xD199: packU16(2),
++      0xD19A: packI16(0),
++      0xD19B: packI16(0),
++    });
++    const recipe = Recipe(
++      id: 'menu',
++      title: 'Menu',
++      titleZh: '菜单预览',
++      category: '',
++      date: '',
++      url: '',
++      models: [],
++      tags: [],
++      images: [],
++      params: {
++        'Film Simulation': 'Classic Chrome',
++        'White Balance': '白色优先, R-2, B+1',
++      },
++    );
++    await open(tester, session, recipe: recipe);
++    await tester.pumpAndSettle();
++    await selectAndAccept(tester);
++    expect(
++      find.textContaining('胶片模拟：Provia (Standard) → Classic Chrome'),
++      findsOneWidget,
++    );
++    expect(find.textContaining('白平衡：自动 → 白色优先'), findsOneWidget);
++    expect(find.textContaining('白平衡漂移 R：0 → -2'), findsOneWidget);
++    expect(find.textContaining('白平衡漂移 B：0 → +1'), findsOneWidget);
++    expect(find.textContaining('预设名称：Old → MENU'), findsOneWidget);
++    expect(find.text('查看原始字节'), findsOneWidget);
++    await tester.pumpWidget(const SizedBox());
++  });
++
++  testWidgets('仅名称不同的计划不显示无需改动', (tester) async {
++    final session = _Session()..invalidSlot = false;
++    await open(tester, session);
++    await tester.pumpAndSettle();
++    await tester.tap(find.widgetWithText(ChoiceChip, 'C1 原预设'));
++    await tester.pumpAndSettle();
++    expect(find.text('参数已一致，仅需更新名称。'), findsOneWidget);
++    expect(find.textContaining('预设名称：Old → SAFE'), findsOneWidget);
++    expect(find.text('该槽当前内容已与配方一致，无需改动。'), findsNothing);
++    await tester.pumpWidget(const SizedBox());
++  });
++  testWidgets('目标槽预览检查胶片模拟枚举并阻止不支持的目标', (tester) async {
++    final session = _Session()..invalidSlot = false;
++    session.props[0xD192] = packU16(1);
++    session.propertyDescriptors[0xD192] = const PropDesc(
++      code: 0xD192,
++      dataType: PtpDataType.uint16,
++      writable: true,
++      factoryDefault: 1,
++      current: 1,
++      formFlag: PropFormFlag.enumeration,
++      enumValues: [1, 2, 3],
++    );
++    await open(tester, session);
++    await tester.pumpAndSettle();
++    await selectAndAccept(tester);
++    expect(find.textContaining('胶片模拟：相机当前不支持目标值'), findsOneWidget);
++    final write = find.widgetWithText(FilledButton, '写入 C1（1 项）');
++    expect(tester.widget<FilledButton>(write).onPressed, isNull);
++    expect(session.writes, isEmpty);
++    await tester.pumpWidget(const SizedBox());
++  });
++  testWidgets('白平衡目标已一致时不被只读描述符阻止其他参数写入', (tester) async {
++    final session = _Session()..invalidSlot = false;
++    session.props.addAll({0xD192: packU16(1), 0xD199: packU16(2)});
++    session.whiteBalanceDesc = const PropDesc(
++      code: 0xD199,
++      dataType: PtpDataType.uint16,
++      writable: false,
++      factoryDefault: 2,
++      current: 2,
++      formFlag: PropFormFlag.enumeration,
++      enumValues: [2],
++    );
++    const recipe = Recipe(
++      id: 'same-wb',
++      title: 'Same WB',
++      titleZh: '保留相同白平衡',
++      category: '',
++      date: '',
++      url: '',
++      models: [],
++      tags: [],
++      images: [],
++      params: {'Film Simulation': 'Classic Chrome', 'White Balance': 'Auto'},
++    );
++    await open(tester, session, recipe: recipe);
++    await tester.pumpAndSettle();
++    await selectAndAccept(tester);
++    final write = find.widgetWithText(FilledButton, '写入 C1（1 项）');
++    expect(tester.widget<FilledButton>(write).onPressed, isNotNull);
++    await tester.ensureVisible(write);
++    await tester.tap(write);
++    await tester.pumpAndSettle();
++    expect(session.writes, contains(0xD192));
++    expect(session.writes, isNot(contains(0xD199)));
++    await tester.pumpWidget(const SizedBox());
++  });
+ }
+--- /dev/null
++++ after/lib/core/typec/preset_preview.dart
+@@ -0,0 +1,82 @@
++/// 原始属性转成用户可核对的菜单值；未知编码保留原值，避免显示默认值。
++library;
++
++import 'dart:typed_data';
++
++import '../ptp/fuji_enums.dart';
++import '../ptp/preset_translate.dart' show nrDecode;
++import '../ptp/prop_codec.dart' show parsePTPStringRaw;
++
++String presetValueLabel(int propId, Uint8List bytes) {
++  if (propId == 0xD18D) {
++    if (bytes.isEmpty || bytes.length < 1 + bytes.first * 2) {
++      return '名称数据不完整';
++    }
++    final name = parsePTPStringRaw(bytes);
++    return name.isEmpty ? '（无名称）' : name;
++  }
++  if (bytes.length != 2) return '未知编码（${presetBytesLabel(bytes)}）';
++  final data = ByteData.sublistView(bytes);
++  final unsigned = data.getUint16(0, Endian.little);
++  final signed = data.getInt16(0, Endian.little);
++  String unknown() => '未知值（0x${unsigned.toRadixString(16).padLeft(4, '0')}）';
++  switch (propId) {
++    case 0xD190:
++      return const {100, 200, 400}.contains(unsigned)
++          ? 'DR$unsigned'
++          : unknown();
++    case 0xD192:
++      return filmSimLabels[unsigned] ?? unknown();
++    case 0xD195:
++      return const {1: '关', 2: '弱／小', 3: '强／小', 4: '弱／大', 5: '强／大'}[unsigned] ??
++          unknown();
++    case 0xD196:
++    case 0xD197:
++    case 0xD198:
++      return const {1: '关', 2: '弱', 3: '强'}[unsigned] ?? unknown();
++    case 0xD199:
++      return const {
++            WbMode.asShot: '拍摄时设置',
++            WbMode.auto: '自动',
++            WbMode.daylight: '日光',
++            WbMode.shade: '阴影',
++            WbMode.incandescent: '白炽灯',
++            WbMode.underwater: '水下',
++            WbMode.fluorescent1: '荧光灯1',
++            WbMode.fluorescent2: '荧光灯2',
++            WbMode.fluorescent3: '荧光灯3',
++            WbMode.colorTemp: '色温',
++            WbMode.whitePriority: '白色优先',
++            WbMode.ambiencePriority: '氛围优先',
++          }[unsigned] ??
++          unknown();
++    case 0xD19A:
++    case 0xD19B:
++      return _signed(signed);
++    case 0xD19C:
++      return '${unsigned}K';
++    case 0xD1A1:
++      final value = nrDecode[unsigned];
++      return value == null ? unknown() : _signed(value);
++    case 0xD193:
++    case 0xD194:
++    case 0xD19D:
++    case 0xD19E:
++    case 0xD19F:
++    case 0xD1A0:
++    case 0xD1A2:
++      return unsigned == 0x8000 ? '未指定' : _signed(signed / 10);
++    default:
++      return unknown();
++  }
++}
++
++String _signed(num value) {
++  final text = value == value.toInt()
++      ? value.toInt().toString()
++      : value.toString();
++  return value > 0 ? '+$text' : text;
++}
++
++String presetBytesLabel(Uint8List bytes) =>
++    bytes.map((v) => v.toRadixString(16).padLeft(2, '0')).join(' ');
+--- /dev/null
++++ after/lib/core/typec/preset_capabilities.dart
+@@ -0,0 +1,61 @@
++/// 仅依据相机明确返回的元数据检查拟修改字段，缺描述符时交给实际写入及回读。
++library;
++
++import 'dart:typed_data';
++
++import '../ptp/prop_desc.dart';
++import 'preset_preview.dart';
++import 'preset_writer.dart';
++
++String? presetCapabilityIssue(
++  PresetWritePlan plan,
++  Set<int> supported,
++  Map<int, PropDesc?> descriptors,
++) {
++  final changing = plan.changes.map((change) => change.propId).toSet();
++  for (final change in plan.changes) {
++    final id = change.propId;
++    if (!supported.contains(id)) return '${change.label}：相机未开放此参数';
++    final descriptor = descriptors[id];
++    // 模式切换前的条件描述符不代表切换后的可写性或范围。
++    // 这些字段仍必须被设备公布，随后按依赖顺序写入并逐项回读。
++    final modeWillChange =
++        (const {0xD19A, 0xD19B, 0xD19C}.contains(id) &&
++            changing.contains(0xD199)) ||
++        (const {0xD193, 0xD194, 0xD19F}.contains(id) &&
++            changing.contains(0xD192));
++    if (descriptor == null || modeWillChange) continue;
++    if (!descriptor.writable) return '${change.label}：相机声明此参数为只读';
++    if (change.after.length != 2) continue;
++    final bytes = ByteData.sublistView(change.after);
++    final int value;
++    switch (descriptor.dataType) {
++      case PtpDataType.int16:
++        value = bytes.getInt16(0, Endian.little);
++      case PtpDataType.uint16:
++        value = bytes.getUint16(0, Endian.little);
++      default:
++        continue;
++    }
++    final label = presetValueLabel(id, change.after);
++    if (descriptor.isEnumeration &&
++        !descriptor.enumValues!.whereType<num>().contains(value)) {
++      return '${change.label}：相机当前不支持目标值 $label';
++    }
++    final range = descriptor.range;
++    if (range != null &&
++        range.min is num &&
++        range.max is num &&
++        range.step is num) {
++      final minimum = range.min as num;
++      final maximum = range.max as num;
++      final step = range.step as num;
++      if (value < minimum ||
++          value > maximum ||
++          (step > 0 && (value - minimum) % step != 0)) {
++        return '${change.label}：目标值 $label 不符合相机当前范围或步长';
++      }
++    }
++  }
++  return null;
++}
+--- /dev/null
++++ after/test/typec_summary_scan_test.dart
+@@ -0,0 +1,155 @@
++import 'dart:typed_data';
++
++import 'package:film_recipe_advisor/core/models.dart';
++import 'package:film_recipe_advisor/core/ptp/fuji_session.dart';
++import 'package:film_recipe_advisor/core/ptp/preset_translate.dart';
++import 'package:film_recipe_advisor/core/ptp/prop_codec.dart';
++import 'package:film_recipe_advisor/core/ptp/prop_desc.dart';
++import 'package:film_recipe_advisor/core/ptp/ptp_transport.dart';
++import 'package:film_recipe_advisor/core/typec/preset_recovery.dart';
++import 'package:film_recipe_advisor/ui/typec/import_page.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import 'preset_recovery_test.dart' show MemoryRecoveryStore;
++
++class _Usb implements UsbTransport {
++  @override
++  Future<void> close() async {}
++  @override
++  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
++}
++
++/// 只替代相机 I/O；槽位扫描、完整备份、计划和页面均使用生产实现。
++class _Camera extends FujiSession {
++  _Camera() : super(PtpTransport(_Usb()));
++  int selected = 3;
++  bool failRestore = false;
++  final reads = <int>[];
++  final selectors = <int>[];
++  final writes = <int>[];
++  final props = <int, Uint8List>{
++    0xD18D: packPTPString('OLD'),
++    for (var pid = 0xD18E; pid <= 0xD1A5; pid++) pid: packU16(0),
++    0xD192: packU16(1),
++    0xD199: packU16(2),
++    0xD19C: packU16(6500),
++  };
++  @override
++  Future<void> openSession({int timeoutMs = 5000}) async {}
++  @override
++  Future<FujiDeviceInfo> getDeviceInfo({int timeoutMs = 5000}) async =>
++      FujiDeviceInfo(
++        manufacturer: 'Fujifilm',
++        model: 'TEST',
++        deviceVersion: '1.0',
++        serialNumber: 'COUNT-1',
++        operationCount: 3,
++        propertyCount: 26,
++        properties: [for (var pid = 0xD18C; pid <= 0xD1A5; pid++) pid],
++      );
++  @override
++  Future<PropDesc?> getPropDesc(int propId, {int timeoutMs = 5000}) async =>
++      null;
++  @override
++  Future<RawProp?> readProp(int propId, {int timeoutMs = 5000}) async {
++    reads.add(propId);
++    final bytes = propId == 0xD18C ? packU16(selected) : props[propId];
++    return bytes == null
++        ? null
++        : RawProp(id: propId, bytes: bytes, value: decodePropValue(bytes));
++  }
++
++  @override
++  Future<bool> writePropU16(int propId, int value) async {
++    expect(propId, 0xD18C);
++    selectors.add(value);
++    if (failRestore && selectors.length == 8) return false;
++    selected = value;
++    return true;
++  }
++
++  @override
++  Future<bool> writePropRaw(
++    int propId,
++    Uint8List bytes, {
++    int timeoutMs = 5000,
++  }) async {
++    writes.add(propId);
++    props[propId] = Uint8List.fromList(bytes);
++    return true;
++  }
++}
++
++void main() {
++  testWidgets('七槽列表至多35次属性操作，选中后仍完整读取并持久备份', (tester) async {
++    tester.view.physicalSize = const Size(900, 2400);
++    tester.view.devicePixelRatio = 1;
++    addTearDown(tester.view.resetPhysicalSize);
++    addTearDown(tester.view.resetDevicePixelRatio);
++    final camera = _Camera();
++    final store = MemoryRecoveryStore();
++    await tester.pumpWidget(
++      MaterialApp(
++        home: ImportPage(
++          recipe: const Recipe(
++            id: 'summary',
++            title: 'Summary',
++            titleZh: '快速连接',
++            category: '',
++            date: '',
++            url: '',
++            models: [],
++            tags: [],
++            images: [],
++            params: {'Film Simulation': 'Classic Chrome'},
++          ),
++          sessionFactory: () async => camera,
++          attachmentProbe: () async => true,
++          recoveryStore: store,
++        ),
++      ),
++    );
++    await tester.pumpAndSettle();
++    await tester.tap(find.text('连接相机并读取槽位'));
++    for (
++      var tick = 0;
++      tick < 20 && find.text('C7 OLD').evaluate().isEmpty;
++      tick++
++    ) {
++      await tester.pump(const Duration(milliseconds: 100));
++    }
++    await tester.pumpAndSettle();
++    expect(find.text('C7 OLD'), findsOneWidget);
++    expect(camera.reads.length + camera.selectors.length, 31);
++    debugPrint(
++      '七槽列表属性操作：读 ${camera.reads.length} + 写 ${camera.selectors.length} = 31',
++    );
++    expect(camera.reads.toSet(), {0xD18C, 0xD18D, 0xD192});
++    expect(camera.selected, 3, reason: '列表读取应恢复并确认原选择器');
++    expect(store.records, isEmpty);
++    expect(camera.writes, isEmpty);
++    camera.reads.clear();
++    final slot = find.widgetWithText(ChoiceChip, 'C1 OLD');
++    await tester.ensureVisible(slot);
++    await tester.tap(slot);
++    await tester.pumpAndSettle();
++    expect(
++      camera.reads.toSet(),
++      containsAll([0xD18D, for (var p = 0xD18E; p <= 0xD1A5; p++) p]),
++    );
++    final record = store.records.values.single;
++    expect(record.phase, PresetRecoveryPhase.prepared);
++    expect(record.backup.fieldCount, 25);
++    expect(camera.writes, isEmpty);
++    await tester.pumpWidget(const SizedBox());
++  });
++  test('摘要扫描未恢复原选择器时不能声称扫描完成', () async {
++    final camera = _Camera()..failRestore = true;
++    await expectLater(
++      camera.scanPresetSummaries(),
++      throwsA(isA<PtpException>()),
++    );
++    expect(camera.writes, isEmpty);
++  });
++}
+--- /dev/null
++++ after/test/preset_preview_test.dart
+@@ -0,0 +1,31 @@
++import 'dart:typed_data';
++
++import 'package:film_recipe_advisor/core/ptp/preset_translate.dart';
++import 'package:film_recipe_advisor/core/ptp/prop_codec.dart';
++import 'package:film_recipe_advisor/core/typec/preset_preview.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  test('负数和半档保留实际菜单值', () {
++    expect(presetValueLabel(0xD19D, packI16(-15)), '-1.5');
++    expect(presetValueLabel(0xD19E, packI16(20)), '+2');
++    expect(presetValueLabel(0xD19A, packI16(-9)), '-9');
++  });
++  test('降噪按非线性编码查表而不是当作影调值', () {
++    expect(presetValueLabel(0xD1A1, packU16(0x8000)), '-4');
++    expect(presetValueLabel(0xD1A1, packU16(0x0000)), '+2');
++  });
++  test('动态范围显示百分比档位，未知值不显示默认DR', () {
++    expect(presetValueLabel(0xD190, packU16(400)), 'DR400');
++    expect(presetValueLabel(0xD190, packU16(99)), contains('未知值'));
++  });
++  test('未知颗粒与异常长度保留原编码', () {
++    expect(presetValueLabel(0xD195, packU16(6)), contains('0x0006'));
++    expect(presetValueLabel(0xD195, Uint8List.fromList([2])), contains('未知编码'));
++  });
++  test('名称按PTP字符串显示，空名与截断名有明确提示', () {
++    expect(presetValueLabel(0xD18D, packPTPString('OLD NAME')), 'OLD NAME');
++    expect(presetValueLabel(0xD18D, packPTPString('')), '（无名称）');
++    expect(presetValueLabel(0xD18D, Uint8List.fromList([4, 0])), '名称数据不完整');
++  });
++}
+--- /dev/null
++++ after/test/preset_capabilities_test.dart
+@@ -0,0 +1,109 @@
++import 'package:film_recipe_advisor/core/ptp/preset_translate.dart';
++import 'package:film_recipe_advisor/core/ptp/prop_desc.dart';
++import 'package:film_recipe_advisor/core/typec/preset_capabilities.dart';
++import 'package:film_recipe_advisor/core/typec/preset_writer.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++PresetWritePlan _plan(Map<int, (int, int)> values) => PresetWritePlan(
++  slot: 1,
++  name: '',
++  changes: [
++    for (final e in values.entries)
++      PresetChange(
++        propId: e.key,
++        label: presetPropLabel(e.key),
++        before: packU16(e.value.$1),
++        after: packU16(e.value.$2),
++      ),
++  ],
++);
++
++PropDesc _descriptor(
++  int id, {
++  bool writable = true,
++  int type = PtpDataType.uint16,
++  List<Object>? values,
++  PropRange? range,
++}) => PropDesc(
++  code: id,
++  dataType: type,
++  writable: writable,
++  factoryDefault: 0,
++  current: 0,
++  formFlag: values != null
++      ? PropFormFlag.enumeration
++      : range != null
++      ? PropFormFlag.range
++      : PropFormFlag.none,
++  enumValues: values,
++  range: range,
++);
++
++void main() {
++  test('切换白平衡时当前Auto下色温只读不应否决依赖写入', () {
++    final plan = _plan({0xD199: (2, 0x8007), 0xD19C: (6500, 5000)});
++    expect(
++      presetCapabilityIssue(
++        plan,
++        {0xD199, 0xD19C},
++        {0xD19C: _descriptor(0xD19C, writable: false)},
++      ),
++      isNull,
++    );
++  });
++  test('高位白平衡按描述符有符号类型匹配枚举', () {
++    expect(
++      presetCapabilityIssue(
++        _plan({0xD199: (2, 0x8020)}),
++        {0xD199},
++        {
++          0xD199: _descriptor(
++            0xD199,
++            type: PtpDataType.int16,
++            values: [-32736],
++          ),
++        },
++      ),
++      isNull,
++    );
++  });
++  test('描述符不可用时仍允许进入实际写入和回读', () {
++    expect(
++      presetCapabilityIssue(_plan({0xD192: (1, 11)}), {0xD192}, {0xD192: null}),
++      isNull,
++    );
++  });
++  test('明确只读的独立字段阻止写入', () {
++    expect(
++      presetCapabilityIssue(
++        _plan({0xD192: (1, 11)}),
++        {0xD192},
++        {0xD192: _descriptor(0xD192, writable: false)},
++      ),
++      contains('只读'),
++    );
++  });
++  test('影调按协议整数检查半档步长，未对UI值误判', () {
++    final descriptors = {
++      0xD19D: _descriptor(
++        0xD19D,
++        type: PtpDataType.int16,
++        range: const PropRange(min: -20, max: 40, step: 5),
++      ),
++    };
++    expect(
++      presetCapabilityIssue(_plan({0xD19D: (0, -15)}), {0xD19D}, descriptors),
++      isNull,
++    );
++    expect(
++      presetCapabilityIssue(_plan({0xD19D: (0, -12)}), {0xD19D}, descriptors),
++      contains('步长'),
++    );
++  });
++  test('未公布的参数不能因描述符缺失绕过检查', () {
++    expect(
++      presetCapabilityIssue(_plan({0xD192: (1, 11)}), {}, {}),
++      contains('未开放'),
++    );
++  });
++}

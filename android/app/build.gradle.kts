@@ -30,6 +30,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Test-only probe package; installs alongside the production app.
+            applicationIdSuffix = ".debug"
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
@@ -46,4 +50,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// 微信官方 SDK，版本固定。
+dependencies {
+    implementation("com.tencent.mm.opensdk:wechat-sdk-android:6.8.40")
+    testImplementation("junit:junit:4.13.2")
 }

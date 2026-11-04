@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "landscape",
+    "source": "assets/images/library-hero.jpg",
+    "device_path": "/sdcard/Pictures/FilmRecipeVerification/fuji_import_check_landscape_fd3bcf3c.jpg",
+    "display_name": "fuji_import_check_landscape_fd3bcf3c.jpg"
+  },
+  {
+    "kind": "portrait",
+    "source": "/Users/xingchen/Documents/微信小程序大赛。/preview/ui-mockup/assets/portrait.jpg",
+    "device_path": "/sdcard/Pictures/FilmRecipeVerification/fuji_import_check_portrait_a2de69d5.jpg",
+    "display_name": "fuji_import_check_portrait_a2de69d5.jpg"
+  }
+]

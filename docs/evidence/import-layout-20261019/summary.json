@@ -1,0 +1,80 @@
+{
+  "completed": "2026-10-19",
+  "request": "参考排版比例，固定预览与编辑区，移除艺术边框，仅保留经典白边、社交卡、拍立得",
+  "ui": {
+    "preview": "受屏幕高度约束、完整等比显示，保持独立于底部选款区",
+    "actions": "顶部换图和保存图标",
+    "styles": [
+      "经典白边",
+      "社交卡",
+      "拍立得"
+    ],
+    "details": "经典白边的时间、参数、机型与署名在底部弹层中编辑",
+    "art_entry_removed": true
+  },
+  "verification": {
+    "automated_tests": 690,
+    "new_layout_regressions": 6,
+    "analysis": "No issues found",
+    "build": "arm64 debug",
+    "screens": [
+      "354x792",
+      "390x844",
+      "320x568 text scale 1.6",
+      "320x568 text scale 2.0",
+      "640x360 with 220px keyboard"
+    ],
+    "phone": "OnePlus PHK110 Android 16",
+    "first_import_complete_frame": true,
+    "three_categories_and_second_frame_tapped": true,
+    "settings_open_close": true,
+    "save_to_gallery": {
+      "media_id": 1000173944,
+      "uri": "content://media/external/images/media/1000173944",
+      "dimensions": [
+        660,
+        1064
+      ],
+      "sha256": "00ea2eb797096554d45b5c6fa361ad9682cb5c8736df4d06c22b342738c338d0",
+      "query": "Row: 0 _id=1000173944, _display_name=film_recipe.png, width=660, height=1064, mime_type=image/png\n",
+      "private_equals_gallery_bytes": true
+    },
+    "runtime_errors": [],
+    "installation": {
+      "apk": "/Users/xingchen/.codex/artifacts/import-layout-20261019/film-recipe-advisor-compact-editor-arm64-debug.apk",
+      "sha256": "4e4b1e8622aceaec7eaea83169f49ffeb34ef7b93c7064cc58d5146817112765",
+      "installed_sha256": "4e4b1e8622aceaec7eaea83169f49ffeb34ef7b93c7064cc58d5146817112765",
+      "match": true
+    }
+  },
+  "cleanup": {
+    "test_media": [
+      {
+        "id": 1000173943,
+        "filename": "fuji_layout_20261019_e6a873.jpg",
+        "removed": true
+      },
+      {
+        "id": 1000173944,
+        "filename": "film_recipe.png",
+        "removed": true
+      }
+    ],
+    "test_private_output_removed": true,
+    "original_photo_1000173910_still_present": true
+  },
+  "sidebar_preview": "http://127.0.0.1:55597/import-compact-editor.png",
+  "implementation": [
+    "lib/ui/import/import_page.dart"
+  ],
+  "tests": [
+    "test/import_compact_layout_test.dart",
+    "test/import_page_loading_test.dart",
+    "test/import_decode_race_test.dart"
+  ],
+  "notes": [
+    "主预览不跟随整页纵向滚动；小屏和大字可在局部面板滚动。",
+    "预览缩放不改变导出计划和原输出尺寸。",
+    "本轮未改相机功能或进行相机连接。"
+  ]
+}

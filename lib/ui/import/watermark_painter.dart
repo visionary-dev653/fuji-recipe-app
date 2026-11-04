@@ -15,6 +15,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../../core/watermark.dart';
+import '../../core/editorial_footer.dart';
 
 /// 把 `#RRGGBB` 解析成 [Color]。
 Color parseHexColor(String hex) {
@@ -30,9 +31,29 @@ class WatermarkPainter extends CustomPainter {
     required this.plan,
     required this.photo,
     this.brandLogo,
+    this.brandLogoSourceRect,
+    this.brandLogoViewport,
+    this.footerLayout,
     this.paperColor = const Color(0xFFFFFFFF),
-    this.drawQrPlaceholder = true,
+    this.drawQrPlaceholder = false,
   });
+
+  /// 经典白边预览和导出共用三栏布局，字标使用官网矢量的完整字面。
+  factory WatermarkPainter.fujifilm({
+    required WatermarkPlan plan,
+    required ui.Image? photo,
+    ui.Image? brandLogo,
+    String lensModel = '',
+    Color paperColor = const Color(0xFFFFFFFF),
+    bool drawQrPlaceholder = false,
+  }) => WatermarkPainter(
+    plan: plan,
+    photo: photo,
+    brandLogo: brandLogo,
+    footerLayout: buildEditorialFooterLayout(plan, lensModel: lensModel),
+    paperColor: paperColor,
+    drawQrPlaceholder: drawQrPlaceholder,
+  );
 
   final WatermarkPlan plan;
 
@@ -41,6 +62,14 @@ class WatermarkPainter extends CustomPainter {
 
   /// 品牌 logo；为 null 时该位置留白（不画占位方块，避免污染成片）。
   final ui.Image? brandLogo;
+
+  /// 源图的取样区域（像素）；null 使用整张图。
+  final Rect? brandLogoSourceRect;
+
+  /// 字标在既定 logoBox 中的归一化可见占位；null 使用整个框。
+  final Rect? brandLogoViewport;
+
+  final FooterLayout? footerLayout;
 
   final Color paperColor;
 
@@ -79,7 +108,7 @@ class WatermarkPainter extends CustomPainter {
       );
     }
 
-    final layout = buildFooterLayout(plan);
+    final layout = footerLayout ?? buildFooterLayout(plan);
 
     // 页脚底（源实现会先 clearRect 再填白）
     canvas.drawRect(
@@ -96,10 +125,17 @@ class WatermarkPainter extends CustomPainter {
     final logo = brandLogo;
     final logoBox = layout.logo;
     if (logo != null && logoBox != null && logoBox.width > 0) {
+      final viewport = brandLogoViewport ?? const Rect.fromLTWH(0, 0, 1, 1);
       canvas.drawImageRect(
         logo,
-        Rect.fromLTWH(0, 0, logo.width.toDouble(), logo.height.toDouble()),
-        Rect.fromLTWH(logoBox.x, logoBox.y, logoBox.width, logoBox.height),
+        brandLogoSourceRect ??
+            Rect.fromLTWH(0, 0, logo.width.toDouble(), logo.height.toDouble()),
+        Rect.fromLTWH(
+          logoBox.x + logoBox.width * viewport.left,
+          logoBox.y + logoBox.height * viewport.top,
+          logoBox.width * viewport.width,
+          logoBox.height * viewport.height,
+        ),
         Paint()..filterQuality = FilterQuality.high,
       );
     }
@@ -115,6 +151,13 @@ class WatermarkPainter extends CustomPainter {
       );
     }
 
+    for (final divider in layout.dividers) {
+      canvas.drawRect(
+        Rect.fromLTWH(divider.x, divider.y, divider.width, divider.height),
+        Paint()..color = parseHexColor(divider.colorHex),
+      );
+    }
+
     // 文本
     for (final t in layout.texts) {
       final tp = TextPainter(
@@ -123,6 +166,7 @@ class WatermarkPainter extends CustomPainter {
           style: TextStyle(
             color: parseHexColor(t.colorHex),
             fontSize: t.fontSize,
+            fontFamily: 'sans-serif',
             fontWeight: t.bold ? FontWeight.bold : FontWeight.normal,
             // 源实现用 canvas 的 sans-serif；Flutter 默认字体即为系统无衬线
           ),
@@ -130,12 +174,25 @@ class WatermarkPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
         maxLines: 1,
         ellipsis: '…',
-      )..layout();
+      )..layout(maxWidth: t.maxWidth ?? double.infinity);
 
       // textBaseline='middle' 口径：以垂直中心对齐
       final dy = t.centerY - tp.height / 2;
       final dx = t.align == 'right' ? t.x - tp.width : t.x;
+      canvas.save();
+      if (t.maxWidth != null) {
+        canvas.clipRect(
+          Rect.fromLTWH(
+            t.align == 'right' ? t.x - t.maxWidth! : t.x,
+            layout.footerTop,
+            t.maxWidth!,
+            plan.canvasHeight - layout.footerTop,
+          ),
+        );
+      }
       tp.paint(canvas, Offset(dx, dy));
+      canvas.restore();
+      tp.dispose();
     }
 
     canvas.restore();
@@ -146,5 +203,9 @@ class WatermarkPainter extends CustomPainter {
       old.plan != plan ||
       old.photo != photo ||
       old.brandLogo != brandLogo ||
-      old.paperColor != paperColor;
+      old.brandLogoSourceRect != brandLogoSourceRect ||
+      old.brandLogoViewport != brandLogoViewport ||
+      old.footerLayout != footerLayout ||
+      old.paperColor != paperColor ||
+      old.drawQrPlaceholder != drawQrPlaceholder;
 }

@@ -1,0 +1,13 @@
+{
+  "device": "PKB110",
+  "android": "17",
+  "serial": "192.168.1.5:46793",
+  "adb_server_port": 5038,
+  "package": "com.filmrecipeadvisor.film_recipe_advisor",
+  "apk": "/Volumes/mac外置尿袋/dev-cache/build/film_recipe_advisor/app/outputs/flutter-apk/胶片配方顾问-简洁导入-20261024.apk",
+  "apk_bytes": 63706322,
+  "local_sha256": "ebf960f57cd7999c02d2106a086696fb859e9fe9a4ceda4aea20a1122e159579",
+  "installed_base_sha256": "ebf960f57cd7999c02d2106a086696fb859e9fe9a4ceda4aea20a1122e159579",
+  "install": "Success",
+  "launch": "Starting: Intent { cmp=com.filmrecipeadvisor.film_recipe_advisor/.MainActivity }\nWarning: Activity not started, intent has been delivered to currently running top-most instance.\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: com.filmrecipeadvisor.film_recipe_advisor/.MainActivity\nTotalTime: 0\nWaitTime: 8\nComplete"
+}

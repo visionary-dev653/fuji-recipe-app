@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "startedAt": "22:21:16.957",
+  "apkSha256": "54bd6f5bada1a90113ad948066d5a907f92875dcea47b464d260157f2b9dc270",
+  "mtu": 255,
+  "firmwareVersion": "02.50",
+  "passiveSubscriptionsAcknowledged": 13,
+  "passiveNotificationsObserved": [
+    {
+      "uuid": "f9150137-5d40-4801-a8dc-f7fc5b01da50",
+      "byteCount": 2
+    },
+    {
+      "uuid": "ad06c7b7-f41a-46f4-a29a-712055319122",
+      "byteCount": 2
+    }
+  ],
+  "lastDedicatedCccdAckAt": "22:21:19.209",
+  "requestAt": "22:21:22.209",
+  "requestAckAt": "22:21:22.285",
+  "readyArrived": true,
+  "partialSizeAndIndexAcknowledged": true,
+  "bytesReceived": 1674,
+  "chunkCount": 15,
+  "checksumVerifiedByFlowBeforeMetadata": true,
+  "metadataReadAt": "22:21:23.578",
+  "lengthVerified": false,
+  "failure": "metadata declared size differs from received bytes; exact numeric delta not yet retained",
+  "failureResultAcknowledged": true,
+  "gattClosedAt": "22:21:23.718",
+  "fileSaved": false,
+  "protocolAuthenticated": false,
+  "recipeWriteAttempted": false,
+  "restoreAttempted": false
+}

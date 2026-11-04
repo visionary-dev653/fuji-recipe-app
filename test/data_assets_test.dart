@@ -21,10 +21,10 @@ void main() {
 
   group('资产加载', () {
     // ⚠️ 静态库的完整性断言一律针对 `staticRecipes` ——
-    // `recipes` 是「收录置顶 + 静态库」的合并结果，拿它断言 358 会随收录增长而失效。
-    test('静态库 358 条，且与 meta.count 一致', () {
-      expect(repo.staticRecipes, hasLength(358));
-      expect(repo.meta.count, 358);
+    // `recipes` 是「收录置顶 + 静态库」的合并结果，拿它断言 360 会随收录增长而失效。
+    test('静态库 329 条，且与 meta.count 一致', () {
+      expect(repo.staticRecipes, hasLength(329));
+      expect(repo.meta.count, 329);
     });
 
     test('★ 合并列表 = 收录置顶 + 静态库', () {
@@ -48,7 +48,7 @@ void main() {
 
     test('meta 保留了来源与快照日期（版权标注需要）', () {
       expect(repo.meta.source, contains('fujixweekly.com'));
-      expect(repo.meta.snapshot, '2026-08-30');
+      expect(repo.meta.snapshot, '2026-10-18');
     });
 
     test('id 全局唯一（可直接作为列表 key）', () {
@@ -60,27 +60,27 @@ void main() {
       );
     });
 
-    test('图片尺寸表：静态库 960 条 + 收录封面', () {
-      // 收录的封面尺寸单独一个资产文件，合并后总条目 = 960 + 有素材的收录数
-      expect(repo.imageSizes.length, greaterThanOrEqualTo(960));
+    test('图片尺寸表：静态库 963 条 + 收录封面', () {
+      // 收录的封面尺寸单独一个资产文件，合并后总条目 = 963 + 有素材的收录数
+      expect(repo.imageSizes.length, greaterThanOrEqualTo(963));
       final missing = repo.staticRecipes.where(
         (r) => repo.coverSize(r) == null,
       );
-      expect(missing, isEmpty, reason: '静态库封面 358/358 必须命中');
+      expect(missing, isEmpty, reason: '静态库封面 360/360 必须命中');
     });
   });
 
   group('机型字段语义（迁移文档 §5.4 的修正）', () {
-    // 交接文档写「缺 models 字段 92 条」，实际是「models 为空数组 92 条」。
-    // 本组测试把这 92 条的语义钉死，防止有人按「字段缺失」处理而误删这些配方。
-    test('静态库未标注机型恰好 92 条', () {
+    // 新源机型范围来自分类索引：360组都有目标机型依据。
+    // 空数组仍是合法模型值（收录可能未标注），不得导致丢条目。
+    test('新静态库全部有X-T/GFX索引依据，无未标注机型', () {
       expect(
         repo.staticRecipes.where((r) => r.isModelUnspecified),
-        hasLength(92),
+        hasLength(0),
       );
     });
 
-    test('★ UI 口径的未标注机型数 = 整库（静态库 92 + 收录）', () {
+    test('★ UI 口径的未标注机型数 = 整库（静态库0 + 收录）', () {
       // 与 query(onlyUnspecifiedModel:) 同源，避免"显示 92 却筛出 104"的自相矛盾
       expect(
         repo.unspecifiedModelCount,
@@ -98,11 +98,10 @@ void main() {
       }
     });
 
-    test('★ models 为空的配方展示为「适配所有机型」，而不是「未标注机型」', () {
-      // 用户口径：这些配方并非「不适用任何机型」，而是通用性更强 ——
-      // 对绝大多数富士机型都成立。把「数据少一个字段」说成「配方有问题」会误导。
+    test('models 为空的配方展示为「机型待确认」，不推断全部兼容', () {
+      // 社区标准化：来源缺失机型须保持待确认，不能推断兼容。
       final unspecified = repo.recipes.firstWhere((r) => r.isModelUnspecified);
-      expect(unspecified.modelLabel, '适配所有机型');
+      expect(unspecified.modelLabel, '机型待确认');
       expect(unspecified.modelLabel, isNot(contains('未标注')));
     });
 
@@ -110,7 +109,7 @@ void main() {
       // 防回归断言：任何"以为要过滤掉空机型"的改动都会让它失败。
       expect(
         repo.staticRecipes.where((r) => r.isModelUnspecified),
-        hasLength(92),
+        hasLength(0),
       );
       expect(
         repo.query(onlyUnspecifiedModel: true),
@@ -118,38 +117,46 @@ void main() {
       );
     });
 
-    test('静态库已标注机型的配方为 266 条', () {
+    test('静态库已标注目标机型的配方为329条', () {
       expect(
         repo.staticRecipes.where((r) => !r.isModelUnspecified),
-        hasLength(266),
+        hasLength(329),
       );
     });
   });
 
   group('其它源数据缺口（源数据现状，非导出问题）', () {
-    test('静态库恰好 1 条配方无标签', () {
+    test('静态库恰好2条无人工标签，不能猜补', () {
       final noTags = repo.staticRecipes.where((r) => r.tags.isEmpty);
-      expect(noTags, hasLength(1));
-      expect(noTags.first.id, contains('appalachian-negative'));
+      expect(noTags, hasLength(2));
+      expect(
+        noTags.map((r) => r.id),
+        containsAll([
+          'appalachian-negative-fujifilm-x100vi-x-trans-v-film-simulation-recipe',
+          'cinestill-800t-v2-a-fujifilm-recipes-for-x-trans-v-cameras',
+        ]),
+      );
     });
   });
 
   group('筛选维度', () {
-    test('分类：静态库 10 个 + 收录的「我的收录」', () {
+    test('分类：静态库6个 + 收录的「我的收录」', () {
       // 收录条目的 category 是「我的收录」，合并后多出一个分类
+      expect(repo.staticRecipes.map((r) => r.category).toSet(), hasLength(6));
       expect(repo.categories, contains('X-Trans IV Recipes'));
       expect(repo.categories, contains('我的收录'));
       expect(
         repo.categories.first,
         'X-Trans IV Recipes',
-        reason: '178 条仍是最大分类，收录 27 条不足以超过它',
+        reason: '去重后178条仍是最大分类，收录27条不足以超过它',
       );
       expect(repo.query(category: 'X-Trans IV Recipes'), hasLength(178));
     });
 
-    test('标签：静态库 75 种 + 收录自带标签', () {
+    test('标签：静态库72种 + 收录自带标签', () {
       expect(repo.tags, contains('风格 · 颗粒感'));
-      expect(repo.tags.length, greaterThanOrEqualTo(75));
+      expect(repo.staticRecipes.expand((r) => r.tags).toSet(), hasLength(72));
+      expect(repo.tags.length, greaterThanOrEqualTo(72));
     });
 
     test('分类筛选条目数之和等于总数', () {
@@ -227,8 +234,11 @@ void main() {
 
   group('详情页全量数据', () {
     test('按 id 能取到全量配方，六层参数齐全', () async {
-      final first = repo.staticRecipes.first;
-      final full = await repo.findFullById(first.id);
+      final named = repo.staticRecipes.firstWhere(
+        (r) =>
+            r.id == 'fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool',
+      );
+      final full = await repo.findFullById(named.id);
       expect(full, isNotNull);
       expect(full!.params.keys, contains('Dynamic Range'));
       expect(full.params.keys, contains('White Balance'));

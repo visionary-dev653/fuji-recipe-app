@@ -1,0 +1,2 @@
+Row: 0 _id=1000173910, _display_name=film-recipe-1791106686936.jpg, _data=/storage/emulated/0/DCIM/Camera/film-recipe-1791106686936.jpg, width=2997, height=3996, mime_type=image/jpeg
+Row: 1 _id=1000173940, _display_name=film_recipe.png, _data=/storage/emulated/0/Pictures/胶片配方顾问/film_recipe.png, width=530, height=707, mime_type=image/png

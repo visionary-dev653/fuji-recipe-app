@@ -1,0 +1,39 @@
+{
+  "cameraModel": "X-T30 III",
+  "firmware": "1.10",
+  "slot": 1,
+  "recipe": "CC直闪人像",
+  "nameTarget": "CC FLASH",
+  "backupFieldsShown": 25,
+  "changedParameterCountShown": 7,
+  "originalVisible": {
+    "胶片模拟": "Provia (Standard)",
+    "动态范围": "DR100",
+    "白平衡": "自动",
+    "白平衡漂移R": 0,
+    "白平衡漂移B": 0,
+    "高光": 0,
+    "阴影": 0,
+    "色彩": 0,
+    "锐度": 0,
+    "名称": "无名称"
+  },
+  "planned": {
+    "胶片模拟": "Classic Chrome",
+    "白平衡漂移R": 1,
+    "白平衡漂移B": -2,
+    "高光": -1.5,
+    "阴影": 1,
+    "色彩": 1,
+    "锐度": 2,
+    "名称": "CC FLASH"
+  },
+  "evidence": [
+    "01-current-page.png",
+    "01-current-ui.xml",
+    "02-connect-backup.png",
+    "02-connect-ui.xml"
+  ],
+  "cameraWritePerformedByAssistant": false,
+  "status": "连接、25项备份提示及菜单值预览已核对；尚未执行写入"
+}

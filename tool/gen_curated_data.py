@@ -24,6 +24,10 @@
 
 用法：
     python3 tool/gen_curated_data.py [缓存 JSON 路径]
+    python3 tool/gen_curated_data.py --cloud-snapshot <云数据库导出 JSON>
+
+实时快照为权威输入，仅导入 published，不从旧缓存/备份补字段。
+相机短名称由 tool/curated_camera_names.json 按稳定 ID 单独维护；中文标题原样保留。
 """
 
 import json
@@ -31,6 +35,9 @@ import os
 import sys
 import glob
 import hashlib
+import argparse
+import re
+from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +45,7 @@ MINI = '/Users/xingchen/Documents/微信小程序大赛。'
 CURATED_ASSETS = os.path.join(MINI, 'scripts', 'curated_assets')
 BACKUP_GLOB = os.path.join(CURATED_ASSETS, '_backup', 'curated_recipes-*.json')
 OUT_DIR = os.path.join(ROOT, 'assets', 'data')
+CAMERA_NAMES = os.path.join(ROOT, 'tool', 'curated_camera_names.json')
 
 DEFAULT_CACHE_GLOB = os.path.expanduser(
     '~/Library/Application Support/微信开发者工具/*/WeappSimulator/WeappStorage/*.json'
@@ -108,16 +116,46 @@ def to_date(raw):
 
 
 def main():
-    cache_path = find_cache(sys.argv[1] if len(sys.argv) > 1 else None)
-    items, cache_ts = load_cache_items(cache_path)
-    backups = load_backup_index()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('cache_path', nargs='?')
+    parser.add_argument('--cloud-snapshot', help='云数据库导出的 JSON 数组（仅导入 published）')
+    args = parser.parse_args()
+    if args.cloud_snapshot:
+        cache_path = args.cloud_snapshot
+        with open(cache_path, encoding='utf-8') as fh:
+            records = json.load(fh)
+        if not isinstance(records, list):
+            raise SystemExit('云端快照必须是 JSON 数组')
+        items = [it for it in records if it.get('status') == 'published']
+        backups = {}  # 实时云端为准，不用历史缓存补回已清空的字段。
+        source = {'project': '微信小程序「胶片配方顾问」云数据库',
+                  'collection': 'curated_recipes', 'via': os.path.basename(cache_path),
+                  'sha256': hashlib.sha256(Path(cache_path).read_bytes()).hexdigest(),
+                  'note': '实时只读导出，过滤 published；未使用模拟器缓存或历史备份'}
+        print(f'云端快照: {cache_path}；发布条目 {len(items)}')
+    else:
+        cache_path = find_cache(args.cache_path)
+        items, _ = load_cache_items(cache_path)
+        backups = load_backup_index()
+        source = {'project': '微信小程序「胶片配方顾问」云数据库 curated_recipes 集合',
+                  'via': os.path.basename(cache_path),
+                  'note': '模拟器 curatedCache，历史导出仅补缺失字段'}
+        print(f'缓存: {cache_path}；条目 {len(items)}')
 
-    print(f'缓存: {cache_path}')
-    print(f'  条目 {len(items)}  缓存时间 '
-          f'{datetime.fromtimestamp(cache_ts / 1000).strftime("%Y-%m-%d %H:%M") if cache_ts else "?"}')
-    print(f'数据库导出索引: {len(backups)} 条')
-    print(f'  按 id 合并：缓存为准，导出补 sourceUrl 等字段')
+    with open(CAMERA_NAMES, encoding='utf-8') as fh:
+        camera_names = json.load(fh)
+    seen_ids, seen_names = set(), set()
+    for it in items:
+        rid = it.get('id')
+        name = camera_names.get(rid, '')
+        if not rid or rid in seen_ids:
+            raise SystemExit(f'配方 ID 缺失或重复：{rid}')
+        if not re.fullmatch(r'[A-Z0-9 ]{1,14}', name) or name != name.strip() or name in seen_names:
+            raise SystemExit(f'相机名称缺失、不合法或重复：{rid}；请维护 {CAMERA_NAMES}')
+        seen_ids.add(rid)
+        seen_names.add(name)
 
+    items.sort(key=lambda r: r['id'], reverse=True)
     full, lite, sizes = [], [], {}
     missing_cover = []
 
@@ -151,6 +189,7 @@ def main():
             'id': rid,
             'title': it.get('title') or bak.get('title') or '',
             'titleZh': it.get('titleZh') or it.get('title') or rid,
+            'cameraName': camera_names[rid],
             'category': it.get('category') or '我的收录',
             'models': it.get('models') or [],
             'tags': it.get('tags') or [],
@@ -180,11 +219,7 @@ def main():
     meta = {
         'generatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'generator': 'gen_curated_data.py',
-        'source': {
-            'project': '微信小程序「胶片配方顾问」云数据库 curatedRecipes 集合',
-            'via': os.path.basename(cache_path),
-            'note': '模拟器存储里的 curatedCache = 小程序实际从云端拿到的列表',
-        },
+        'source': source,
         'count': len(full),
         'note': '用户自己策展的配方。参数键为**中文**（与静态库的英文键不同），'
                 '已由 lib/core/ptp/param_keys.dart 归一。',
@@ -194,7 +229,7 @@ def main():
         p = os.path.join(OUT_DIR, name)
         with open(p, 'w', encoding='utf-8') as fh:
             json.dump(payload, fh, ensure_ascii=False, indent=1)
-        raw = open(p, 'rb').read()
+        raw = Path(p).read_bytes()
         print(f'  → {name}  {len(raw)/1024:.1f}KB  sha256={hashlib.sha256(raw).hexdigest()[:16]}')
 
     write('curated-recipes.json', {'meta': meta, 'recipes': full})

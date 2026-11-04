@@ -3,17 +3,22 @@
 /// 展示中文参数名与中文化后的参数值（走 `library_view.dart`，与小程序一致），
 /// 并提供「导入到机身预设槽」入口。
 ///
-/// ⚠️ 图片区域目前是占位块：源数据的图片在微信云存储里，APP 拿不到
-/// （见 docs/环境搭建记录.md §6）。占位块宽高比取自 `image-sizes.json`。
+/// 样片通过现有 HTTPS 图片地址加载；横向浏览后可点开全屏查看。
 library;
 
 import 'package:flutter/material.dart';
 
+import '../../core/community/community_controller.dart';
+import '../../core/community/recipe_definition.dart';
+import '../community/recipe_editor_page.dart';
 import '../../core/cloud_images.dart';
 import '../../core/library_view.dart';
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
 import '../app_scope.dart';
+import '../app_theme.dart';
+import '../app_widgets.dart';
+import '../sample_image.dart';
 import '../typec/import_page.dart';
 
 class RecipeDetailPage extends StatefulWidget {
@@ -61,7 +66,6 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context);
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -89,113 +93,153 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('配方详情'),
-        actions: [_favoriteAction(context, r)],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            view.titleZh,
-            style: t.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w600,
+        actions: [
+          if (AppScope.maybeOf(context)?.community != null)
+            IconButton(
+              tooltip: '以此创建我的配方',
+              icon: const Icon(Icons.add_circle_outline),
+              onPressed: () => _copyRecipe(r),
             ),
+          _favoriteAction(context, r),
+          const SizedBox(width: 8),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          child: FilledButton.icon(
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => ImportPage(recipe: r))),
+            icon: const Icon(Icons.usb_rounded, size: 20),
+            label: const Text('导入到机身预设槽'),
           ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              Chip(
-                visualDensity: VisualDensity.compact,
-                label: Text(
-                  view.category,
-                  style: const TextStyle(fontSize: 12),
-                ),
-              ),
-              Chip(
-                visualDensity: VisualDensity.compact,
-                label: Text(
-                  r.isModelUnspecified ? '未标注机型' : view.models,
-                  style: const TextStyle(fontSize: 12),
-                ),
-              ),
+        ),
+      ),
+      body: ContentArrival(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+          children: [
+            Text(view.titleZh, style: AppTheme.pageTitle),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                Chip(label: Text(view.category)),
+                Chip(label: Text(r.modelLabel)),
+              ],
+            ),
+            const SizedBox(height: 24),
+            if (r.images.isNotEmpty) ...[
+              _ImageGallery(images: r.images),
+              const SizedBox(height: 28),
             ],
-          ),
-          const SizedBox(height: 16),
-
-          // ── 效果图 ──
-          // 这是配方页最该先看到的东西：**这条配方拍出来是什么样**。
-          // 图片在微信云存储（匿名 HTTPS 可直取，见 cloud_images.dart），
-          // 与小程序一样是「先看效果、再看参数」。
-          if (r.images.isNotEmpty) ...[
-            _ImageGallery(images: r.images),
-            const SizedBox(height: 16),
-          ],
-
-          // ── 参数（中文名 + 中文化后的值）──
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+            const SectionHeading('配方参数', caption: '按相机菜单设置'),
+            Card(
               child: Column(
                 children: [
-                  for (final p in view.paramList)
-                    ListTile(
-                      dense: true,
-                      title: Text(p.label),
-                      trailing: Text(
-                        p.value.isEmpty ? '—' : p.value,
-                        style: t.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
+                  for (var i = 0; i < view.paramList.length; i++) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 16,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: Text(
+                              view.paramList[i].label,
+                              style: const TextStyle(
+                                color: AppColors.muted,
+                                fontSize: 13,
+                                height: 1.5,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            flex: 6,
+                            child: Text(
+                              view.paramList[i].value.isEmpty
+                                  ? '—'
+                                  : view.paramList[i].value,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: AppColors.ink,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                height: 1.5,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                    if (i < view.paramList.length - 1)
+                      const Divider(height: 1, indent: 20, endIndent: 20),
+                  ],
                 ],
               ),
             ),
-          ),
-
-          if (view.tags.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: view.tags
-                  .map(
-                    (tag) => Chip(
-                      visualDensity: VisualDensity.compact,
-                      label: Text(tag, style: const TextStyle(fontSize: 11)),
-                    ),
-                  )
-                  .toList(),
+            if (view.tags.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [for (final tag in view.tags) Chip(label: Text(tag))],
+              ),
+            ],
+            const SizedBox(height: 16),
+            if (view.url.isNotEmpty)
+              Text(
+                '来源：Fuji X Weekly · ${view.date}',
+                style: const TextStyle(
+                  color: AppColors.muted,
+                  fontSize: 11,
+                  height: 1.6,
+                ),
+              ),
+            const InfoNote(
+              '用双 C 口线连接相机后即可导入。写入前自动备份目标槽，支持回滚。',
+              icon: Icons.usb_rounded,
             ),
           ],
-
-          const SizedBox(height: 16),
-          // ── 来源标注（版权要求）──
-          if (view.url.isNotEmpty)
-            Text(
-              '来源：Fuji X Weekly · ${view.date}',
-              style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
-            ),
-
-          const SizedBox(height: 20),
-
-          // ── Type-C 导入入口 ──
-          FilledButton.icon(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => ImportPage(recipe: r))),
-            icon: const Icon(Icons.usb),
-            label: const Text('导入到机身预设槽'),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            '需用双 C 口线连接相机（CONNECTION MODE = USB RAW CONV./BACKUP RESTORE）。'
-            '写入前会自动备份目标槽，可随时回滚。',
-            style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
-          ),
-        ],
+        ),
       ),
     );
+  }
+
+  Future<void> _copyRecipe(Recipe r) async {
+    final c = AppScope.maybeOf(context)?.community;
+    if (c == null) return;
+    try {
+      await c.load();
+      final model =
+          r.models.length == 1 && CameraProfile.byId(r.models.single) != null
+          ? r.models.single
+          : '';
+      final d = RecipeDraft(
+        id: communityId(),
+        title: '${r.titleZh} · 我的调整',
+        sourceId: r.url.isEmpty ? r.id : r.url,
+        recipe: RecipeDefinition.fromLegacy(r.params, cameraModel: model),
+      );
+      await c.save(d);
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => RecipeEditorPage(controller: c, draft: d),
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('创建草稿失败，请重试；已有内容已保留')));
+      }
+    }
   }
 
   /// 收藏按钮。
@@ -214,7 +258,19 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
         final on = fav.isFavorite(r.id);
         return IconButton(
           tooltip: on ? '取消收藏' : '收藏',
-          icon: Icon(on ? Icons.bookmark : Icons.bookmark_border),
+          icon: AnimatedSwitcher(
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 220),
+            transitionBuilder: (child, animation) => ScaleTransition(
+              scale: animation,
+              child: FadeTransition(opacity: animation, child: child),
+            ),
+            child: Icon(
+              on ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
+              key: ValueKey(on),
+            ),
+          ),
           onPressed: () async {
             final lite = scope.repository.findLiteById(r.id);
             final messenger = ScaffoldMessenger.of(context);
@@ -237,7 +293,7 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
 
 /// 效果图画廊：横向滚动，点开可全屏放大。
 ///
-/// 用**真实宽高比**占位（尺寸表），图未到时不会跳版 —— 与列表封面同一策略。
+/// 固定画廊高度避免加载跳动；完整照片在全屏查看器中按原比例显示。
 class _ImageGallery extends StatelessWidget {
   const _ImageGallery({required this.images});
 
@@ -245,37 +301,34 @@ class _ImageGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final tileWidth = images.length == 1
+            ? constraints.maxWidth
+            : constraints.maxWidth * .86;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.photo_camera_outlined, size: 18, color: t.hintColor),
-            const SizedBox(width: 6),
-            Text('拍摄效果', style: t.textTheme.titleSmall),
-            const SizedBox(width: 6),
-            Text(
-              '共 ${images.length} 张',
-              style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+            SectionHeading('拍摄效果', caption: '${images.length} 张样片 · 点击放大'),
+            SizedBox(
+              height: 320,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: images.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 12),
+                itemBuilder: (ctx, i) => SizedBox(
+                  width: tileWidth,
+                  child: _GalleryTile(
+                    url: cloudImageUrl(images[i]),
+                    allUrls: [for (final r in images) cloudImageUrl(r)],
+                    index: i,
+                  ),
+                ),
+              ),
             ),
           ],
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          height: 240,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: images.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (ctx, i) => _GalleryTile(
-              url: cloudImageUrl(images[i]),
-              allUrls: [for (final r in images) cloudImageUrl(r)],
-              index: i,
-            ),
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -296,42 +349,44 @@ class _GalleryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    Widget fallback() => Container(
-      width: 180,
+    Widget fallback({bool loading = true}) => Container(
+      width: double.infinity,
       color: t.colorScheme.surfaceContainerHighest,
       alignment: Alignment.center,
-      child: Icon(Icons.image_outlined, color: t.hintColor),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.image_outlined, color: t.hintColor),
+          const SizedBox(height: 6),
+          Text(loading ? '样片载入中' : '样片暂不可用', style: t.textTheme.bodySmall),
+        ],
+      ),
     );
 
-    return GestureDetector(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => _ImageViewerPage(
-            images: [
-              for (final r
-                  in context
-                      .findAncestorWidgetOfExactType<_ImageGallery>()!
-                      .images)
-                cloudImageUrl(r),
-            ],
-            initialIndex: index,
+    return Semantics(
+      button: true,
+      label: '查看第 ${index + 1} 张样片',
+      child: GestureDetector(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                _ImageViewerPage(images: allUrls, initialIndex: index),
           ),
         ),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: url.isEmpty
-            ? fallback()
-            : Image.network(
-                url,
-                width: 180,
-                height: 240,
-                fit: BoxFit.cover,
-                cacheWidth: (180 * MediaQuery.devicePixelRatioOf(context))
-                    .round(),
-                loadingBuilder: (c, child, p) => p == null ? child : fallback(),
-                errorBuilder: (c, _, _) => fallback(),
-              ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: url.isEmpty
+              ? fallback(loading: false)
+              : SampleImage(
+                  url: url,
+                  width: double.infinity,
+                  height: 320,
+                  fit: BoxFit.cover,
+                  cacheWidth: (360 * MediaQuery.devicePixelRatioOf(context))
+                      .round(),
+                  placeholderBuilder: (_) => fallback(),
+                ),
+        ),
       ),
     );
   }
@@ -367,6 +422,7 @@ class _ImageViewerPageState extends State<_ImageViewerPage> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
+        titleTextStyle: const TextStyle(color: Colors.white, fontSize: 16),
         title: Text('${_index + 1} / ${widget.images.length}'),
       ),
       body: PageView.builder(
@@ -376,13 +432,27 @@ class _ImageViewerPageState extends State<_ImageViewerPage> {
         itemBuilder: (ctx, i) => InteractiveViewer(
           maxScale: 5,
           child: Center(
-            child: Image.network(
-              widget.images[i],
+            child: SampleImage(
+              url: widget.images[i],
               fit: BoxFit.contain,
-              errorBuilder: (c, _, _) => const Icon(
-                Icons.broken_image_outlined,
-                color: Colors.white54,
-                size: 48,
+              placeholderBuilder: (_) =>
+                  const Text('样片载入中', style: TextStyle(color: Colors.white70)),
+              errorBuilder: (_, _, retry) => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.broken_image_outlined,
+                    color: Colors.white54,
+                    size: 48,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text('样片暂不可用', style: TextStyle(color: Colors.white70)),
+                  TextButton(
+                    onPressed: retry,
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    child: const Text('重试图片'),
+                  ),
+                ],
               ),
             ),
           ),

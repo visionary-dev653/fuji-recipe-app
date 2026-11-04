@@ -1,0 +1,5 @@
+package: com.filmrecipeadvisor.film_recipe_advisor
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='29'
+permission: com.filmrecipeadvisor.film_recipe_advisor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.filmrecipeadvisor.film_recipe_advisor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

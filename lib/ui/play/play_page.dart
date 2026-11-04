@@ -1,156 +1,170 @@
-/// 玩法 tab（参数顾问入口）。
-///
-/// 迁移自小程序 `pages/play/play.wxml`：一张「取景分析」卡片、一张「导入照片」
-/// 卡片、一条本地计算说明，以及管理员才可见的「配方收录」。
-///
-/// 说明：源实现的「配方收录」依赖微信云函数 `curatedRecipes` 的 checkAdmin；
-/// Flutter 侧没有该后端，因此**不展示**该入口（而不是展示一个点了没反应的卡片）。
+/// 玩法：取景分析与照片边框的统一入口。
 library;
 
 import 'package:flutter/material.dart';
 
 import '../../core/recipe_repository.dart';
+import '../app_theme.dart';
+import '../app_widgets.dart';
 import '../import/import_page.dart';
 import 'capture_page.dart';
 
 class PlayPage extends StatelessWidget {
   const PlayPage({super.key, required this.repository});
-
   final RecipeRepository repository;
 
   @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: const Text('玩法')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
-          Text(
-            '参数顾问',
-            style: t.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w600,
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      bottom: false,
+      child: ContentArrival(
+        child: ListView(
+          padding: EdgeInsets.only(
+            bottom:
+                24 +
+                AppTheme.dockClearance +
+                MediaQuery.paddingOf(context).bottom,
+          ),
+          children: [
+            const PageIntro(
+              eyebrow: 'FILM LAB',
+              title: '玩法',
+              subtitle: '让灵感，有迹可循',
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '对准画面，自动匹配胶片配方',
-            style: t.textTheme.bodyMedium?.copyWith(color: t.hintColor),
-          ),
-          const SizedBox(height: 18),
-
-          _PlayCard(
-            icon: Icons.center_focus_strong,
-            title: '取景分析',
-            desc:
-                '拍一张现场照片，本地识别光线与色调，'
-                '从配方库匹配胶片模拟 + 参数',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => CapturePage(repository: repository),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _FeatureCard(
+                    number: '01',
+                    icon: Icons.center_focus_strong_rounded,
+                    title: '取景分析',
+                    subtitle: '读懂光线，找到适合的配方',
+                    description: '拍一张现场照片，本地识别光线与色调。',
+                    dark: true,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => CapturePage(repository: repository),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _FeatureCard(
+                    number: '02',
+                    icon: Icons.add_photo_alternate_outlined,
+                    title: '照片边框',
+                    subtitle: '给喜欢的照片，一个完整的表达',
+                    description: '胶片水印、艺术边框与拍立得款式。',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const ImportPage()),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const InfoNote('取景分析和照片绘制都在本机完成，照片不会上传。'),
+                ],
               ),
             ),
-          ),
-          const SizedBox(height: 12),
-          _PlayCard(
-            icon: Icons.add_photo_alternate_outlined,
-            title: '导入照片',
-            desc: '选一张照片，加上胶片水印边框并保存',
-            onTap: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const ImportPage())),
-          ),
-
-          const SizedBox(height: 18),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.lock_outline, size: 15, color: t.hintColor),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  '玩法说明：取景画面仅在手机本地计算，不上传、不保存。',
-                  style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
-                ),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
-    );
-  }
+    ),
+  );
 }
 
-class _PlayCard extends StatelessWidget {
-  const _PlayCard({
+class _FeatureCard extends StatelessWidget {
+  const _FeatureCard({
+    required this.number,
     required this.icon,
     required this.title,
-    required this.desc,
+    required this.subtitle,
+    required this.description,
     required this.onTap,
+    this.dark = false,
   });
-
+  final String number;
   final IconData icon;
   final String title;
-  final String desc;
-  final VoidCallback? onTap;
+  final String subtitle;
+  final String description;
+  final VoidCallback onTap;
+  final bool dark;
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    final enabled = onTap != null;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: enabled
-                      ? t.colorScheme.primaryContainer
-                      : t.colorScheme.surfaceContainerHighest,
-                ),
-                child: Icon(
-                  icon,
-                  color: enabled
-                      ? t.colorScheme.onPrimaryContainer
-                      : t.hintColor,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    final foreground = dark ? Colors.white : AppColors.ink;
+    final muted = dark ? Colors.white60 : AppColors.muted;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: dark ? AppColors.ink : Colors.white,
+        borderRadius: BorderRadius.circular(28),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          splashColor: dark ? Colors.white12 : null,
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Text(
-                      title,
-                      style: t.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: enabled ? null : t.hintColor,
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: dark ? Colors.white12 : AppColors.soft,
+                        borderRadius: BorderRadius.circular(16),
                       ),
+                      child: Icon(icon, color: foreground, size: 28),
                     ),
-                    const SizedBox(height: 4),
+                    const Spacer(),
                     Text(
-                      desc,
-                      style: t.textTheme.bodySmall?.copyWith(
-                        color: t.hintColor,
+                      number,
+                      style: TextStyle(
+                        color: muted,
+                        fontSize: 12,
+                        letterSpacing: 2,
                       ),
                     ),
                   ],
                 ),
-              ),
-              if (enabled)
-                Icon(Icons.chevron_right, color: t.hintColor)
-              else
-                Text(
-                  '未迁移',
-                  style: t.textTheme.labelSmall?.copyWith(color: t.hintColor),
+                const SizedBox(height: 28),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          color: foreground,
+                          fontSize: 25,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_outward_rounded,
+                      color: foreground,
+                      size: 23,
+                    ),
+                  ],
                 ),
-            ],
+                const SizedBox(height: 8),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: foreground,
+                    fontSize: 13,
+                    height: 1.6,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  description,
+                  style: TextStyle(color: muted, fontSize: 11, height: 1.6),
+                ),
+              ],
+            ),
           ),
         ),
       ),

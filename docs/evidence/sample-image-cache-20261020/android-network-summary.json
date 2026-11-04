@@ -1,0 +1,15 @@
+{
+  "measuredAtUtc": "2026-10-20T08:29:23Z",
+  "deviceState": "device",
+  "appPid": [
+    "16533"
+  ],
+  "appUid": 10484,
+  "activeDefaultNetwork": "431",
+  "wifiValidated": true,
+  "vpnPresent": true,
+  "vpnHttpProxyConfigured": true,
+  "recentImageNetworkLogMatches": [],
+  "recentLogMatchCount": 0,
+  "interpretation": "用户澄清为冷启动等待后能够显示；近期无错误日志不代表已直接测量手机图片HTTP。未据VPN/代理存在情况判断故障。"
+}

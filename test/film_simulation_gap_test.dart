@@ -1,24 +1,5 @@
-/// 「配方未标注胶片模拟」这条数据现实，以及它必须导致的写入行为。
-///
-/// 背景（用户在真机上发现）：358 条配方里**只有 113 条**在 `params` 里写了
-/// `Film Simulation`，其余 245 条没有。
-///
-/// ⚠️ 注意区分「原文没写」与「解析器没提出来」—— 实测是**后者**：
-/// 原始 DB 的 `body`（文章正文）里，配方卡的**加粗标题行**就是胶片模拟：
-/// ```
-/// **Provia**
-/// **Dynamic Range: DR400**
-/// ```
-/// 当初的解析器只认 `Film Simulation: X` 这种行，漏掉了标题行写法。
-/// 现已由 `tool/extract_film_sim.py` 提取（对已知 113 条独立交叉校验 111/111 一致）
-/// 并经 `tool/apply_film_sim.py` 合并回数据：**113 → 269 条**。
-///
-/// 本文件把「补全后的现状」与「仍未补全的那部分为何如此」都钉住。
-/// 而胶片模拟是整条配方的**色彩地基**（小程序自己的 `recipeExplain.js` 原话）：
-/// 它决定色调、对比与色相基调，其余参数都围着它微调。
-///
-/// 所以缺了它却照写其余参数，得到的预设**复现不出这条配方**，而用户会以为复现了。
-/// 本文件把"数据现实"和"因此必须发生的行为"都钉住。
+/// 新源完整性与缺字段负例回归。360组来自已核验参数块，不叠加旧正文补全。
+/// 缺胶片模拟的安全行为仍以受控负例覆盖，不因主库完整而删掉防线。
 library;
 
 import 'dart:convert';
@@ -37,91 +18,65 @@ void main() {
   ) as Map<String, dynamic>;
   final recipes = (data['recipes'] as List).cast<Map<String, dynamic>>();
 
-  group('★ 数据现实：胶片模拟的覆盖率', () {
-    test('★ 补全后：358 条里 269 条有胶片模拟（补全前只有 113）', () {
-      final withFs = recipes
-          .where((r) => recipeParams(r)['Film Simulation'] != null)
-          .length;
-      expect(recipes.length, 358);
+  group('新源事实：360组完整胶片模拟，不再叠加历史补全', () {
+    test('360组全部保留明确Film Simulation与4555项原文参数', () {
+      expect(recipes, hasLength(360));
       expect(
-        withFs,
-        269,
-        reason:
-            '从原文正文的配方卡标题行补全（tool/extract_film_sim.py）。'
-            '若日后源数据补齐或提取规则改进，应同步更新这个数字',
+        recipes.where((r) => recipeParams(r)['Film Simulation'] == null),
+        isEmpty,
       );
-      expect(recipes.length - withFs, 89);
+      expect(recipes.fold<int>(0, (n, r) => n + recipeParams(r).length), 4555);
+      final meta = data['meta'] as Map;
+      expect(meta['snapshot'], '2026-10-18');
+      expect(meta['schemaVersion'], 2);
+      expect(meta.containsKey('filmSimulationBackfill'), isFalse);
     });
 
-    test('★ 补全值来自独立提取，且只接受 high confidence', () {
-      final meta = data['meta'] as Map<String, dynamic>;
-      final fb = meta['filmSimulationBackfill'] as Map<String, dynamic>?;
-      expect(fb, isNotNull, reason: '补全必须在 meta 里留痕');
-      expect(fb!['addedTotal'], 156);
+    test('每组都有来源指纹、variant与机型复核依据', () {
+      final keys = <String>{};
+      for (final r in recipes) {
+        final source = r['sourceFacts'] as Map;
+        final compatibility = r['cameraCompatibility'] as Map;
+        expect(source['canonicalUrl'], r['url']);
+        expect(source['sha256'], matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(
+          source['variant'],
+          inInclusiveRange(1, source['variantCount'] as int),
+        );
+        expect(compatibility['requiresReview'], isTrue);
+        expect(compatibility['basis'], isNotEmpty);
+        expect(keys.add('${r['url']}#${source['variant']}'), isTrue);
+      }
+      expect(keys, hasLength(360));
+    });
+
+    test('单文多组、半步及原文备选值均保留', () {
+      final multi = recipes.where(
+        (r) => (r['sourceFacts'] as Map)['variantCount'] > 1,
+      );
+      expect(multi, isNotEmpty);
       expect(
-        fb['acceptedConfidence'],
-        ['high'],
-        reason:
-            '合集文章里挑不准是哪套配方时**刻意跳过** —— '
-            '写错会把错误的胶片模拟写进相机，比不写更糟',
+        recipes.any(
+          (r) => recipeParams(r).values.any((v) => v == '-0.5' || v == '+0.5'),
+        ),
+        isTrue,
+      );
+      expect(
+        recipes.any(
+          (r) => recipeParams(r)['Film Simulation'] == 'Acros/Acros+R/Acros+G',
+        ),
+        isTrue,
       );
     });
 
-    test('标签里的「胶片·XX」不能替代胶片模拟（两者是不同概念）', () {
-      // 标签是"模仿的实体胶卷"（柯达 Portra / 伊尔福…），
-      // 参数是"相机上要设的胶片模拟"（Classic Chrome / Velvia…）。
-      final tagOnly = recipes.where((r) {
-        final p = recipeParams(r);
-        final tags = (r['tags'] as List).cast<String>();
-        return p['Film Simulation'] == null &&
-            tags.any((t) => t.startsWith('胶片'));
-      }).length;
-      // ⚠️ 补全前是 200+ 条；补全后很多配方有了胶片模拟，这个数自然下降到 64。
-      //    断言的是「仍有一批配方带胶片标签却没有胶片模拟参数」这个**事实**，
-      //    故取一个宽松但仍有意义的下限。
-      expect(
-        tagOnly,
-        greaterThan(40),
-        reason:
-            '有一批配方带"胶片·"标签却没有胶片模拟参数 —— '
-            '若把标签当胶片模拟用，会写出错误的基础色调',
-      );
-    });
-
-    test('★ 模板：仍未补全的 89 条标注为"未标注"而非乱猜', () {
-      final missing = recipes
-          .where((r) => recipeParams(r)['Film Simulation'] == null)
-          .toList();
-      expect(missing, hasLength(89));
-      // 这些是正文里确实找不到可确定胶片模拟的（或合集文章歧义）
-      // 正确做法是留空 + 让用户在导入前选，而不是猜一个
-    });
-
-    test('标题里能看出胶片模拟的只是少数（不能靠猜）', () {
-      const known = [
-        'Classic Chrome',
-        'Classic Negative',
-        'Velvia',
-        'Astia',
-        'Acros',
-        'Eterna',
-        'Provia',
-        'Monochrome',
-      ];
-      final noFs = recipes.where(
-        (r) => recipeParams(r)['Film Simulation'] == null,
-      );
-      final guessable = noFs.where((r) {
-        final t = (r['title'] as String).toLowerCase();
-        return known.any((k) => t.contains(k.toLowerCase()));
-      }).length;
-      expect(
-        guessable,
-        lessThan(60),
-        reason:
-            '245 条里只有约 55 条能从标题猜出，其余 190 条无据可依 —— '
-            '所以正确做法是让用户选，而不是程序猜',
-      );
+    test('胶片标签不能作为缺胶片模拟负例的默认值', () {
+      final incomplete = {
+        'Color': '+2',
+        'White Balance': 'Auto, +1 Red & -1 Blue',
+      };
+      final mapping = mapRecipeParamsToPreset(incomplete);
+      expect(mapping.hasFilmSimulation, isFalse);
+      expect(mapping.affectedPropIds, isNot(contains(0xD192)));
     });
   });
 
@@ -130,11 +85,15 @@ void main() {
     late Map<String, Object?> withFilmSim;
 
     setUpAll(() {
-      noFilmSim = recipeParams(
-        recipes.firstWhere((r) => recipeParams(r)['Film Simulation'] == null),
-      );
+      // 主库已完整；从真实配方副本主动移除该项，保留缺项安全边界的回归。
+      noFilmSim = Map<String, Object?>.from(recipeParams(recipes.first))
+        ..remove('Film Simulation');
       withFilmSim = recipeParams(
-        recipes.firstWhere((r) => recipeParams(r)['Film Simulation'] != null),
+        recipes.firstWhere(
+          (r) =>
+              r['id'] ==
+              'fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool',
+        ),
       );
     });
 

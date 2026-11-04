@@ -1,0 +1,186 @@
+{
+  "date": "2026-10-18",
+  "completedAt": "2026-10-18T02:12:12.927659+00:00",
+  "status": "complete",
+  "scope": "Flutter APP与小程序同源配方、菜单转换及适用性能优化；保留现有暖白主题与玻璃Dock",
+  "data": {
+    "static": 360,
+    "curated": 27,
+    "total": 387,
+    "params": 4555,
+    "retainedIds": 328,
+    "addedIds": 32,
+    "removedFromStaticIds": 30,
+    "oldFavoritesDeleted": false,
+    "snapshot": "2026-10-18",
+    "fullAndLiteDeepEqualMiniSource": true,
+    "sourceAndCompatibilityMetadataPreserved": true,
+    "supplementalHttpsImageSizes": 3,
+    "imageSizesTotal": 963,
+    "generatorIdempotent": true
+  },
+  "compiler": {
+    "boundRealAppRecipes": 360,
+    "sharedPropertyTypes": 15,
+    "sharedCandidatesCompared": 4394,
+    "propertySetsAndBytesEqual": true,
+    "previouslyGuessedReviewFieldsNowRetained": 59,
+    "whiteBalanceOnlyExplicitProps": true,
+    "presetWriterAndBinaryEncoderUnchanged": true,
+    "cameraVerified": false
+  },
+  "performance": {
+    "method": "同387条真实资产，离线Flutter test中真实仓库/组件；I/O边界可控计数；不等于设备耗时/FPS",
+    "before": {
+      "staticConcurrent": {
+        "requests": 8,
+        "distinctRecipeObjects": 8,
+        "sequentialReturnsCachedObject": true
+      },
+      "curatedConcurrent": {
+        "requests": 8,
+        "distinctRecipeObjects": 8,
+        "sequentialReturnsCachedObject": true
+      },
+      "recipeCount": 387,
+      "staticRecipeCount": 360,
+      "curatedRecipeCount": 27,
+      "dock": {
+        "openingQueriesWithoutTextChange": 24,
+        "selectionOnlyQueries": 1,
+        "closingQueriesForUnchangedCC": 18
+      },
+      "library": {
+        "normalizedInputQueries": 1,
+        "sameRepositoryParentRebuildQueries": 5
+      }
+    },
+    "after": {
+      "staticConcurrent": {
+        "requests": 8,
+        "distinctRecipeObjects": 1,
+        "sequentialReturnsCachedObject": true
+      },
+      "curatedConcurrent": {
+        "requests": 8,
+        "distinctRecipeObjects": 1,
+        "sequentialReturnsCachedObject": true
+      },
+      "recipeCount": 387,
+      "staticRecipeCount": 360,
+      "curatedRecipeCount": 27,
+      "dock": {
+        "openingQueriesWithoutTextChange": 1,
+        "selectionOnlyQueries": 0,
+        "closingQueriesForUnchangedCC": 0
+      },
+      "library": {
+        "normalizedInputQueries": 0,
+        "sameRepositoryParentRebuildQueries": 0
+      }
+    },
+    "failureRetryAndCachedFastPathCovered": true,
+    "visualMotionUnchanged": true
+  },
+  "verification": {
+    "baselineFlutterTests": 623,
+    "finalFlutterTests": 653,
+    "exportPythonTests": 4,
+    "benchmarkScenarios": 3,
+    "dartAnalyze": "No issues found!",
+    "diffCheck": "passed",
+    "frozenMiniFiles": 985,
+    "existingAppFilesDeleted": 0,
+    "apkAssetsMatchWorkspace": 8
+  },
+  "apk": {
+    "file": "/Users/xingchen/.codex/artifacts/app-alignment-20261018/film-recipe-advisor-20261018-arm64-debug.apk",
+    "bytes": 131291754,
+    "sha256": "7b63e5001dcf7fc9c3c4777bfeb89189de83f9fceca78b9a663538a2f7874da5",
+    "target": "Android arm64 debug",
+    "packagedAssetsMatchWorkspace": [
+      {
+        "asset": "assets/data/curated-image-sizes.json",
+        "bytes": 2515,
+        "sha256": "45e1371da02117fff3eaecbf29f08f7de74a6ebbabf6611abcc63b0408613d61"
+      },
+      {
+        "asset": "assets/data/curated-recipes-lite.json",
+        "bytes": 11994,
+        "sha256": "a1d774e57fcaf57c97ef9c27f8e9c7fb06fb140282e5ecd10e8f1146bb3d5e9a"
+      },
+      {
+        "asset": "assets/data/curated-recipes.json",
+        "bytes": 27633,
+        "sha256": "c4625d614e7f05ff46556ba3380033d85fdb2a075bcf1ebee8bf5e4304bcbd44"
+      },
+      {
+        "asset": "assets/data/image-sizes.json",
+        "bytes": 125412,
+        "sha256": "f1be41cc27cdcce9f4e51007c19cc37ef5a5d9215a65f8c0feb448852f1a473d"
+      },
+      {
+        "asset": "assets/data/manifest.json",
+        "bytes": 4475,
+        "sha256": "2cfbc963221f76d2c5e965c553c8a474b143de5c317412e21b68b739ecda1ce2"
+      },
+      {
+        "asset": "assets/data/mock-recipes.json",
+        "bytes": 1496,
+        "sha256": "f57a229579f75ec04bd8e07decce4e8a63442768547324e5417e3df76307858f"
+      },
+      {
+        "asset": "assets/data/recipes-lite.json",
+        "bytes": 172953,
+        "sha256": "d352b732c7a4c0a509c45aed63f0b7780aab299a263412f658c84911ab72e605"
+      },
+      {
+        "asset": "assets/data/recipes.json",
+        "bytes": 600779,
+        "sha256": "64606d5aefa955773753a2ae67dc5f7d9db47c1868a6a2acde42d266bad065a9"
+      }
+    ],
+    "staticRecipes": 360,
+    "curatedRecipes": 27,
+    "testOracleExcludedFromPackage": true,
+    "installedOnDevice": true,
+    "adb5038DeviceCountAtCheck": 0,
+    "subsequentPhoneVerification": "phone-install.json"
+  },
+  "limits": [
+    "微信小程序源未改动；APP旧收藏存储未清理",
+    "后续已连接手机并覆盖安装及启动APP；未测设备性能，debug包不作为性能基准",
+    "未操作相机；新机型/固件与GFX写入仍待真机验证",
+    "新原站HTTPS图片未做手机网络展示验证",
+    "既有中文复合曲线多套条件文本的解析边界不在本轮真实数据覆盖内",
+    "未部署、提交或推送"
+  ],
+  "reproduce": [
+    "source dev-env.sh",
+    "node tool/export_app_data.js",
+    "python3 -m unittest test/export_app_data_test.py",
+    "flutter test --no-pub",
+    "dart analyze",
+    "flutter test --no-pub tool/measure_app_performance_test.dart --dart-define=APP_PERF_OUTPUT=/tmp/app-performance.json",
+    "flutter build apk --debug --target-platform android-arm64 --no-pub"
+  ],
+  "phone": {
+    "checkedAt": "2026-10-18T10:25:54.419570+08:00",
+    "model": "PHK110",
+    "connection": "Android无线调试；系统mDNS重新发现现有已配对设备",
+    "adbServerPort": 5038,
+    "state": "device",
+    "newPairingRequired": false,
+    "package": "com.filmrecipeadvisor.film_recipe_advisor",
+    "installMethod": "adb install -r",
+    "installResult": "Success",
+    "userDataCleared": false,
+    "apkSha256": "7b63e5001dcf7fc9c3c4777bfeb89189de83f9fceca78b9a663538a2f7874da5",
+    "installedApkSha256MatchesArtifact": true,
+    "launchStatus": "ok",
+    "topResumedActivity": "com.filmrecipeadvisor.film_recipe_advisor/.MainActivity",
+    "cameraOperationTested": false,
+    "performanceBenchmarkPerformed": false,
+    "note": "只验证覆盖安装、安装包指纹与前台启动；未清除应用数据，未进行相机连接或写入。"
+  }
+}

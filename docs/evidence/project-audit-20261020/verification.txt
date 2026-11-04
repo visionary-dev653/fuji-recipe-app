@@ -1,0 +1,8 @@
+2026-10-20 Asia/Shanghai
+dart analyze: exit 0; No issues found
+flutter test: exit 0; 790 passed
+measure_app_performance_test: exit 0; 3 passed
+phone: PHK110; Android 16 API 36; installed version 1.0.0+1; lastUpdateTime 2026-10-20 00:27:25
+installed base.apk and local app-release.apk sha256 both: e8ecc1c6b014798c69b8930d53ca379febfe9be80052c3852b7bac48cca64d12
+APK built before this audit; not claimed to exactly match current uncommitted checkout.
+No camera connection/write operation performed.

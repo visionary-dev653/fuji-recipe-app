@@ -1,0 +1,12 @@
+# 本次工具输出中实际读取到的 FujiBle 日志节选，按时间整理。
+# 不是连续完整的logcat；未包含地址、密钥或任何相机特征值。
+10-19 20:30:29.612 27058 27058 I FujiBle : liveRssi status=0 rssi=-52
+10-19 20:30:29.612 27058 27058 I FujiBle : phase=connected profile=red services=14
+10-19 20:30:37.606 27058 27058 I FujiBle : connectionCallback status=19 state=0
+10-19 20:30:37.614 27058 27058 I FujiBle : phase=error profile=unknown services=0
+10-19 20:31:22.201 27058 27058 I FujiBle : liveRssi status=0 rssi=-60
+10-19 20:31:22.201 27058 27058 I FujiBle : phase=connected profile=red services=14
+10-19 20:31:53.259 27058 27058 I FujiBle : phase=idle profile=unknown services=0
+10-19 20:32:07.814 27058 27058 I FujiBle : liveRssi status=0 rssi=-50
+10-19 20:32:07.814 27058 27058 I FujiBle : phase=connected profile=red services=14
+10-19 20:32:20.175 27058 27058 I FujiBle : phase=idle profile=unknown services=0

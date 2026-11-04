@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 配方样片需要联网；声明在主清单，正式包也生效。 -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- USB Host：Type-C 直连富士相机。
          required=false 是刻意的 —— 声明成 true 会让不支持 USB Host 的设备
          在应用商店被直接过滤掉，而这个功能只是锦上添花。 -->
@@ -16,6 +18,8 @@
 
     <application
         android:label="胶片配方顾问"
+        android:fullBackupContent="@xml/community_backup_rules"
+        android:dataExtractionRules="@xml/community_data_extraction_rules"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -50,6 +54,7 @@
                 android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
                 android:resource="@xml/device_filter" />
         </activity>
+        <activity android:name=".wxapi.WXEntryActivity" android:exported="true" android:launchMode="singleTop" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
@@ -62,6 +67,7 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <package android:name="com.tencent.mm" />
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

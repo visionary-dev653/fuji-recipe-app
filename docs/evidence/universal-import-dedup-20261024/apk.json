@@ -1,0 +1,18 @@
+{
+  "path": "/Volumes/mac外置尿袋/dev-cache/build/film_recipe_advisor/app/outputs/flutter-apk/胶片配方顾问-颗粒兼容与配方去重-20261024.apk",
+  "size": 64989831,
+  "sha256": "d64c66c03d1589141c0df399cef644f7175a3126dc8d65f5a4205ba66efeacb4",
+  "build": "Success",
+  "flutterTests": 902,
+  "exportTests": 5,
+  "dartAnalyze": "No issues found",
+  "visibleStaticRecipes": 329,
+  "historicalOnlyRecipes": 31,
+  "curatedRecipes": 27,
+  "cameraHardwareVerified": "X-T50 / 1.32 / C2 / shared Dart writer via macOS transport",
+  "originalCameraStateRestored": true,
+  "installed": false,
+  "installationBlocker": "手机无线调试当前离线",
+  "androidUsbUiVerified": false,
+  "dynamicRangeAutoImportAvailable": false
+}

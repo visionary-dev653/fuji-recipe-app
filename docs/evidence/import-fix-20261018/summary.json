@@ -1,0 +1,113 @@
+{
+  "date_completed": "2026-10-19",
+  "automated_tests_passed": 684,
+  "new_regression_tests": 25,
+  "analysis": "No issues found",
+  "build": "arm64 debug APK success",
+  "installation": "Success",
+  "fixed": [
+    "default frame initialized before first photo",
+    "sprite load identity and retry, no save until current assets ready",
+    "photo and logo stale decode invalidation",
+    "wait output registry before reimport detection",
+    "same-direction drag based on preview crop overflow",
+    "source rect cover, centered and no uncovered window edges",
+    "disable edits while selecting or saving, output size snapshot",
+    "classic-only functional settings, no QR debug placeholder"
+  ],
+  "phone_verification": {
+    "first_photo_default_frame_visible": true,
+    "landscape_and_portrait": true,
+    "replacement_resets_crop": true,
+    "crop_extremes_no_uncovered_window": true,
+    "save_to_gallery": true,
+    "styles": [
+      {
+        "style": "经典白边",
+        "errors": [],
+        "size_labels": [
+          "660 × 1064 px"
+        ]
+      },
+      {
+        "style": "艺术边框",
+        "errors": [],
+        "size_labels": [
+          "753 × 1172 px"
+        ]
+      },
+      {
+        "style": "社交卡",
+        "errors": [],
+        "size_labels": [
+          "677 × 1274 px"
+        ]
+      },
+      {
+        "style": "拍立得",
+        "errors": [],
+        "size_labels": [
+          "636 × 848 px"
+        ]
+      }
+    ],
+    "final_home": true,
+    "favorite_count": 1
+  },
+  "validation": {
+    "png_dimensions": [
+      530,
+      707
+    ],
+    "private_equals_gallery_bytes": true,
+    "png_sha256": "7a2b9521ab443f341b0f770ef8739c4f74af3e1c146b176ee0be3e55afccb74c",
+    "apk": "/Users/xingchen/.codex/artifacts/app-alignment-20261018/film-recipe-advisor-import-fix-arm64-debug.apk",
+    "apk_sha256": "032025d0783d5ec2913520c5b0873c8e1dd0c2960870c7fc19f622aabb01d46c",
+    "installed_apk_sha256": "032025d0783d5ec2913520c5b0873c8e1dd0c2960870c7fc19f622aabb01d46c",
+    "runtime_errors": []
+  },
+  "cleanup": {
+    "removed_test_entries": [
+      {
+        "id": "1000173937",
+        "display_name": "fuji_import_check_landscape_fd3bcf3c.jpg",
+        "result": ""
+      },
+      {
+        "id": "1000173938",
+        "display_name": "fuji_import_check_portrait_a2de69d5.jpg",
+        "result": ""
+      },
+      {
+        "id": "1000173940",
+        "display_name": "film_recipe.png",
+        "result": ""
+      }
+    ],
+    "previous_output_ids_preserved": true,
+    "private_test_output_removed": true,
+    "all_test_media_rows_absent": true
+  },
+  "evidence": [
+    "02-first-preview.png",
+    "03-pan-right.png",
+    "04-pan-left.png",
+    "07-save-result.png",
+    "saved-output.png",
+    "saved-gallery.png",
+    "08-portrait.png",
+    "09-style.png",
+    "10-style.png",
+    "11-style.png",
+    "12-style.png",
+    "13-final-home.png"
+  ],
+  "red_logs": [
+    "first-import-red.log",
+    "loading-red.log",
+    "render-red.log",
+    "decode-red.log",
+    "selective-red.log"
+  ],
+  "note": "Initial QR fixtures missed borderWidth; corrected fixtures then selective old-behavior QR/logo assertions failed as expected, production fixes restored before full 684-test green run."
+}

@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "startedAt": "22:13:32.071",
+  "apkSha256": "15785a067fd81af633b10154dbb4122f43390eba1fde7f168d8ad8fabbdd9f6c",
+  "mtu": 255,
+  "firmwareVersion": "02.50",
+  "identityWriteAcknowledged": true,
+  "phoneNameWriteAcknowledged": true,
+  "subscriptions": [
+    {
+      "name": "fileTransaction",
+      "cccd": "0100",
+      "localRegistration": true,
+      "status": 0
+    },
+    {
+      "name": "backupReady",
+      "cccd": "0200",
+      "localRegistration": true,
+      "status": 0
+    }
+  ],
+  "lastCccdAckAt": "22:13:34.732",
+  "backupRequestAt": "22:13:37.735",
+  "backupRequestHex": "0100",
+  "backupRequestAckAt": "22:13:37.845",
+  "newReadyIndicationReceived": false,
+  "readyWaitMs": 10000,
+  "readOnlyTimeoutDiagnostics": [
+    {
+      "field": "ready",
+      "length": 2,
+      "value": 0,
+      "meaning": "UnTransferable"
+    },
+    {
+      "field": "transfer",
+      "length": 2,
+      "value": 32768,
+      "meaning": "UnTransferable"
+    },
+    {
+      "field": "genericError",
+      "length": 2,
+      "value": 0,
+      "meaning": "Other; not an established backup-specific error"
+    }
+  ],
+  "gattClosedAt": "22:13:48.088",
+  "bytesReceived": 0,
+  "chunkCount": 0,
+  "fileSaved": false,
+  "readReadyUsedToStartTransfer": false,
+  "protocolAuthenticated": false,
+  "recipeWriteAttempted": false,
+  "restoreAttempted": false
+}

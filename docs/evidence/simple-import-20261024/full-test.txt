@@ -1,0 +1,1127 @@
+00:00 +0: loading /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart
+00:00 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +2: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +3: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +4: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +5: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +6: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +7: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:00 +9: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+00:00 +9: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+[IMPORT] 选择器返回 name="original-full-little.jpg" path="original-full-little.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (96x64)
+00:01 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 空闲时拔线也清连接状态并提供重新连接
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+[IMPORT] 相机已断开。请重新连接同一台相机，再检查已保存的恢复备份。
+00:01 +11: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +11: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 扫描未结束时离开页面不会触发销毁后的setState
+[IMPORT] 已识别：X100VI · 固件 1.2
+00:01 +12: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +13: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +14: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +15: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +16: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +17: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +18: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +19: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +20: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +21: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +22: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +23: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +24: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +25: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +25: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] 已识别：X100VI · 固件 1.2
+00:01 +25: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+[IMPORT] 选择器返回 name="original-no-exif.jpg" path="original-no-exif.jpg"
+00:01 +25: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] 相机已断开。请重新连接同一台相机，再检查已保存的恢复备份。
+00:01 +26: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +27: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +28: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +29: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +30: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+[IMPORT] 成片判据：文件名=false 尺寸=false (96x64)
+00:01 +31: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +32: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +33: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +34: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +35: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +36: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +37: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +37: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] 已识别：X100VI · 固件 1.2
+00:01 +38: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:01 +39: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +40: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +41: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +42: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +43: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +44: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +45: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +46: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +47: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +48: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +49: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +50: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +51: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +52: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +53: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +53: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +54: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +55: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +56: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +57: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +58: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 默认后台EXIF读取器将真实JPEG字段绑定成片，同尺寸无EXIF换图清空信息
+00:02 +58: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 重连另一台同型号相机时禁止恢复旧备份
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +59: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_to_preset_test.dart: 真实配方覆盖度（358 条） 统计并输出覆盖率
+00:02 +59: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: EXIF读取值绑定实际成片，镜头/曝光/署名只读，参数开关不改变原值
+[IMPORT] 选择器返回 name="camera-original-first.jpg" path="camera-original-first.jpg"
+00:02 +59: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_to_preset_test.dart: 真实配方覆盖度（358 条） 统计并输出覆盖率
+
+══════ 配方 → 机身预设 映射覆盖度 ══════
+配方总数                : 360
+含 Film Simulation 的   : 360
+  其中成功映射          : 336（93.3%）
+  其中模糊匹配          : 0
+  未能映射              : 24
+      · my-fujifilm-x100f-acros-film-simulation-recipe
+      · my-fujifilm-x100f-acros-push-process-film-simulation-recipe
+      · my-fujifilm-x100f-agfa-scala-film-simulation-recipe
+      · not-my-fujifilm-x-pro2-tri-x-push-process-film-simulation-recipe
+      · my-fujifilm-xf10-film-simulation-recipes--variant-3
+      · my-fujifilm-x100f-ilford-hp5-plus-film-simulation-recipe
+      · my-fujifilm-x-t30-acros-film-simulation-recipe-agfa-apx-400
+      · my-fujifilm-x-t30-ilford-hp5-plus-400-push-process-film-simulation-recipe
+
+── 未决项（可由用户选择补齐，不算失败）──
+  合计 0 处；
+
+── 未映射项 Top（按参数名）──
+  ISO                      351 次  例: "Auto, up to ISO 6400"×221, "Auto up to ISO 6400"×63, "Auto up to ISO 3200"×14
+  Exposure Compensation    339 次  例: "0 to +2/3 (typically)"×57, "+1/3 to +1 (typically)"×55, "+1/3 to +2/3 (typically)"×44
+  Dynamic Range            29 次  例: "DR-Auto"×27, "N/A"×1, "DR400 (DR200 in low contrast situations)"×1
+  Film Simulation          24 次  例: "Monochrome ( +Y, +R, +G )"×5, "Acros (Acros+Y, Acros+R, Acros+G)"×4, "Acros ( +Y, +R, +G )"×3
+  Color Chrome Effect      16 次  例: "Off or N/A"×7, "Off/NA"×5, "N/A (X-Trans III) or Off (X-T3/X-T30)"×4
+  Toning                   15 次  例: "0"×4, "+6 (warm)"×2, "WC +1, MG 0"×2
+  Color Chrome Effect Blue 8 次  例: "Off (X-Trans V); Weak (X-Trans IV)"×3, "Strong (X-Trans IV), Weak (X-Trans V)"×2, "Off — N/A for X-T3/X-T30"×1
+  D Range Priority         7 次  例: "D-Range Priority Auto"×2, "DR-P Strong"×2, "D-Range Priority Strong"×1
+  Highlight                4 次  例: "+3 (+2 when there is a bright light source in the image)"×1, "+1 (0 sometimes in high-contrast situations)"×1, "0 (+1 in low-contrast situations, -1 in high-contrast situations)"×1
+  White Balance            3 次  例: "Custom, +2 Red & -5 Blue"×1, "Auto (use a shift on the second exposure)"×1, "Auto White Priority (X100V + X-Pro3: Auto ) , +4 Red & -7 Blue"×1
+  Image Quality            2 次  例: "Normal"×2
+  Flash                    1 次  例: "On (typically)"×1
+  Shadow                   1 次  例: "+2 (+1 in high-contrast situations)"×1
+  Aspect Ratio             1 次  例: "1:1"×1
+  Monochromatic Color      1 次  例: "0 WC & 0 MG"×1
+  Clarity                  1 次  例: "0 — N/A for X-T3/X-T30"×1
+══════════════════════════════════════
+
+动态范围可映射：324/359
+00:02 +60: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 重连另一台同型号相机时禁止恢复旧备份
+00:02 +60: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: EXIF读取值绑定实际成片，镜头/曝光/署名只读，参数开关不改变原值
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:02 +61: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: EXIF读取值绑定实际成片，镜头/曝光/署名只读，参数开关不改变原值
+00:02 +61: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 0 项，被拒 1 项，名称已写(SAFE)，校验失败
+[IMPORT]   · 胶片模拟 写入失败：相机拒绝，配方未完整保存
+[IMPORT]   ⚠️ 校验不一致：胶片模拟：期望 0b00，实际 0100
+00:02 +62: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: EXIF读取值绑定实际成片，镜头/曝光/署名只读，参数开关不改变原值
+00:02 +62: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+00:02 +63: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: EXIF读取值绑定实际成片，镜头/曝光/署名只读，参数开关不改变原值
+00:02 +64: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 写前原值变化时明确未开始，取消计划后清除旧预览并允许重备份
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +64: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+[IMPORT] 选择器返回 name="camera-original-first.jpg" path="camera-original-first.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:02 +64: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 写前原值变化时明确未开始，取消计划后清除旧预览并允许重备份
+[IMPORT] ❌ 写入尚未开始：PresetIoException: 胶片模拟已变化或读不到，请重新备份
+00:02 +64: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+[IMPORT] 选择器返回 name="camera-original-second.jpg" path="camera-original-second.jpg"
+00:02 +65: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:02 +65: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +65: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+[IMPORT] 成片判据：文件名=false 尺寸=false (1125x750)
+00:03 +66: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +67: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +68: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +69: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +70: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +71: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +72: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +73: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +74: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +75: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +76: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +77: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +78: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +79: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +80: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +81: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +82: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +83: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +84: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +85: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +86: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +87: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +88: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +89: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +89: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+[IMPORT] ❌ 未预期错误：Bad state: 模拟单项传输异常
+00:03 +90: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +91: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +92: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +93: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +94: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +95: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +96: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +97: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +98: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +99: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +100: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +101: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +102: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +103: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +104: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +105: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 换入无EXIF照片清除上张机身、镜头、曝光和作者，不保留演示值
+00:03 +106: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +107: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +108: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +109: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +110: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +111: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +112: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +113: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +114: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +115: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+00:03 +115: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+[IMPORT] 选择器返回 name="camera-original-first.jpg" path="camera-original-first.jpg"
+00:03 +115: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] 已读取 1/1 个预设槽
+00:03 +115: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:03 +116: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +116: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 私有属性描述返回GeneralError仍完成连接并扫描槽位
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:03 +117: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +117: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 颗粒缺尺寸自动按小补全并保留中文强弱，不再显示大小待选
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+00:03 +117: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+[IMPORT] 选择器返回 name="film_recipe_second.png" path="film_recipe_second.png"
+[IMPORT] 成片判据：文件名=true 尺寸=false (1125x750)
+00:03 +118: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +118: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+[IMPORT] ❌ PTP 错误：相机会话不可用
+[IMPORT] 相机通信未完成，已停止当前任务；请重新连接后检查恢复备份。
+00:03 +119: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +120: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +121: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +122: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +123: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +124: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +125: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +126: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +127: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +128: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +129: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +130: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +131: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +132: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +133: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +134: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 取消相册选择及拒绝重复成片时，原照片与元数据一起保留
+00:03 +135: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +136: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +137: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +138: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +139: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +140: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +141: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +142: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +143: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +144: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +145: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +146: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:03 +146: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 新照片元数据读取异常时仍成功导入，并清空旧照片全部信息
+[IMPORT] 选择器返回 name="camera-original-first.jpg" path="camera-original-first.jpg"
+00:03 +147: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 新照片元数据读取异常时仍成功导入，并清空旧照片全部信息
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:03 +147: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 已有备份计划预检失败后禁止改本地决定，取消计划后恢复可改
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:03 +147: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 新照片元数据读取异常时仍成功导入，并清空旧照片全部信息
+[IMPORT] 选择器返回 name="camera-original-second.jpg" path="camera-original-second.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (1125x750)
+00:04 +147: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 已有备份计划预检失败后禁止改本地决定，取消计划后恢复可改
+[IMPORT] ❌ 写入尚未开始：PresetIoException: 色彩已变化或读不到，请重新备份
+00:04 +148: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 已有备份计划预检失败后禁止改本地决定，取消计划后恢复可改
+00:04 +148: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 部分EXIF只显示照片确实拥有的项，缺镜头/署名不造默认内容
+[IMPORT] 选择器返回 name="camera-original-first.jpg" path="camera-original-first.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:04 +149: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_photo_metadata_test.dart: 部分EXIF只显示照片确实拥有的项，缺镜头/署名不造默认内容
+00:04 +149: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 美式西部牧场实际仓库到详情和导入页都提示保留弱并按小补全
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:04 +150: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 美式西部牧场实际仓库到详情和导入页都提示保留弱并按小补全
+00:04 +151: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 美式西部牧场实际仓库到详情和导入页都提示保留弱并按小补全
+00:04 +152: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/watermark_plan_golden_test.dart: buildWatermarkPlan（差分） 横图 4000x3000 中边框
+00:04 +153: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +154: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +155: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +156: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +157: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +158: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +159: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +160: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +161: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +162: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +163: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +164: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +165: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:04 +166: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +167: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +168: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +169: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +170: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +171: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +172: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +173: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +174: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +175: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +176: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +177: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +178: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +179: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +180: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +181: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +182: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +183: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +184: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +185: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +186: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +187: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +188: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +189: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +190: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +191: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +192: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +193: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +194: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +195: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +196: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +197: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +198: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +199: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +200: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +201: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +202: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +203: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +204: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +205: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +206: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +207: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +208: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +209: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +210: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +211: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +212: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +213: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +214: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +215: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +216: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +217: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +218: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+00:04 +219: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(PARTIAL)，校验通过
+00:04 +220: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: ISO和曝光补偿作为拍摄提醒，不阻止支持项写入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:04 +221: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:04 +222: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:04 +223: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +224: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +225: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +226: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +227: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +228: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +229: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +230: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +231: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+00:05 +232: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+[IMPORT] ❌ 写入尚未开始：PtpException(SessionNotOpen): 会话失效
+[IMPORT] 写前通信失败，尚未写入参数；请重新连接后检查保存的计划。
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +233: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(InvalidTransactionID): 事务号错位
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 写入尚未开始：PtpException(InvalidTransactionID): 事务号错位
+[IMPORT] 写前通信失败，尚未写入参数；请重新连接后检查保存的计划。
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +234: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：FujiUsbException[TRANSFER_TIMEOUT]: 读取超时
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 写入尚未开始：FujiUsbException[TRANSFER_TIMEOUT]: 读取超时
+[IMPORT] 写前通信失败，尚未写入参数；请重新连接后检查保存的计划。
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +235: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 先完成目标槽恢复，再尝试列表读取；列表失败不影响已完成恢复
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] ❌ PTP 错误：C7 参数不可读
+[IMPORT] 相机通信未完成，已停止当前任务；请重新连接后检查恢复备份。
+00:05 +236: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 先完成目标槽恢复，再尝试列表读取；列表失败不影响已完成恢复
+00:05 +237: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/frame_painter_test.dart: ★ 非悬浮款的背景不应被虚化（虚化只作用于 float）
+00:05 +238: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 参数预览用菜单值展示名称和白平衡漂移
+00:05 +239: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 参数预览用菜单值展示名称和白平衡漂移
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +240: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 参数预览用菜单值展示名称和白平衡漂移
+00:05 +241: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 参数预览用菜单值展示名称和白平衡漂移
+00:05 +242: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 参数预览用菜单值展示名称和白平衡漂移
+00:05 +243: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 仅名称不同的计划不显示无需改动
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +244: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/library_hero_carousel_test.dart: 首页推荐可双向手动翻页且边界不循环，图片和滑动均不触发入口
+00:06 +244: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 目标槽预览检查胶片模拟枚举并阻止不支持的目标
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:06 +245: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/library_hero_carousel_test.dart: 首页推荐可双向手动翻页且边界不循环，图片和滑动均不触发入口
+00:06 +245: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡目标已一致时不被只读描述符阻止其他参数写入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAME WB)，校验通过
+00:06 +246: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/library_hero_carousel_test.dart: 首页推荐可双向手动翻页且边界不循环，图片和滑动均不触发入口
+00:06 +246: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 七槽列表至多35次属性操作，选中后仍完整读取并持久备份
+[IMPORT] 已识别：TEST · 固件 1.0
+[IMPORT] 已读取 7/7 个预设槽
+七槽列表属性操作：读 23 + 写 8 = 31
+00:07 +247: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 七槽列表至多35次属性操作，选中后仍完整读取并持久备份
+00:07 +248: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 七槽列表至多35次属性操作，选中后仍完整读取并持久备份
+00:07 +249: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/library_hero_carousel_test.dart: 320宽屏和1.6倍字号下两页不溢出，按钮仍可点击
+00:07 +250: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 摘要扫描未恢复原选择器时不能声称扫描完成
+00:07 +251: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 摘要扫描未恢复原选择器时不能声称扫描完成
+00:09 +252: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: (setUpAll)
+00:09 +252: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: 收藏 / 取消 收藏后写入最小快照（不是只存 id）
+00:09 +253: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: 收藏 / 取消 再次 toggle 取消收藏
+00:09 +254: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: 收藏 / 取消 写入会落到存储（可跨会话保留）
+00:09 +255: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: ★ 数据安全契约 索引里有 → 走最新索引数据
+00:09 +256: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: ★ 数据安全契约 ★ 云收录配方（不在索引）靠快照存活，绝不进 staleIds
+00:09 +257: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: ★ 数据安全契约 ★ resolved() 不会改变 storage —— 哪怕全是 stale
+00:09 +258: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: ★ 数据安全契约 ★ 只有用户显式 removeMany 才真正删除
+00:09 +259: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: ★ 数据安全契约 存储内容损坏时不抛错，也不覆盖写回
+00:09 +260: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: 快照构造 覆盖卡片渲染必需字段
+00:09 +261: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: 快照构造 ★ models 只在非空时写入快照（源实现语义）
+00:09 +262: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: 快照构造 不含无关字段
+00:09 +263: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_repository_test.dart: (tearDownAll)
+00:10 +263: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: (setUpAll)
+00:10 +263: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 黄金文件与 FilmKit 同源，且用例数没缩水
+00:10 +264: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 常量表 高ISO降噪编码表与 FilmKit 逐项一致
+00:10 +265: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 常量表 预设默认值与 FilmKit 一致
+00:10 +266: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: UI → 寄存器（124 例） 写入项、顺序与字节与 FilmKit 完全一致
+00:10 +267: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 寄存器 → UI（46 例） 所有字段与 FilmKit 完全一致
+00:10 +268: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 条件写入的语义（防回归） 单色系且 WC/MG 非 0 时写入 0xD193/0xD194，且跳过 0xD19F
+00:10 +269: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 条件写入的语义（防回归） 彩色系不写 0xD193/0xD194，但写 0xD19F
+00:10 +270: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 条件写入的语义（防回归） 只有一个色温白平衡才写 0xD19C，且紧跟 0xD199
+00:10 +271: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: 条件写入的语义（防回归） 非色温白平衡不写 0xD19C
+00:10 +272: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: JS 舍入语义 jsRound 的 .5 一律向上取整（与 Math.round 一致，与 Dart round 不同）
+00:10 +273: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_translate_golden_test.dart: (tearDownAll)
+00:10 +273: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） 空数组
+00:10 +274: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） 非数组
+00:10 +275: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） 非数组(对象)
+00:10 +276: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） 缺 id 的条目被丢弃
+00:10 +277: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） null 元素被丢弃
+00:10 +278: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） library 条目保留 type/savedAt/recipe/snap
+00:10 +279: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） engine 条目保留 recipe
+00:10 +280: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） ★ 旧结构（无 type）→ 视为 engine 且整条即 recipe，savedAt 归零
+00:10 +281: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） savedAt 非法 → 归零
+00:10 +282: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） 未知 type → 走旧结构分支
+00:10 +283: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: normalizeList（差分） snap/recipe 缺省 → null
+00:10 +284: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） null
+00:10 +285: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） 非对象
+00:10 +286: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） 只取白名单字段
+00:10 +287: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） models 截断到 8 个
+00:10 +288: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） ★ coverRel 缺失时用 images[0] 兜底
+00:10 +289: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） coverRel 已存在则不覆盖
+00:10 +290: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） 无可渲染字段 → null（不写空对象占位）
+00:10 +291: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: buildSnapshot（差分） null 值字段不写入快照
+00:10 +292: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） null recipe
+00:10 +293: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） titleZh 优先
+00:10 +294: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） 退到 title
+00:10 +295: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） 退到 name
+00:10 +296: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） 退到 id
+00:10 +297: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） models 数组 join
+00:10 +298: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） models 字符串
+00:10 +299: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） 退到 category
+00:10 +300: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） 退到 filmSimulation
+00:10 +301: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: toCardFields（差分） 全空 → 通用
+00:10 +302: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: hasId（差分） 命中
+00:10 +303: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: hasId（差分） 未命中
+00:10 +304: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: hasId（差分） 空
+00:10 +305: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: hasId（差分） 旧结构也算命中
+00:10 +306: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: addEntry（差分） 新增 library 条目（不带 recipe）
+00:10 +307: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: addEntry（差分） 新增 engine 条目（带 recipe）
+00:10 +308: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: addEntry（差分） ★ 重复收藏 → added=false 且列表不变
+00:10 +309: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: addEntry（差分） library 不带 snap → 条目里没有 snap 字段
+00:10 +310: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: removeByIds（差分） 删单个
+00:10 +311: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: removeByIds（差分） 删多个
+00:10 +312: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: removeByIds（差分） ids 为空 → 原样（但会归一化）
+00:10 +313: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: removeByIds（差分） ids 为 null
+00:10 +314: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: removeByIds（差分） 删不存在的 id
+00:10 +315: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） 库配方走静态索引
+00:10 +316: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） 引擎配方走存下的 recipe
+00:10 +317: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） ★ 云收录配方（不在索引）走 snap 快照 —— 绝不能判为失效
+00:10 +318: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） ★ 三者皆无 → staleIds（但不得据此删除）
+00:10 +319: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） ★ 混合：索引 + snap + stale 同时存在
+00:10 +320: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） ★ 按 savedAt 倒序
+00:10 +321: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） 空列表
+00:10 +322: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） 旧结构（整条即 recipe）也能渲染
+00:10 +323: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: resolveList（差分） ★ 索引缺失时退到存下的 recipe（library 类型）
+00:10 +324: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: clearList（差分） 清空 → 空数组
+00:10 +325: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: 移植版必须守住的关键契约 ★ staleIds 不得用于删除 —— 云收录配方靠快照存活
+00:10 +326: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: 移植版必须守住的关键契约 ★ 完全无法渲染的才进 staleIds
+00:10 +327: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: 移植版必须守住的关键契约 ★ 旧结构（无 type）收藏仍可渲染 —— 历史数据不能丢
+00:10 +328: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: 移植版必须守住的关键契约 ★ 快照只取白名单字段，不把整条 recipe 塞进 storage
+00:10 +329: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/favorites_golden_test.dart: 移植版必须守住的关键契约 真实索引规模与黄金一致
+00:10 +330: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +331: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +332: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +333: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +334: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +335: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +336: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +337: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +338: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +339: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +340: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: (setUpAll)
+00:10 +340: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 使用持久manager与URL文件key，保留各页解码尺寸且不延迟命中图片
+00:11 +341: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 普通重建、离页返回及不同解码尺寸复用同URL原始文件
+00:11 +342: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 加载与失败状态区分，失败后可手动重试并显示图片
+00:11 +343: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 加载与失败状态区分，失败后可手动重试并显示图片
+00:11 +344: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/brand_logo_render_test.dart: 经典白边含参数右栏只在原logoBox内增加字标
+00:11 +345: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 失败后普通重建不自动重复请求，可自定义加载与错误占位
+00:11 +346: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 收藏尺寸与两倍字号的错误占位仍可重试且不溢出
+00:11 +347: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/sample_image_test.dart: 库卡片保留独立导航名称且重试按钮可点和无障碍可达
+00:12 +348: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: (setUpAll)
+00:12 +348: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +349: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +350: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +351: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +352: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +353: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +354: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +355: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +356: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +357: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +358: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +359: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +360: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +361: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +362: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:12 +363: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:13 +364: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:13 +365: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:14 +366: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:14 +367: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:14 +368: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/search_performance_test.dart: Dock 动画、选区和键盘变化复用同词结果，新词立即查询
+00:14 +369: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +370: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +371: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +372: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +373: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +374: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +375: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:14 +376: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:15 +377: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:15 +378: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:15 +379: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:15 +380: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:15 +381: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:15 +382: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:15 +382: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 传输页主标题保留中文并说明实际写入的机身名
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:15 +383: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +384: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +385: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +386: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +387: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +388: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +389: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +390: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +391: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 三个导航入口切换到对应页面，搜索不新增导航页
+00:16 +392: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:16 +393: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:16 +394: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:16 +395: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:16 +396: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:16 +397: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:16 +398: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +399: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +400: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +401: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +402: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +403: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +404: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +405: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +406: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +407: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +408: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +409: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +410: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +411: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +412: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:17 +413: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: Dock 展开后获得焦点，按真实配方过滤，关闭后恢复导航
+00:18 +414: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +415: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +416: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +417: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +418: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +419: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +420: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +421: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +422: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 渲染配方库列表页，并展示真实数据规模
+00:18 +423: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_render_regression_test.dart: 窗口裁切随手指同向移动，位移使用实际预览的裁切余量
+[IMPORT] 选择器返回 name="camera-original.png" path="camera-original.png"
+[IMPORT] 成片判据：文件名=false 尺寸=false (400x300)
+00:19 +424: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_render_regression_test.dart: 窗口裁切随手指同向移动，位移使用实际预览的裁切余量
+00:19 +425: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_render_regression_test.dart: 窗口裁切随手指同向移动，位移使用实际预览的裁切余量
+00:19 +426: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +427: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +428: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +429: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +430: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +431: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +432: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +433: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +434: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +435: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +436: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +437: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 带动效切换页面仍保留配方库的筛选状态
+00:19 +438: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:19 +439: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:19 +440: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:19 +441: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:19 +442: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:20 +443: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:20 +444: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:20 +445: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: 首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口
+00:20 +446: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +447: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +448: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +449: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +450: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +451: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +452: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +453: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +454: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +455: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +456: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +457: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +458: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +459: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +460: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +461: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +462: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +463: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +464: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +465: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +466: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +467: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +468: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +469: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +470: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +471: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +472: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +473: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:20 +474: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 搜索和返回关闭保留原来的标签页
+00:21 +475: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +476: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +477: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +478: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +479: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +480: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +481: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +482: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +483: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +484: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: Dock 搜索无结果时展示空状态
+00:21 +485: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +486: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +487: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +488: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +489: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +490: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +491: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +492: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +493: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +494: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +495: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +496: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +497: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +498: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +499: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +500: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +501: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +502: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +503: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +504: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +505: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +506: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +507: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +508: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +509: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +510: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +511: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +512: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +513: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +514: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +515: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +516: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +517: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +518: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +519: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +520: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +521: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +522: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +523: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +524: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +525: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +526: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +527: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +528: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +529: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +530: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +531: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +532: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +533: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +534: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +535: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +536: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +537: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +538: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +539: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +540: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +541: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +542: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +543: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +544: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +545: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +546: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +547: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +548: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +549: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +550: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +551: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +552: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +553: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +554: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +555: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +556: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +557: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +558: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +559: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +560: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +561: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +562: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +563: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +564: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +565: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +566: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +567: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +568: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +569: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +570: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +571: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +572: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +573: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +574: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +575: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +576: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +577: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +578: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +579: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +580: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +581: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +582: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +583: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +584: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +585: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +586: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +587: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +588: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +589: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +590: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +591: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +592: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +593: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +594: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +595: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +596: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +597: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +598: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +599: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +600: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +601: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +602: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +603: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +604: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +605: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +606: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +607: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +608: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +609: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +610: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +611: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +612: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +613: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +614: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +615: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +616: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +617: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +618: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +619: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +620: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +621: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +622: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +623: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +624: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +625: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +626: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +627: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +628: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +629: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +630: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +631: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +632: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +633: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +634: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +635: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +636: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +637: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +638: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +639: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +640: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +641: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +642: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +643: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +644: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +645: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +646: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +647: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +648: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +649: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +650: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +651: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +652: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +653: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +654: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +655: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +656: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +657: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 点击搜索结果打开正确详情并保留收藏能力
+00:21 +658: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +659: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +660: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +661: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +662: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +663: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +664: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +665: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +666: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/widget_test.dart: ★ 场景标签筛选可切换并清空（标签即搜索词）
+00:21 +667: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +668: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +669: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +670: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +671: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +672: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +673: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +674: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +675: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 键盘展开时搜索栏和结果保持在可用区域，背景页面保持原高度
+00:22 +676: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +677: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +678: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +679: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +680: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +681: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +682: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +683: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +684: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/navigation_dock_test.dart: 减弱动态效果时直接切换形态，快速开关不残留输入
+00:22 +685: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/fuji_session_safety_test.dart: 扫描中断线立即停止，不继续扫描或尝试恢复选择器
+00:22 +686: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: packContainer OpenSession 命令（1 个参数）字节正确
+00:22 +687: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: packContainer 无参数的命令只有 12 字节头
+00:22 +688: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: packContainer RESPONSE OK 容器
+00:22 +689: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: packContainer DATA 容器载荷跟在头之后
+00:22 +690: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: packContainer 参数超过 5 个时只取前 5 个（PTP 规范限制）
+00:22 +691: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: packContainer 总长字段含头与实际载荷（含参数的字节）
+00:22 +692: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: parseContainer RESPONSE 容器解析出响应码与参数
+00:22 +693: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: parseContainer DATA 容器：头之后全部算载荷，不当参数解析
+00:22 +694: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: parseContainer RESPONSE 最多解析 5 个参数，多余字节丢弃
+00:22 +695: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: parseContainer 容器过短时抛错而不是静默返回
+00:22 +696: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: 往返一致性 封包后再解包得到等价容器
+00:22 +697: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/ptp_container_test.dart: 响应码命名 常见响应码有可读名
+00:23 +698: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: (setUpAll)
+00:23 +698: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: matchRecipes 逐组比对 63 组特征向量的 top3 与原始 JS 完全一致
+00:23 +699: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 覆盖度自检（防止用例悄悄失效） 兜底路径确实被触发（≥2 组）
+00:23 +700: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 覆盖度自检（防止用例悄悄失效） 「零规则命中」用例确实不产生任何标签权重
+00:23 +701: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 策展平局裁决 给首条打上 curated 后，top3 与原始 JS 一致
+00:23 +702: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 规则与工具函数 规则表条目数与非 JS 一致（19 条）
+00:23 +703: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 规则与工具函数 extractFilm 取首个「胶片·」前缀并去掉前缀
+00:23 +704: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 规则与工具函数 isAggregate：标签数 ≥8 或标题含合集特征
+00:23 +705: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: 规则与工具函数 兜底走 Provia 优先、标签数精简优先，且不带命中标签
+00:23 +706: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/recipe_matcher_golden_test.dart: (tearDownAll)
+00:23 +706: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_preview_test.dart: 负数和半档保留实际菜单值
+00:23 +707: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 全透明（n=0 分支）
+00:23 +708: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_preview_test.dart: 降噪按非线性编码查表而不是当作影调值
+00:23 +709: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 全透明 1px
+00:23 +710: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_preview_test.dart: 动态范围显示百分比档位，未知值不显示默认DR
+00:23 +711: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） alpha=16 恰好计入
+00:23 +712: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 纯黑
+00:23 +713: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_preview_test.dart: 未知颗粒与异常长度保留原编码
+00:23 +714: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 纯白
+00:23 +715: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_preview_test.dart: 名称按PTP字符串显示，空名与截断名有明确提示
+00:23 +716: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_preview_test.dart: 名称按PTP字符串显示，空名与截断名有明确提示
+00:23 +717: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 纯红（sumB=0 走极暖上界）
+00:23 +718: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 纯绿
+00:23 +719: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 纯蓝
+00:23 +720: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 暗部（y<40）
+00:23 +721: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 亮部（y>220）
+00:23 +722: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 肤色启发式命中
+00:23 +723: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 渐变图案 8x8
+00:23 +724: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 渐变图案 33x17
+00:23 +725: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 图案 + 隔行半透明
+00:23 +726: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） LCG seed=1 16x16
+00:23 +727: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） LCG seed=12345 32x32
+00:23 +728: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） LCG seed=0xDEADBEEF 64x8
+00:23 +729: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） LCG seed=7 1x1
+00:23 +730: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） LCG seed=99 256x1
+00:23 +731: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 显式：4 个原色各 1px
+00:23 +732: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 显式：暗/亮/中 各 1px
+00:23 +733: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 显式：接近 neutral 阈值 s=0.12
+00:23 +734: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: computeFeatures（差分） 显式：肤色边界（r>95,g>40,b>20）
+00:23 +735: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 ANALYZE_SIZE 与源实现一致
+00:23 +736: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 阈值常量与源实现一致
+00:23 +737: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 ★ 取模必须用 remainder —— Dart 的 % 会算错色相
+00:23 +738: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 ★ 全透明返回 n=0 的固定分支（darkRatio=1 / neutral=1）
+00:23 +739: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 ★ alpha<16 不计入，alpha=16 恰好计入
+00:23 +740: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 ★ 纯红（sumB=0）warmRatio 取上界 2.5，不是除零
+00:23 +741: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/scene_features_golden_test.dart: 常量与关键分支 ★ 全黑 sumR==sumB==0 → warmRatio=1（中性）
+00:24 +742: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: (setUpAll)
+00:24 +742: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:25 +743: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:25 +744: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:25 +745: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:25 +746: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:25 +747: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:25 +748: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:26 +749: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:26 +750: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:26 +751: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/camera_connection_entry_test.dart: 配方库仅保留 USB 连接入口，点击进入既有诊断页
+00:26 +752: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +753: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +754: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +755: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +756: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +757: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +758: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +759: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +760: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +761: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +762: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +763: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +764: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +765: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +766: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +767: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +768: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +769: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +770: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +771: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +772: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +773: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +774: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +775: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +776: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +777: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +778: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +779: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:26 +780: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+[IMPORT] 选择器返回 name="layout-camera-photo.jpg" path="layout-camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:27 +781: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +782: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +783: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +784: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +785: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +786: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +787: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +788: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +789: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 354×792、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:27 +790: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:27 +790: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 390×844、1.0倍字号首屏可预览、切类、选款与保存，不滚整页
+[IMPORT] 选择器返回 name="layout-camera-photo.jpg" path="layout-camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:28 +791: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +792: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +793: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +794: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +795: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +796: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +797: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:28 +798: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+00:28 +798: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 320×568、1.6倍字号首屏可预览、切类、选款与保存，不滚整页
+[IMPORT] 选择器返回 name="layout-camera-photo.jpg" path="layout-camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:28 +799: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 320×568、1.6倍字号首屏可预览、切类、选款与保存，不滚整页
+00:28 +799: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:28 +799: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 320×568、1.6倍字号首屏可预览、切类、选款与保存，不滚整页
+00:28 +800: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 320×568、1.6倍字号首屏可预览、切类、选款与保存，不滚整页
+00:28 +801: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +802: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +802: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 320×568、2.0倍字号首屏可预览、切类、选款与保存，不滚整页
+[IMPORT] 选择器返回 name="layout-camera-photo.jpg" path="layout-camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:29 +803: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +804: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +805: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +806: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +807: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +808: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:29 +809: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 320×568、2.0倍字号首屏可预览、切类、选款与保存，不滚整页
+00:29 +810: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 横屏只读设置可触达，缺少EXIF不出现输入框或虚构信息
+[IMPORT] 选择器返回 name="layout-camera-photo.jpg" path="layout-camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:29 +811: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_compact_layout_test.dart: 真实应用主题下保存按钮图标与深色底至少保持4.5比1对比度
+[IMPORT] 选择器返回 name="layout-camera-photo.jpg" path="layout-camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:31 +812: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:32 +813: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: (setUpAll)
+00:32 +813: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:32 +814: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+00:32 +815: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+00:32 +816: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+00:32 +817: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+00:32 +818: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:32 +818: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 再次进入可直接导入，保留上次成功备份且不弹删除确认
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:32 +819: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:32 +819: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 退出未开始的计划后重新进入会自动重读，且不写入相机参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:32 +820: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:32 +820: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 未完成导入只提示恢复原设置，点击后自动回到选槽
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] 已读取 1/1 个预设槽
+00:32 +821: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:32 +821: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 小屏大字体可直接选槽并点击底部导入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:32 +822: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+[IMPORT] 选择器返回 name="1000079626.png" path="1000079626.png"
+[IMPORT] 成片判据：文件名=false 尺寸=false (400x300)
+00:34 +823: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +824: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +825: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +826: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +827: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +828: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +829: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 复用当前照片尺寸时，也必须取消先前尚未完成的其他尺寸解码
+00:34 +830: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +831: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +832: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +833: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +834: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +835: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +836: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +837: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +838: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +839: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:34 +839: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 首次导入等待历史成片尺寸读取完成，数字文件名也必须弹出重复加框确认
+[IMPORT] 选择器返回 name="1000079626.png" path="1000079626.png"
+[IMPORT] 成片判据：文件名=false 尺寸=true (400x300)
+00:34 +840: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +840: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 经典白边换回原尺寸照片后，较早的慢品牌图解码不得覆盖当前品牌图
+[IMPORT] 选择器返回 name="1000079626.png" path="1000079626.png"
+[IMPORT] 成片判据：文件名=false 尺寸=false (400x300)
+[IMPORT] 选择器返回 name="1000079626.png" path="1000079626.png"
+[IMPORT] 成片判据：文件名=false 尺寸=false (640x480)
+[IMPORT] 选择器返回 name="1000079626.png" path="1000079626.png"
+00:35 +840: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+00:35 +840: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_decode_race_test.dart: 经典白边换回原尺寸照片后，较早的慢品牌图解码不得覆盖当前品牌图
+[IMPORT] 成片判据：文件名=false 尺寸=false (400x300)
+00:35 +841: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +842: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +843: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +844: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +845: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +846: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:35 +847: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 首次选择照片即呈现默认拍立得相纸，不必切换风格触发加载
+00:35 +848: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/photo_metadata_test.dart: cyclic EXIF IFD is killed by the worker deadline and returns empty
+00:35 +848: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 新款相纸未完成时禁用保存，不把旧相纸和新款计划混画
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:36 +849: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/photo_metadata_test.dart: cyclic EXIF IFD is killed by the worker deadline and returns empty
+00:36 +849: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 过期相纸请求晚失败不能覆盖当前成功款式
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:36 +850: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/photo_metadata_test.dart: cyclic EXIF IFD is killed by the worker deadline and returns empty
+00:36 +850: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 切回经典白边后忽略过期相纸失败，经典设置仍可用
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:36 +851: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 切回经典白边后忽略过期相纸失败，经典设置仍可用
+00:36 +852: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 切回经典白边后忽略过期相纸失败，经典设置仍可用
+00:37 +853: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 当前相纸加载失败后可重试，成功前不允许导出缺纸成片
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+[IMPORT] 边框素材加载失败：Bad state: delayed asset read failed: assets/frames/social/pol28-square-white.jpg
+00:37 +854: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 换照片与往返切款都重置上一张的拖动选位
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:38 +855: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 系统相册选择尚未结束时禁用风格切换
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:38 +856: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_page_loading_test.dart: 真实成片编码后的保存IO未结束时禁用风格切换
+[IMPORT] 选择器返回 name="camera-photo.jpg" path="camera-photo.jpg"
+[IMPORT] 成片判据：文件名=false 尺寸=false (750x500)
+00:38 +857: All tests passed!

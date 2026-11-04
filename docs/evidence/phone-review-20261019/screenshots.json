@@ -1,0 +1,37 @@
+{
+  "client_date": "2026-10-19",
+  "source": "fresh Android adb screencap",
+  "device": "OnePlus PHK110",
+  "screenshots": [
+    {
+      "style": "经典白边",
+      "file": "/Users/xingchen/Documents/富士胶片配方 APP/docs/evidence/phone-review-20261019/01-current-page.png",
+      "dimensions": [
+        1240,
+        2772
+      ],
+      "sha256": "c0c65895047a2b4370545324222f92298e667c2af1ea656569696febefa21a85",
+      "preview_url": "http://127.0.0.1:55597/phone-review-classic.png"
+    },
+    {
+      "style": "社交卡",
+      "file": "/Users/xingchen/Documents/富士胶片配方 APP/docs/evidence/phone-review-20261019/02-social-card.png",
+      "dimensions": [
+        1240,
+        2772
+      ],
+      "sha256": "7133d6fbeac41b48f3eddf54a9c2132e17e2dedb01bac898420e4ec61fe8b1e4",
+      "preview_url": "http://127.0.0.1:55597/phone-review-social.png"
+    },
+    {
+      "style": "拍立得",
+      "file": "/Users/xingchen/Documents/富士胶片配方 APP/docs/evidence/phone-review-20261019/03-polaroid.png",
+      "dimensions": [
+        1240,
+        2772
+      ],
+      "sha256": "ac225f378dffbe3297fa5679045b4c33bd57dd3c4352a6142db21665576b49c7",
+      "preview_url": "http://127.0.0.1:55597/phone-review-polaroid.png"
+    }
+  ]
+}

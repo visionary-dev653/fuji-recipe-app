@@ -83,11 +83,9 @@ class FujiSession {
   Future<void> openSession({int timeoutMs = ptpDefaultTimeoutMs}) async {
     // ── 首次尝试 ──
     try {
-      final r = await transport.sendCommand(
-        PtpOp.openSession,
-        [sessionId],
-        timeoutMs,
-      );
+      final r = await transport.sendCommand(PtpOp.openSession, [
+        sessionId,
+      ], timeoutMs);
       _log('OpenSession → ${PtpResp.name(r.code)}');
       if (r.code == PtpResp.ok) return;
     } catch (e) {
@@ -110,11 +108,9 @@ class FujiSession {
     transport.resetTransactionId();
 
     try {
-      final r = await transport.sendCommand(
-        PtpOp.openSession,
-        [sessionId],
-        timeoutMs,
-      );
+      final r = await transport.sendCommand(PtpOp.openSession, [
+        sessionId,
+      ], timeoutMs);
       _log('OpenSession 重试（同连接）→ ${PtpResp.name(r.code)}');
       if (r.code == PtpResp.ok) return;
     } catch (e) {
@@ -124,11 +120,9 @@ class FujiSession {
     // ── 恢复第 2 级：USB 层重置（最后手段）──
     _log('执行恢复②：USB 层重置（close + reopen）后重试…');
     await transport.resetConnection();
-    final r = await transport.sendCommand(
-      PtpOp.openSession,
-      [sessionId],
-      timeoutMs,
-    );
+    final r = await transport.sendCommand(PtpOp.openSession, [
+      sessionId,
+    ], timeoutMs);
     _log('OpenSession 重试（USB 重置后）→ ${PtpResp.name(r.code)}');
     if (r.code != PtpResp.ok) {
       throw PtpException(
@@ -139,7 +133,9 @@ class FujiSession {
   }
 
   /// 读取设备信息（机型、固件、序列号）。
-  Future<FujiDeviceInfo> getDeviceInfo({int timeoutMs = ptpDefaultTimeoutMs}) async {
+  Future<FujiDeviceInfo> getDeviceInfo({
+    int timeoutMs = ptpDefaultTimeoutMs,
+  }) async {
     final result = await transport.sendCommand(
       PtpOp.getDeviceInfo,
       const [],
@@ -152,8 +148,10 @@ class FujiSession {
       );
     }
     // 记录原始字节：解析失败时靠它人工核对布局，不必再跑一趟真机
-    _log('DeviceInfo 原始字节（${result.data.length}B）:\n  '
-        '${DeviceInfoParser.hexDump(result.data)}');
+    _log(
+      'DeviceInfo 原始字节（${result.data.length}B）:\n  '
+      '${DeviceInfoParser.hexDump(result.data)}',
+    );
     return DeviceInfoParser.parse(result.data);
   }
 
@@ -177,25 +175,22 @@ class FujiSession {
   // ── 设备属性读写 ────────────────────────────────────────────────────────
   // 行为对齐 FilmKit `readProp` / `writeProp*`。
 
-  /// 读取一个设备属性的原始字节与解码值。失败返回 null（不抛异常）。
-  Future<RawProp?> readProp(int propId, {int timeoutMs = ptpDefaultTimeoutMs}) async {
-    try {
-      final r = await transport.sendCommand(
-        PtpOp.getDevicePropValue,
-        [propId],
-        timeoutMs,
+  /// 读取设备属性。仅相机明确声明不支持时返回 null；传输/会话错误向上抛出。
+  Future<RawProp?> readProp(
+    int propId, {
+    int timeoutMs = ptpDefaultTimeoutMs,
+  }) async {
+    final r = await transport.sendCommand(PtpOp.getDevicePropValue, [
+      propId,
+    ], timeoutMs);
+    if (_unsupported(r.code)) return null;
+    if (r.code != PtpResp.ok || r.data.isEmpty) {
+      throw PtpException(
+        '读取属性 0x${propId.toRadixString(16)} 失败或返回空数据',
+        responseCode: r.code,
       );
-      if (r.code != PtpResp.ok || r.data.isEmpty) return null;
-      return RawProp(
-        id: propId,
-        bytes: r.data,
-        value: decodePropValue(r.data),
-      );
-    } catch (e) {
-      // 单个属性读失败不该中断整轮扫描 —— 相机对不支持的属性会直接拒绝。
-      _log('readProp 0x${propId.toRadixString(16).toUpperCase()} 失败：$e');
-      return null;
     }
+    return RawProp(id: propId, bytes: r.data, value: decodePropValue(r.data));
   }
 
   /// 写入设备属性（原始字节）。
@@ -225,20 +220,41 @@ class FujiSession {
   ///
   /// 这是相机**自己声明**的元数据，用来独立验证寄存器表：
   /// 例如 `0xD192` 的枚举列表就是这台相机实际支持的胶片模拟集合。
-  Future<PropDesc?> getPropDesc(int propId, {int timeoutMs = ptpDefaultTimeoutMs}) async {
-    try {
-      final r = await transport.sendCommand(
-        PtpOp.getDevicePropDesc,
-        [propId],
-        timeoutMs,
+  /// 部分富士机型对私有属性描述返回 GeneralError，但实际值仍可读写；
+  /// 此时返回 null，由调用方通过实际读值、选槽回读和写后校验确认。
+  /// USB、会话和不完整传输错误仍向上抛出，不套用此兼容规则。
+  Future<PropDesc?> getPropDesc(
+    int propId, {
+    int timeoutMs = ptpDefaultTimeoutMs,
+  }) async {
+    final r = await transport.sendCommand(PtpOp.getDevicePropDesc, [
+      propId,
+    ], timeoutMs);
+    if (_unsupported(r.code)) return null;
+    if ((propId >= 0xD000 && r.code == PtpResp.generalError) ||
+        (r.code == PtpResp.ok && r.data.isEmpty)) {
+      _log(
+        '属性描述 0x${propId.toRadixString(16)} 不可用：'
+        '${PtpResp.name(r.code)} (0x${r.code.toRadixString(16)})，'
+        '${r.data.length}B；需通过实际属性读写和回读校验确认。',
       );
-      if (r.code != PtpResp.ok || r.data.isEmpty) return null;
-      return PropDescParser.parse(r.data);
-    } catch (e) {
-      _log('getPropDesc 0x${propId.toRadixString(16).toUpperCase()} 失败：$e');
       return null;
     }
+    if (r.code != PtpResp.ok || r.data.isEmpty) {
+      throw PtpException(
+        '读取属性描述 0x${propId.toRadixString(16)} 失败：'
+        '${PtpResp.name(r.code)} (0x${r.code.toRadixString(16)})，'
+        '数据 ${r.data.length}B',
+        responseCode: r.code,
+      );
+    }
+    return PropDescParser.parse(r.data);
   }
+
+  static bool _unsupported(int code) =>
+      code == PtpResp.devicePropNotSupported ||
+      code == PtpResp.operationNotSupported ||
+      code == PtpResp.parameterNotSupported;
 
   // ── 预设槽 ──────────────────────────────────────────────────────────────
 
@@ -252,19 +268,47 @@ class FujiSession {
   Future<List<PresetSlot>> scanPresets({
     int slotCount = 7,
     int timeoutMs = ptpDefaultTimeoutMs,
+    Set<int>? supportedProperties,
+  }) => _scanPresets(
+    slotCount: slotCount,
+    timeoutMs: timeoutMs,
+    supportedProperties: supportedProperties,
+  );
+
+  /// 列表只读取名称、胶片模拟；完整参数在选定目标槽后重新读取并备份。
+  Future<List<PresetSlot>> scanPresetSummaries({
+    int slotCount = 7,
+    Set<int>? supportedProperties,
+    void Function(int completed, int total)? onProgress,
+  }) => _scanPresets(
+    slotCount: slotCount,
+    supportedProperties: supportedProperties,
+    summaryOnly: true,
+    onProgress: onProgress,
+  );
+
+  Future<List<PresetSlot>> _scanPresets({
+    required int slotCount,
+    int timeoutMs = ptpDefaultTimeoutMs,
+    Set<int>? supportedProperties,
+    bool summaryOnly = false,
+    void Function(int completed, int total)? onProgress,
   }) async {
     // 记下当前槽，结束时还原
     final orig = await readProp(0xD18C, timeoutMs: timeoutMs);
-    final origVal = orig?.value is num ? (orig!.value as num).toInt() : 1;
+    if (orig?.value is! num) throw PtpException('无法读取当前预设槽，停止扫描');
+    final origVal = (orig!.value as num).toInt();
     _log('扫描预设槽前，当前槽位 = $origVal（结束会还原）');
 
     final slots = <PresetSlot>[];
 
+    onProgress?.call(0, slotCount);
     for (var slot = 1; slot <= slotCount; slot++) {
       final selected = await writePropU16(0xD18C, slot);
       if (!selected) {
         _log('C$slot：选槽写入被拒，跳过');
         slots.add(PresetSlot(slot: slot, name: '(选槽失败)', settings: const []));
+        onProgress?.call(slot, slotCount);
         continue;
       }
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -275,8 +319,16 @@ class FujiSession {
       final readBack = await readProp(0xD18C, timeoutMs: timeoutMs);
       final readBackVal = readBack?.value;
       final effective = readBackVal == slot;
-      _log('C$slot：选槽回读 = $readBackVal（原始 ${_hex(readBack?.bytes)}）'
-          '${effective ? " ✅ 生效" : " ⚠️ 未生效 —— 相机可能忽略了选槽写入"}');
+      _log(
+        'C$slot：选槽回读 = $readBackVal（原始 ${_hex(readBack?.bytes)}）'
+        '${effective ? " ✅ 生效" : " ⚠️ 未生效 —— 相机可能忽略了选槽写入"}',
+      );
+
+      if (!effective) {
+        slots.add(PresetSlot(slot: slot, name: '(无法确认槽位)', settings: const []));
+        onProgress?.call(slot, slotCount);
+        continue;
+      }
 
       final nameProp = await readProp(0xD18D, timeoutMs: timeoutMs);
       // ⚠️ 名称寄存器**必然是 PTP 字符串**，直接按字符串解析。
@@ -289,20 +341,34 @@ class FujiSession {
 
       final settings = <RawProp>[];
       for (var pid = 0xD18E; pid <= 0xD1A5; pid++) {
+        if (summaryOnly && pid != 0xD192) continue;
+        if (supportedProperties != null && !supportedProperties.contains(pid)) {
+          continue;
+        }
         final p = await readProp(pid, timeoutMs: timeoutMs);
         if (p != null) settings.add(p);
       }
 
-      slots.add(PresetSlot(
-        slot: slot,
-        name: name,
-        settings: settings,
-        slotSelectEffective: effective,
-      ));
-      _log('C$slot：「$name」（读到 ${settings.length}/24 项）');
+      slots.add(
+        PresetSlot(
+          slot: slot,
+          name: name,
+          settings: settings,
+          slotSelectEffective: effective,
+          isSummary: summaryOnly,
+        ),
+      );
+      _log('C$slot：「$name」（读到 ${settings.length} 项）');
+      onProgress?.call(slot, slotCount);
     }
 
-    await writePropU16(0xD18C, origVal);
+    final restored = await writePropU16(0xD18C, origVal);
+    if (summaryOnly) {
+      if (!restored ||
+          (await readProp(0xD18C, timeoutMs: timeoutMs))?.value != origVal) {
+        throw PtpException('槽位列表读取后未能还原原选择器，请重新连接相机');
+      }
+    }
     _log('已还原槽位 = $origVal');
     return slots;
   }
@@ -315,6 +381,7 @@ class PresetSlot {
     required this.name,
     required this.settings,
     this.slotSelectEffective = false,
+    this.isSummary = false,
   });
 
   /// 槽位号（C1–C7）。
@@ -330,6 +397,9 @@ class PresetSlot {
   /// 为 false 说明相机**接受但忽略了**选槽写入 —— 此时各槽读到的内容会完全相同，
   /// 不是"槽里真的都一样"，而是"根本没切换"。
   final bool slotSelectEffective;
+
+  /// 仅供选择的列表摘要，不代表完整备份。
+  final bool isSummary;
 
   /// 参数按寄存器地址索引，便于按地址取用。
   Map<int, RawProp> get byId => {for (final s in settings) s.id: s};
@@ -446,7 +516,8 @@ class _Cursor {
 
   int u32() {
     _need(4);
-    final v = b[off] | (b[off + 1] << 8) | (b[off + 2] << 16) | (b[off + 3] << 24);
+    final v =
+        b[off] | (b[off + 1] << 8) | (b[off + 2] << 16) | (b[off + 3] << 24);
     off += 4;
     return v;
   }

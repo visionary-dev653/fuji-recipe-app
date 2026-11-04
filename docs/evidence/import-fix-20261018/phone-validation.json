@@ -1,0 +1,12 @@
+{
+  "png_dimensions": [
+    530,
+    707
+  ],
+  "private_equals_gallery_bytes": true,
+  "png_sha256": "7a2b9521ab443f341b0f770ef8739c4f74af3e1c146b176ee0be3e55afccb74c",
+  "apk": "/Users/xingchen/.codex/artifacts/app-alignment-20261018/film-recipe-advisor-import-fix-arm64-debug.apk",
+  "apk_sha256": "032025d0783d5ec2913520c5b0873c8e1dd0c2960870c7fc19f622aabb01d46c",
+  "installed_apk_sha256": "032025d0783d5ec2913520c5b0873c8e1dd0c2960870c7fc19f622aabb01d46c",
+  "runtime_errors": []
+}

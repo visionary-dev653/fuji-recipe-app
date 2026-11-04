@@ -41,11 +41,17 @@ dependencies:
   # 玩法 · 取景分析：选/拍一张照片做本地画面特征统计
   image_picker: ^1.1.2
 
+  # 仅在本机读取导入照片的真实机身、镜头与曝光 EXIF
+  exif: ^3.3.0
+
   # 玩法 · 导入照片：把水印成片落到本机目录
   path_provider: ^2.1.4
 
   # 玩法 · 导入照片：把成片写入系统相册（Android MediaStore / iOS Photos）
   gal: ^2.3.0
+  # 样片原图按URL持久缓存，供封面、详情、收藏和全屏共用。
+  cached_network_image: ^4.0.4
+  flutter_cache_manager: ^3.4.5
 
 dev_dependencies:
   flutter_test:
@@ -75,6 +81,8 @@ flutter:
     # 品牌商标：来源 miniprogram/assets/brand/fujifilm-logo.png
     # （源实现注明「商标素材使用用户声明的授权范围」）
     - assets/brand/
+    # 配方库首页主视觉，复用小程序的原始摄影素材。
+    - assets/images/
     # 边框素材（合计约 7MB）：来源小程序仓库
     #   scripts/art_frames_assets/（6 款艺术边框）
     #   scripts/social_frames_assets/（38 款社交/拍立得）

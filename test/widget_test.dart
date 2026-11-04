@@ -1,4 +1,4 @@
-/// 配方库列表页冒烟测试：验证「仓库 → 渲染 → 搜索 → 空状态」全链路。
+/// 配方库冒烟测试：验证场景筛选及 Dock 文本搜索的真实数据链路。
 ///
 /// 资产在 `setUpAll`（真实异步）里预加载后注入 App —— `testWidgets` 的 fake-async
 /// 时区下真实 assets I/O 不会完成，直接让 App 自己加载会永久停在加载态。
@@ -11,6 +11,8 @@ import 'package:film_recipe_advisor/core/recipe_repository.dart';
 import 'package:film_recipe_advisor/main.dart';
 import 'package:film_recipe_advisor/ui/app_scope.dart';
 import 'package:film_recipe_advisor/ui/library/library_page.dart';
+import 'package:film_recipe_advisor/ui/home/recipe_navigation_dock.dart';
+import 'package:film_recipe_advisor/ui/import/import_page.dart';
 
 /// 探针：只报告「push 出来的路由能否取到 AppScope」。
 class ScopeProbe extends StatelessWidget {
@@ -51,8 +53,10 @@ void main() {
   testWidgets('渲染配方库列表页，并展示真实数据规模', (tester) async {
     await pumpApp(tester);
 
-    // 「配方库」现在同时出现在 AppBar 标题与底部导航，共 2 处
-    expect(find.text('配方库'), findsNWidgets(2));
+    // 首页采用品牌标题，图标导航仍保留可访问的入口名称。
+    expect(find.text('胶片配方顾问'), findsOneWidget);
+    expect(find.text('FUJIFILM\nFILM RECIPE'), findsNothing);
+    expect(find.byTooltip('配方库'), findsOneWidget);
 
     // ⚠️ 期望值**从仓库真实数据推导**，不写死数字。
     // 收录会随用户上传增长，写死 358 会让每次新增收录都把测试打挂。
@@ -66,31 +70,61 @@ void main() {
     expect(find.textContaining('共 ${repo.recipes.length} 条'), findsOneWidget);
   });
 
-  testWidgets('搜索能过滤列表', (tester) async {
+  testWidgets('首页轮播第二页进入照片制作页', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await pumpApp(tester);
-
-    await tester.enterText(find.byType(TextField), '黑白');
-    await tester.pump();
-
-    final total = repo.recipes.length;
-    expect(find.text('$total / $total'), findsNothing);
-    final counter = find.textContaining(' / $total');
-    expect(counter, findsOneWidget);
-    // 结果数应严格小于全量
-    final label = tester.widget<Text>(counter).data!;
-    final matched = int.parse(label.split(' / ').first);
-    expect(matched, greaterThan(0));
-    expect(matched, lessThan(total));
+    await tester.drag(
+      find.byKey(const ValueKey('library-hero-pages')),
+      const Offset(-300, 0),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('去拍立得').hitTestable());
+    await tester.pumpAndSettle();
+    expect(find.byType(ImportPage), findsOneWidget);
+    expect(find.text('导入照片'), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 
-  testWidgets('搜索无结果时展示空状态', (tester) async {
+  testWidgets('首页没有顶部搜索框，展开 Dock 后只有一个文本搜索入口', (tester) async {
     await pumpApp(tester);
+    expect(find.byType(TextField), findsNothing);
+    await tester.tap(find.byTooltip('搜索配方'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byKey(const ValueKey('dock-search-field')), findsOneWidget);
+  });
 
-    await tester.enterText(find.byType(TextField), 'zzz-不存在的配方-zzz');
+  testWidgets('Dock 搜索按真实配方过滤结果', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byTooltip('搜索配方'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('dock-search-field')),
+      '黑白',
+    );
+    await tester.pump();
+
+    final matched = repo.query(keyword: '黑白').length;
+    expect(matched, greaterThan(0));
+    expect(matched, lessThan(repo.recipes.length));
+    expect(find.text('找到 $matched 条配方'), findsOneWidget);
+  });
+
+  testWidgets('Dock 搜索无结果时展示空状态', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byTooltip('搜索配方'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('dock-search-field')),
+      'zzz-不存在的配方-zzz',
+    );
     await tester.pump();
 
     expect(find.text('没有匹配的配方'), findsOneWidget);
-    expect(find.text('0 / ${repo.recipes.length}'), findsOneWidget);
+    expect(find.text('找到 0 条配方'), findsOneWidget);
   });
 
   testWidgets('★ 底部导航项数量必须与页面数量一致（回归测试）', (tester) async {
@@ -100,7 +134,9 @@ void main() {
     await pumpApp(tester);
 
     final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
-    final nav = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    final nav = tester.widget<RecipeNavigationDock>(
+      find.byType(RecipeNavigationDock),
+    );
 
     expect(
       nav.destinations.length,
@@ -144,11 +180,14 @@ void main() {
     await tester.tap(find.widgetWithText(FilterChip, scene));
     await tester.pump();
     expect(find.text('$n / $total'), findsOneWidget);
-    // 标签文字要回填进输入框，用户能看出「现在按什么在筛」
+    // 标签选中态和结果说明让用户看出当前场景，无需再占一个文本输入框。
     expect(
-      tester.widget<TextField>(find.byType(TextField)).controller?.text,
-      scene,
+      tester
+          .widget<FilterChip>(find.widgetWithText(FilterChip, scene))
+          .selected,
+      isTrue,
     );
+    expect(find.text('「$scene」场景下的胶片灵感'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilterChip, '全部'));
     await tester.pump();

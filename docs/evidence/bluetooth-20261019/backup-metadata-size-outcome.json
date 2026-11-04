@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-19",
+  "apkSha256": "f680955914778f77012b4fbb0b4e60e4532ba2149e42a0dbcd3734c8ba92bd94",
+  "requestAt": "22:35:47.538",
+  "readyIndicationReceived": true,
+  "bytesReceived": 1674,
+  "chunkCount": 15,
+  "terminalSeen": true,
+  "sum16VerifiedByFlow": true,
+  "metadataAt": "22:35:49.033",
+  "metadataBytes": 44,
+  "declaredLength": 69500,
+  "lengthVerified": false,
+  "failureResultAcknowledged": true,
+  "dedicatedCleanup": [
+    {
+      "name": "fileTransaction",
+      "requestedEnabled": false,
+      "cccd": "0000",
+      "ackStatus": 0,
+      "ackAt": "22:35:49.183"
+    },
+    {
+      "name": "backupReady",
+      "requestedEnabled": false,
+      "cccd": "0000",
+      "ackStatus": 0,
+      "ackAt": "22:35:49.261"
+    }
+  ],
+  "gattClosedAt": "22:35:49.266",
+  "fileSaved": false,
+  "recipeWriteAttempted": false,
+  "restoreAttempted": false,
+  "note": "Compression is a hypothesis; no raw sample retained yet and no relaxation of exact-length completion."
+}

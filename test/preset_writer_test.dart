@@ -8,10 +8,15 @@
 library;
 
 import 'dart:typed_data';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:film_recipe_advisor/core/ptp/preset_translate.dart';
 import 'package:film_recipe_advisor/core/ptp/recipe_to_preset.dart';
+import 'package:film_recipe_advisor/core/ptp/recipe_name.dart';
+import 'package:film_recipe_advisor/core/models.dart';
+import 'package:film_recipe_advisor/core/ptp/prop_codec.dart';
 import 'package:film_recipe_advisor/core/typec/preset_writer.dart';
 
 // ── 假 IO：模拟一台相机 ──────────────────────────────────────────────────
@@ -29,9 +34,13 @@ class FakePresetIo implements PresetIo {
 
   /// 选槽是否失败。
   bool failSelect = false;
+  bool ignoreSelect = false;
 
   /// 模拟相机拒绝含非 ASCII 字符的预设名（富士机身键盘字符集有限）。
   bool rejectNonAsciiName = false;
+  bool ignoreNameWrite = false;
+  bool resetShiftOnWbWrite = false;
+  bool colorTempRequiresKelvin = false;
 
   final List<String> log = [];
 
@@ -41,13 +50,14 @@ class FakePresetIo implements PresetIo {
       log.add('select $slot 被拒');
       return false;
     }
-    selected = slot;
+    if (!ignoreSelect) selected = slot;
     log.add('select $slot');
     return true;
   }
 
   @override
   Future<RawProp?> readProp(int propId) async {
+    if (propId == 0xD18C) return RawProp(id: propId, bytes: u16(selected));
     final m = slots[selected];
     final b = m?[propId];
     return b == null ? null : RawProp(id: propId, bytes: b);
@@ -55,6 +65,14 @@ class FakePresetIo implements PresetIo {
 
   @override
   Future<bool> writeProp(int propId, Uint8List bytes) async {
+    if (colorTempRequiresKelvin &&
+        propId == 0xD19C &&
+        !(slots[selected]![0xD199]![0] == 0x07 &&
+            slots[selected]![0xD199]![1] == 0x80)) {
+      log.add('write 色温 被拒（需要色温模式）');
+      return false;
+    }
+    if (propId == 0xD18D && ignoreNameWrite) return true;
     if (propId == 0xD18D && rejectNonAsciiName) {
       // PTP 字符串：首字节是字符数，随后是 UTF-16LE 码元
       final len = bytes.isEmpty ? 0 : bytes[0];
@@ -70,6 +88,10 @@ class FakePresetIo implements PresetIo {
     if (rejectWrites.contains(propId)) {
       log.add('write 0x${propId.toRadixString(16)} 被拒');
       return false;
+    }
+    if (resetShiftOnWbWrite && (propId == 0xD199 || propId == 0xD19C)) {
+      slots[selected]?[0xD19A] = i16(0);
+      slots[selected]?[0xD19B] = i16(0);
     }
     slots[selected]?[propId] = bytes;
     log.add('write 0x${propId.toRadixString(16)}');
@@ -110,6 +132,164 @@ Map<int, Uint8List> emptySlot() => {
 };
 
 void main() {
+  test('名称已经一致时仅校验，不重复写名称', () async {
+    final props = emptySlot()..[0xD18D] = packPTPString('SAME');
+    final io = FakePresetIo({1: props});
+    final writer = PresetWriter(io);
+    final backup = await writer.backup(1);
+    final plan = writer.plan(
+      slot: 1,
+      name: 'SAME',
+      values: PresetUIValues(filmSimulation: 1),
+      backup: backup,
+      onlyProps: {0xD192},
+    );
+    final result = await writer.write(plan);
+    expect(result.ok, isTrue);
+    expect(io.log.where((line) => line.startsWith('write')), isEmpty);
+  });
+
+  test('相机返回成功但名称未保存时，回读校验必须失败', () async {
+    final io = FakePresetIo({7: emptySlot()})..ignoreNameWrite = true;
+    final writer = PresetWriter(io);
+    final b = await writer.backup(7);
+    final plan = writer.plan(
+      slot: 7,
+      name: 'CC FLASH',
+      values: PresetUIValues(),
+      backup: b,
+      onlyProps: {},
+    );
+    final result = await writer.write(plan);
+    expect(result.ok, isFalse);
+    expect(result.verifyMismatches, contains(contains('预设名称')));
+  });
+
+  test('云端全部收录经过正式转换、PTP 名称写入和回读校验', () async {
+    final rows =
+        jsonDecode(
+              File('assets/data/curated-recipes.json').readAsStringSync(),
+            )['recipes']
+            as List;
+    for (final row in rows) {
+      final recipe = Recipe.fromJson(Map<String, dynamic>.from(row as Map));
+      final io = FakePresetIo({7: emptySlot()})..rejectNonAsciiName = true;
+      final writer = PresetWriter(io);
+      final backup = await writer.backup(7);
+      final mapping = mapRecipeParamsToPreset(recipe.params);
+      final plan = writer.plan(
+        slot: 7,
+        name: cameraPresetName(recipe),
+        values: mapping.values,
+        backup: backup,
+        onlyProps: mapping.affectedPropIds,
+      );
+      final result = await writer.write(plan);
+      expect(result.ok, isTrue, reason: recipe.titleZh);
+      expect(result.nameFallbackUsed, isFalse);
+      expect(parsePTPStringRaw(io.slots[7]![0xD18D]!), recipe.cameraName);
+      expect(
+        plan.changes.every((c) => mapping.affectedPropIds.contains(c.propId)),
+        isTrue,
+      );
+      // 没有写入的参数仍保留原始字节。
+      for (final entry in backup.props.entries) {
+        if (entry.key == 0xD18D ||
+            mapping.affectedPropIds.contains(entry.key)) {
+          continue;
+        }
+        expect(io.slots[7]![entry.key], entry.value, reason: recipe.titleZh);
+      }
+    }
+  });
+
+  group('安全前置', () {
+    test('选槽被相机忽略时不能读取其他槽作为备份', () async {
+      final io = FakePresetIo({6: emptySlot(), 7: emptySlot()})
+        ..selected = 6
+        ..ignoreSelect = true;
+      expect(
+        () => PresetWriter(io).backup(7),
+        throwsA(isA<PresetIoException>()),
+      );
+    });
+
+    test('写入前选槽回读不符时不能修改其他槽', () async {
+      final io = FakePresetIo({6: emptySlot(), 7: emptySlot()});
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      final m = mapRecipeParamsToPreset({'Film Simulation': 'Velvia'});
+      final p = w.plan(
+        slot: 7,
+        name: 'TEST',
+        values: m.values,
+        backup: b,
+        onlyProps: m.affectedPropIds,
+      );
+      io
+        ..selected = 6
+        ..ignoreSelect = true;
+      expect(() => w.write(p), throwsA(isA<PresetIoException>()));
+      expect(io.log.where((e) => e.startsWith('write')), isEmpty);
+    });
+
+    test('没有原始备份的手工计划不能写入', () async {
+      final io = FakePresetIo({7: emptySlot()});
+      expect(
+        () => PresetWriter(io)
+            .write(const PresetWritePlan(slot: 7, name: 'BAD', changes: [])),
+        throwsA(isA<PresetIoException>()),
+      );
+      expect(io.log, isEmpty);
+    });
+
+    test('拟写名称缺少原始备份时必须阻止计划', () async {
+      final io = FakePresetIo({7: emptySlot()..remove(0xD18D)});
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      expect(
+        () => w.plan(
+          slot: 7,
+          name: 'TEST',
+          values: PresetUIValues(),
+          backup: b,
+          onlyProps: {},
+        ),
+        throwsA(isA<PresetIoException>()),
+      );
+    });
+
+    test('名称原始字节截断时禁止建立计划，即使只写参数', () async {
+      final io = FakePresetIo({
+        7: emptySlot()..[0xD18D] = Uint8List.fromList([5, 0, 0]),
+      });
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      expect(
+        () => w.plan(
+          slot: 7,
+          name: '',
+          values: PresetUIValues(filmSimulation: 2),
+          backup: b,
+          onlyProps: {0xD192},
+        ),
+        throwsA(isA<PresetIoException>()),
+      );
+    });
+
+    test('回滚只写发生变化的字段，避免未变化的条件寄存器被拒', () async {
+      final io = FakePresetIo({7: emptySlot()});
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      io.slots[7]![0xD19F] = i16(40);
+      io.rejectWrites.addAll({0xD193, 0xD194, 0xD19C});
+      expect(await w.restore(b), isEmpty);
+      expect(io.log.where((e) => e.startsWith('write')).toList(), [
+        'write 0xd19f',
+      ]);
+    });
+  });
+
   group('备份', () {
     test('读出名称 + 24 个参数寄存器', () async {
       final io = FakePresetIo({7: emptySlot()});
@@ -182,21 +362,75 @@ void main() {
       expect(plan.changes, isEmpty, reason: '值没变就不该写');
     });
 
-    test('备份里不存在的寄存器不会进计划（相机不支持）', () async {
+    test('拟写寄存器缺少原始备份时必须阻止计划', () async {
       final slot = emptySlot()..remove(0xD19F); // 模拟相机不支持"色彩"
       final io = FakePresetIo({7: slot});
       final w = PresetWriter(io);
       final b = await w.backup(7);
 
       final m = mapRecipeParamsToPreset({'Color': '+4'});
-      final plan = w.plan(
+      expect(
+        () => w.plan(
+          slot: 7,
+          name: '',
+          values: m.values,
+          backup: b,
+          onlyProps: m.affectedPropIds,
+        ),
+        throwsA(isA<PresetIoException>()),
+      );
+    });
+  });
+
+  group('白平衡依赖', () {
+    test('切换模式和色温重置漂移时，仍按模式→色温→漂移保持目标值', () async {
+      final slot = emptySlot()
+        ..[0xD19A] = i16(-2)
+        ..[0xD19B] = i16(3);
+      final io = FakePresetIo({7: slot})..resetShiftOnWbWrite = true;
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      final mapping = mapRecipeParamsToPreset({
+        'White Balance': '4200K, -2 Red & +3 Blue',
+      });
+      final p = w.plan(
         slot: 7,
         name: '',
-        values: m.values,
+        values: mapping.values,
         backup: b,
-        onlyProps: m.affectedPropIds,
+        onlyProps: mapping.affectedPropIds,
       );
-      expect(plan.changes.any((c) => c.propId == 0xD19F), isFalse);
+      expect(
+        await w.write(p),
+        isA<PresetWriteResult>().having((r) => r.ok, '完整成功', true),
+      );
+      expect(io.slots[7]![0xD19A], i16(-2));
+      expect(io.slots[7]![0xD19B], i16(3));
+      final writes = io.log.where((e) => e.startsWith('write')).toList();
+      expect(
+        writes.indexOf('write 0xd19c'),
+        lessThan(writes.indexOf('write 0xd19a')),
+      );
+    });
+
+    test('只指定白平衡模式时，保留备份中的红蓝漂移', () async {
+      final slot = emptySlot()
+        ..[0xD19A] = i16(-2)
+        ..[0xD19B] = i16(3);
+      final io = FakePresetIo({7: slot})..resetShiftOnWbWrite = true;
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      final p = w.plan(
+        slot: 7,
+        name: '',
+        values: PresetUIValues(whiteBalance: 1),
+        backup: b,
+        onlyProps: {0xD199},
+      );
+      final result = await w.write(p);
+      expect(result.ok, isTrue);
+      expect(io.slots[7]![0xD19A], i16(-2));
+      expect(io.slots[7]![0xD19B], i16(3));
     });
   });
 
@@ -251,8 +485,9 @@ void main() {
       expect(r.rejected.map((x) => x.propId), contains(0xD19C));
       // 其余项仍应写入成功
       expect(r.written, isNotEmpty);
-      // 被拒项不参与校验，因此整体校验仍可能通过
-      expect(r.verifyMismatches, isEmpty);
+      expect(r.verified, isFalse);
+      expect(r.ok, isFalse);
+      expect(r.verifyMismatches, contains(contains('色温')));
     });
 
     test('★ 原名含中文被拒时退用 ASCII 名，且如实标记回退', () async {
@@ -313,6 +548,65 @@ void main() {
         onlyProps: m.affectedPropIds,
       );
       expect(() => w.write(plan), throwsA(isA<PresetIoException>()));
+    });
+  });
+
+  group('白平衡精确恢复', () {
+    test('恢复Auto备份的旧色温时先临时Kelvin，再原模式和两轴漂移', () async {
+      final slot = emptySlot()
+        ..[0xD19A] = i16(-2)
+        ..[0xD19B] = i16(3);
+      final io = FakePresetIo({7: slot})
+        ..colorTempRequiresKelvin = true
+        ..resetShiftOnWbWrite = true;
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      io.slots[7]!
+        ..[0xD19C] = u16(4200)
+        ..[0xD19A] = i16(4)
+        ..[0xD19B] = i16(-5);
+      expect(await w.restore(b), isEmpty);
+      expect(io.slots[7]![0xD199], u16(2));
+      expect(io.slots[7]![0xD19C], u16(10000));
+      expect(io.slots[7]![0xD19A], i16(-2));
+      expect(io.slots[7]![0xD19B], i16(3));
+      expect(io.log.where((e) => e.startsWith('write')).toList(), [
+        'write 0xd199',
+        'write 0xd19c',
+        'write 0xd199',
+        'write 0xd19a',
+        'write 0xd19b',
+      ]);
+    });
+
+    test('恢复色温缺少完整依赖备份时不进行任何修改', () async {
+      final io = FakePresetIo({7: emptySlot()})..colorTempRequiresKelvin = true;
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      final incomplete = SlotBackup(
+        slot: 7,
+        props: {...b.props}..remove(0xD19A),
+        takenAt: b.takenAt,
+      );
+      io.slots[7]![0xD19C] = u16(4200);
+      expect(await w.restore(incomplete), isNotEmpty);
+      expect(io.log.where((e) => e.startsWith('write')), isEmpty);
+    });
+
+    test('临时色温恢复步骤被拒时立即停止，不继续修改其他字段', () async {
+      final io = FakePresetIo({7: emptySlot()})..colorTempRequiresKelvin = true;
+      final w = PresetWriter(io);
+      final b = await w.backup(7);
+      io.slots[7]!
+        ..[0xD19C] = u16(4200)
+        ..[0xD19F] = i16(40);
+      io.rejectWrites.add(0xD19C);
+      expect(await w.restore(b), isNotEmpty);
+      expect(io.log.where((e) => e.startsWith('write')).toList(), [
+        'write 0xd199',
+        'write 0xd19c 被拒',
+      ]);
+      expect(io.slots[7]![0xD19F], i16(40));
     });
   });
 

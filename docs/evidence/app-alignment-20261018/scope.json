@@ -1,0 +1,15 @@
+{
+  "baselineTests": 623,
+  "baselineAppFiles": 365,
+  "frozenMiniFiles": 985,
+  "baselineSourceSnapshots": "项目外/tmp/app-align-20261018-baseline；未复制秘钥或环境配置内容",
+  "baselineDataset": {
+    "static": 358,
+    "curated": 27
+  },
+  "targetDataset": {
+    "static": 360,
+    "curated": 27
+  },
+  "state": "complete"
+}

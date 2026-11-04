@@ -705,7 +705,7 @@
     "name": "库配方走静态索引",
     "raw": [
      {
-      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+      "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
       "type": "library",
       "savedAt": 10
      }
@@ -713,22 +713,23 @@
     "out": {
      "list": [
       {
-       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+       "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
        "type": "library",
        "savedAt": 10,
        "recipe": {
-        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
-        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Analog Cool",
-        "titleZh": "Bayer · X-T200 · 仿胶片·冷调",
-        "category": "Bayer Recipes",
+        "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
+        "title": "My Fujifilm X100F Acros Film Simulation Recipe",
+        "titleZh": "X100F · ACROS 黑白",
+        "category": "X-Trans III Recipes",
         "models": [
-         "X-T200"
+         "X-T2",
+         "X-T20"
         ],
         "tags": [
-         "场景 · 夜景",
-         "胶片·富士 Provia"
+         "类型 · 黑白",
+         "胶片·富士 Acros"
         ],
-        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool/50298927168_8e879be5db_c.jpg"
+        "coverRel": "recipes/X-Trans III Recipes/my-fujifilm-x100f-acros-film-simulation-recipe/35191782074_2699a7ac0c_c.jpg"
        }
       }
      ],
@@ -811,7 +812,7 @@
     "name": "★ 混合：索引 + snap + stale 同时存在",
     "raw": [
      {
-      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+      "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
       "type": "library",
       "savedAt": 1
      },
@@ -829,7 +830,7 @@
       "savedAt": 3
      },
      {
-      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+      "id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
       "type": "library",
       "savedAt": 4
      }
@@ -837,21 +838,23 @@
     "out": {
      "list": [
       {
-       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+       "id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
        "type": "library",
        "savedAt": 4,
        "recipe": {
-        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
-        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Golden Negative",
-        "titleZh": "Bayer · X-T200 · 金色负片",
-        "category": "Bayer Recipes",
+        "id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
+        "title": "My Fujifilm X100F Classic Chrome Film Simulation Recipe",
+        "titleZh": "X100F · 经典 Chrome",
+        "category": "X-Trans III Recipes",
         "models": [
-         "X-T200"
+         "X-T2",
+         "X-T20"
         ],
         "tags": [
-         "风格 · 低对比"
+         "胶片·柯达 Kodachrome",
+         "风格 · 经典仿真风"
         ],
-        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative/50278298143_3799e7c7c2_c.jpg"
+        "coverRel": "recipes/X-Trans III Recipes/my-fujifilm-x100f-classic-chrome-film-simulation-recipe/35259595933_612b86647c_z.jpg"
        }
       },
       {
@@ -863,22 +866,23 @@
        }
       },
       {
-       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+       "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
        "type": "library",
        "savedAt": 1,
        "recipe": {
-        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
-        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Analog Cool",
-        "titleZh": "Bayer · X-T200 · 仿胶片·冷调",
-        "category": "Bayer Recipes",
+        "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
+        "title": "My Fujifilm X100F Acros Film Simulation Recipe",
+        "titleZh": "X100F · ACROS 黑白",
+        "category": "X-Trans III Recipes",
         "models": [
-         "X-T200"
+         "X-T2",
+         "X-T20"
         ],
         "tags": [
-         "场景 · 夜景",
-         "胶片·富士 Provia"
+         "类型 · 黑白",
+         "胶片·富士 Acros"
         ],
-        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool/50298927168_8e879be5db_c.jpg"
+        "coverRel": "recipes/X-Trans III Recipes/my-fujifilm-x100f-acros-film-simulation-recipe/35191782074_2699a7ac0c_c.jpg"
        }
       }
      ],
@@ -891,12 +895,12 @@
     "name": "★ 按 savedAt 倒序",
     "raw": [
      {
-      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+      "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
       "type": "library",
       "savedAt": 100
      },
      {
-      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+      "id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
       "type": "library",
       "savedAt": 300
      }
@@ -904,40 +908,43 @@
     "out": {
      "list": [
       {
-       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+       "id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
        "type": "library",
        "savedAt": 300,
        "recipe": {
-        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
-        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Golden Negative",
-        "titleZh": "Bayer · X-T200 · 金色负片",
-        "category": "Bayer Recipes",
+        "id": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe",
+        "title": "My Fujifilm X100F Classic Chrome Film Simulation Recipe",
+        "titleZh": "X100F · 经典 Chrome",
+        "category": "X-Trans III Recipes",
         "models": [
-         "X-T200"
+         "X-T2",
+         "X-T20"
         ],
         "tags": [
-         "风格 · 低对比"
+         "胶片·柯达 Kodachrome",
+         "风格 · 经典仿真风"
         ],
-        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative/50278298143_3799e7c7c2_c.jpg"
+        "coverRel": "recipes/X-Trans III Recipes/my-fujifilm-x100f-classic-chrome-film-simulation-recipe/35259595933_612b86647c_z.jpg"
        }
       },
       {
-       "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
+       "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
        "type": "library",
        "savedAt": 100,
        "recipe": {
-        "id": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
-        "title": "Fujifilm X-T200 (Bayer) Film Simulation Recipe: Analog Cool",
-        "titleZh": "Bayer · X-T200 · 仿胶片·冷调",
-        "category": "Bayer Recipes",
+        "id": "my-fujifilm-x100f-acros-film-simulation-recipe",
+        "title": "My Fujifilm X100F Acros Film Simulation Recipe",
+        "titleZh": "X100F · ACROS 黑白",
+        "category": "X-Trans III Recipes",
         "models": [
-         "X-T200"
+         "X-T2",
+         "X-T20"
         ],
         "tags": [
-         "场景 · 夜景",
-         "胶片·富士 Provia"
+         "类型 · 黑白",
+         "胶片·富士 Acros"
         ],
-        "coverRel": "recipes/Bayer Recipes/fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool/50298927168_8e879be5db_c.jpg"
+        "coverRel": "recipes/X-Trans III Recipes/my-fujifilm-x100f-acros-film-simulation-recipe/35191782074_2699a7ac0c_c.jpg"
        }
       }
      ],
@@ -1012,8 +1019,8 @@
   ]
  },
  "meta": {
-  "recipeCount": 358,
-  "firstLibId": "fujifilm-x-t200-bayer-film-simulation-recipe-analog-cool",
-  "secondLibId": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative"
+  "recipeCount": 360,
+  "firstLibId": "my-fujifilm-x100f-acros-film-simulation-recipe",
+  "secondLibId": "my-fujifilm-x100f-classic-chrome-film-simulation-recipe"
  }
 }

@@ -1,0 +1,18 @@
+{
+  "camera": "X-T30 III",
+  "recipe": "CC直闪人像",
+  "auto_connect": true,
+  "visible_slots": 7,
+  "selected_slot": 1,
+  "import_disabled_before_selection": true,
+  "import_enabled_after_selection": true,
+  "technical_details_hidden_by_default": true,
+  "camera_recipe_write_clicked": false,
+  "camera_restore_clicked": false,
+  "app_process_error_patterns_found": false,
+  "screenshots": [
+    "simple-entry.png",
+    "simple-selected.png"
+  ],
+  "visual_review": "同手机原界面对照，延续已有样式，默认显示槽位，底部按钮可见，无溢出"
+}

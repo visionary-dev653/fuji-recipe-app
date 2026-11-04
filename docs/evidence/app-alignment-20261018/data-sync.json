@@ -1,0 +1,50 @@
+{
+  "idempotent": true,
+  "files": [
+    {
+      "file": "recipes.json",
+      "bytes": 600779,
+      "sha256": "64606d5aefa955773753a2ae67dc5f7d9db47c1868a6a2acde42d266bad065a9"
+    },
+    {
+      "file": "recipes-lite.json",
+      "bytes": 172953,
+      "sha256": "d352b732c7a4c0a509c45aed63f0b7780aab299a263412f658c84911ab72e605"
+    },
+    {
+      "file": "image-sizes.json",
+      "bytes": 125412,
+      "sha256": "f1be41cc27cdcce9f4e51007c19cc37ef5a5d9215a65f8c0feb448852f1a473d"
+    },
+    {
+      "file": "mock-recipes.json",
+      "bytes": 1496,
+      "sha256": "f57a229579f75ec04bd8e07decce4e8a63442768547324e5417e3df76307858f"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 4475,
+      "sha256": "2cfbc963221f76d2c5e965c553c8a474b143de5c317412e21b68b739ecda1ce2"
+    }
+  ],
+  "frozenFilesIdentical": [
+    "assets/data/mock-recipes.json",
+    "assets/data/curated-recipes.json",
+    "assets/data/curated-recipes-lite.json",
+    "assets/data/curated-image-sizes.json",
+    "tool/curated_camera_names.json",
+    "lib/core/favorites.dart",
+    "lib/core/favorites_repository.dart",
+    "tool/gen_favorites_golden.js"
+  ],
+  "recipeCount": 360,
+  "paramsCount": 4555,
+  "liteMetaKeys": [
+    "source",
+    "snapshot",
+    "count",
+    "note"
+  ],
+  "multiVariantGroups": 45,
+  "remoteImageReferences": 3
+}

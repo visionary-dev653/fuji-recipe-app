@@ -1,0 +1,25 @@
+{
+  "staticConcurrent": {
+    "requests": 8,
+    "distinctRecipeObjects": 1,
+    "sequentialReturnsCachedObject": true
+  },
+  "curatedConcurrent": {
+    "requests": 8,
+    "distinctRecipeObjects": 1,
+    "sequentialReturnsCachedObject": true
+  },
+  "recipeCount": 387,
+  "staticRecipeCount": 360,
+  "curatedRecipeCount": 27,
+  "dock": {
+    "openingQueriesWithoutTextChange": 1,
+    "selectionOnlyQueries": 0,
+    "closingQueriesForUnchangedCC": 0
+  },
+  "library": {
+    "repeatedAllSelectionQueries": 0,
+    "sceneSelectionQueries": 1,
+    "sameRepositoryParentRebuildQueries": 0
+  }
+}

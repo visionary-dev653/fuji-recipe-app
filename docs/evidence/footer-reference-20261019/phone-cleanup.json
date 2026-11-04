@@ -1,0 +1,14 @@
+{
+  "removed_test_sources": [
+    {
+      "id": "1000173958",
+      "name": "footer-landscape-20261019.jpg"
+    },
+    {
+      "id": "1000173959",
+      "name": "footer-portrait-20261019.jpg"
+    }
+  ],
+  "kept_review_output_id": "1000173960",
+  "original_user_photos_untouched": true
+}

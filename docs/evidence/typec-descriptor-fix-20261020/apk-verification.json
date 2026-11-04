@@ -1,0 +1,23 @@
+{
+  "apk": "/Users/xingchen/Documents/富士胶片配方 APP/build/app/outputs/flutter-apk/app-release.apk",
+  "delivery": "/Users/xingchen/Documents/富士胶片配方 APP/build/app/outputs/flutter-apk/胶片配方顾问-TypeC兼容修复-20261020.apk",
+  "bytes": 63208501,
+  "sha256": "889dfd4772e115bbd2eb2683ad63c930b052571a4a27c687af7282ad4758b4c3",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "com.filmrecipeadvisor.film_recipe_advisor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "installedThisRun": true,
+  "cameraVerifiedThisRun": false,
+  "installation": {
+    "device": "PKB110",
+    "android": "17",
+    "adbServerPort": 5037,
+    "replaceInstall": true,
+    "installedSha256": "889dfd4772e115bbd2eb2683ad63c930b052571a4a27c687af7282ad4758b4c3",
+    "coldStart": "ok",
+    "foregroundVerified": true,
+    "homeScreenshot": "new-phone-installed.png"
+  }
+}

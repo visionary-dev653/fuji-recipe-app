@@ -1,0 +1,25 @@
+--------- beginning of main
+10-19 20:46:00.035  2866  2866 I FujiBle : phase=idle profile=unknown services=0
+10-19 20:46:02.324  2866  2866 I FujiBle : advertisement source=manufacturer+service manufacturerLength=6 discriminator=1 services=a9d2b304-e8d6-4902-8336-352b772d7597
+10-19 20:46:37.106  2866  2866 I FujiBle : phase=connecting profile=unknown services=0
+10-19 20:46:37.591  2866  2866 I FujiBle : phase=discovering profile=unknown services=0
+10-19 20:46:37.602  2866  2866 I FujiBle : service=00001800-0000-1000-8000-00805f9b34fb characteristics=2
+10-19 20:46:37.602  2866  2866 I FujiBle : service=00001801-0000-1000-8000-00805f9b34fb characteristics=1
+10-19 20:46:37.602  2866  2866 I FujiBle : service=0000180a-0000-1000-8000-00805f9b34fb characteristics=6
+10-19 20:46:37.602  2866  2866 I FujiBle : service=a9d2b304-e8d6-4902-8336-352b772d7597 characteristics=7
+10-19 20:46:37.602  2866  2866 I FujiBle : service=15ca59fe-620c-464d-a987-223fab660cde characteristics=3
+10-19 20:46:37.602  2866  2866 I FujiBle : service=123d8f06-62a1-4935-9322-833c531ee225 characteristics=7
+10-19 20:46:37.602  2866  2866 I FujiBle : service=4e941240-d01d-46b9-a5ea-67636806830b characteristics=12
+10-19 20:46:37.602  2866  2866 I FujiBle : service=4c0020fe-f3b6-40de-acc9-77d129067b14 characteristics=12
+10-19 20:46:37.602  2866  2866 I FujiBle : service=6514eb81-4e8f-458d-aa2a-e691336cdfac characteristics=9
+10-19 20:46:37.602  2866  2866 I FujiBle : service=e872b11f-d526-4ae1-9bb4-89a99d48fa59 characteristics=2
+10-19 20:46:37.602  2866  2866 I FujiBle : service=3b46ec2b-48ba-41fd-b1b8-ed860b60d22b characteristics=1
+10-19 20:46:37.602  2866  2866 I FujiBle : service=af854c2e-b214-458e-97e2-912c4ecf2cb8 characteristics=7
+10-19 20:46:37.602  2866  2866 I FujiBle : service=804daa8e-ffeb-4ab3-8e75-6edd7303208d characteristics=2
+10-19 20:46:37.602  2866  2866 I FujiBle : service=0000fcc1-0000-1000-8000-00805f9b34fb characteristics=6
+10-19 20:46:37.602  2866  2866 I FujiBle : phase=discovering profile=red services=14
+10-19 20:46:37.622  2866  2866 I FujiBle : liveRssi status=0 rssi=-51
+10-19 20:46:37.622  2866  2866 I FujiBle : phase=connected profile=red services=14
+10-19 20:46:38.037  2866  2866 I FujiBle : connectionCallback status=19 state=0
+10-19 20:46:38.040  2866  2866 I FujiBle : phase=error profile=unknown services=0
+10-19 20:47:27.404  2866  2866 I FujiBle : phase=idle profile=unknown services=0

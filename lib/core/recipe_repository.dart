@@ -9,24 +9,31 @@ library;
 
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import 'models.dart';
 import 'ptp/param_keys.dart';
 import 'recipe_search.dart';
 
 class RecipeRepository {
-  RecipeRepository._({
+  RecipeRepository._(
+    this._bundle, {
     required this.meta,
     required this.staticRecipes,
+    required this.archivedRecipes,
     required this.curatedRecipes,
     required this.imageSizes,
+    required this._titleOverrides,
   }) : recipes = [...curatedRecipes, ...staticRecipes];
+
+  final AssetBundle _bundle;
 
   static const String liteAssetPath = 'assets/data/recipes-lite.json';
   static const String fullAssetPath = 'assets/data/recipes.json';
   static const String imageSizesAssetPath = 'assets/data/image-sizes.json';
   static const String mockAssetPath = 'assets/data/mock-recipes.json';
+  static const String selectionAssetPath = 'assets/data/recipe-selection.json';
+  final Map<String, String> _titleOverrides;
 
   /// 「我的收录」资产（用户自己策展的配方）。
   static const String curatedLiteAssetPath =
@@ -38,11 +45,16 @@ class RecipeRepository {
   /// 轻量索引的元信息。
   final RecipesMeta meta;
 
-  /// 静态库条目（当前 358 条），顺序与源数据一致。
+  /// 展示的静态库条目（当前329条），每篇来源只保留第一套。
   ///
-  /// 这是从 Fuji X Weekly 导出的**全量快照**，`data_assets_test` 的数据完整性
+  /// 来源全量快照保留360条；这里应用第一套参数展示规则。`data_assets_test` 的展示完整性
   /// 检查针对的就是它 —— 所以它与 [recipes] 分开暴露，避免把两者混为一谈。
   final List<RecipeLite> staticRecipes;
+
+  /// 不进入浏览、搜索、推荐；保留历史收藏ID及其原始参数。
+  final List<RecipeLite> archivedRecipes;
+
+  late final List<RecipeLite> favoritesIndex = [...recipes, ...archivedRecipes];
 
   /// 「我的收录」条目（用户自己策展，当前 27 条）。
   ///
@@ -103,24 +115,41 @@ class RecipeRepository {
   }
 
   /// 从内置资产加载。
-  static Future<RecipeRepository> load() async {
-    final liteRaw = jsonDecode(await rootBundle.loadString(liteAssetPath));
+  static Future<RecipeRepository> load({AssetBundle? bundle}) async {
+    final assets = bundle ?? rootBundle;
+    final liteRaw = jsonDecode(await assets.loadString(liteAssetPath));
     final liteMap = liteRaw as Map<String, dynamic>;
     final metaJson = liteMap['meta'] as Map<String, dynamic>? ?? const {};
     final listJson = liteMap['recipes'] as List<dynamic>? ?? const [];
 
-    final staticRecipes = listJson
+    final selection = jsonDecode(
+      await assets.loadString(selectionAssetPath),
+    ) as Map<String, dynamic>;
+    final hiddenIds = (selection['hiddenIds'] as List).cast<String>().toSet();
+    final titleOverrides = Map<String, String>.from(
+      selection['titleOverrides'] as Map,
+    );
+    final allStatic = listJson
         .whereType<Map<String, dynamic>>()
-        .map(RecipeLite.fromJson)
+        .map(
+          (json) => RecipeLite.fromJson({
+            ...json,
+            'titleZh': ?titleOverrides[json['id']],
+          }),
+        )
+        .toList(growable: false);
+    final staticRecipes = allStatic
+        .where((r) => !hiddenIds.contains(r.id))
+        .toList(growable: false);
+    final archivedRecipes = allStatic
+        .where((r) => hiddenIds.contains(r.id))
         .toList(growable: false);
 
     // 「我的收录」：与静态库分开的资产文件，加载失败时**降级为无收录**而不是
     // 让整个配方库打不开（收录是增补内容，不该成为单点故障）。
     var curatedRecipes = <RecipeLite>[];
     try {
-      final cRaw = jsonDecode(
-        await rootBundle.loadString(curatedLiteAssetPath),
-      );
+      final cRaw = jsonDecode(await assets.loadString(curatedLiteAssetPath));
       curatedRecipes = ((cRaw as Map<String, dynamic>)['recipes'] as List)
           .whereType<Map<String, dynamic>>()
           .map(RecipeLite.fromJson)
@@ -137,12 +166,12 @@ class RecipeRepository {
     }
 
     addSizes(
-      jsonDecode(await rootBundle.loadString(imageSizesAssetPath))
+      jsonDecode(await assets.loadString(imageSizesAssetPath))
           as Map<String, dynamic>,
     );
     try {
       final cSizes = jsonDecode(
-        await rootBundle.loadString(curatedImageSizesAssetPath),
+        await assets.loadString(curatedImageSizesAssetPath),
       ) as Map<String, dynamic>;
       addSizes((cSizes['sizes'] as Map).cast<String, dynamic>());
     } catch (_) {
@@ -150,10 +179,17 @@ class RecipeRepository {
     }
 
     return RecipeRepository._(
-      meta: RecipesMeta.fromJson(metaJson),
+      assets,
+      meta: RecipesMeta.fromJson({
+        ...metaJson,
+        'count': staticRecipes.length,
+        'sourceCount': metaJson['count'],
+      }),
       staticRecipes: staticRecipes,
+      archivedRecipes: archivedRecipes,
       curatedRecipes: curatedRecipes,
       imageSizes: sizes,
+      titleOverrides: titleOverrides,
     );
   }
 
@@ -236,39 +272,50 @@ class RecipeRepository {
   ImageSize? coverSize(RecipeLite recipe) => imageSizes[recipe.coverRel];
 
   /// id → 轻量索引条目。首次访问时构建，供「我的配方」等按 id 回查。
-  late final Map<String, RecipeLite> _byId = {for (final r in recipes) r.id: r};
+  late final Map<String, RecipeLite> _byId = {
+    for (final r in favoritesIndex) r.id: r,
+  };
 
   /// 按 id 取轻量索引条目；不在索引里返回 null。
   RecipeLite? findLiteById(String id) => _byId[id];
 
-  /// 全量库缓存（静态库与收录**分开缓存**）。
+  /// 成功后直接使用模型；首次加载期间共享读取与解析任务。
   List<Recipe>? _fullCache;
   List<Recipe>? _curatedFullCache;
+  Future<List<Recipe>>? _fullLoading;
+  Future<List<Recipe>>? _curatedFullLoading;
 
   /// 按 id 取全量配方。
   ///
   /// 静态库与收录是两个资产文件，故分两次解析、分开缓存 ——
   /// 收录只有 26KB，不该为了查一条静态配方而把它一起读进来，反之亦然。
   Future<Recipe?> findFullById(String id) async {
-    if (id.startsWith('cur-')) {
-      var cached = _curatedFullCache;
-      if (cached == null) {
-        cached = await _loadFull(
-          curatedFullAssetPath,
-          canonicalizeParameters: true,
-        );
-        _curatedFullCache = cached;
-      }
-      for (final r in cached) {
-        if (r.id == id) return r;
-      }
-      return null;
-    }
-
-    var cached = _fullCache;
+    final curated = id.startsWith('cur-');
+    var cached = curated ? _curatedFullCache : _fullCache;
     if (cached == null) {
-      cached = await _loadFull(fullAssetPath);
-      _fullCache = cached;
+      final pending = curated
+          ? _curatedFullLoading ??= _loadFull(
+              curatedFullAssetPath,
+              canonicalizeParameters: true,
+            )
+          : _fullLoading ??= _loadFull(fullAssetPath);
+      try {
+        cached = await pending;
+        if (curated) {
+          _curatedFullCache = cached;
+        } else {
+          _fullCache = cached;
+        }
+      } finally {
+        // 失败不占住缓存；只释放本次任务，避免旧调用清掉新重试。
+        if (curated) {
+          if (identical(_curatedFullLoading, pending)) {
+            _curatedFullLoading = null;
+          }
+        } else if (identical(_fullLoading, pending)) {
+          _fullLoading = null;
+        }
+      }
     }
     for (final r in cached) {
       if (r.id == id) return r;
@@ -280,13 +327,16 @@ class RecipeRepository {
     String assetPath, {
     bool canonicalizeParameters = false,
   }) async {
-    final raw = jsonDecode(await rootBundle.loadString(assetPath));
+    final raw = jsonDecode(await _bundle.loadString(assetPath));
     final list =
         (raw as Map<String, dynamic>)['recipes'] as List<dynamic>? ?? const [];
     return list
         .whereType<Map<String, dynamic>>()
         .map((json) {
-          final r = Recipe.fromJson(json);
+          final r = Recipe.fromJson({
+            ...json,
+            'titleZh': ?_titleOverrides[json['id']],
+          });
           if (!canonicalizeParameters) return r;
           // 收录的参数键是**中文**且写法不统一（同一项最多 3 种写法），
           // 直接进显示层会全部并列排在最后（都不在 libParamOrder 里），顺序乱。
@@ -298,6 +348,9 @@ class RecipeRepository {
             id: r.id,
             title: r.title,
             titleZh: r.titleZh,
+            cameraName: r.cameraName,
+            sourceFacts: r.sourceFacts,
+            cameraCompatibility: r.cameraCompatibility,
             category: r.category,
             date: r.date,
             url: r.url,

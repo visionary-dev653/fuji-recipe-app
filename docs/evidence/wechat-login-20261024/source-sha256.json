@@ -1,0 +1,12 @@
+{
+  "lib/core/community/auth/wechat_auth.dart": "f9a47abf1c2d5e5fec012c101553b5843725fd65f5355e6109bd087aeafc34da",
+  "lib/ui/community/wechat_login_sheet.dart": "043914b6c170c8469e4b2d490cf14751d9d22c26928c1ba470dbc9d754b2677e",
+  "android/app/src/main/kotlin/com/filmrecipeadvisor/film_recipe_advisor/auth/WechatAttemptGuard.kt": "0cad7a79569aa10db8c568c5f5c3aca73ce6d09ae21e14c8c12155f3061f8532",
+  "android/app/src/main/kotlin/com/filmrecipeadvisor/film_recipe_advisor/auth/WechatAuthPlugin.kt": "ee7af33043773f4bbaf36e9380651f57d172f6e32e11b257509b14c5d1efd322",
+  "android/app/src/main/kotlin/com/filmrecipeadvisor/film_recipe_advisor/auth/EncryptedSessionVault.kt": "1469a4a48f130265488a4d790642310aa5aec43f77000dec3c9e6538cac64ac1",
+  "android/app/src/main/kotlin/com/filmrecipeadvisor/film_recipe_advisor/wxapi/WXEntryActivity.kt": "354bda6ca87ff9e1108f624351c58419ff2b901d0b9a1e4d20fb6484c273b92b",
+  "server/community-auth/cloudbase-store.cjs": "4041e7854cd84849329cff4f78606a46f60f670c7d2694a588883466aa8b40b4",
+  "server/community-auth/server.cjs": "4692f639d0c2b41e461608daacb3167cd0377a601c1b9e9fd4ac4dbe5cccbedf",
+  "server/community-auth/auth.cjs": "78b32e5515cc3db4946542e7dc38f2404e3c55fcfbac90de3cce38c1b86413ee",
+  "server/community-auth/package-lock.json": "0b1f485a5b6d5f3dbbe8a0e79d61d9037e4bcecbeccb8c52c1aadb564cc68911"
+}

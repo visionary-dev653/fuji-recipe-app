@@ -1,0 +1,26 @@
+{
+ "note": "已缓存来源HTML的data-orig-size事实；不下载图片，不依赖项目外缓存重建。",
+ "facts": [
+  {
+   "url": "https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/09/55549619049_14facf7edb_h.jpg",
+   "width": 1600,
+   "height": 1067,
+   "articleUrl": "https://fujixweekly.com/2026/09/29/cinestill-800t-v2-a-fujifilm-recipes-for-x-trans-v-cameras/",
+   "htmlSha256": "94ed9944b33bb70866784c621851c33fd0f6a46bf84568595323489b34d641e5"
+  },
+  {
+   "url": "https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/09/55549831670_0de6b74762_h.jpg",
+   "width": 1067,
+   "height": 1600,
+   "articleUrl": "https://fujixweekly.com/2026/09/29/cinestill-800t-v2-a-fujifilm-recipes-for-x-trans-v-cameras/",
+   "htmlSha256": "94ed9944b33bb70866784c621851c33fd0f6a46bf84568595323489b34d641e5"
+  },
+  {
+   "url": "https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/09/55556312972_084efb7175_h.jpg",
+   "width": 1600,
+   "height": 1067,
+   "articleUrl": "https://fujixweekly.com/2026/09/29/cinestill-800t-v2-a-fujifilm-recipes-for-x-trans-v-cameras/",
+   "htmlSha256": "94ed9944b33bb70866784c621851c33fd0f6a46bf84568595323489b34d641e5"
+  }
+ ]
+}

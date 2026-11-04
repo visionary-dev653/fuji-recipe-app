@@ -1,0 +1,33 @@
+{
+  "apk": "build/app/outputs/flutter-apk/胶片配方顾问-样片缓存修复-20261020.apk",
+  "size_bytes": 63690050,
+  "sha256": "d1005fc6c56defd5af54c0aa0a9f2fcf06011a6b5b5a03ce0275648c5a24c2af",
+  "release_build": "passed",
+  "full_flutter_tests": 827,
+  "dart_analyze": "No issues found",
+  "internet_permission": true,
+  "bluetooth_or_location_permission": false,
+  "install_status": "Success",
+  "cold_start_status": "verified_two_distinct_processes",
+  "build_note": "Initial dependency TLS failure; added existing mirror repositories to plugin buildscript scope; final release build passed after Gradle automatic retry.",
+  "installed_sha256_matches": true,
+  "device_model": "PHK110",
+  "android_release": "16",
+  "cold_start_pids": [
+    "12659",
+    "13655"
+  ],
+  "first_start_online_count": 9,
+  "second_start_cache_count": 9,
+  "second_start_online_count": 0,
+  "visual_verification": [
+    "cold-1-home.png",
+    "cold-2-early.png",
+    "cold-2-home.png",
+    "detail-samples.png",
+    "fullscreen-sample.png"
+  ],
+  "app_data_cleared": false,
+  "network_settings_changed": false,
+  "existing_favorites_visible": 1
+}

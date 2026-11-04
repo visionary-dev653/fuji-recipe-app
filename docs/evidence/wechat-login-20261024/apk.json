@@ -1,0 +1,12 @@
+{
+  "path": "/Volumes/mac外置尿袋/dev-cache/build/film_recipe_advisor/app/outputs/flutter-apk/胶片配方顾问-微信登录接入待配置-20261024.apk",
+  "size": 64952838,
+  "sha256": "21e9ac25577e2d5401a27b05d6f3e37beaf7b8b3c9b1b2c3ae1642d0c01507e1",
+  "installed": true,
+  "wechatLiveVerified": false,
+  "communityPublishingAvailable": false,
+  "installedDevice": "PKB110 / Android 17",
+  "installedSha256": "21e9ac25577e2d5401a27b05d6f3e37beaf7b8b3c9b1b2c3ae1642d0c01507e1",
+  "installationEvidence": "docs/evidence/phone-wechat-install-20261024/artifact.json",
+  "deviceUiVerified": false
+}

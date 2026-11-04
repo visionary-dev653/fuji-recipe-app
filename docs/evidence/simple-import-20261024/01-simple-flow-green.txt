@@ -1,0 +1,24 @@
+00:00 +0: loading /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart
+00:00 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_recovery_test.dart: 备份落盘失败时不会进行参数写入
+00:00 +1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +2: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +3: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +4: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +5: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +6: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +7: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +9: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +11: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +12: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +13: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +14: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +15: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:00 +16: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:00 +17: All tests passed!

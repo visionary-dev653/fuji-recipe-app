@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.filmrecipeadvisor.film_recipe_advisor/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.filmrecipeadvisor.film_recipe_advisor/.MainActivity
+TotalTime: 403
+WaitTime: 411
+Complete

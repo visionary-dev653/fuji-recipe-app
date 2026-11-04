@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "operation": "boundedBackupDownload",
+  "apkSha256": "bf7c427a8801aa4ddffb0f3a516af5a938dfb6f0b8a764fb30a79a5e6a67094a",
+  "startedAt": "21:56:18.627",
+  "connectedAt": "21:56:19.847",
+  "mtuAt": "21:56:19.934",
+  "mtu": 255,
+  "profile": "red",
+  "serviceCount": 14,
+  "identityReadPassed": true,
+  "identityWriteAcknowledged": true,
+  "phoneNameWriteAcknowledged": true,
+  "firmwareVersion": "02.50",
+  "subscriptions": [
+    {
+      "name": "backupReady",
+      "cccd": "0200",
+      "acknowledged": true
+    },
+    {
+      "name": "fileTransaction",
+      "cccd": "0100",
+      "acknowledged": true
+    }
+  ],
+  "backupRequestHex": "0100",
+  "backupRequestAcknowledgedAt": "21:56:20.809",
+  "outcome": "No backup READY indication in 10 seconds; automatically closed own GATT",
+  "bytesReceived": 0,
+  "chunkCount": 0,
+  "fileSaved": false,
+  "protocolAuthenticated": false,
+  "recipeWriteAttempted": false,
+  "restoreAttempted": false,
+  "notes": [
+    "ATT write acknowledgements do not establish full application authentication",
+    "No raw identity, device address, serial or backup payload retained in this evidence",
+    "Next comparison follows official CCCD order and 3-second stabilization before request"
+  ]
+}

@@ -1,0 +1,243 @@
+--- before/android/app/build.gradle.kts
++++ after/android/app/build.gradle.kts
+@@ -51,3 +51,9 @@
+ flutter {
+     source = "../.."
+ }
++
++// 微信官方 SDK，版本固定。
++dependencies {
++    implementation("com.tencent.mm.opensdk:wechat-sdk-android:6.8.40")
++    testImplementation("junit:junit:4.13.2")
++}
+--- before/android/app/src/main/AndroidManifest.xml
++++ after/android/app/src/main/AndroidManifest.xml
+@@ -18,6 +18,8 @@
+ 
+     <application
+         android:label="胶片配方顾问"
++        android:fullBackupContent="@xml/community_backup_rules"
++        android:dataExtractionRules="@xml/community_data_extraction_rules"
+         android:name="${applicationName}"
+         android:icon="@mipmap/ic_launcher">
+         <activity
+@@ -52,6 +54,7 @@
+                 android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                 android:resource="@xml/device_filter" />
+         </activity>
++        <activity android:name=".wxapi.WXEntryActivity" android:exported="true" android:launchMode="singleTop" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+         <!-- Don't delete the meta-data below.
+              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+         <meta-data
+@@ -64,6 +67,7 @@
+ 
+          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+     <queries>
++        <package android:name="com.tencent.mm" />
+         <intent>
+             <action android:name="android.intent.action.PROCESS_TEXT"/>
+             <data android:mimeType="text/plain"/>
+--- before/android/app/src/main/kotlin/com/filmrecipeadvisor/film_recipe_advisor/MainActivity.kt
++++ after/android/app/src/main/kotlin/com/filmrecipeadvisor/film_recipe_advisor/MainActivity.kt
+@@ -1,21 +1,26 @@
+ package com.filmrecipeadvisor.film_recipe_advisor
+ 
++import com.filmrecipeadvisor.film_recipe_advisor.auth.WechatAuthPlugin
+ import com.filmrecipeadvisor.film_recipe_advisor.usb.FujiUsbPlugin
+ import io.flutter.embedding.android.FlutterActivity
+ import io.flutter.embedding.engine.FlutterEngine
+ 
+ class MainActivity : FlutterActivity() {
+ 
++    private var wechatAuth: WechatAuthPlugin? = null
+     private var fujiUsb: FujiUsbPlugin? = null
+ 
+     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+         super.configureFlutterEngine(flutterEngine)
++        wechatAuth=WechatAuthPlugin(this,flutterEngine.dartExecutor.binaryMessenger).also { it.attach() }
+         // 在此注册（而不是走 GeneratedPluginRegistrant）—— 本插件在 app 模块内，
+         // 拿 Activity 上下文最直接，USB 权限对话框必须由 Activity 发起。
+         fujiUsb = FujiUsbPlugin(this, flutterEngine.dartExecutor.binaryMessenger).also { it.attach() }
+     }
+ 
+     override fun onDestroy() {
++        wechatAuth?.detach()
++        wechatAuth=null
+         fujiUsb?.detach()
+         fujiUsb = null
+         super.onDestroy()
+--- before/lib/ui/community/community_feed_page.dart
++++ after/lib/ui/community/community_feed_page.dart
+@@ -1,28 +1,41 @@
+ import 'package:flutter/material.dart';
+ 
++import '../app_scope.dart';
++import 'wechat_login_sheet.dart';
++
+ /// 云端尚未接通时明确展示状态，不将本机草稿当作公开作品。
+ class CommunityFeedPage extends StatelessWidget {
+   const CommunityFeedPage({super.key});
+   @override
+-  Widget build(BuildContext context) => Scaffold(
+-    appBar: AppBar(title: const Text('配方社区')),
+-    body: const Center(
+-      child: Padding(
+-        padding: EdgeInsets.all(28),
+-        child: Column(
+-          mainAxisSize: MainAxisSize.min,
+-          children: [
+-            Icon(Icons.photo_library_outlined, size: 48),
+-            SizedBox(height: 20),
+-            Text(
+-              '用照片交流你的色彩',
+-              style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
+-            ),
+-            SizedBox(height: 12),
+-            Text('社区服务尚未接通。\n你可以先在「我的配方」创建并保存草稿。', textAlign: TextAlign.center),
+-          ],
++  Widget build(BuildContext context) {
++    final auth = AppScope.maybeOf(context)?.community?.auth;
++    return Scaffold(
++      appBar: AppBar(title: const Text('配方社区')),
++      body: Center(
++        child: Padding(
++          padding: const EdgeInsets.all(28),
++          child: Column(
++            mainAxisSize: MainAxisSize.min,
++            children: [
++              const Icon(Icons.photo_library_outlined, size: 48),
++              const SizedBox(height: 20),
++              const Text(
++                '用照片交流你的色彩',
++                style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
++              ),
++              const SizedBox(height: 12),
++              const Text(
++                '社区服务尚未接通。\n你可以先在「我的配方」创建并保存草稿。',
++                textAlign: TextAlign.center,
++              ),
++              if (auth != null) ...[
++                const SizedBox(height: 12),
++                WechatAccountButton(auth: auth),
++              ],
++            ],
++          ),
+         ),
+       ),
+-    ),
+-  );
++    );
++  }
+ }
+--- before/lib/ui/community/my_recipes_page.dart
++++ after/lib/ui/community/my_recipes_page.dart
+@@ -9,6 +9,7 @@
+ import '../app_widgets.dart';
+ import '../favorites/favorites_page.dart';
+ import 'recipe_editor_page.dart';
++import 'wechat_login_sheet.dart';
+ 
+ class MyRecipesPage extends StatefulWidget {
+   const MyRecipesPage({
+@@ -27,6 +28,12 @@
+ }
+ 
+ class _MyRecipesPageState extends State<MyRecipesPage> {
++  @override
++  void initState() {
++    super.initState();
++    widget.community.auth.restore();
++  }
++
+   int _section = 0;
+   String? _error;
+   bool _loading = false;
+@@ -113,6 +120,13 @@
+                 icon: const Icon(Icons.add, size: 28),
+               ),
+             ),
++            Align(
++              alignment: Alignment.centerLeft,
++              child: Padding(
++                padding: const EdgeInsets.symmetric(horizontal: 12),
++                child: WechatAccountButton(auth: widget.community.auth),
++              ),
++            ),
+             Padding(
+               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+               child: SegmentedButton<int>(
+--- before/lib/ui/community/recipe_editor_page.dart
++++ after/lib/ui/community/recipe_editor_page.dart
+@@ -10,6 +10,7 @@
+ import '../../core/community/recipe_definition.dart';
+ import '../../core/community/draft_media_store.dart';
+ import '../app_theme.dart';
++import 'wechat_login_sheet.dart';
+ 
+ class RecipeEditorPage extends StatefulWidget {
+   const RecipeEditorPage({
+@@ -143,6 +144,11 @@
+   }
+ 
+   Future<void> _publish() async {
++    final auth = widget.controller.auth;
++    if (auth.configured && auth.session == null) {
++      if (!await showWechatLogin(context, auth)) return;
++      if (!mounted) return;
++    }
+     final validation = d.recipe.validate();
+     if (d.recipe.value('wbMode') == 'custom' && d.description.trim().isEmpty) {
+       setState(() => _error = '请在说明中补充自定义白平衡的测量条件');
+@@ -629,7 +635,7 @@
+     ],
+     const SizedBox(height: 20),
+     const Text(
+-      '社区登录与上传服务尚未接通。当前可以完整保存草稿；接通后将自动上传并提交。',
++      '微信登录已接入，尚需完成移动应用配置。当前照片上传与发布服务尚未接通，可以先保存草稿。',
+       style: TextStyle(fontSize: 12, color: AppColors.muted),
+     ),
+   ];
+--- before/test/android_app_configuration_test.dart
++++ after/test/android_app_configuration_test.dart
+@@ -3,7 +3,7 @@
+ import 'package:flutter_test/flutter_test.dart';
+ 
+ Set<String> _declarations(String manifest, String tag) =>
+-    RegExp('<$tag\\b[^>]*android:name="([^"]+)"[^>]*>')
++    RegExp('<$tag(?=[\\s/>])[^>]*android:name="([^"]+)"[^>]*>')
+         .allMatches(manifest)
+         .map((match) => match.group(1)!)
+         .toSet();
+@@ -12,6 +12,32 @@
+   final mainManifest = File('android/app/src/main/AndroidManifest.xml')
+       .readAsStringSync();
+ 
++  test('XML声明匹配不会把activity-alias当作activity', () {
++    const xml =
++        '<activity-alias android:name="alias" /><activity android:name="real" />';
++    expect(_declarations(xml, 'activity'), {'real'});
++    expect(_declarations(xml, 'activity-alias'), {'alias'});
++  });
++
++  test('微信授权回调和调试包别名均指向本应用的SDK回调入口', () {
++    final debug = File('android/app/src/debug/AndroidManifest.xml')
++        .readAsStringSync();
++    expect(
++      _declarations(mainManifest, 'activity'),
++      contains('.wxapi.WXEntryActivity'),
++    );
++    expect(_declarations(debug, 'activity-alias'), {
++      r'${applicationId}.wxapi.WXEntryActivity',
++    });
++    expect(
++      debug,
++      contains(
++        'android:targetActivity="com.filmrecipeadvisor.film_recipe_advisor.wxapi.WXEntryActivity"',
++      ),
++    );
++    expect(_declarations(mainManifest, 'package'), contains('com.tencent.mm'));
++  });
++
+   test('正式包声明联网权限，样片不依赖 debug 或 profile 清单', () {
+     expect(
+       _declarations(mainManifest, 'uses-permission'),

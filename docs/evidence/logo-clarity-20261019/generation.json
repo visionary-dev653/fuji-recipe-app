@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen",
+  "mode": "transparent edit",
+  "source_reference": "docs/evidence/logo-clarity-20261019/logo-before.png",
+  "generated_source": "/Users/xingchen/.codex/generated_images/01a14a3d-7384-7733-a68f-3fd728cb29c9/exec-9f6f09ec-cfc5-4aea-a75b-856e1c50e76c.png",
+  "asset": "assets/brand/fujifilm-logo.png",
+  "sha256": "cfa3bdab44018789235756fccd947d5e16f58e7cae73166d3bc40d45cac8d1e6",
+  "canvas": [
+    2149,
+    732
+  ],
+  "sample_bounds": [
+    6,
+    182,
+    2148,
+    544
+  ],
+  "destination_fraction": [
+    0,
+    0.039285714285714285,
+    0.9940159574468085,
+    0.975
+  ],
+  "prompt": "generation-prompt.txt"
+}

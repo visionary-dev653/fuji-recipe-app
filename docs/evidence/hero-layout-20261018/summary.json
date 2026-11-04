@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-18",
+  "targeted_tests_passed": 13,
+  "analysis": "No issues found",
+  "install": "Success",
+  "apk": "/Users/xingchen/.codex/artifacts/app-alignment-20261018/film-recipe-advisor-20261018-hero-layout-arm64-debug.apk",
+  "apk_sha256": "5fb908633a145843c9ae53af6c2e76c3a8eb357a39304510ba82ba27ea5c221c",
+  "device": "OnePlus PHK110 Android 16",
+  "phone_verification": {
+    "native_labels_visible": true,
+    "button_below_photos": true,
+    "no_photo_or_frame_edges_cut": true,
+    "photo_import_route": true,
+    "returned_to_second_slide": true
+  },
+  "browser_preview": "http://127.0.0.1:55597/hero-after.png",
+  "evidence": [
+    "before.png",
+    "after.png",
+    "after.xml",
+    "photo-import.xml",
+    "final.png",
+    "final.xml"
+  ]
+}

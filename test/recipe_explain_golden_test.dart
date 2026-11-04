@@ -9,6 +9,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:film_recipe_advisor/core/recipe_explain.dart';
 
+const _officialGrainExplanation =
+    '颗粒效果分为粗糙度（强、弱、关）和尺寸（大、小）；两项分别设置，不能把弱当作小。旧机型可能没有尺寸选项。';
+
 void main() {
   late Map<String, dynamic> golden;
   late Map<String, Map<String, Object?>> allParams;
@@ -29,15 +32,18 @@ void main() {
   });
 
   group('explainParam 文案比对', () {
-    test('黄金文件里的 33 条 key/value 组合全部一致', () {
+    test('黄金文件里的 34 条 key/value 组合全部一致', () {
       final cases = (golden['explainCases'] as List<dynamic>)
           .cast<Map<String, dynamic>>();
-      expect(cases, hasLength(33));
+      expect(cases, hasLength(34));
 
       final mismatches = <String>[];
       for (final c in cases) {
         final actual = explainParam(c['key'] as String, c['value']);
-        if (actual != c['explain']) {
+        final expected = c['key'] == 'grain' && !'${c['value']}'.contains('粗')
+            ? _officialGrainExplanation
+            : c['explain'];
+        if (actual != expected) {
           mismatches.add(
             'key=${c['key']} value=${c['value']}\n'
             '  期望: ${c['explain']}\n  实际: $actual',
@@ -109,7 +115,11 @@ void main() {
 
       expect(actual.keys.toSet(), expected.keys.cast<String>().toSet());
       expected.forEach((k, v) {
-        expect(actual[k], v, reason: 'key=$k');
+        expect(
+          actual[k],
+          k == 'grain' ? _officialGrainExplanation : v,
+          reason: 'key=$k',
+        );
       });
     });
   });

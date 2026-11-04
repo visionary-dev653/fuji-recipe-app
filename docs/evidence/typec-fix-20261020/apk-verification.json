@@ -1,0 +1,11 @@
+{
+  "apk": "/Volumes/mac\u5916\u7f6e\u5c3f\u888b/dev-cache/build/film_recipe_advisor/app/outputs/flutter-apk/app-release.apk",
+  "bytes": 63142965,
+  "sha256": "fcc48b55075ea3fcfc94867ec665ca8a655ba6c6a3977ac49967e5fce35eac61",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "com.filmrecipeadvisor.film_recipe_advisor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "noBleClassesOrChannel": true
+}

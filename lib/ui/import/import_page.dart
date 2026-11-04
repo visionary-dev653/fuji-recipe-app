@@ -5,13 +5,11 @@
 /// 版面与几何**全部**来自已差分测试的 `lib/core/watermark.dart`
 /// （`buildWatermarkPlan` + `buildFooterLayout`），本页只负责交互与落盘。
 ///
-/// 与源实现的范围差异（写在这里避免误判为缺陷）：
-/// - **只做经典白边**（源实现的 `styleGroup='classic'`）。艺术边框 / 社交卡 /
-///   拍立得（共 33 款素材贴图）尚未迁移 —— 它们依赖 `artFrameLayouts` /
-///   `socialFrameLayouts` 几何表与素材图，是独立的一块。
+/// 提供经典白边、社交卡与拍立得，款式缩略图直接复用原始素材。
+/// 与源实现的范围差异：
 /// - 分享码位置留空：小程序码属于微信生态，Flutter 侧没有对应物
 ///   （源实现里它也只是分享入口，不是成片内容）。
-/// - 保存落到 App 文档目录；写系统相册需要额外插件权限，尚未接入。
+/// - 保存结果同时呈现本机文件与系统相册的实际写入状态。
 library;
 
 import 'dart:io';
@@ -26,8 +24,12 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../core/frame_layouts.g.dart';
 import '../../core/output_registry.dart';
+import '../../core/photo_metadata.dart';
 import '../../core/watermark.dart';
+import '../app_theme.dart';
+import '../app_widgets.dart';
 import 'frame_painter.dart';
+import 'photo_geometry.dart';
 import 'watermark_painter.dart';
 
 /// 成片的文件名前缀。
@@ -39,11 +41,9 @@ const String outputBaseName = 'film_recipe';
 /// 成片写入系统相册时的相册名。
 const String outputAlbum = '胶片配方顾问';
 
-/// 风格分组。与源实现 `import.js` 的 four 组一致：
-/// classic 经典白边 / art 艺术边框 / social 社交卡（soc*）/ polaroid 拍立得（pol*）。
+/// 编辑器展示的三个风格分组。艺术边框仅保留底层素材兼容，不再提供入口。
 const List<({String key, String label})> styleGroups = [
   (key: 'classic', label: '经典白边'),
-  (key: 'art', label: '艺术边框'),
   (key: 'social', label: '社交卡'),
   (key: 'polaroid', label: '拍立得'),
 ];
@@ -115,10 +115,24 @@ bool isOwnOutputName(String name) {
 }
 
 class ImportPage extends StatefulWidget {
-  const ImportPage({super.key, this.picker});
+  const ImportPage({
+    super.key,
+    this.picker,
+    this.imageDecoder,
+    this.outputRegistry,
+    this.metadataReader,
+  });
 
   /// 图片选择器。测试可注入，避免真实拉起系统相册。
   final ImagePicker? picker;
+
+  /// 解码与持久化是异步 IO 边界，可注入以复现慢请求与失败。
+  final Future<ui.Image> Function(Uint8List bytes, int? targetWidth)?
+  imageDecoder;
+  final OutputRegistry? outputRegistry;
+
+  /// 读取所选文件的真实拍摄信息；测试可控制此异步边界。
+  final Future<PhotoMetadata> Function(Uint8List bytes)? metadataReader;
 
   @override
   State<ImportPage> createState() => _ImportPageState();
@@ -133,6 +147,8 @@ class _ImportPageState extends State<ImportPage> {
   /// logo 源字节（用于按绘制尺寸重新解码）与当前解码目标宽度。
   Uint8List? _logoBytes;
   int? _logoDecodedFor;
+  int _logoDecodeToken = 0;
+  int? _logoPendingWidth;
 
   /// 照片源字节与当前解码目标宽度。
   Uint8List? _photoBytes;
@@ -149,20 +165,23 @@ class _ImportPageState extends State<ImportPage> {
 
   /// 解码竞态令牌：慢的那次解码回来时若已过期就丢弃。
   int _decodeToken = 0;
+  int? _photoPendingWidth;
+  Uint8List? _photoPendingBytes;
 
   /// 成片尺寸记录（用于识别「把自己的成片再导入」）。
-  final OutputRegistry _outputs = OutputRegistry();
+  late final OutputRegistry _outputs =
+      widget.outputRegistry ?? OutputRegistry();
+  late final Future<void> _outputsReady;
+  bool _assetsInitialized = false;
 
   String _borderWidth = 'medium';
+  final _categoryScroll = ScrollController(initialScrollOffset: 180);
 
   /// 边框内照片的拖动选位（-0.5 ~ 0.5，仅可拖动款生效）。
   double _panX = 0;
   double _panY = 0;
-  bool _showTime = true;
   bool _showParams = true;
-  String _author = '';
-  String _cameraModel = '';
-  String _paramsText = '';
+  PhotoMetadata _metadata = PhotoMetadata.empty;
 
   /// 当前分组与选中款。
   String _styleGroup = defaultStyleGroup;
@@ -172,6 +191,9 @@ class _ImportPageState extends State<ImportPage> {
   ui.Image? _sprite;
   ui.Image? _textImage;
   int _spriteToken = 0;
+  bool _spriteLoading = false;
+  String? _spriteError;
+  String? _loadedSpriteKey;
 
   /// 经典白边的计划；非经典分组为 null。
   WatermarkPlan? _plan;
@@ -188,12 +210,27 @@ class _ImportPageState extends State<ImportPage> {
   @override
   void initState() {
     super.initState();
+    _outputsReady = _outputs.load().catchError((Object error) {
+      debugPrint('[IMPORT] 成片记录读取失败：$error');
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_assetsInitialized) return;
+    _assetsInitialized = true;
+    // 读取继承的 AssetBundle 必须等依赖可用；默认款无需用户切组即可就绪。
     _loadLogo();
-    _outputs.load();
+    _loadSprite();
   }
 
   @override
   void dispose() {
+    ++_decodeToken;
+    ++_logoDecodeToken;
+    ++_spriteToken;
+    _categoryScroll.dispose();
     _photo?.dispose();
     _logo?.dispose();
     _sprite?.dispose();
@@ -205,9 +242,10 @@ class _ImportPageState extends State<ImportPage> {
     try {
       final data = await DefaultAssetBundle.of(context)
           .load('assets/brand/fujifilm-logo.png');
+      if (!mounted) return;
       _logoBytes = data.buffer.asUint8List();
       // 先按一个够用的尺寸解码；真正常用的是 _ensureLogoFor（按绘制尺寸）
-      await _ensureLogoFor(512);
+      await _ensureLogoFor(_plan?.brandLogoWidth ?? 512);
     } catch (_) {
       // logo 缺失不影响成片主体，静默留白
     }
@@ -219,15 +257,18 @@ class _ImportPageState extends State<ImportPage> {
   /// mipmap 多级降采样，把 1504px 的 logo 一次性画到 317px 只会采样少量源像素，
   /// 细节全丢（实测商标糊成一团）。而解码器的 `targetWidth` 走的是带正确滤波的
   /// 缩放通路，先解到接近目标尺寸，绘制时就只剩很小的缩放。
-  static Future<ui.Image> _decodeAt(Uint8List bytes, int? targetWidth) async {
+  Future<ui.Image> _decodeAt(Uint8List bytes, int? targetWidth) async {
+    final decoder = widget.imageDecoder;
+    if (decoder != null) return decoder(bytes, targetWidth);
     final codec = await ui.instantiateImageCodec(
       bytes,
       targetWidth: targetWidth,
     );
-    final frame = await codec.getNextFrame();
-    final image = frame.image;
-    codec.dispose();
-    return image;
+    try {
+      return (await codec.getNextFrame()).image;
+    } finally {
+      codec.dispose();
+    }
   }
 
   /// 确保 logo 的解码尺寸匹配当前绘制尺寸。
@@ -235,12 +276,16 @@ class _ImportPageState extends State<ImportPage> {
     final bytes = _logoBytes;
     if (bytes == null || drawnWidth <= 0) return;
     final want = drawnWidth.ceil();
+    if (_logoPendingWidth == want) return;
+    final token = ++_logoDecodeToken;
+    _logoPendingWidth = null;
     if (_logoDecodedFor != null && (_logoDecodedFor! - want).abs() <= 24) {
       return;
     }
+    _logoPendingWidth = want;
     try {
       final img = await _decodeAt(bytes, want);
-      if (!mounted) {
+      if (!mounted || token != _logoDecodeToken) {
         img.dispose();
         return;
       }
@@ -249,6 +294,8 @@ class _ImportPageState extends State<ImportPage> {
       setState(() => _logo = img);
     } catch (_) {
       // 忽略：logo 缺失不影响成片主体
+    } finally {
+      if (token == _logoDecodeToken) _logoPendingWidth = null;
     }
   }
 
@@ -260,11 +307,21 @@ class _ImportPageState extends State<ImportPage> {
     final want = math.min(drawnWidth.ceil(), _sourceWidth);
     if (want <= 0) return;
     if (!force &&
+        _photoPendingWidth == want &&
+        identical(_photoPendingBytes, bytes)) {
+      return;
+    }
+    // 即使重用当前解码，也必须让上一尺寸的慢请求失效。
+    final token = ++_decodeToken;
+    _photoPendingWidth = null;
+    _photoPendingBytes = null;
+    if (!force &&
         _photoDecodedFor != null &&
         (_photoDecodedFor! - want).abs() <= (_photoDecodedFor! * 0.15)) {
       return;
     }
-    final token = ++_decodeToken;
+    _photoPendingWidth = want;
+    _photoPendingBytes = bytes;
     try {
       final img = await _decodeAt(bytes, want);
       if (!mounted || token != _decodeToken) {
@@ -276,10 +333,16 @@ class _ImportPageState extends State<ImportPage> {
       setState(() => _photo = img);
     } catch (_) {
       // 忽略：保留上一张
+    } finally {
+      if (token == _decodeToken) {
+        _photoPendingWidth = null;
+        _photoPendingBytes = null;
+      }
     }
   }
 
   Future<void> _pick() async {
+    if (_busy) return;
     setState(() {
       _busy = true;
       _error = null;
@@ -287,13 +350,15 @@ class _ImportPageState extends State<ImportPage> {
     });
     try {
       final picked = await _picker.pickImage(source: ImageSource.gallery);
-      if (picked == null) return;
+      if (picked == null || !mounted) return;
 
       // 选择器返回的 name 因平台而异（Android 实测给的是 MediaStore 的 ID 名，
       // 如 1000079626.png，**不是**展示名）—— 所以文件名只当作辅助判据。
       debugPrint('[IMPORT] 选择器返回 name="${picked.name}" path="${picked.path}"');
 
       final bytes = await picked.readAsBytes();
+      await _outputsReady;
+      if (!mounted) return;
       // 先按原尺寸解一张，才能算出计划与判断尺寸；随后会按窗口尺寸重解
       final img = await _decodeAt(bytes, null);
       if (!mounted) {
@@ -311,19 +376,40 @@ class _ImportPageState extends State<ImportPage> {
       );
       if (byName || bySize) {
         final go = await _confirmRewatermark();
-        if (go != true) {
+        if (!mounted || go != true) {
           img.dispose();
           return;
         }
       }
 
+      // 读取用户本次选择的原文件。解析放在后台，不对成片或缩略图猜测参数。
+      PhotoMetadata metadata;
+      try {
+        metadata =
+            await (widget.metadataReader?.call(bytes) ??
+                readPhotoMetadata(bytes));
+      } catch (_) {
+        // EXIF 缺失或损坏不影响照片导入，必须清空而不是沿用上一张。
+        metadata = PhotoMetadata.empty;
+      }
+      if (!mounted) {
+        img.dispose();
+        return;
+      }
+
       _photoBytes = bytes;
+      ++_decodeToken;
+      _photoPendingWidth = null;
+      _photoPendingBytes = null;
       _photoDecodedFor = null;
       _photo?.dispose();
       setState(() {
         _photo = img;
+        _metadata = metadata;
         _sourceWidth = img.width;
         _sourceHeight = img.height;
+        _panX = 0;
+        _panY = 0;
       });
       _rebuildPlan();
     } catch (e) {
@@ -358,10 +444,13 @@ class _ImportPageState extends State<ImportPage> {
 
   /// 切换风格分组。切组时选中该组第一张卡（源实现口径）。
   void _selectGroup(String group) {
-    if (group == _styleGroup) return;
+    if (_busy || group == _styleGroup) return;
     setState(() {
       _styleGroup = group;
       _frameKey = defaultFrameKeyOf(group);
+      _panX = 0;
+      _panY = 0;
+      _error = null;
     });
     _loadSprite();
     _rebuildPlan();
@@ -369,8 +458,13 @@ class _ImportPageState extends State<ImportPage> {
 
   /// 选择某一款。
   void _selectFrame(String key) {
-    if (key == _frameKey) return;
-    setState(() => _frameKey = key);
+    if (_busy || key == _frameKey) return;
+    setState(() {
+      _frameKey = key;
+      _panX = 0;
+      _panY = 0;
+      _error = null;
+    });
     _loadSprite();
     _rebuildPlan();
   }
@@ -379,43 +473,58 @@ class _ImportPageState extends State<ImportPage> {
   ///
   /// 源实现在云存储按需下载 + 本地缓存；APP 侧素材内置，直接读 asset。
   Future<void> _loadSprite() async {
-    if (_styleGroup == 'classic') return;
-    final path = spriteAssetOf(_styleGroup, _frameKey);
-    if (path == null) return;
     final token = ++_spriteToken;
+    final group = _styleGroup;
+    final frameKey = _frameKey;
+    final path = spriteAssetOf(group, frameKey);
+    final textPath = textAssetOf(frameKey);
+    final bundle = DefaultAssetBundle.of(context);
+    final previousSprite = _sprite;
+    final previousText = _textImage;
+    setState(() {
+      _sprite = null;
+      _textImage = null;
+      _loadedSpriteKey = null;
+      _spriteError = null;
+      _spriteLoading = group != 'classic';
+    });
+    previousSprite?.dispose();
+    previousText?.dispose();
+    if (group == 'classic') return;
+    ui.Image? img;
+    ui.Image? text;
     try {
-      final data = await DefaultAssetBundle.of(context).load(path);
-      final img = await _decodeAt(data.buffer.asUint8List(), null);
-      if (!mounted || token != _spriteToken) {
-        img.dispose();
-        return;
-      }
-
-      ui.Image? text;
-      final textPath = textAssetOf(_frameKey);
+      if (path == null) throw StateError('没有对应的边框素材');
+      final data = await bundle.load(path);
+      if (!mounted || token != _spriteToken) return;
+      img = await _decodeAt(data.buffer.asUint8List(), null);
+      if (!mounted || token != _spriteToken) return;
       if (textPath != null) {
-        try {
-          final tb = await DefaultAssetBundle.of(context).load(textPath);
-          text = await _decodeAt(tb.buffer.asUint8List(), null);
-        } catch (_) {
-          // 文字条缺失不该让整款不可用：源实现按"素材失败"处理并提示，
-          // 这里退化为不画文字条（底图仍在），并在界面上标注。
-        }
+        final tb = await bundle.load(textPath);
+        if (!mounted || token != _spriteToken) return;
+        text = await _decodeAt(tb.buffer.asUint8List(), null);
       }
-
-      if (!mounted || token != _spriteToken) {
-        img.dispose();
-        text?.dispose();
-        return;
-      }
+      if (!mounted || token != _spriteToken) return;
       setState(() {
-        _sprite?.dispose();
         _sprite = img;
-        _textImage?.dispose();
         _textImage = text;
+        _loadedSpriteKey = '$group/$frameKey';
+        _spriteLoading = false;
       });
+      // 所有权转交给页面，finally 只释放未提交或过期的临时图像。
+      img = null;
+      text = null;
     } catch (e) {
-      if (mounted) setState(() => _error = '边框素材加载失败：$e');
+      if (mounted && token == _spriteToken) {
+        debugPrint('[IMPORT] 边框素材加载失败：$e');
+        setState(() {
+          _spriteLoading = false;
+          _spriteError = '边框素材加载失败，请重试。';
+        });
+      }
+    } finally {
+      img?.dispose();
+      text?.dispose();
     }
   }
 
@@ -428,13 +537,15 @@ class _ImportPageState extends State<ImportPage> {
 
     if (_styleGroup == 'classic') {
       final plan = buildWatermarkPlan({
+        'footerStyle': 'editorial',
         'borderWidth': _borderWidth,
         'sourceWidth': imgW,
         'sourceHeight': imgH,
-        'authorName': _author,
-        'cameraModel': _cameraModel,
-        'paramsText': _paramsText,
-        'showTime': _showTime,
+        'authorName': _metadata.author,
+        'cameraModel': _metadata.cameraModel,
+        'lensModel': _metadata.lensModel,
+        'paramsText': _metadata.paramsText,
+        'showTime': false,
         'showParams': _showParams,
         'sourceType': 'jpg',
         'sourceOrientation': 'up',
@@ -442,6 +553,7 @@ class _ImportPageState extends State<ImportPage> {
       setState(() {
         _plan = plan;
         _framePlan = null;
+        _savedPath = null;
       });
       // 解析度对齐：按计划里的实际绘制尺寸重新解码，
       // 避免 drawImageRect 做大幅降采样而糊掉（见 _decodeAt 注释）。
@@ -472,6 +584,7 @@ class _ImportPageState extends State<ImportPage> {
       setState(() {
         _plan = null;
         _framePlan = plan;
+        _savedPath = null;
       });
       final pw = (plan['photoWidth'] as num).toDouble();
       _ensurePhotoFor(pw);
@@ -490,6 +603,13 @@ class _ImportPageState extends State<ImportPage> {
 
   bool get _hasPlan => _plan != null || _framePlan != null;
 
+  bool get _frameReady =>
+      _styleGroup == 'classic' ||
+      (!_spriteLoading &&
+          _spriteError == null &&
+          _sprite != null &&
+          _loadedSpriteKey == '$_styleGroup/$_frameKey');
+
   /// 当前款是否允许拖动选位（计划里由布局的 draggablePhoto 决定）。
   bool get _panEnabled =>
       _framePlan != null && _framePlan!['panEnabled'] == true;
@@ -504,7 +624,12 @@ class _ImportPageState extends State<ImportPage> {
     Map<String, Object?>? frame,
   ) {
     if (classic != null) {
-      return WatermarkPainter(plan: classic, photo: _photo, brandLogo: _logo);
+      return WatermarkPainter.fujifilm(
+        plan: classic,
+        photo: _photo,
+        brandLogo: _logo,
+        lensModel: _metadata.lensModel,
+      );
     }
     return FramePainter(
       plan: frame!,
@@ -515,9 +640,13 @@ class _ImportPageState extends State<ImportPage> {
   }
 
   Future<void> _save() async {
+    if (_busy || !_frameReady) return;
     final classic = _plan;
     final frame = _framePlan;
     if (classic == null && frame == null) return;
+    final w = _canvasWidth.round();
+    final h = _canvasHeight.round();
+    if (w <= 0 || h <= 0) return;
     setState(() {
       _busy = true;
       _error = null;
@@ -531,18 +660,21 @@ class _ImportPageState extends State<ImportPage> {
       // 预览是按容器宽度缩放显示的，用 `RepaintBoundary.toImage(pixelRatio:)`
       // 反推会引入 ±1px 的取整误差（实测 860×764 的计划出成 860×765）。
       // 两者的版面都来自同一个 plan + painter，内容一致。
-      final w = _canvasWidth.round();
-      final h = _canvasHeight.round();
       final recorder = ui.PictureRecorder();
       _painterFor(
         classic,
         frame,
       ).paint(Canvas(recorder), Size(w.toDouble(), h.toDouble()));
       final picture = recorder.endRecording();
-      final out = await picture.toImage(w, h);
-      picture.dispose();
-      final data = await out.toByteData(format: ui.ImageByteFormat.png);
-      out.dispose();
+      ui.Image? out;
+      ByteData? data;
+      try {
+        out = await picture.toImage(w, h);
+        data = await out.toByteData(format: ui.ImageByteFormat.png);
+      } finally {
+        out?.dispose();
+        picture.dispose();
+      }
       if (data == null) throw StateError('编码失败');
 
       final bytes = data.buffer.asUint8List();
@@ -583,7 +715,8 @@ class _ImportPageState extends State<ImportPage> {
       }
 
       // 记下这次成片的尺寸，供「再导入自己的成片」识别用
-      await _outputs.remember(_canvasWidth.round(), _canvasHeight.round());
+      await _outputsReady;
+      await _outputs.remember(w, h);
 
       if (mounted) {
         setState(() {
@@ -601,303 +734,554 @@ class _ImportPageState extends State<ImportPage> {
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context);
-
     return Scaffold(
-      appBar: AppBar(title: const Text('导入照片')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            '选一张照片，加上胶片水印边框。全程在本机绘制，不上传。',
-            style: t.textTheme.bodyMedium?.copyWith(color: t.hintColor),
-          ),
-          const SizedBox(height: 14),
-
-          if (!_hasPlan)
-            FilledButton.icon(
+      // 输入仅在自行避让键盘的设置弹层中，底页预览不随键盘缩小。
+      resizeToAvoidBottomInset: false,
+      appBar: AppBar(
+        titleSpacing: 4,
+        title: const Text(
+          '导入照片',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        ),
+        actions: [
+          if (_hasPlan) ...[
+            IconButton(
+              tooltip: '换一张',
               onPressed: _busy ? null : _pick,
               icon: const Icon(Icons.photo_library_outlined),
-              label: const Text('从相册选择照片'),
-            )
-          else ...[
-            // ── 预览 ──
-            // 可拖动款（悬浮出框 / 带 draggablePhoto 的款）支持拖动选位：
-            // 源实现口径是「方窗 + 非方图时有裁切余量，由用户选择保留哪一块」。
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: AspectRatio(
-                  aspectRatio: _canvasWidth / _canvasHeight,
-                  child: GestureDetector(
-                    onPanUpdate: _panEnabled
-                        ? (d) {
-                            final size = context.size;
-                            final w = size?.width ?? 1;
-                            final h = size?.height ?? 1;
-                            setState(() {
-                              _panX = (_panX - d.delta.dx / w).clamp(-0.5, 0.5);
-                              _panY = (_panY - d.delta.dy / h).clamp(-0.5, 0.5);
-                            });
-                            _rebuildPlan();
-                          }
-                        : null,
-                    child: CustomPaint(
-                      painter: _painterFor(_plan, _framePlan),
-                      size: Size(_canvasWidth, _canvasHeight),
-                    ),
-                  ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: IconButton.filled(
+                tooltip: '保存成片',
+                style: IconButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  disabledForegroundColor: AppColors.muted,
                 ),
+                onPressed: _busy || !_frameReady ? null : _save,
+                icon: _busy
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.ios_share_rounded),
               ),
             ),
-            if (_panEnabled)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Center(
-                  child: Text(
-                    '可拖动画面选择保留的位置',
-                    style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
-                  ),
-                ),
-              ),
-            const SizedBox(height: 8),
-            Center(
-              child: Text(
-                '${_canvasWidth.round()} × ${_canvasHeight.round()} px'
-                '${_outputScale < 1 ? "（已按画布上限等比缩小）" : ""}',
-                style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // ── 风格分组 ──
-            Text('风格', style: t.textTheme.titleSmall),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final g in styleGroups)
-                  ChoiceChip(
-                    label: Text(g.label),
-                    selected: _styleGroup == g.key,
-                    onSelected: (_) => _selectGroup(g.key),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            // ── 款式（仅边框分组）──
-            if (_styleGroup != 'classic') ...[
-              Text('款式', style: t.textTheme.titleSmall),
-              const SizedBox(height: 6),
-              SizedBox(
-                height: 86,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: framesOf(_styleGroup).length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 8),
-                  itemBuilder: (context, i) {
-                    final f = framesOf(_styleGroup)[i];
-                    final selected = f.key == _frameKey;
-                    return InkWell(
-                      onTap: () => _selectFrame(f.key),
-                      child: Container(
-                        width: 76,
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            width: selected ? 2 : 1,
-                            color: selected
-                                ? t.colorScheme.primary
-                                : t.dividerColor,
-                          ),
+          ],
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: ContentArrival(
+          child: !_hasPlan
+              ? _emptyEditor()
+              : LayoutBuilder(
+                  builder: (context, constraints) {
+                    final scale =
+                        MediaQuery.textScalerOf(context).scale(12) / 12;
+                    // 优先留给照片稳定的空间。小屏或大字仅在编辑面板内滚动。
+                    final panelHeight = math.min(
+                      220 + (scale - 1).clamp(0, 1.5) * 44,
+                      constraints.maxHeight * 0.52,
+                    );
+                    return Column(
+                      children: [
+                        Expanded(child: _photoPreview()),
+                        _previewTools(),
+                        SizedBox(
+                          height: panelHeight.toDouble(),
+                          child: _editorPanel(),
                         ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Expanded(
-                              child: Center(
-                                child: Text(
-                                  f.label,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: t.textTheme.labelSmall,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      ],
                     );
                   },
                 ),
+        ),
+      ),
+    );
+  }
+
+  Widget _emptyEditor() => LayoutBuilder(
+    builder: (context, constraints) => Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 88,
+                height: 104,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(6),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x0D20201E),
+                      blurRadius: 24,
+                      offset: Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: const Icon(Icons.add_photo_alternate_outlined, size: 32),
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                '为喜欢的照片，留一圈白',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 12),
-            ],
-
-            // ── 经典白边专属选项 ──
-            if (_styleGroup == 'classic') ...[
-              Text('边框', style: t.textTheme.titleSmall),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 8,
-                children: borderWidths.entries
-                    .map(
-                      (e) => ChoiceChip(
-                        label: Text(e.value.label),
-                        selected: _borderWidth == e.key,
-                        onSelected: (_) {
-                          _borderWidth = e.key;
-                          _rebuildPlan();
-                        },
-                      ),
-                    )
-                    .toList(),
+              const Text(
+                '经典白边、社交卡或拍立得',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.muted, fontSize: 13),
               ),
-            ],
-            const SizedBox(height: 12),
-
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              value: _showTime,
-              onChanged: (v) {
-                _showTime = v;
-                _rebuildPlan();
-              },
-              title: const Text('显示拍摄时间'),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              value: _showParams,
-              onChanged: (v) {
-                _showParams = v;
-                _rebuildPlan();
-              },
-              title: const Text('显示参数'),
-            ),
-
-            _field(t, '机型', _cameraModel, (v) {
-              _cameraModel = v;
-              _rebuildPlan();
-            }),
-            _field(t, '参数', _paramsText, (v) {
-              _paramsText = v;
-              _rebuildPlan();
-            }),
-            _field(t, '作者署名', _author, (v) {
-              _author = v;
-              _rebuildPlan();
-            }),
-
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _busy ? null : _save,
-                    icon: const Icon(Icons.save_alt),
-                    label: const Text('保存成片'),
-                  ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: _busy ? null : _pick,
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('从相册选择照片'),
+              ),
+              if (_busy) ...[
+                const SizedBox(height: 16),
+                const LinearProgressIndicator(),
+              ],
+              if (_error != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _busy ? null : _pick,
-                    icon: const Icon(Icons.swap_horiz),
-                    label: const Text('换一张'),
-                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _photoPreview() => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        // 缩放只影响屏幕预览，导出继续使用原计划尺寸。
+        final ratio = _canvasWidth / _canvasHeight;
+        final width = math.min(
+          math.min(constraints.maxWidth, 540.0),
+          constraints.maxHeight * ratio,
+        );
+        final size = Size(width, width / ratio);
+        return Center(
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x1220201E),
+                  blurRadius: 24,
+                  offset: Offset(0, 8),
                 ),
               ],
             ),
-          ],
-
-          if (_busy) ...[
-            const SizedBox(height: 18),
-            const Center(child: CircularProgressIndicator()),
-          ],
-
-          if (_error != null) ...[
-            const SizedBox(height: 14),
-            Card(
-              color: t.colorScheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  '出错：$_error',
-                  style: TextStyle(color: t.colorScheme.onErrorContainer),
+            child: SizedBox.fromSize(
+              size: size,
+              child: GestureDetector(
+                onPanUpdate: _panEnabled && !_busy && _frameReady
+                    ? (d) {
+                        if (_busy || !_frameReady) return;
+                        final pan = framePanAfterDrag(
+                          plan: _framePlan!,
+                          previewSize: size,
+                          currentPan: Offset(_panX, _panY),
+                          delta: d.delta,
+                        );
+                        setState(() {
+                          _panX = pan.dx;
+                          _panY = pan.dy;
+                        });
+                        _rebuildPlan();
+                      }
+                    : null,
+                child: CustomPaint(
+                  key: const ValueKey('import-photo-preview'),
+                  painter: _painterFor(_plan, _framePlan),
+                  size: size,
                 ),
               ),
             ),
-          ],
+          ),
+        );
+      },
+    ),
+  );
 
-          if (_savedPath != null) ...[
-            const SizedBox(height: 14),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
+  Widget _previewTools() {
+    final message = _busy
+        ? '正在处理照片…'
+        : _spriteLoading
+        ? '正在加载边框'
+        : _spriteError != null
+        ? '边框加载失败'
+        : _error != null
+        ? '处理失败，查看详情'
+        : _savedPath != null
+        ? (_savedInGallery ? '已保存到系统相册' : '已保存到本机（未写入相册）')
+        : _panEnabled
+        ? '拖动调整画面'
+        : '成片预览';
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: '照片信息',
+            onPressed: _showPhotoInfo,
+            icon: Icon(
+              _savedPath != null && _savedInGallery
+                  ? Icons.check_circle_outline_rounded
+                  : Icons.info_outline_rounded,
+              size: 19,
+            ),
+          ),
+          Expanded(
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: AppColors.muted, fontSize: 12),
+            ),
+          ),
+          if (_spriteError != null)
+            TextButton(
+              onPressed: _busy ? null : _loadSprite,
+              child: const Text('重试边框'),
+            )
+          else
+            IconButton(
+              tooltip: '重置构图',
+              onPressed:
+                  _busy ||
+                      !_panEnabled ||
+                      !_frameReady ||
+                      (_panX == 0 && _panY == 0)
+                  ? null
+                  : () {
+                      _panX = _panY = 0;
+                      _rebuildPlan();
+                    },
+              icon: const Icon(Icons.restart_alt_rounded, size: 21),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _editorPanel() {
+    final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.line, width: 0.6)),
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                controller: _categoryScroll,
+                scrollDirection: Axis.horizontal,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      for (final g in styleGroups)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          child: ChoiceChip(
+                            showCheckmark: false,
+                            label: Text(
+                              g.label,
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                            selected: _styleGroup == g.key,
+                            onSelected: _busy
+                                ? null
+                                : (_) => _selectGroup(g.key),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: _styleGroup == 'classic'
+                  ? _classicControls()
+                  : _frameStrip(126 + (scale - 1).clamp(0, 1.5) * 30),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _frameStrip(double height) => SizedBox(
+    height: height,
+    child: ListView.separated(
+      key: ValueKey('import-frames-$_styleGroup'),
+      scrollDirection: Axis.horizontal,
+      itemCount: framesOf(_styleGroup).length,
+      separatorBuilder: (_, _) => const SizedBox(width: 10),
+      itemBuilder: (context, i) {
+        final f = framesOf(_styleGroup)[i];
+        final selected = f.key == _frameKey;
+        return Semantics(
+          selected: selected,
+          button: true,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: _busy ? null : () => _selectFrame(f.key),
+            child: SizedBox(
+              width: 88,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: AnimatedContainer(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 180),
+                      padding: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.7),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          width: selected ? 1.5 : 0.8,
+                          color: selected ? AppColors.ink : AppColors.line,
+                        ),
+                      ),
+                      child: SizedBox.expand(
+                        child: Image.asset(
+                          spriteAssetOf(_styleGroup, f.key)!,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) =>
+                              const Icon(Icons.crop_original_rounded),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    f.label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: selected ? AppColors.ink : AppColors.muted,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget _classicControls() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final e in borderWidths.entries)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  showCheckmark: false,
+                  label: Text(e.value.label),
+                  selected: _borderWidth == e.key,
+                  onSelected: _busy
+                      ? null
+                      : (_) {
+                          _borderWidth = e.key;
+                          _rebuildPlan();
+                        },
+                ),
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 8),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Tooltip(
+          message: '成片设置',
+          child: TextButton.icon(
+            onPressed: _busy ? null : _showClassicSettings,
+            icon: const Icon(Icons.tune_rounded, size: 18),
+            label: const Text('成片设置'),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Future<void> _showClassicSettings() async {
+    if (_busy) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, refresh) {
+          void update(VoidCallback change) {
+            if (_busy) return;
+            change();
+            _rebuildPlan();
+            refresh(() {});
+          }
+
+          return Padding(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(context).bottom,
+            ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.72,
+              ),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       children: [
-                        Icon(
-                          _savedInGallery
-                              ? Icons.check_circle
-                              : Icons.info_outline,
-                          size: 18,
-                          color: _savedInGallery
-                              ? Colors.green
-                              : t.colorScheme.tertiary,
+                        const Expanded(
+                          child: Text(
+                            '成片设置',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                         ),
-                        const SizedBox(width: 6),
-                        Text(_savedInGallery ? '已保存到系统相册' : '已保存到本机（未写入相册）'),
+                        IconButton(
+                          tooltip: '完成设置',
+                          onPressed: () => Navigator.pop(sheetContext),
+                          icon: const Icon(Icons.check_rounded),
+                        ),
                       ],
                     ),
-                    if (_galleryError != null) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        '$_galleryError。可在系统设置里为本应用开启相册权限后重试。',
-                        style: t.textTheme.bodySmall,
-                      ),
-                    ],
-                    const SizedBox(height: 6),
-                    Text('文件位置', style: t.textTheme.labelSmall),
-                    SelectableText(
-                      _savedPath!,
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: _showParams && _metadata.paramsText.isNotEmpty,
+                      title: const Text('显示参数'),
+                      onChanged: _metadata.paramsText.isEmpty
+                          ? null
+                          : (v) => update(() => _showParams = v),
+                    ),
+                    if (_metadata.cameraModel.isNotEmpty)
+                      _metadataRow('机型', _metadata.cameraModel),
+                    if (_metadata.lensModel.isNotEmpty)
+                      _metadataRow('镜头型号', _metadata.lensModel),
+                    if (_metadata.paramsText.isNotEmpty)
+                      _metadataRow('参数', _metadata.paramsText),
+                    if (_metadata.author.isNotEmpty)
+                      _metadataRow('作者署名', _metadata.author),
+                    const SizedBox(height: 12),
+                    Text(
+                      _metadata.cameraModel.isEmpty &&
+                              _metadata.lensModel.isEmpty &&
+                              _metadata.paramsText.isEmpty &&
+                              _metadata.author.isEmpty
+                          ? '这张照片未包含可读取的拍摄信息'
+                          : '读取自当前照片，未包含的信息不会显示。',
                       style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 11,
+                        color: AppColors.muted,
+                        fontSize: 13,
+                        height: 1.5,
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-          ],
-        ],
+          );
+        },
       ),
     );
   }
 
-  Widget _field(
-    ThemeData t,
-    String label,
-    String value,
-    ValueChanged<String> onChanged,
-  ) => Padding(
-    padding: const EdgeInsets.only(top: 8),
-    child: TextFormField(
-      initialValue: value,
-      decoration: InputDecoration(
-        labelText: label,
-        isDense: true,
-        border: const OutlineInputBorder(),
+  Future<void> _showPhotoInfo() => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (context) => SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+            '照片信息',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '${_canvasWidth.round()} × ${_canvasHeight.round()} px${_outputScale < 1 ? '（已等比缩小）' : ''}',
+          ),
+          const SizedBox(height: 12),
+          const Text('全程在本机绘制，原照片不会被覆盖。'),
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              '出错：$_error',
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
+          if (_savedPath != null) ...[
+            const SizedBox(height: 16),
+            Text(_savedInGallery ? '已保存到系统相册' : '已保存到本机（未写入相册）'),
+            if (_galleryError != null) ...[
+              const SizedBox(height: 8),
+              Text('$_galleryError。可在系统设置里开启相册权限后重试。'),
+            ],
+            const SizedBox(height: 12),
+            const Text('文件位置'),
+            const SizedBox(height: 6),
+            SelectableText(_savedPath!, style: const TextStyle(fontSize: 12)),
+          ],
+        ],
       ),
-      onChanged: onChanged,
+    ),
+  );
+
+  Widget _metadataRow(String label, String value) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(color: AppColors.muted, fontSize: 12),
+        ),
+        const SizedBox(height: 4),
+        Text(value, style: const TextStyle(fontSize: 15, height: 1.45)),
+      ],
     ),
   );
 }

@@ -1,0 +1,58 @@
+{
+  "sameAssets": {
+    "assets/data/curated-image-sizes.json": "45e1371da02117fff3eaecbf29f08f7de74a6ebbabf6611abcc63b0408613d61",
+    "assets/data/curated-recipes-lite.json": "a1d774e57fcaf57c97ef9c27f8e9c7fb06fb140282e5ecd10e8f1146bb3d5e9a",
+    "assets/data/curated-recipes.json": "c4625d614e7f05ff46556ba3380033d85fdb2a075bcf1ebee8bf5e4304bcbd44",
+    "assets/data/image-sizes.json": "f1be41cc27cdcce9f4e51007c19cc37ef5a5d9215a65f8c0feb448852f1a473d",
+    "assets/data/manifest.json": "ebc450afbac980a5652f3a7c10306e3e61521f3824a7eaac78580c8a636d4d24",
+    "assets/data/mock-recipes.json": "f57a229579f75ec04bd8e07decce4e8a63442768547324e5417e3df76307858f",
+    "assets/data/recipes-lite.json": "d352b732c7a4c0a509c45aed63f0b7780aab299a263412f658c84911ab72e605",
+    "assets/data/recipes.json": "64606d5aefa955773753a2ae67dc5f7d9db47c1868a6a2acde42d266bad065a9"
+  },
+  "restoredOptimizedSource": {
+    "lib/core/recipe_repository.dart": "cf23f869fc0354530b674dd225208ed777cc58a5f1e194b35de1c370a01e0c74",
+    "lib/ui/library/library_page.dart": "21f774c8b21f9dbec4a612ba7dd453f7b9d7fc77a757eaf42cdd34f9a1f001ca",
+    "lib/ui/home/recipe_navigation_dock.dart": "16ffcef6ba164fda34507674906e4e8b08da414cb74d42997db788f3343b155a"
+  },
+  "baselineSource": {
+    "lib/core/recipe_repository.dart": "b34303ad31e21c743f58b0d6994c232557831b7510917016a83f1bdd33e43585",
+    "lib/ui/library/library_page.dart": "83efd1e1e5cbf42c41c07bf2c3d72cf7e79378719a1bcd21adf7056b88e4ca2f",
+    "lib/ui/home/recipe_navigation_dock.dart": "ba47dfe0070d6b15d2f4da25f69612cff9fa8ea9d54d7b2f54e3a3260910b25e"
+  },
+  "allSourceRestored": true,
+  "allAssetHashesUnchanged": true,
+  "finalOptimizedSource": {
+    "lib/core/recipe_repository.dart": "d390f82413f27ccb9c1ac6808c8897b9f32427064ff73e99ea1b933a93da986e",
+    "lib/ui/library/library_page.dart": "21f774c8b21f9dbec4a612ba7dd453f7b9d7fc77a757eaf42cdd34f9a1f001ca",
+    "lib/ui/home/recipe_navigation_dock.dart": "16ffcef6ba164fda34507674906e4e8b08da414cb74d42997db788f3343b155a"
+  },
+  "finalSourceNote": "restoredOptimizedSource records the temporary before/after restoration; finalOptimizedSource includes the later successful-list fast path confirmed by 41 targeted tests.",
+  "finalRuntimeAssetHashesUnchanged": true,
+  "finalNonRuntimeAssetChanges": {
+    "assets/data/manifest.json": {
+      "measuredBeforeAfter": "ebc450afbac980a5652f3a7c10306e3e61521f3824a7eaac78580c8a636d4d24",
+      "final": "2cfbc963221f76d2c5e965c553c8a474b143de5c317412e21b68b739ecda1ce2"
+    }
+  },
+  "targetedTests": {
+    "passed": 41,
+    "newPerformanceTests": 12,
+    "log": "/tmp/film-app-perf/final-targeted-tests.log"
+  },
+  "historicalInitialBaseline": {
+    "recipeCount": 385,
+    "testCount": 623,
+    "note": "Initial historical baseline only. The measured before/after comparison uses the same 387 recipes."
+  },
+  "rootFinalSource": {
+    "lib/core/recipe_repository.dart": "c17733e29e6960c567d3cec3e34c99113c0fd8a9bcf4b14cbcca2fd64892a146",
+    "lib/ui/home/recipe_navigation_dock.dart": "16ffcef6ba164fda34507674906e4e8b08da414cb74d42997db788f3343b155a",
+    "lib/ui/library/library_page.dart": "21f774c8b21f9dbec4a612ba7dd453f7b9d7fc77a757eaf42cdd34f9a1f001ca",
+    "lib/core/ptp/recipe_to_preset.dart": "e57ac4ed1b55241769e857cd55f673f5321fef3500a4d8a0b80fd3ad7947bbe5",
+    "lib/core/ptp/param_keys.dart": "bd7e833678082402b3f3804e5a2cc81dc7351c2ee4fa4c27c627c918b649ebcd",
+    "lib/ui/typec/import_page.dart": "0ac8064fe350d9a8add0dd2629634a0308965d231ce4b8ba57156a123ddde524",
+    "lib/core/models.dart": "894b320b8fd55f27817f11fbafaac4c6491bdd327ebee42fe38ce382913748c5",
+    "lib/core/library_view.dart": "fef1c259980849f37bd9ef170dc087b6298fd24ebf3d0f988f2a2cff31c190e3"
+  },
+  "rootFinalBenchmark": "after-387.json；根收尾样式修改后重跑3场景通过"
+}

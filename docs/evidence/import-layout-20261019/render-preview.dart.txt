@@ -1,0 +1,235 @@
+/// 临时视觉检查入口。只渲染真实编辑页并导出 PNG，不调用保存或相册接口。
+library;
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:film_recipe_advisor/core/output_registry.dart';
+import 'package:film_recipe_advisor/ui/app_theme.dart';
+import 'package:film_recipe_advisor/ui/import/frame_painter.dart';
+import 'package:film_recipe_advisor/ui/import/import_page.dart';
+import 'package:film_recipe_advisor/ui/import/watermark_painter.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker/image_picker.dart';
+
+class _PortraitPicker extends ImagePicker {
+  _PortraitPicker(this.bytes);
+
+  final Uint8List bytes;
+
+  @override
+  Future<XFile?> pickImage({
+    required ImageSource source,
+    double? maxWidth,
+    double? maxHeight,
+    int? imageQuality,
+    CameraDevice preferredCameraDevice = CameraDevice.rear,
+    bool requestFullMetadata = true,
+  }) async => XFile.fromData(
+    bytes,
+    path: 'project-preview-portrait.jpg',
+    mimeType: 'image/jpeg',
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const outputPath = 'docs/evidence/import-layout-20261019';
+  const fontFamily = 'Import Preview PingFang';
+  late Uint8List portrait;
+
+  setUpAll(() async {
+    portrait = await File(
+      '/Users/xingchen/Documents/微信小程序大赛。/preview/ui-mockup/assets/portrait.jpg',
+    ).readAsBytes();
+    final font = FontLoader(fontFamily)
+      ..addFont(
+        Future.value(
+          ByteData.sublistView(
+            await File(
+              '/System/Library/AssetsV2/com_apple_MobileAsset_Font8/86ba2c91f017a3749571a82f2c6d890ac7ffb2fb.asset/AssetData/PingFang.ttc',
+            ).readAsBytes(),
+          ),
+        ),
+      );
+    await font.load();
+    final icons = FontLoader('MaterialIcons')
+      ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+    await Directory(outputPath).create(recursive: true);
+  });
+
+  final preview = find.byKey(const ValueKey('import-photo-preview'));
+
+  Future<void> flushIo(WidgetTester tester) async {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 25)),
+    );
+    await tester.pump(const Duration(milliseconds: 25));
+  }
+
+  bool ready(WidgetTester tester, String group) {
+    if (preview.evaluate().isEmpty) return false;
+    final painter = tester.widget<CustomPaint>(preview).painter;
+    if (group == 'classic') {
+      return painter is WatermarkPainter &&
+          painter.photo != null &&
+          painter.brandLogo != null;
+    }
+    return painter is FramePainter &&
+        painter.photo != null &&
+        painter.sprite != null &&
+        painter.plan['frameKey'] == defaultFrameKeyOf(group);
+  }
+
+  Future<void> waitForPreview(WidgetTester tester, String group) async {
+    for (var attempt = 0; attempt < 200; attempt++) {
+      final saveButtons = find.ancestor(
+        of: find.byTooltip('保存成片'),
+        matching: find.byType(IconButton),
+      );
+      final enabled =
+          saveButtons.evaluate().isNotEmpty &&
+          tester.widget<IconButton>(saveButtons.first).onPressed != null;
+      if (ready(tester, group) && enabled) {
+        // 让照片按目标绘制尺寸重解码、缩略图和入场动画也完成。
+        for (var i = 0; i < 8; i++) {
+          await flushIo(tester);
+        }
+        await tester.pumpAndSettle(
+          const Duration(milliseconds: 50),
+          EnginePhase.sendSemanticsUpdate,
+          const Duration(seconds: 3),
+        );
+        return;
+      }
+      await flushIo(tester);
+    }
+    fail('$group 的真实照片／边框／品牌图未在有界等待内就绪');
+  }
+
+  Future<void> tapUser(WidgetTester tester, Finder target) async {
+    await tester.ensureVisible(target);
+    await tester.pump();
+    await tester.runAsync(() async {
+      await tester.tap(target);
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+    });
+    await tester.pump(const Duration(milliseconds: 25));
+  }
+
+  Future<void> capture(
+    WidgetTester tester,
+    GlobalKey boundaryKey,
+    String name,
+  ) async {
+    await tester.pump();
+    expect(tester.takeException(), isNull, reason: name);
+    await tester.runAsync(() async {
+      final boundary =
+          boundaryKey.currentContext!.findRenderObject()!
+              as RenderRepaintBoundary;
+      final image = await boundary
+          .toImage(pixelRatio: 2)
+          .timeout(const Duration(seconds: 5));
+      try {
+        final data = await image
+            .toByteData(format: ui.ImageByteFormat.png)
+            .timeout(const Duration(seconds: 5));
+        expect(data, isNotNull);
+        await File('$outputPath/$name.png')
+            .writeAsBytes(data!.buffer.asUint8List(), flush: true);
+      } finally {
+        image.dispose();
+      }
+    });
+    debugPrint('已导出 $outputPath/$name.png');
+  }
+
+  for (final config in [
+    (name: 'standard', size: const Size(354, 792), scale: 1.0),
+    (name: 'narrow-large', size: const Size(320, 568), scale: 2.0),
+  ]) {
+    testWidgets('导入照片视觉预览 ${config.name}', (tester) async {
+      tester.view.physicalSize = config.size * 2;
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final previousShadowSetting = debugDisableShadows;
+      debugDisableShadows = false;
+      addTearDown(() => debugDisableShadows = previousShadowSetting);
+      final boundaryKey = GlobalKey();
+      final baseTheme = AppTheme.light;
+      final theme = baseTheme.copyWith(
+        textTheme: baseTheme.textTheme.apply(fontFamily: fontFamily),
+        primaryTextTheme: baseTheme.primaryTextTheme.apply(
+          fontFamily: fontFamily,
+        ),
+        appBarTheme: baseTheme.appBarTheme.copyWith(
+          titleTextStyle: baseTheme.appBarTheme.titleTextStyle?.copyWith(
+            fontFamily: fontFamily,
+          ),
+        ),
+        chipTheme: baseTheme.chipTheme.copyWith(
+          labelStyle: baseTheme.chipTheme.labelStyle?.copyWith(
+            fontFamily: fontFamily,
+          ),
+          secondaryLabelStyle: baseTheme.chipTheme.secondaryLabelStyle
+              ?.copyWith(fontFamily: fontFamily),
+        ),
+      );
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundaryKey,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: theme,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                padding: const EdgeInsets.only(top: 32, bottom: 24),
+                viewPadding: const EdgeInsets.only(top: 32, bottom: 24),
+                textScaler: TextScaler.linear(config.scale),
+              ),
+              child: child!,
+            ),
+            home: ImportPage(
+              picker: _PortraitPicker(portrait),
+              outputRegistry: OutputRegistry(
+                store: InMemoryOutputRegistryStore(),
+              ),
+            ),
+          ),
+        ),
+      );
+      try {
+        await tester.pump(const Duration(milliseconds: 400));
+        await tapUser(tester, find.text('从相册选择照片'));
+        await waitForPreview(tester, 'polaroid');
+        await capture(tester, boundaryKey, '${config.name}-polaroid');
+
+        if (config.name == 'standard') {
+          await tapUser(tester, find.widgetWithText(ChoiceChip, '经典白边'));
+          await waitForPreview(tester, 'classic');
+          await capture(tester, boundaryKey, 'classic');
+
+          await tapUser(tester, find.text('成片设置'));
+          await tester.pumpAndSettle();
+          await capture(tester, boundaryKey, 'classic-settings');
+          await tapUser(tester, find.byTooltip('完成设置'));
+          await tester.pumpAndSettle();
+
+          await tapUser(tester, find.widgetWithText(ChoiceChip, '社交卡'));
+          await waitForPreview(tester, 'social');
+          await capture(tester, boundaryKey, 'social');
+        }
+      } finally {
+        debugDisableShadows = previousShadowSetting;
+        await tester.pumpWidget(const SizedBox.shrink());
+        await flushIo(tester);
+      }
+    });
+  }
+}

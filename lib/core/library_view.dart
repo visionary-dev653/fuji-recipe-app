@@ -17,10 +17,16 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'grain_menu.dart';
+import 'ptp/param_keys.dart';
+
 /// 配方库参数展示顺序（富士相机菜单习惯；未列出的键按原顺序放最后）。
 const List<String> libParamOrder = [
   'Film Simulation',
   'Dynamic Range',
+  'D-Range Priority',
+  'D Range Priority',
+  'Dynamic Range Priority',
   'Highlight',
   'Shadow',
   'Color',
@@ -29,6 +35,7 @@ const List<String> libParamOrder = [
   'Color Chrome Effect Blue',
   'Grain Effect',
   'Grain',
+  'Grain Size',
   'Noise Reduction',
   'High ISO NR',
   'Sharpening',
@@ -42,12 +49,17 @@ const List<String> libParamOrder = [
   'Monochromatic Color',
   'Filters',
   'Flash',
+  'Image Quality',
+  'Aspect Ratio',
 ];
 
 /// 参数名：数据键 → 富士官方中文菜单术语（docs/02 6.1）。
 const Map<String, String> paramLabelsCn = {
   'Film Simulation': '胶片模拟',
   'Dynamic Range': '动态范围',
+  'D-Range Priority': 'D范围优先级',
+  'D Range Priority': 'D范围优先级',
+  'Dynamic Range Priority': 'D范围优先级',
   'Highlight': '高光色调',
   'Shadow': '阴影色调',
   // ⚠️ 官方中文菜单是「色彩」，不是「颜色」。
@@ -56,16 +68,19 @@ const Map<String, String> paramLabelsCn = {
   //    是源实现的一处笔误，差分测试忠实照搬了过来。
   //    用户对照机身菜单发现后修正：显示层用官方术语「色彩」。
   'Color': '色彩',
-  'Color Chrome Effect': '彩色效果',
+  'Color Chrome Effect': '色彩效果',
   'Color Chrome FX Blue': '彩色FX蓝色',
   'Color Chrome Effect Blue': '彩色FX蓝色',
-  'Grain Effect': '颗粒度',
-  'Grain': '颗粒度',
-  'Noise Reduction': '降噪',
+  'Grain Effect': '颗粒效果',
+  'Grain': '颗粒效果',
+  'Grain Size': '颗粒尺寸',
+  'Noise Reduction': '高ISO降噪',
   'High ISO NR': '高ISO降噪',
   'Sharpening': '锐度',
   'Sharpness': '锐度',
   'Clarity': '清晰度',
+  'Smooth Skin Effect': '光滑皮肤效果',
+  'Lens': '镜头',
   'White Balance': '白平衡',
   'ISO': '感光度',
   'Exposure Compensation': '曝光补偿',
@@ -74,6 +89,8 @@ const Map<String, String> paramLabelsCn = {
   'Monochromatic Color': '单色调',
   'Filters': '滤镜',
   'Flash': '闪光灯',
+  'Image Quality': '图像质量',
+  'Aspect Ratio': '纵横比',
 };
 
 /// 分类：英文 → 中文。
@@ -371,6 +388,11 @@ String formatParamValue(String key, Object? value) {
       return v;
     case 'Grain Effect':
     case 'Grain':
+      return parseGrainMenu(v, defaultMissingSize: true)?.menuText ?? v;
+    case 'D-Range Priority':
+    case 'D Range Priority':
+    case 'Dynamic Range Priority':
+      return globalCommon(dRangePriorityOption(v) ?? v);
     case 'Color Chrome Effect':
     case 'Color Chrome FX Blue':
     case 'Color Chrome Effect Blue':
@@ -417,12 +439,18 @@ String globalCommon(String v) {
   return out;
 }
 
-/// 云存储 fileID：`cloud://<env>.<bucket>/<相对路径>`。
-///
-/// ⚠️ APP **无法访问微信云存储**（见 docs/环境搭建记录.md §6），
-/// 因此这里默认返回空串，走占位分支 —— 与源实现「bucket 未配置」的行为一致。
-/// 待决策项 4（图片方案）落地后，把此处替换为真实图床地址拼接。
+/// 原站HTTPS引用原样保留；云相对路径仅在显式配置bucket时组装fileID。
+/// 运行时的云图解析仍由cloud_images负责，无bucket时返回空串供占位显示。
 String buildImageUrl(String rel, {String? cloudEnvId, String? cloudBucket}) {
+  if (rel.startsWith('https://')) {
+    final uri = Uri.tryParse(rel);
+    return uri != null &&
+            uri.hasAuthority &&
+            uri.host.isNotEmpty &&
+            uri.userInfo.isEmpty
+        ? rel
+        : '';
+  }
   if (rel.isEmpty || cloudBucket == null || cloudBucket.isEmpty) return '';
   return 'cloud://${cloudEnvId ?? ''}.$cloudBucket/$rel';
 }
@@ -443,7 +471,10 @@ LibraryView toLibraryView({
   Map<String, Object?> rawParams = const {},
   String? sourceName,
 }) {
-  final entries = rawParams.entries.toList();
+  final entries = _menuPresentationParams(rawParams);
+  final hasSeparateGrainSize = entries.any(
+    (e) => canonicalParamKey(e.key) == ParamKeys.grainSize,
+  );
 
   // ⚠️ 源实现用的是 JS Array.sort（规范保证稳定）。Dart 的 List.sort **不保证稳定**，
   //    而这里未列入 LIB_PARAM_ORDER 的键全部并列 999 分，其相对顺序必须保持
@@ -464,10 +495,20 @@ LibraryView toLibraryView({
   final paramList = indexed
       .map((e) {
         final key = e.value.key;
+        final grainKey = canonicalParamKey(key);
+        final isGrain = grainKey == ParamKeys.grainEffect;
+        final isSize = grainKey == ParamKeys.grainSize;
         return LibraryParamEntry(
           key: key,
-          label: paramLabelsCn[key] ?? key,
-          value: formatParamValue(key, e.value.value),
+          label: paramLabelsCn[isGrain || isSize ? grainKey : key] ?? key,
+          // 明确给出但未能合并的尺寸仍在下一行展示，不能把它伪装成缺失并补小。
+          value: isGrain && hasSeparateGrainSize
+              ? parseGrainMenu(cleanRaw(e.value.value))?.menuText ??
+                    cleanRaw(e.value.value)
+              : formatParamValue(
+                  isGrain ? ParamKeys.grainEffect : key,
+                  e.value.value,
+                ),
         );
       })
       .toList(growable: false);
@@ -485,6 +526,62 @@ LibraryView toLibraryView({
     paramList: paramList,
     source: sourceName ?? 'Fuji X Weekly 配方社区',
   );
+}
+
+/// 只处理本轮明确的菜单语义：颗粒粗糙度/尺寸、误放在DR字段的范围优先级。
+/// 其余字段保留原键和插入顺序，不将显示需求写回配方原始事实。
+List<MapEntry<String, Object?>> _menuPresentationParams(
+  Map<String, Object?> raw,
+) {
+  final grains = raw.entries
+      .where(
+        (e) => const {
+          ParamKeys.grainEffect,
+          ParamKeys.grainSize,
+        }.contains(canonicalParamKey(e.key)),
+      )
+      .toList();
+  final canMergeGrain =
+      grains
+              .where((e) => canonicalParamKey(e.key) == ParamKeys.grainEffect)
+              .length <=
+          1 &&
+      grains
+              .where((e) => canonicalParamKey(e.key) == ParamKeys.grainSize)
+              .length <=
+          1;
+  final normalizedGrain = canMergeGrain
+      ? canonicalizeParams(Map.fromEntries(grains))
+      : const <String, Object?>{};
+  final result = <MapEntry<String, Object?>>[];
+  var grainInserted = false;
+  for (final entry in raw.entries) {
+    final key = canonicalParamKey(entry.key);
+    if (canMergeGrain &&
+        (key == ParamKeys.grainEffect || key == ParamKeys.grainSize)) {
+      if (grainInserted) continue;
+      grainInserted = true;
+      if (normalizedGrain.containsKey(ParamKeys.grainEffect)) {
+        final displayKey = grains.any((e) => e.key == 'Grain')
+            ? 'Grain'
+            : ParamKeys.grainEffect;
+        result.add(
+          MapEntry(displayKey, normalizedGrain[ParamKeys.grainEffect]),
+        );
+      }
+      if (normalizedGrain.containsKey(ParamKeys.grainSize)) {
+        result.add(
+          MapEntry(ParamKeys.grainSize, normalizedGrain[ParamKeys.grainSize]),
+        );
+      }
+    } else if (key == ParamKeys.dynamicRange &&
+        dRangePriorityOption(entry.value) != null) {
+      result.add(MapEntry(ParamKeys.dRangePriority, entry.value));
+    } else {
+      result.add(entry);
+    }
+  }
+  return result;
 }
 
 /// 从内置资产加载全部配方库展示结构。

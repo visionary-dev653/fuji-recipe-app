@@ -24,6 +24,7 @@ import '../../core/recipe_repository.dart';
 import '../../core/scene_analyzer.dart';
 import '../../core/scene_service.dart';
 import '../detail/recipe_detail_page.dart';
+import '../app_widgets.dart';
 
 /// 与源实现一致的分析冷却（毫秒）。
 const int analyzeCooldownMs = 5000;
@@ -106,112 +107,108 @@ class _CapturePageState extends State<CapturePage> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('取景分析')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            '拍一张现场照片，本地识别光线与色调，'
-            '从配方库匹配胶片模拟与参数。图片不上传、不保存。',
-            style: t.textTheme.bodyMedium?.copyWith(color: t.hintColor),
-          ),
-          const SizedBox(height: 16),
-
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: const Text('拍照分析'),
-                ),
+      body: ContentArrival(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+          children: [
+            const PageLead(
+              title: '从光线里，找配方',
+              description: '拍一张现场照片，识别光线与色调，找到适合眼前画面的胶片模拟与参数。',
+            ),
+            if (r == null) ...[
+              const PhotoWorkspace(
+                icon: Icons.center_focus_strong_rounded,
+                title: '先取一个画面',
+                description: '对准正在拍摄的场景，或选择一张相册照片。',
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                  icon: const Icon(Icons.photo_library_outlined),
-                  label: const Text('从相册选择'),
-                ),
-              ),
+              const SizedBox(height: 20),
             ],
-          ),
-
-          if (_busy) ...[
-            const SizedBox(height: 20),
-            const Center(child: CircularProgressIndicator()),
-            const SizedBox(height: 8),
-            Center(child: Text('正在本地分析…', style: t.textTheme.bodySmall)),
-          ],
-
-          if (_error != null) ...[
-            const SizedBox(height: 16),
-            Card(
-              color: t.colorScheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                  '分析失败：$_error',
-                  style: TextStyle(color: t.colorScheme.onErrorContainer),
-                ),
+            AdaptiveActions(
+              primary: FilledButton.icon(
+                onPressed: _busy ? null : () => _pick(ImageSource.camera),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: const Text('拍照分析'),
+              ),
+              secondary: OutlinedButton.icon(
+                onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('从相册选择'),
               ),
             ),
-          ],
+            const InfoNote('仅在手机本地分析，照片不上传、不保存。'),
+            if (_busy) ...[
+              const SizedBox(height: 20),
+              const Center(child: CircularProgressIndicator()),
+              const SizedBox(height: 8),
+              Center(child: Text('正在本地分析…', style: t.textTheme.bodySmall)),
+            ],
 
-          if (r != null) ...[
-            if (_preview != null) ...[
+            if (_error != null) ...[
               const SizedBox(height: 16),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.memory(
-                  _preview!,
-                  height: 200,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  // 解码失败不该让整页崩掉
-                  errorBuilder: (_, _, _) => const SizedBox(height: 0),
+              Card(
+                color: t.colorScheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    '分析失败：$_error',
+                    style: TextStyle(color: t.colorScheme.onErrorContainer),
+                  ),
                 ),
               ),
             ],
-            const SizedBox(height: 16),
-            _featuresCard(t, r.features),
-            const SizedBox(height: 12),
-            _matchesCard(t, r),
+
+            if (r != null) ...[
+              if (_preview != null) ...[
+                const SizedBox(height: 16),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Image.memory(
+                    _preview!,
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    // 解码失败不该让整页崩掉
+                    errorBuilder: (_, _, _) => const SizedBox(height: 0),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              _featuresCard(t, r.features),
+              const SizedBox(height: 12),
+              _matchesCard(t, r),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
 
   Widget _featuresCard(ThemeData t, SceneFeatures f) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.insights, size: 18),
-              const SizedBox(width: 6),
-              Text('画面特征（本地统计）', style: t.textTheme.titleSmall),
-            ],
-          ),
-          const SizedBox(height: 8),
-          _kv(t, '亮度均值', f.brightnessMean.toStringAsFixed(2)),
-          _kv(t, '对比度', f.contrastStd.toStringAsFixed(2)),
-          _kv(t, '暖冷比', f.warmRatio.toStringAsFixed(3)),
-          _kv(t, '平均饱和度', f.satMean.toStringAsFixed(3)),
-          _kv(t, '暗部占比', _pct(f.darkRatio)),
-          _kv(t, '亮部占比', _pct(f.brightRatio)),
-          _kv(t, '肤色占比', _pct(f.skinRatio)),
-          _kv(
-            t,
-            '色相分布',
-            '暖 ${_pct(f.hueShare.warm)} · 绿 ${_pct(f.hueShare.green)} · '
-                '蓝 ${_pct(f.hueShare.blue)} · 中性 ${_pct(f.hueShare.neutral)}',
-          ),
-          _kv(t, '采样像素', '${f.sampleCount}'),
-        ],
+    child: ExpansionTile(
+      title: const Text(
+        '画面特征',
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
+      subtitle: const Text('查看光线与色调的本地分析', style: TextStyle(fontSize: 12)),
+      tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      shape: const Border(),
+      collapsedShape: const Border(),
+      children: [
+        _kv(t, '亮度均值', f.brightnessMean.toStringAsFixed(2)),
+        _kv(t, '对比度', f.contrastStd.toStringAsFixed(2)),
+        _kv(t, '暖冷比', f.warmRatio.toStringAsFixed(3)),
+        _kv(t, '平均饱和度', f.satMean.toStringAsFixed(3)),
+        _kv(t, '暗部占比', _pct(f.darkRatio)),
+        _kv(t, '亮部占比', _pct(f.brightRatio)),
+        _kv(t, '肤色占比', _pct(f.skinRatio)),
+        _kv(
+          t,
+          '色相分布',
+          '暖 ${_pct(f.hueShare.warm)} · 绿 ${_pct(f.hueShare.green)} · 蓝 ${_pct(f.hueShare.blue)} · 中性 ${_pct(f.hueShare.neutral)}',
+        ),
+        _kv(t, '采样像素', '${f.sampleCount}'),
+      ],
     ),
   );
 
@@ -219,14 +216,14 @@ class _CapturePageState extends State<CapturePage> {
     if (r.matches.isEmpty) {
       return Card(
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(20),
           child: Text('没有匹配到合适的配方。', style: t.textTheme.bodyMedium),
         ),
       );
     }
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -234,8 +231,12 @@ class _CapturePageState extends State<CapturePage> {
               children: [
                 const Icon(Icons.recommend_outlined, size: 18),
                 const SizedBox(width: 6),
-                Text('推荐配方', style: t.textTheme.titleSmall),
-                const Spacer(),
+                const Expanded(
+                  child: Text(
+                    '推荐配方',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  ),
+                ),
                 if (r.fallback)
                   Text(
                     '（通用推荐）',
@@ -256,8 +257,7 @@ class _CapturePageState extends State<CapturePage> {
     title: Text(m.titleZh),
     subtitle: Text(
       '${m.film}'
-      '${m.matchedTags.isEmpty ? "" : " · 命中 ${m.matchedTags.join("、")}"}'
-      ' · 得分 ${m.score.toStringAsFixed(1)}',
+      '${m.matchedTags.isEmpty ? "" : " · 命中 ${m.matchedTags.join("、")}"}',
       style: t.textTheme.bodySmall,
     ),
     trailing: const Icon(Icons.chevron_right, size: 20),

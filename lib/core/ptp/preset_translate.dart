@@ -5,19 +5,20 @@
 /// 各字段的编码口径**互不相同**，这是最容易写错的地方：
 /// ```
 /// 效果类(CC/CCFxBlue/磨皮)  预设 1/2/3  →  UI 0/1/2
-/// 颗粒                      预设扁平枚举 1–5  →  UI 组合值
+/// 颗粒                      写1关闭，读6/7保留关闭时尺寸 → UI组合值
 /// 动态范围                  预设原始百分比 100/200/400  →  UI 枚举 1/2/3
 /// 白平衡                    预设 uint16（读回是 int16）→ 需 & 0xFFFF
 /// 影调/色彩/锐度/清晰度      预设 ×10  →  UI 整数（÷10）
 /// 高ISO降噪                 **富士专有非线性编码，必须查表，不可推算**
 /// ```
 ///
-/// 正确性由 `test/preset_translate_golden_test.dart` 对 FilmKit 编译产物做差分比对保证。
+/// 基础编码保留 FilmKit 差分比对，机身读写非对称行为另有真实取样与回归测试。
 library;
 
 import 'dart:typed_data';
 
 import 'fuji_enums.dart';
+import 'preset_value_codec.dart';
 
 /// 从相机读回的原始属性：寄存器地址 + 原始字节 + 解码后的数值。
 class RawProp {
@@ -177,13 +178,7 @@ const Map<int, int> _drMap = {100: DynRange.dr100, 200: DynRange.dr200, 400: Dyn
 const Map<int, int> _uiDrToPreset = {DynRange.dr100: 100, DynRange.dr200: 200, DynRange.dr400: 400};
 
 /// 预设颗粒扁平枚举 → UI 组合值。
-const Map<int, int> _grainMap = {
-  1: GrainEffect.off,
-  2: GrainEffect.weakSmall,
-  3: GrainEffect.strongSmall,
-  4: GrainEffect.weakLarge,
-  5: GrainEffect.strongLarge,
-};
+const Map<int, int> _grainMap = presetGrainUiValues;
 
 /// UI 颗粒组合值 → 预设扁平枚举。
 const Map<int, int> _uiGrainToPreset = {

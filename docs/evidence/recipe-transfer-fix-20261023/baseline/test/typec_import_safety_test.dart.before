@@ -1,0 +1,623 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:film_recipe_advisor/core/models.dart';
+import 'package:film_recipe_advisor/core/library_view.dart';
+import 'package:film_recipe_advisor/core/recipe_repository.dart';
+import 'package:film_recipe_advisor/core/ptp/fuji_session.dart';
+import 'package:film_recipe_advisor/core/ptp/preset_translate.dart';
+import 'package:film_recipe_advisor/core/ptp/prop_codec.dart';
+import 'package:film_recipe_advisor/core/ptp/prop_desc.dart';
+import 'package:film_recipe_advisor/core/ptp/ptp_constants.dart';
+import 'package:film_recipe_advisor/core/ptp/ptp_transport.dart';
+import 'package:film_recipe_advisor/core/typec/preset_recovery.dart';
+import 'package:film_recipe_advisor/core/typec/preset_writer.dart';
+import 'package:film_recipe_advisor/ui/typec/import_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _Usb implements UsbTransport {
+  bool closed = false;
+  @override
+  Future<void> close() async => closed = true;
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Session extends FujiSession {
+  _Session() : super(PtpTransport(_Usb()));
+  bool invalidSlot = true;
+  String serialNumber = '1234';
+  int selectedSlot = 1;
+  final props = <int, Uint8List>{
+    0xD18D: packPTPString('Old'),
+    0xD192: packU16(11),
+  };
+  final writes = <int>[];
+  int? rejectedProperty;
+  int? throwOnProperty;
+  PropDesc? whiteBalanceDesc;
+  Completer<List<PresetSlot>>? pendingScan;
+  @override
+  Future<void> openSession({int timeoutMs = 5000}) async {
+    (transport.usb as _Usb).closed = false;
+  }
+
+  @override
+  Future<void> closeSession({int timeoutMs = 5000}) async {}
+  @override
+  Future<FujiDeviceInfo> getDeviceInfo({int timeoutMs = 5000}) async =>
+      FujiDeviceInfo(
+        manufacturer: 'Fujifilm',
+        model: 'X100VI',
+        deviceVersion: '1.2',
+        serialNumber: serialNumber,
+        operationCount: 3,
+        propertyCount: 4,
+        properties: [0xD18C, 0xD18D, 0xD192, 0xD199],
+      );
+  @override
+  Future<PropDesc?> getPropDesc(int propId, {int timeoutMs = 5000}) async =>
+      propId == 0xD199 ? whiteBalanceDesc : null;
+  @override
+  Future<RawProp?> readProp(int propId, {int timeoutMs = 5000}) async {
+    final bytes = propId == 0xD18C ? packU16(selectedSlot) : props[propId];
+    return bytes == null
+        ? null
+        : RawProp(
+            id: propId,
+            bytes: bytes,
+            value: propId == 0xD18C ? selectedSlot : null,
+          );
+  }
+
+  @override
+  Future<bool> writePropU16(int propId, int value) async {
+    selectedSlot = value;
+    return true;
+  }
+
+  @override
+  Future<bool> writePropRaw(
+    int propId,
+    Uint8List bytes, {
+    int timeoutMs = 5000,
+  }) async {
+    writes.add(propId);
+    if (propId == throwOnProperty) throw StateError('模拟单项传输异常');
+    if (propId == rejectedProperty) return false;
+    props[propId] = bytes;
+    return true;
+  }
+
+  @override
+  Future<List<PresetSlot>> scanPresets({
+    int slotCount = 7,
+    int timeoutMs = 5000,
+    Set<int>? supportedProperties,
+  }) async =>
+      pendingScan?.future ??
+      [
+        PresetSlot(
+          slot: 1,
+          name: '原预设',
+          settings: invalidSlot
+              ? const []
+              : [
+                  for (final entry in props.entries)
+                    RawProp(id: entry.key, bytes: entry.value),
+                ],
+          slotSelectEffective: !invalidSlot,
+        ),
+      ];
+}
+
+/// 只脚本化协议响应；描述符的判断继续走正式 FujiSession 实现。
+class _DescriptorTransport extends PtpTransport {
+  _DescriptorTransport() : super(_Usb());
+
+  final queriedProperties = <int>[];
+
+  @override
+  Future<PtpResult> sendCommand(
+    int opcode, [
+    List<int> params = const [],
+    int timeoutMs = 5000,
+  ]) async {
+    expect(opcode, PtpOp.getDevicePropDesc);
+    queriedProperties.add(params.single);
+    return PtpResult(
+      code: PtpResp.generalError,
+      params: const [],
+      data: Uint8List(0),
+    );
+  }
+}
+
+class _VendorDescriptorSession extends _Session {
+  _VendorDescriptorSession() {
+    invalidSlot = false;
+  }
+
+  final descriptorTransport = _DescriptorTransport();
+  int scans = 0;
+
+  @override
+  Future<PropDesc?> getPropDesc(int propId, {int timeoutMs = 5000}) =>
+      FujiSession(descriptorTransport)
+          .getPropDesc(propId, timeoutMs: timeoutMs);
+
+  @override
+  Future<List<PresetSlot>> scanPresets({
+    int slotCount = 7,
+    int timeoutMs = 5000,
+    Set<int>? supportedProperties,
+  }) {
+    scans++;
+    return super.scanPresets(
+      slotCount: slotCount,
+      timeoutMs: timeoutMs,
+      supportedProperties: supportedProperties,
+    );
+  }
+}
+
+class _UnavailableSession extends _Session {
+  @override
+  Future<void> openSession({int timeoutMs = 5000}) async =>
+      throw PtpException('相机会话不可用', responseCode: PtpResp.sessionNotOpen);
+}
+
+class _Store implements PresetRecoveryStore {
+  final records = <String, PresetRecoveryRecord>{};
+  @override
+  Future<List<PresetRecoveryRecord>> loadAll() async => records.values.toList();
+  @override
+  Future<void> save(PresetRecoveryRecord record) async {
+    records[record.id] = record;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    records.remove(id);
+  }
+}
+
+PresetRecoveryRecord _pendingRecord() {
+  final original = packU16(1);
+  final target = packU16(11);
+  final backup = SlotBackup(
+    slot: 1,
+    props: {0xD18D: packPTPString('Old'), 0xD192: original},
+    takenAt: DateTime(2026, 10, 20),
+  );
+  return PresetRecoveryRecord(
+    id: 'pending',
+    camera: const CameraIdentity(
+      model: 'X100VI',
+      firmware: '1.2',
+      serialNumber: '1234',
+    ),
+    backup: backup,
+    plan: PresetWritePlan(
+      slot: 1,
+      name: '',
+      changes: [
+        PresetChange(
+          propId: 0xD192,
+          label: '胶片模拟',
+          before: original,
+          after: target,
+        ),
+      ],
+      sourceBackup: backup,
+      targets: {0xD192: target},
+    ),
+    phase: PresetRecoveryPhase.failed,
+  );
+}
+
+const _recipe = Recipe(
+  id: 'safe',
+  title: 'Safe',
+  titleZh: '安全导入',
+  category: '',
+  date: '',
+  url: '',
+  models: [],
+  tags: [],
+  images: [],
+  params: {'Film Simulation': 'Classic Chrome'},
+);
+
+void main() {
+  Future<void> open(
+    WidgetTester tester,
+    _Session session, {
+    Future<bool> Function()? attached,
+    _Store? store,
+    Recipe recipe = _recipe,
+  }) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ImportPage(
+          recipe: recipe,
+          sessionFactory: () async => session,
+          attachmentProbe: attached ?? () async => true,
+          recoveryStore: store ?? _Store(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('连接相机并读取槽位'));
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+
+  testWidgets('选槽未生效的槽位禁止选择，不创建写入计划', (tester) async {
+    await open(tester, _Session());
+    await tester.pumpAndSettle();
+    final slot = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'C1 原预设'),
+    );
+    expect(slot.onSelected, isNull);
+    expect(find.textContaining('槽位未通过回读'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('空闲时拔线也清连接状态并提供重新连接', (tester) async {
+    var attached = true;
+    final session = _Session();
+    await open(tester, session, attached: () async => attached);
+    await tester.pumpAndSettle();
+    attached = false;
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump();
+    expect(find.textContaining('相机已断开'), findsWidgets);
+    expect(find.text('重新连接并检查恢复备份'), findsOneWidget);
+    expect((session.transport.usb as _Usb).closed, isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('扫描未结束时离开页面不会触发销毁后的setState', (tester) async {
+    final session = _Session()..pendingScan = Completer<List<PresetSlot>>();
+    await open(tester, session);
+    await tester.pumpWidget(const SizedBox());
+    session.pendingScan!.complete([]);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect((session.transport.usb as _Usb).closed, isTrue);
+  });
+
+  testWidgets('断线重连保留待恢复备份，用户点击后才恢复并删除记录', (tester) async {
+    var attached = true;
+    final store = _Store()..records['pending'] = _pendingRecord();
+    final session = _Session()..invalidSlot = false;
+    await open(tester, session, store: store, attached: () async => attached);
+    await tester.pumpAndSettle();
+    expect(find.text('恢复 C1 原始备份'), findsOneWidget);
+    expect(session.writes, isEmpty);
+    attached = false;
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump();
+    expect(store.records, hasLength(1));
+    attached = true;
+    await tester.tap(find.text('重新连接并检查恢复备份'));
+    await tester.pumpAndSettle();
+    expect(store.records, hasLength(1));
+    expect(session.writes, isEmpty);
+    await tester.tap(find.text('恢复 C1 原始备份'));
+    await tester.pumpAndSettle();
+    expect(session.props[0xD192], orderedEquals(packU16(1)));
+    expect(store.records, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('重连另一台同型号相机时禁止恢复旧备份', (tester) async {
+    final store = _Store()..records['pending'] = _pendingRecord();
+    final session = _Session()
+      ..serialNumber = 'DIFFERENT'
+      ..invalidSlot = false;
+    await open(tester, session, store: store);
+    await tester.pumpAndSettle();
+    final restore = tester.widget<OutlinedButton>(
+      find.widgetWithText(OutlinedButton, '恢复 C1 原始备份'),
+    );
+    expect(restore.onPressed, isNull);
+    expect(session.writes, isEmpty);
+    expect(store.records, hasLength(1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('单项被拒时显示部分写入，保留失败恢复记录', (tester) async {
+    final store = _Store();
+    final session = _Session()
+      ..invalidSlot = false
+      ..rejectedProperty = 0xD192;
+    session.props[0xD192] = packU16(1);
+    await open(tester, session, store: store);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'C1 原预设'));
+    await tester.pumpAndSettle();
+    expect(store.records.values.single.phase, PresetRecoveryPhase.prepared);
+    final agreement = find.text('我已了解第三方写入的风险');
+    await tester.ensureVisible(agreement);
+    await tester.tap(agreement);
+    await tester.pump();
+    final write = find.text('写入 C1（1 项）');
+    await tester.ensureVisible(write);
+    await tester.tap(write);
+    await tester.pumpAndSettle();
+    expect(store.records.values.single.phase, PresetRecoveryPhase.failed);
+    expect(find.text('全部写入并回读一致'), findsNothing);
+    expect(find.text('部分写入，配方未完整保存'), findsWidgets);
+    expect(find.textContaining('属正常'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('白平衡有符号描述符可识别高位白色优先模式', (tester) async {
+    final session = _Session()
+      ..whiteBalanceDesc = const PropDesc(
+        code: 0xD199,
+        dataType: PtpDataType.int16,
+        writable: true,
+        factoryDefault: 0,
+        current: -32736,
+        formFlag: PropFormFlag.enumeration,
+        enumValues: [-32736],
+      );
+    const recipe = Recipe(
+      id: 'wb',
+      title: 'WB',
+      titleZh: '白色优先',
+      category: '',
+      date: '',
+      url: '',
+      models: [],
+      tags: [],
+      images: [],
+      params: {
+        'Film Simulation': 'Classic Chrome',
+        'White Balance': '白色优先, R-2, B+1',
+      },
+    );
+    await open(tester, session, recipe: recipe);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('不支持配方指定的白平衡'), findsNothing);
+    expect(find.textContaining('未开放白平衡'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  Future<void> selectAndAccept(WidgetTester tester) async {
+    await tester.tap(find.widgetWithText(ChoiceChip, 'C1 原预设'));
+    await tester.pumpAndSettle();
+    final agreement = find.text('我已了解第三方写入的风险');
+    await tester.ensureVisible(agreement);
+    await tester.tap(agreement);
+    await tester.pump();
+  }
+
+  testWidgets('写前原值变化时明确未开始，取消计划后清除旧预览并允许重备份', (tester) async {
+    final store = _Store();
+    final session = _Session()..invalidSlot = false;
+    session.props[0xD192] = packU16(1);
+    await open(tester, session, store: store);
+    await tester.pumpAndSettle();
+    await selectAndAccept(tester);
+    session.props[0xD192] = packU16(2);
+    final write = find.text('写入 C1（1 项）');
+    await tester.ensureVisible(write);
+    await tester.tap(write);
+    await tester.pumpAndSettle();
+    expect(session.writes, isEmpty);
+    expect(store.records.values.single.phase, PresetRecoveryPhase.prepared);
+    expect(find.textContaining('写入尚未开始'), findsWidgets);
+    final cancel = find.text('放弃未写入计划');
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(store.records, isEmpty);
+    expect(find.text('将改动 1 项'), findsNothing);
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'C1 原预设'))
+          .selected,
+      isFalse,
+    );
+    expect(session.props[0xD192], orderedEquals(packU16(2)));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复', (tester) async {
+    final store = _Store();
+    final session = _Session()
+      ..invalidSlot = false
+      ..throwOnProperty = 0xD192;
+    session.props[0xD192] = packU16(1);
+    await open(tester, session, store: store);
+    await tester.pumpAndSettle();
+    await selectAndAccept(tester);
+    final write = find.text('写入 C1（1 项）');
+    await tester.ensureVisible(write);
+    await tester.tap(write);
+    await tester.pumpAndSettle();
+    expect(store.records.values.single.phase, PresetRecoveryPhase.failed);
+    final restore = find.text('恢复 C1 原始备份');
+    expect(restore, findsOneWidget);
+    session.throwOnProperty = null;
+    await tester.ensureVisible(restore);
+    await tester.tap(restore);
+    await tester.pumpAndSettle();
+    expect(store.records, isEmpty);
+    expect(parsePTPStringRaw(session.props[0xD18D]!), 'Old');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('私有属性描述返回GeneralError仍完成连接并扫描槽位', (tester) async {
+    final session = _VendorDescriptorSession();
+    final store = _Store();
+    await open(tester, session, store: store);
+    await tester.pumpAndSettle();
+
+    expect(session.descriptorTransport.queriedProperties, [0xD18C, 0xD199]);
+    expect(session.scans, 1);
+    final slot = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'C1 原预设'),
+    );
+    expect(slot.onSelected, isNotNull);
+    expect(find.text('已连接'), findsOneWidget);
+    expect(find.textContaining('相机已断开'), findsNothing);
+    expect(store.records, isEmpty, reason: '读取连接信息不应创建写入事务');
+    expect(session.writes, isEmpty, reason: '描述符缺失不能绕过选槽、备份和写入确认');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('颗粒缺尺寸自动按小补全并保留中文强弱，不再显示大小待选', (tester) async {
+    final session = _Session();
+    const recipe = Recipe(
+      id: 'grain-default',
+      title: 'Grain',
+      titleZh: '颗粒补全',
+      category: '',
+      date: '',
+      url: '',
+      models: [],
+      tags: [],
+      images: [],
+      params: {'Film Simulation': 'Classic Chrome', 'Grain Effect': '强'},
+    );
+    await open(tester, session, recipe: recipe);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ChoiceChip, '小'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, '大'), findsNothing);
+    final mapping = find.text('查看参数映射');
+    await tester.ensureVisible(mapping);
+    await tester.tap(mapping);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('粗糙度：强；尺寸：小（尺寸按小补全）'), findsOneWidget);
+    expect(find.textContaining('颗粒效果：'), findsWidgets);
+    expect(session.writes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机', (tester) async {
+    final session = _UnavailableSession();
+    final store = _Store();
+    const recipe = Recipe(
+      id: 'grain-offline',
+      title: 'Grain',
+      titleZh: '本地颗粒选择',
+      category: '',
+      date: '',
+      url: '',
+      models: [],
+      tags: [],
+      images: [],
+      params: {
+        'Film Simulation': 'Acros (including +Ye, +R, or +G)',
+        'Grain Effect': 'Weak',
+      },
+    );
+    await open(tester, session, store: store, recipe: recipe);
+    await tester.pumpAndSettle();
+
+    final simulation = find.widgetWithText(ChoiceChip, 'Classic Chrome');
+    expect(tester.widget<ChoiceChip>(simulation).onSelected, isNotNull);
+    await tester.ensureVisible(simulation);
+    await tester.tap(simulation);
+    await tester.pumpAndSettle();
+    final mapping = find.text('查看参数映射');
+    await tester.ensureVisible(mapping);
+    await tester.tap(mapping);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('用户选定「Classic Chrome」'), findsOneWidget);
+    expect(find.textContaining('粗糙度：弱；尺寸：小（尺寸按小补全）'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, '小'), findsNothing);
+    expect(find.textContaining('写入 C1（'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'C1 原预设'), findsNothing);
+    expect(store.records, isEmpty);
+    expect(session.writes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('已有备份计划预检失败后禁止改本地决定，取消计划后恢复可改', (tester) async {
+    final session = _Session()..invalidSlot = false;
+    session.props[0xD19F] = packU16(0);
+    final store = _Store();
+    const recipe = Recipe(
+      id: 'prepared-local-lock',
+      title: 'Prepared',
+      titleZh: '已有备份保护',
+      category: '',
+      date: '',
+      url: '',
+      models: [],
+      tags: [],
+      images: [],
+      params: {'Film Simulation': 'Unknown Film', 'Color': '+2'},
+    );
+    await open(tester, session, recipe: recipe, store: store);
+    await tester.pumpAndSettle();
+    final keepSimulation = find.widgetWithText(
+      CheckboxListTile,
+      '保持机身当前胶片模拟（不写入此项）',
+    );
+    await tester.ensureVisible(keepSimulation);
+    await tester.tap(keepSimulation);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'C1 原预设'));
+    await selectAndAccept(tester);
+    session.props[0xD19F] = packU16(10);
+    final write = find.text('写入 C1（1 项）');
+    await tester.ensureVisible(write);
+    await tester.tap(write);
+    await tester.pumpAndSettle();
+    expect(store.records.values.single.phase, PresetRecoveryPhase.prepared);
+    expect(tester.widget<CheckboxListTile>(keepSimulation).onChanged, isNull);
+    final cancel = find.text('放弃未写入计划');
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(store.records, isEmpty);
+    expect(
+      tester.widget<CheckboxListTile>(keepSimulation).onChanged,
+      isNotNull,
+    );
+    expect(session.writes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('美式西部牧场实际仓库到详情和导入页都提示保留弱并按小补全', (tester) async {
+    final recipe = await tester.runAsync(() async {
+      final repository = await RecipeRepository.load();
+      return repository.findFullById('cur-1790722151932-kpl7p');
+    });
+    expect(recipe, isNotNull);
+    final view = toLibraryView(id: recipe!.id, rawParams: recipe.params);
+    final grain = view.paramList.singleWhere(
+      (entry) => entry.key == 'Grain Effect',
+    );
+    expect(grain.label, '颗粒效果');
+    expect(grain.value, '粗糙度：弱；尺寸：小（尺寸按小补全）');
+
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(home: ImportPage(recipe: recipe)));
+    await tester.pumpAndSettle();
+    expect(find.text('颗粒效果：原文未指定尺寸，已按小补全，保留原粗糙度。'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, '小'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, '大'), findsNothing);
+    final mapping = find.text('查看参数映射');
+    await tester.ensureVisible(mapping);
+    await tester.tap(mapping);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('粗糙度：弱；尺寸：小（尺寸按小补全）'), findsOneWidget);
+    expect(find.textContaining('写入 C1（'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+}

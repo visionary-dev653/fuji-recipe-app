@@ -1,0 +1,940 @@
+{
+  "total": 387,
+  "withoutUniqueFilmSimulation": 25,
+  "hasFilmSimulationButUnresolvedCoreParameters": 78,
+  "unresolvedFieldCountsAllRecipes": {
+    "Highlight": 4,
+    "Dynamic Range": 36,
+    "White Balance": 7,
+    "Shadow": 2,
+    "Toning": 15,
+    "Color Chrome Effect": 16,
+    "D Range Priority": 9,
+    "Monochromatic Color": 1,
+    "Color Chrome Effect Blue": 8,
+    "Clarity": 1,
+    "Color": 2,
+    "Grain Effect": 1,
+    "High ISO NR": 1
+  },
+  "affectedRecipes": [
+    {
+      "id": "my-fujifilm-x100f-cinestill-800t-film-simulation-recipe",
+      "titleZh": "X100F · CineStill 800T",
+      "gaps": [
+        {
+          "label": "Highlight",
+          "raw": "+3 (+2 when there is a bright light source in the image)",
+          "reason": "需要 -2…+4、半步的单一数值，请先确定机身档位与原文条件"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-pro2-dramatic-classic-chrome-film-simulation-recipe",
+      "titleZh": "X-Pro2 · Dramatic 经典 Chrome",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x100f-kodak-portra-400-film-simulation-recipe",
+      "titleZh": "X100F · 柯达 Portra 400",
+      "gaps": [
+        {
+          "label": "White Balance",
+          "raw": "Custom, +2 Red & -5 Blue",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x100f-kodak-ektar-100-film-simulation-recipe",
+      "titleZh": "X100F · 柯达 Ektar 100",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-pro2-vintage-agfacolor-film-simulation-recipe",
+      "titleZh": "X-Pro2 · 复古 Agfacolor",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-xf10-film-simulation-recipes",
+      "titleZh": "富士 XF10 · 胶片模拟配方合集",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        },
+        {
+          "label": "Highlight",
+          "raw": "+1 (0 sometimes in high-contrast situations)",
+          "reason": "需要 -2…+4、半步的单一数值，请先确定机身档位与原文条件"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-xf10-film-simulation-recipes--variant-2",
+      "titleZh": "富士 XF10 · 胶片模拟配方合集 · 方案 2",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        },
+        {
+          "label": "Highlight",
+          "raw": "0 (+1 in low-contrast situations, -1 in high-contrast situations)",
+          "reason": "需要 -2…+4、半步的单一数值，请先确定机身档位与原文条件"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-velvia-film-simulation-recipe",
+      "titleZh": "X-T30 · Velvia",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-faded-color-film-simulation-recipe",
+      "titleZh": "X-T30 · 褪色彩色",
+      "gaps": [
+        {
+          "label": "White Balance",
+          "raw": "Auto (use a shift on the second exposure)",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-classic-negative-film-simulation-recipe-for-x-trans-iii",
+      "titleZh": "经典负片",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-bleach-bypass-film-simulation-recipe--variant-2",
+      "titleZh": "X-T30 · 漂白冲印 · 方案 2",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "+2 (warm)",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-split-toned-bw-film-simulation-recipe",
+      "titleZh": "X-T30 · Split-Toned B W",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "+6 (warm)",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-vintage-color-fade-film-simulation-recipe--variant-2",
+      "titleZh": "X-T30 · 复古 彩色 Fade · 方案 2",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "+6 (warm)",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-monochrome-kodachrome-film-simulation-recipe",
+      "titleZh": "X-T30 · 黑白 Kodachrome",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "0",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "not-my-fujifilm-x-t1-x-trans-ii-kodak-portra-160-film-simulation-recipe",
+      "titleZh": "X-Trans II · X-T1 · 柯达 Portra 160",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-kodak-portra-160-film-simulation-recipe",
+      "titleZh": "X-T30 · 柯达 Portra 160",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-cyanotype-film-simulation-recipe",
+      "titleZh": "X-T30 · 蓝晒工艺",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "-9",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-kodak-gold-200-film-simulation-recipe",
+      "titleZh": "X-T30 · 柯达 Gold 200",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "my-fujifilm-x-t30-kodak-portra-400-film-simulation-recipe",
+      "titleZh": "X-T30 · 柯达 Portra 400",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x100v-film-simulation-recipe-fujicolor-superia-100",
+      "titleZh": "X100V · 富士 Superia 100",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x100v-film-simulation-kodak-portra-400",
+      "titleZh": "X100V · 柯达 Portra 400",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "sepia-the-forgotten-film-simulation",
+      "titleZh": "被遗忘的 Sepia",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x100v-film-simulation-recipe-kodak-ultramax-400",
+      "titleZh": "X100V · 柯达 Ultramax 400",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x100v-film-simulation-recipe-kodak-ektar-100",
+      "titleZh": "X100V · 柯达 Ektar 100",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-t20-x-trans-iii-x-t30-film-simulation-recipe-kodak-ultramax",
+      "titleZh": "X-Trans III · X-T30 / X-T20 · 柯达 Ultramax",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-t200-bayer-film-simulation-recipe-golden-negative",
+      "titleZh": "Bayer · X-T200 · 金色负片",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-noir",
+      "titleZh": "黑色调",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "0",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x100v-film-simulation-recipe-ilford-ortho-plus-80",
+      "titleZh": "X100V · 伊尔福 Ortho Plus 80",
+      "gaps": [
+        {
+          "label": "Toning",
+          "raw": "WC +1, MG 0",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iv-film-simulation-recipe-eterna-v2",
+      "titleZh": "X-Trans IV · Eterna v2",
+      "gaps": [
+        {
+          "label": "White Balance",
+          "raw": "Auto White Priority (X100V + X-Pro3: Auto ) , +4 Red & -7 Blue",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t30-x-t3-film-simulation-recipe-chrome-bypass",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · Chrome 漂白",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iv-film-simulation-recipe-fujicolor-c200",
+      "titleZh": "X-Trans IV · 富士 C200",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR400 (DR200 in low contrast situations)",
+          "reason": "无法识别的动态范围"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-ii-film-simulation-recipe-kodak-platinum-200",
+      "titleZh": "X-Trans II · 柯达 Platinum 200",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-t3-x-t30-film-simulation-recipe-kodak-portra-400-v2",
+      "titleZh": "X-T30 / X-T3 · 柯达 Portra 400 v2",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-scanned-superia",
+      "titleZh": "X-Trans IV · X-E4 · 扫描 Superia",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "D-Range Priority Auto",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-e4-x-trans-iv-film-simulation-recipe-portra-style",
+      "titleZh": "X-Trans IV · X-E4 · Portra-Style",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "D-Range Priority Auto",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x100v-x-trans-iv-film-simulation-recipe-pulled-fujicolor-superia",
+      "titleZh": "X-Trans IV · X100V · Pulled Fujicolor Superia",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "D-Range Priority Strong",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t30-x-t3-film-simulation-recipe-eterna-bleach-bypass",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · Eterna 漂白冲印",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-porto-200",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · Porto 200",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-t3-x-t30-x-h1-film-simulation-recipe-negative-print",
+      "titleZh": "X-T30 / X-T3 / X-H1 · 负片冲印",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off/NA",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iv-film-simulation-recipe-serrs-500t",
+      "titleZh": "X-Trans IV · Serr’s 500T",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra",
+      "titleZh": "X-Trans IV · 雷吉的 Portra",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-ektachrome-e100gx",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · Ektachrome E100GX",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off/NA",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-melancholy-blue",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · 忧郁蓝",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off/NA",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-vintage-kodacolor",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · 复古 Kodacolor",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off/NA",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-h1-x-trans-iii-x-t3-x-t30-film-simulation-recipe-everyday-astia",
+      "titleZh": "X-Trans III · X-T30 / X-T3 / X-H1 · 日常 Astia",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "N/A (X-Trans III) or Off (X-T3/X-T30)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · 神秘 Chrome",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "N/A (X-Trans III) or Off (X-T3/X-T30)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe",
+      "titleZh": "X-Trans IV · 伊尔福 FP4 Plus 125",
+      "gaps": [
+        {
+          "label": "Monochromatic Color",
+          "raw": "0 WC & 0 MG",
+          "reason": "本版未映射的预设字段"
+        }
+      ]
+    },
+    {
+      "id": "kodak-ultramax-400-a-film-simulation-recipe-for-the-fujifilm-x-t5-x-trans-v",
+      "titleZh": "X-Trans V · 柯达 Ultramax 400",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "getting-a-wes-anderson-look-from-your-fujifilm-camera-4-new-film-simulation-recipes",
+      "titleZh": "韦斯·安德森风格怎么拍",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "DR-P Strong",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "getting-a-wes-anderson-look-from-your-fujifilm-camera-4-new-film-simulation-recipes--variant-2",
+      "titleZh": "韦斯·安德森风格怎么拍 · 方案 2",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "DR-P Strong",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "fujicolor-pro-fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · Fujicolor Pro",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "N/A (X-Trans III) or Off (X-T3/X-T30)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "fujicolor-superia-100-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+      "titleZh": "X-Trans V · 富士 Superia 100",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "kodak-portra-160-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe",
+      "titleZh": "X-Trans V · 柯达 Portra 160 v2",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "D-Range Priority (DR-P) Auto",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "xpro-fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · Xpro 冲印",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "N/A (X-Trans III) or Off (X-T3/X-T30)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "mccurry-kodachrome-a-fujifilm-x-trans-iv-film-simulation-recipe",
+      "titleZh": "X-Trans IV · 麦卡里的柯达克罗姆",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Off — N/A for X-T3/X-T30",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        },
+        {
+          "label": "Clarity",
+          "raw": "0 — N/A for X-T3/X-T30",
+          "reason": "需要 -5…+5 的整数单一数值，请先确定机身档位"
+        }
+      ]
+    },
+    {
+      "id": "expired-ecn-2-100t-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+      "titleZh": "X-Trans IV · 过期 ECN-2 100T",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Strong — Weak for X-Trans V",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "vintage-eterna-fujifilm-x-trans-v-x-trans-iv-x-h1-film-simulation-recipes",
+      "titleZh": "X-Trans IV · X-H1 · 复古 Eterna",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off or N/A",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe",
+      "titleZh": "X-Trans IV · X-E4 · 柯达 Portra 800 v3",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Off (X-Trans V); Weak (X-Trans IV)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "kodak-royal-gold-400-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+      "titleZh": "X-Trans IV · 柯达皇家金 400",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Strong (X-Trans IV), Weak (X-Trans V)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "kentmere-pan-400-fujifilm-x100v-x-trans-iv-v-film-simulation-recipe",
+      "titleZh": "X-Trans IV · X100V · 肯特米尔 Pan 400",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "eterna-summer-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe",
+      "titleZh": "X-Trans IV · Eterna 夏日",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Strong (X-Trans IV); Weak (X-Trans V)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "classic-color-fujifilm-x-t5-x-trans-v-and-x-e4-x-trans-iv-film-simulation-recipe",
+      "titleZh": "X-Trans IV · X-E4 · 经典彩色",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Strong (X-Trans IV), Weak (X-Trans V)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "1960-chrome-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe",
+      "titleZh": "X-Trans IV · X-E4 · 1960 Chrome",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Off (X-Trans V); Weak (X-Trans IV)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "pro-neg-fujifilm-x-t3-x-t30-x-trans-iii-film-simulation-recipe",
+      "titleZh": "X-Trans III · X-T30 / X-T3 · PRO Neg",
+      "gaps": [
+        {
+          "label": "Color Chrome Effect",
+          "raw": "Off/NA",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "expired-kodak-vision2-250d-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras",
+      "titleZh": "X-Trans IV · 过期柯达 Vision2 250D",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "DR-P Auto",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        },
+        {
+          "label": "Color Chrome Effect Blue",
+          "raw": "Off (X-Trans V); Weak (X-Trans IV)",
+          "reason": "无法识别的档位（应为 Off/Weak/Strong）"
+        }
+      ]
+    },
+    {
+      "id": "kodak-vericolor-iii-160-a-fujifilm-recipe-for-x-trans-v-cameras",
+      "titleZh": "X-Trans V · 柯达 Vericolor III 160",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "reggies-superia-a-fujifilm-recipe-for-x-trans-iv-v-cameras",
+      "titleZh": "X-Trans IV · 雷吉的 Superia",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "nostalgic-air-a-fujifilm-recipe-for-x-trans-v-cameras",
+      "titleZh": "X-Trans V · 怀旧空气",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "DR-Auto",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790440247386-cekyw",
+      "titleZh": "夏天的尾声",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "自动",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790405089246-koanf",
+      "titleZh": "秋日台剧感",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "自动",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790186717391-6vzo7",
+      "titleZh": "雨天居酒屋",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "自动",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790185411699-ila0u",
+      "titleZh": "CC暖调街拍",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "DR-P 强",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790170786254-pmm5c",
+      "titleZh": "海岛饮品",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "自动",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        },
+        {
+          "label": "White Balance",
+          "raw": "R0，B-2",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790169853508-d5qkg",
+      "titleZh": "暖调窗边",
+      "gaps": [
+        {
+          "label": "White Balance",
+          "raw": "色温 5100K，无",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        }
+      ]
+    },
+    {
+      "id": "cur-1790168804338-f8mrv",
+      "titleZh": "大海蓝调",
+      "gaps": [
+        {
+          "label": "White Balance",
+          "raw": "自动，R-2，B+3（减去画面暖调，大海的蓝调更纯净）",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        },
+        {
+          "label": "Dynamic Range",
+          "raw": "DR400（保留画面高光阴影细节）",
+          "reason": "无法识别的动态范围"
+        },
+        {
+          "label": "Color",
+          "raw": "+2（CC 饱和度偏低，拍出通透蓝调的大海和天空）",
+          "reason": "需要 -4…+4 的整数单一数值，请先确定机身档位"
+        }
+      ]
+    },
+    {
+      "id": "cur-1789151868110-hvoq8",
+      "titleZh": "海边白裙",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "自动",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        }
+      ]
+    },
+    {
+      "id": "cur-1789149569398-q69uw",
+      "titleZh": "CC 模仿理光 ②",
+      "gaps": [
+        {
+          "label": "D Range Priority",
+          "raw": "关",
+          "reason": "当前导入不支持范围优先的寄存器写入，不自动降为 DR400，保留原文待定"
+        }
+      ]
+    },
+    {
+      "id": "cur-1789147602539-1lyir",
+      "titleZh": "CC 模仿理光",
+      "gaps": [
+        {
+          "label": "Dynamic Range",
+          "raw": "自动",
+          "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射"
+        },
+        {
+          "label": "White Balance",
+          "raw": "5100-5300 ，R-2/3，B+2/3",
+          "reason": "白平衡模式/偏移未确定，或包含自定义测量、区间、分数或机型条件，请先确定原文设置"
+        },
+        {
+          "label": "Color",
+          "raw": "-2/3",
+          "reason": "需要 -4…+4 的整数单一数值，请先确定机身档位"
+        },
+        {
+          "label": "Shadow",
+          "raw": "-1/2",
+          "reason": "需要 -2…+4、半步的单一数值，请先确定机身档位与原文条件"
+        },
+        {
+          "label": "Grain Effect",
+          "raw": "弱/关",
+          "reason": "无法识别或存在歧义的颗粒描述，保留原文待确认"
+        },
+        {
+          "label": "High ISO NR",
+          "raw": "-2/4",
+          "reason": "需要 -4…+4 的整数单一数值，降噪编码不可取整或回退"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+--- before/lib/core/models.dart
++++ after/lib/core/models.dart
+@@ -117,10 +117,8 @@
+   /// 机型展示文案。
+   /// 机型展示文案。
+   ///
+-  /// ⚠️ 源数据里 models 为空的配方**不是「未标注」**，而是通用性更强 ——
+-  /// 对绝大多数富士机型都成立（用户口径）。曾经显示「未标注机型」，
+-  /// 那会把「数据少一个字段」误读成「这条配方有问题」。
+-  String get modelLabel => isModelUnspecified ? '适配所有机型' : models.join(' / ');
++  /// 未给出机型不能证明兼容所有机型，来源缺项保持待确认。
++  String get modelLabel => isModelUnspecified ? '机型待确认' : models.join(' / ');
+ 
+   factory RecipeLite.fromJson(Map<String, dynamic> json) {
+     return RecipeLite(
+@@ -199,7 +197,7 @@
+   /// ⚠️ 源数据里 models 为空的配方**不是「未标注」**，而是通用性更强 ——
+   /// 对绝大多数富士机型都成立（用户口径）。曾经显示「未标注机型」，
+   /// 那会把「数据少一个字段」误读成「这条配方有问题」。
+-  String get modelLabel => isModelUnspecified ? '适配所有机型' : models.join(' / ');
++  String get modelLabel => isModelUnspecified ? '机型待确认' : models.join(' / ');
+ 
+   factory Recipe.fromJson(Map<String, dynamic> json) {
+     final rawParams = json['params'];
+--- before/lib/main.dart
++++ after/lib/main.dart
+@@ -6,6 +6,7 @@
+ 
+ import 'package:flutter/material.dart';
+ 
++import 'core/community/community_controller.dart';
+ import 'core/favorites_repository.dart';
+ import 'core/recipe_repository.dart';
+ import 'ui/app_scope.dart';
+@@ -17,7 +18,12 @@
+ }
+ 
+ class FilmRecipeAdvisorApp extends StatefulWidget {
+-  const FilmRecipeAdvisorApp({super.key, this.repository, this.favoritesStore});
++  const FilmRecipeAdvisorApp({
++    super.key,
++    this.repository,
++    this.favoritesStore,
++    this.community,
++  });
+ 
+   /// 已加载的数据仓库。生产环境为 null，由本组件自行加载；
+   /// 测试可注入，以避开 `testWidgets` 的 fake-async 时区（真实 assets I/O
+@@ -27,6 +33,7 @@
+   /// 收藏存储。生产环境为 null（走 shared_preferences）；
+   /// 测试注入内存实现以避开插件通道。
+   final FavoritesStore? favoritesStore;
++  final CommunityController? community;
+ 
+   /// 全应用沿用配方库的暖白与深墨色。
+   static const Color seedColor = AppColors.ink;
+@@ -38,10 +45,11 @@
+ 
+ /// 启动时一次性装配好的依赖。
+ class _Bootstrapped {
+-  const _Bootstrapped(this.repository, this.favorites);
++  const _Bootstrapped(this.repository, this.favorites, this.community);
+ 
+   final RecipeRepository repository;
+   final FavoritesRepository favorites;
++  final CommunityController community;
+ }
+ 
+ class _FilmRecipeAdvisorAppState extends State<FilmRecipeAdvisorApp> {
+@@ -60,7 +68,11 @@
+       recipes: repo.recipes,
+     );
+     await favorites.load();
+-    return _Bootstrapped(repo, favorites);
++    return _Bootstrapped(
++      repo,
++      favorites,
++      widget.community ?? CommunityController(store: FileDraftStore()),
++    );
+   }
+ 
+   @override
+@@ -82,6 +94,7 @@
+               : (context, child) => AppScope(
+                   repository: data.repository,
+                   favorites: data.favorites,
++                  community: data.community,
+                   child: child ?? const SizedBox.shrink(),
+                 ),
+           home: _home(snapshot),
+@@ -120,6 +133,7 @@
+     return HomeShell(
+       repository: snapshot.data!.repository,
+       favorites: snapshot.data!.favorites,
++      community: snapshot.data!.community,
+     );
+   }
+ }
+--- before/lib/ui/app_scope.dart
++++ after/lib/ui/app_scope.dart
+@@ -7,6 +7,7 @@
+ 
+ import 'package:flutter/widgets.dart';
+ 
++import '../core/community/community_controller.dart';
+ import '../core/favorites_repository.dart';
+ import '../core/recipe_repository.dart';
+ 
+@@ -15,11 +16,13 @@
+     super.key,
+     required this.repository,
+     required this.favorites,
++    this.community,
+     required super.child,
+   });
+ 
+   final RecipeRepository repository;
+   final FavoritesRepository favorites;
++  final CommunityController? community;
+ 
+   /// 取当前作用域。挂载在 [AppScope] 之下是使用前提。
+   static AppScope of(BuildContext context) {
+@@ -34,5 +37,7 @@
+ 
+   @override
+   bool updateShouldNotify(AppScope oldWidget) =>
+-      oldWidget.repository != repository || oldWidget.favorites != favorites;
++      oldWidget.repository != repository ||
++      oldWidget.favorites != favorites ||
++      oldWidget.community != community;
+ }
+--- before/lib/ui/detail/recipe_detail_page.dart
++++ after/lib/ui/detail/recipe_detail_page.dart
+@@ -8,6 +8,9 @@
+ 
+ import 'package:flutter/material.dart';
+ 
++import '../../core/community/community_controller.dart';
++import '../../core/community/recipe_definition.dart';
++import '../community/recipe_editor_page.dart';
+ import '../../core/cloud_images.dart';
+ import '../../core/library_view.dart';
+ import '../../core/models.dart';
+@@ -90,7 +93,16 @@
+     return Scaffold(
+       appBar: AppBar(
+         title: const Text('配方详情'),
+-        actions: [_favoriteAction(context, r), const SizedBox(width: 8)],
++        actions: [
++          if (AppScope.maybeOf(context)?.community != null)
++            IconButton(
++              tooltip: '以此创建我的配方',
++              icon: const Icon(Icons.add_circle_outline),
++              onPressed: () => _copyRecipe(r),
++            ),
++          _favoriteAction(context, r),
++          const SizedBox(width: 8),
++        ],
+       ),
+       bottomNavigationBar: SafeArea(
+         top: false,
+@@ -198,6 +210,36 @@
+         ),
+       ),
+     );
++  }
++
++  Future<void> _copyRecipe(Recipe r) async {
++    final c = AppScope.maybeOf(context)?.community;
++    if (c == null) return;
++    try {
++      await c.load();
++      final model =
++          r.models.length == 1 && CameraProfile.byId(r.models.single) != null
++          ? r.models.single
++          : '';
++      final d = RecipeDraft(
++        id: communityId(),
++        title: '${r.titleZh} · 我的调整',
++        sourceId: r.url.isEmpty ? r.id : r.url,
++        recipe: RecipeDefinition.fromLegacy(r.params, cameraModel: model),
++      );
++      await c.save(d);
++      if (!mounted) return;
++      await Navigator.of(context).push(
++        MaterialPageRoute<void>(
++          builder: (_) => RecipeEditorPage(controller: c, draft: d),
++        ),
++      );
++    } catch (_) {
++      if (mounted) {
++        ScaffoldMessenger.of(context)
++            .showSnackBar(const SnackBar(content: Text('创建草稿失败，请重试；已有内容已保留')));
++      }
++    }
+   }
+ 
+   /// 收藏按钮。
+--- before/lib/ui/favorites/favorites_page.dart
++++ after/lib/ui/favorites/favorites_page.dart
+@@ -23,6 +23,7 @@
+     required this.repository,
+     required this.favorites,
+     this.onBrowse,
++    this.embedded = false,
+   });
+ 
+   final RecipeRepository repository;
+@@ -30,6 +31,7 @@
+ 
+   /// 空状态时「去配方库看看」的回调。
+   final VoidCallback? onBrowse;
++  final bool embedded;
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -45,18 +47,19 @@
+               child: Column(
+                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                 children: [
+-                  PageIntro(
+-                    eyebrow: 'YOUR RECIPES',
+-                    title: '我的配方',
+-                    subtitle: '把喜欢的色彩，留在自己的配方集里',
+-                    trailing: Text(
+-                      '${favorites.count} 条',
+-                      style: const TextStyle(
+-                        color: AppColors.muted,
+-                        fontSize: 12,
++                  if (!embedded)
++                    PageIntro(
++                      eyebrow: 'YOUR RECIPES',
++                      title: '我的配方',
++                      subtitle: '把喜欢的色彩，留在自己的配方集里',
++                      trailing: Text(
++                        '${favorites.count} 条',
++                        style: const TextStyle(
++                          color: AppColors.muted,
++                          fontSize: 12,
++                        ),
+                       ),
+                     ),
+-                  ),
+                   Expanded(
+                     child: Builder(
+                       builder: (context) {
+--- before/lib/ui/home/home_shell.dart
++++ after/lib/ui/home/home_shell.dart
+@@ -8,7 +8,8 @@
+ import '../../core/favorites_repository.dart';
+ import '../../core/recipe_repository.dart';
+ import '../detail/recipe_detail_page.dart';
+-import '../favorites/favorites_page.dart';
++import '../community/my_recipes_page.dart';
++import '../../core/community/community_controller.dart';
+ import '../library/library_page.dart';
+ import '../play/play_page.dart';
+ import 'recipe_navigation_dock.dart';
+@@ -18,9 +19,11 @@
+     super.key,
+     required this.repository,
+     required this.favorites,
++    required this.community,
+   });
+   final RecipeRepository repository;
+   final FavoritesRepository favorites;
++  final CommunityController community;
+ 
+   @override
+   State<HomeShell> createState() => _HomeShellState();
+@@ -87,9 +90,10 @@
+                         children: [
+                           LibraryPage(repository: widget.repository),
+                           PlayPage(repository: widget.repository),
+-                          FavoritesPage(
++                          MyRecipesPage(
+                             repository: widget.repository,
+                             favorites: widget.favorites,
++                            community: widget.community,
+                             onBrowse: () => _selectTab(0),
+                           ),
+                         ],
+--- before/lib/ui/library/library_page.dart
++++ after/lib/ui/library/library_page.dart
+@@ -13,6 +13,7 @@
+ import '../import/import_page.dart';
+ import '../typec/usb_probe_page.dart';
+ import 'library_hero_carousel.dart';
++import '../community/community_feed_page.dart';
+ 
+ const _paper = AppColors.paper;
+ const _ink = AppColors.ink;
+@@ -213,6 +214,14 @@
+                                   fontSize: 12,
+                                 ),
+                               ),
++                              TextButton(
++                                onPressed: () => Navigator.of(context).push(
++                                  MaterialPageRoute<void>(
++                                    builder: (_) => const CommunityFeedPage(),
++                                  ),
++                                ),
++                                child: const Text('社区'),
++                              ),
+                               IconButton(
+                                 visualDensity: VisualDensity.compact,
+                                 tooltip: '配方数据来源',
+--- before/test/data_assets_test.dart
++++ after/test/data_assets_test.dart
+@@ -98,11 +98,10 @@
+       }
+     });
+ 
+-    test('★ models 为空的配方展示为「适配所有机型」，而不是「未标注机型」', () {
+-      // 用户口径：这些配方并非「不适用任何机型」，而是通用性更强 ——
+-      // 对绝大多数富士机型都成立。把「数据少一个字段」说成「配方有问题」会误导。
++    test('models 为空的配方展示为「机型待确认」，不推断全部兼容', () {
++      // 社区标准化：来源缺失机型须保持待确认，不能推断兼容。
+       final unspecified = repo.recipes.firstWhere((r) => r.isModelUnspecified);
+-      expect(unspecified.modelLabel, '适配所有机型');
++      expect(unspecified.modelLabel, '机型待确认');
+       expect(unspecified.modelLabel, isNot(contains('未标注')));
+     });
+ 

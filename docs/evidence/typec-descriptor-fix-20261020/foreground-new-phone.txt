@@ -1,0 +1,1 @@
+topResumedActivity=ActivityRecord{233903164 u0 com.filmrecipeadvisor.film_recipe_advisor/.MainActivity t4548}

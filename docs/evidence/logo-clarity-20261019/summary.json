@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-19",
+  "request": "只提升经典白边富士字标清晰度，其他内容不变",
+  "generation": {
+    "tool": "built-in image_gen",
+    "mode": "transparent edit",
+    "source_reference": "docs/evidence/logo-clarity-20261019/logo-before.png",
+    "generated_source": "/Users/xingchen/.codex/generated_images/01a14a3d-7384-7733-a68f-3fd728cb29c9/exec-9f6f09ec-cfc5-4aea-a75b-856e1c50e76c.png",
+    "asset": "assets/brand/fujifilm-logo.png",
+    "sha256": "cfa3bdab44018789235756fccd947d5e16f58e7cae73166d3bc40d45cac8d1e6",
+    "canvas": [
+      2149,
+      732
+    ],
+    "sample_bounds": [
+      6,
+      182,
+      2148,
+      544
+    ],
+    "destination_fraction": [
+      0,
+      0.039285714285714285,
+      0.9940159574468085,
+      0.975
+    ],
+    "prompt": "generation-prompt.txt"
+  },
+  "production_changes": [
+    "assets/brand/fujifilm-logo.png",
+    "lib/ui/import/watermark_painter.dart logo-only source/viewport framing",
+    "lib/ui/import/import_page.dart same painter factory for preview and save"
+  ],
+  "unchanged": [
+    "WatermarkPlan dimensions and layout",
+    "photo and text rendering",
+    "page UI and other styles"
+  ],
+  "validation": {
+    "full_tests": 694,
+    "analysis": "No issues found",
+    "render_pixel_changes": {
+      "size": [
+        891,
+        1437
+      ],
+      "changed_pixels": 4198,
+      "changed_bounds": [
+        588,
+        1333,
+        766,
+        1366
+      ],
+      "source_width": 2149,
+      "source_height": 732,
+      "visible_alpha_bounds": [
+        6,
+        182,
+        2148,
+        544
+      ]
+    },
+    "logoBox_outside_pixels_identical_in_two_footer_layouts": true,
+    "phone_preview_verified": true,
+    "gallery_save": {
+      "media_id": 1000173956,
+      "dimensions": [
+        660,
+        1064
+      ],
+      "sha256": "556e556132f41fa96be71cdc891292fe50d89b220f3f347b2d31395cb3c21183",
+      "private_equals_gallery": true,
+      "private_filename": "film_recipe_1792386373784.png",
+      "previous_media_ids": []
+    },
+    "apk": {
+      "apk": "/Users/xingchen/.codex/artifacts/logo-clarity-20261019/film-recipe-advisor-clear-logo-arm64-debug.apk",
+      "sha256": "833e0d66c6f228bbfb54c1f362ddb80960cd348fb5fbd559244731adf6fe697e",
+      "installed_sha256": "833e0d66c6f228bbfb54c1f362ddb80960cd348fb5fbd559244731adf6fe697e",
+      "match": true
+    },
+    "runtime_errors": []
+  },
+  "cleanup": {
+    "removed_test_media": [
+      1000173955,
+      1000173956
+    ],
+    "removed_test_private_output": true,
+    "previous_same_named_media_preserved": true
+  },
+  "phone_screenshot": "phone-final-logo.png",
+  "legacy_rebuild_note": "tool/brand-source/fujifilm-logo-20261019.md"
+}

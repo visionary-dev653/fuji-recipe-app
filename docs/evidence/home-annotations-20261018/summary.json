@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-18",
+  "tests_passed": 658,
+  "analysis": "No issues found",
+  "apk": "/Users/xingchen/.codex/artifacts/app-alignment-20261018/film-recipe-advisor-20261018-home-annotations-arm64-debug.apk",
+  "apk_sha256": "f7018604d53feb3b1fc1fa63197a7e6e87d1cf581980da5da0aaf1b18b91efdf",
+  "comparison_asset_sha256": "29c501ee3b46e486c1db224bd42c718163f799290b2afc775cec0236b05cf112",
+  "device": "OnePlus PHK110 Android 16",
+  "installation": "Success",
+  "phone_verification": {
+    "home_brand_removed": true,
+    "dock_edges_visually_checked": true,
+    "carousel_second_page": true,
+    "carousel_swipe_back": true,
+    "photo_import_route": true,
+    "explore_scroll": true,
+    "dock_keyboard_avoidance": true,
+    "dock_CC_result_count": 8,
+    "dock_close_restores_navigation": true,
+    "final_home_restored": true,
+    "favorite_count_unchanged": 1
+  },
+  "additional_route_test": "widget_test.dart: 9 passed, including carousel to photo ImportPage",
+  "note": "phone-auto-locked.png/xml were captured after automatic locking and are not carousel evidence.",
+  "phone_evidence": [
+    "02-carousel-photo",
+    "03-photo-import",
+    "04-carousel-return",
+    "05-dock-search",
+    "06-dock-filtered",
+    "07-search-closed",
+    "08-explore",
+    "09-final-home"
+  ]
+}

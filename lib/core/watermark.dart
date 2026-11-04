@@ -276,6 +276,10 @@ WatermarkPlan buildWatermarkPlan(
   Map<String, Object?> options, {
   DateTime? now,
 }) {
+  if (options['footerStyle'] == 'editorial') {
+    return _buildEditorialWatermarkPlan(options, now: now);
+  }
+
   final border = borderWidths[options['borderWidth']];
   if (border == null) {
     throw const FormatException('水印边框无效');
@@ -420,6 +424,136 @@ WatermarkPlan buildWatermarkPlan(
   );
 }
 
+/// APP 的三栏页脚保持原图和外扩边框，把页脚高度统一为参考白条比例。
+///
+/// 与旧版独立计算，以保留小程序版面、JSON 以及黄金对照的原始行为。
+WatermarkPlan _buildEditorialWatermarkPlan(
+  Map<String, Object?> options, {
+  DateTime? now,
+}) {
+  final border = borderWidths[options['borderWidth']];
+  if (border == null) {
+    throw const FormatException('水印边框无效');
+  }
+
+  final sourceWidth = _jsNumber(options['sourceWidth']);
+  final sourceHeight = _jsNumber(options['sourceHeight']);
+  if (!sourceWidth.isFinite ||
+      !sourceHeight.isFinite ||
+      sourceWidth <= 0 ||
+      sourceHeight <= 0) {
+    throw const FormatException('照片尺寸无效');
+  }
+
+  final orientationRaw = options['sourceOrientation'];
+  final sourceOrientation = _orientations.contains(orientationRaw)
+      ? orientationRaw! as String
+      : 'up';
+  final rotatedOrientation = const [
+    'right',
+    'left',
+    'right-mirrored',
+    'left-mirrored',
+  ].contains(sourceOrientation);
+  var photoWidth = math
+      .max(1, rotatedOrientation ? sourceHeight : sourceWidth)
+      .toDouble();
+  var photoHeight = math
+      .max(1, rotatedOrientation ? sourceWidth : sourceHeight)
+      .toDouble();
+  final designScale = math.min(sourceWidth, sourceHeight) / cardWidth;
+  var padding = math.max(1, _jsRound(border.padding * designScale)).toDouble();
+
+  // 先归一化再计算整幅面积，避免极大输入的宽高乘积溢出。
+  // 新页脚与照片、边框一起参与限幅，只基于原始输入求一次缩放。
+  const footerRatio = 155 / 1280;
+  final reference = math.max(math.max(photoWidth, photoHeight), padding);
+  final relativeWidth = photoWidth / reference + 2 * padding / reference;
+  final relativeHeight =
+      photoHeight / reference +
+      padding / reference +
+      relativeWidth * footerRatio;
+  final limitScale = math.min(
+    1.0,
+    math.min(
+      math.min(
+        maxCanvasDimension / reference / relativeWidth,
+        maxCanvasDimension / reference / relativeHeight,
+      ),
+      math.sqrt(maxCanvasPixels) /
+          reference /
+          math.sqrt(relativeWidth * relativeHeight),
+    ),
+  );
+  final outputScale = limitScale < 1 ? limitScale * scaleSafety : 1.0;
+  if (outputScale < 1) {
+    double shrink(double value) =>
+        math.max(1, (value * outputScale).floorToDouble()).toDouble();
+    photoWidth = shrink(photoWidth);
+    photoHeight = shrink(photoHeight);
+    padding = shrink(padding);
+  }
+
+  final canvasWidth = photoWidth + padding * 2;
+  final bottom = canvasWidth * footerRatio;
+  final canvasHeight = padding + photoHeight + bottom;
+  final scale = canvasWidth / 1280;
+  final author = cleanText(options['authorName'], 80);
+  final cameraModel = cleanText(options['cameraModel'], 80);
+  final lensModel = cleanText(options['lensModel'], 80);
+  final showParams = options['showParams'] != false;
+  final paramsText = cleanText(options['paramsText'], 160);
+  final rawType = _truthy(options['sourceType'])
+      ? '${options['sourceType']}'
+      : '';
+  final t = now ?? DateTime.now();
+
+  return WatermarkPlan(
+    canvasWidth: canvasWidth,
+    canvasHeight: canvasHeight,
+    photoRatio: photoWidth / photoHeight,
+    outputScale: outputScale,
+    sourceType: _truthy(options['sourceType']) ? options['sourceType'] : '',
+    sourceOrientation: sourceOrientation,
+    sourcePixelWidth: sourceWidth,
+    sourcePixelHeight: sourceHeight,
+    orientationTransform: getOrientationTransform(
+      sourceOrientation,
+      sourceWidth,
+      sourceHeight,
+    ),
+    fileType: outputFileTypes[rawType.toLowerCase()] ?? '',
+    padding: padding,
+    photoX: padding,
+    photoY: padding,
+    photoWidth: photoWidth,
+    photoHeight: photoHeight,
+    qrSize: 0,
+    bottom: bottom,
+    author: author,
+    cameraModel: cameraModel,
+    showTime: options['showTime'] != false,
+    showParams: showParams,
+    paramsText: paramsText,
+    hasFooterInfo:
+        cameraModel.isNotEmpty ||
+        lensModel.isNotEmpty ||
+        (showParams && paramsText.isNotEmpty) ||
+        author.isNotEmpty,
+    modelFontSize: 28 * scale,
+    metaFontSize: 23 * scale,
+    lineGap: 43 * scale,
+    footerContentH: 77 * scale,
+    brandLogo: brandLogo,
+    brandLogoWidth: 200 * scale,
+    brandLogoHeight: 200 / (176.5 / 29.5) * scale,
+    authorFontSize: 23 * scale,
+    dateText: formatDate(t),
+    dateTimeText: formatDateTime(t),
+    target: buildShareTarget(),
+  );
+}
+
 // ── 页脚版面 ────────────────────────────────────────────────────────────
 
 /// 一段待绘制文本。
@@ -432,6 +566,7 @@ class FooterText {
     required this.bold,
     required this.align,
     required this.colorHex,
+    this.maxWidth,
   });
 
   final String text;
@@ -447,6 +582,9 @@ class FooterText {
   final String align;
 
   final String colorHex;
+
+  /// 有限文本列的宽度；旧版未设置时仍按原版面绘制。
+  final double? maxWidth;
 }
 
 /// 一张待绘制图片（左上角 + 尺寸）。
@@ -466,6 +604,23 @@ class FooterImage {
   final double height;
 }
 
+/// 页脚中的竖分隔线。
+class FooterDivider {
+  const FooterDivider({
+    required this.x,
+    required this.y,
+    required this.height,
+    required this.width,
+    required this.colorHex,
+  });
+
+  final double x;
+  final double y;
+  final double height;
+  final double width;
+  final String colorHex;
+}
+
 /// 页脚版面（纯几何）。
 ///
 /// 逐行转写自源实现 `import.js` 的 `renderFooter` / `drawFooterLeft` /
@@ -483,6 +638,7 @@ class FooterLayout {
     required this.qrX,
     required this.qrY,
     required this.qrSize,
+    this.dividers = const [],
   });
 
   final double footerTop;
@@ -490,6 +646,8 @@ class FooterLayout {
 
   /// 品牌 logo；[brandLogoWidth] 为 0 时可能为 null（无 logo 资源时）。
   final FooterImage? logo;
+
+  final List<FooterDivider> dividers;
 
   final double qrX;
   final double qrY;

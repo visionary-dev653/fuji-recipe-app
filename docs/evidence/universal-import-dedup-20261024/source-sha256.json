@@ -1,0 +1,13 @@
+{
+  "lib/core/ptp/preset_value_codec.dart": "f9d15f7290338b399347e4846a480646e7f9657f477e51b82a15e071cf8f0ee2",
+  "lib/core/ptp/recipe_to_preset.dart": "4e12f7605fd762ca4a0afaf22d45ce40342a89566dbd22ed47e3b0849c7085e3",
+  "lib/core/typec/preset_writer.dart": "1f7e64f91befae2f313efe3684b24629acea8ec0975b92a6de377bef734f71b6",
+  "lib/core/typec/preset_recovery.dart": "8cd2c62838689b5939290f0683e002dedda05c236e0d424a9ba8acc8e4a194c7",
+  "lib/core/typec/preset_capabilities.dart": "c0e80600099648b8f8b35c5b9dceeed63d32ac7f6d8f82613f9a23b36dc78d23",
+  "lib/core/recipe_repository.dart": "fe6e6344cf96eece90696e1ce2c94358afc4daf1593543c991da1f4a4a8b18ff",
+  "lib/ui/typec/import_page.dart": "0792ae8c30fc5f71c8ba66945b6d81271aa2495eec9f46aedf4ee9baa55ebbe8",
+  "tool/export_app_data.js": "6e1ab94ab4422e2549013dadaf2eec66e993f268161c0d396d55b09c8b1ad0ef",
+  "assets/data/recipe-selection.json": "f1e7dea042efb1ad105765f5ff0ac1187041fac8a675274ea4921e34edda882e",
+  "tool/macos_ptp_probe.m": "8bbd24218bde925a64367b2f43c2f63af01197976668e20e6692fff6442e051a",
+  "tool/macos_preset_acceptance.dart": "0e3bfe0435006d9facb81a4513f683daeacce9bc6b5660efd622fda4da03ce2b"
+}

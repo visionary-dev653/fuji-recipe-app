@@ -26,6 +26,8 @@
 /// 排在 `色彩`（Color）之前，否则会被后者的子串匹配抢走。
 library;
 
+import '../grain_menu.dart';
+
 /// 规范参数名（沿用静态库的英文键，全项目一致）。
 abstract final class ParamKeys {
   static const filmSimulation = 'Film Simulation';
@@ -39,6 +41,7 @@ abstract final class ParamKeys {
   static const highIsoNr = 'High ISO NR';
   static const clarity = 'Clarity';
   static const grainEffect = 'Grain Effect';
+  static const grainSize = 'Grain Size';
   static const colorChromeEffect = 'Color Chrome Effect';
   static const colorChromeBlue = 'Color Chrome Effect Blue';
   static const whiteBalance = 'White Balance';
@@ -74,10 +77,20 @@ const List<(String, String)> paramAliases = [
   // ── 其余 ──
   ('胶片', ParamKeys.filmSimulation),
   ('film', ParamKeys.filmSimulation),
-  ('动态范围', ParamKeys.dynamicRange),
+  ('动态范围优先级', ParamKeys.dRangePriority),
+  ('动态范围优先', ParamKeys.dRangePriority),
+  ('dynamic range priority', ParamKeys.dRangePriority),
+  ('d-range priority', ParamKeys.dRangePriority),
   ('d范围优先级', ParamKeys.dRangePriority),
-  ('dynamic range', ParamKeys.dynamicRange),
   ('d range priority', ParamKeys.dRangePriority),
+  ('动态范围', ParamKeys.dynamicRange),
+  ('dynamic range', ParamKeys.dynamicRange),
+  // 尺寸必须先匹配，不能被宽泛的颗粒/Grain别名吞成粗糙度。
+  ('颗粒尺寸', ParamKeys.grainSize),
+  ('颗粒大小', ParamKeys.grainSize),
+  ('grain size', ParamKeys.grainSize),
+  ('粗糙度', ParamKeys.grainEffect),
+  ('roughness', ParamKeys.grainEffect),
   ('颗粒', ParamKeys.grainEffect),
   ('grain', ParamKeys.grainEffect),
   ('光滑皮肤', ParamKeys.smoothSkinEffect),
@@ -144,6 +157,23 @@ String? canonicalParamKey(String raw) {
   return null;
 }
 
+/// 只识别明确的范围优先级选项；不把普通DR或条件原文改成另一个值。
+String? dRangePriorityOption(Object? raw) {
+  if (raw is! String) return null;
+  final text = raw.trim();
+  final match = RegExp(
+    r'^(?:D-?\s*Range\s+Priority(?:\s*\(DR-P\))?|DR-P)\s+(Auto|Weak|Strong|自动|弱|强)$',
+    caseSensitive: false,
+  ).firstMatch(text);
+  if (match == null) return null;
+  return switch (match[1]!.toLowerCase()) {
+    'auto' || '自动' => 'Auto',
+    'weak' || '弱' => 'Weak',
+    'strong' || '强' => 'Strong',
+    _ => null,
+  };
+}
+
 /// 复合键拆分：`高光-1.5，阴影+1` → `{Highlight: '-1.5', Shadow: '+1'}`。
 ///
 /// 认不出高光/阴影任一侧时返回 null（**不猜**：宁可整条不映射，
@@ -154,14 +184,15 @@ Map<String, Object?>? splitCompositeCurve(String value) {
 
   // 中文写法：高光-1.5 / 阴影+1（分隔符可能是 ，,、 或空格）
   String? byLabel(String label) {
-    final m = RegExp('$label\\s*([+-]?\\d+(?:\\.\\d+)?)').firstMatch(v);
+    final m = RegExp('$label\\s*([+-]?\\d+(?:\\.\\d+)?(?:\\s*/\\s*\\d+)?)')
+        .firstMatch(v);
     return m?[1];
   }
 
   // 英文缩写写法：H-1 / S0
   String? byAbbrev(String letter) {
     final m = RegExp(
-      '(?:^|[\\s,，、])$letter\\s*([+-]?\\d+(?:\\.\\d+)?)',
+      '(?:^|[\\s,，、])$letter\\s*([+-]?\\d+(?:\\.\\d+)?(?:\\s*/\\s*\\d+)?)',
       caseSensitive: false,
     ).firstMatch(v);
     return m?[1];
@@ -180,8 +211,75 @@ Map<String, Object?>? splitCompositeCurve(String value) {
 /// 而不是在这里静默丢掉 —— 用户有权知道哪个参数没被采纳）。
 Map<String, Object?> canonicalizeParams(Map<String, Object?> raw) {
   final out = <String, Object?>{};
+  final grains = raw.entries
+      .where((e) => canonicalParamKey(e.key) == ParamKeys.grainEffect)
+      .toList();
+  final sizes = raw.entries
+      .where((e) => canonicalParamKey(e.key) == ParamKeys.grainSize)
+      .toList();
+  final conflictingGrains =
+      grains.length > 1 && grains.map((e) => '${e.value}').toSet().length > 1;
+  String? combinedGrain;
+  if (grains.length == 1 && sizes.length == 1) {
+    final grain = parseGrainMenu('${grains.single.value ?? ''}');
+    final size = switch ('${sizes.single.value ?? ''}'.trim().toLowerCase()) {
+      'small' || '小' => GrainSize.small,
+      'large' || '大' => GrainSize.large,
+      _ => null,
+    };
+    if (grain != null && size != null) {
+      if (grain.strength == GrainStrength.off) {
+        combinedGrain = 'Off';
+      } else if (grain.size == null || grain.size == size) {
+        combinedGrain = GrainMenuSetting(
+          strength: grain.strength,
+          size: size,
+        ).canonicalValue;
+      }
+    }
+  }
+  bool isWbShiftKey(String key) =>
+      key.contains('白平衡偏移') || key.contains('色彩偏移');
+  final wbModes = raw.entries.where(
+    (e) =>
+        !isWbShiftKey(e.key) &&
+        canonicalParamKey(e.key) == ParamKeys.whiteBalance,
+  );
+  final wbShifts = raw.entries.where((e) => isWbShiftKey(e.key));
+  final wbMode = wbModes.firstOrNull;
+  final wbShift = wbShifts.firstOrNull;
+  // 云端有「白平衡：自动」与「色彩偏移：R-2，B+3」分开的真实记录。
+  // 先合并再归一，避免两个键归成 White Balance 后后者被 putIfAbsent 吞掉。
+  final canMergeWb =
+      wbMode != null &&
+      wbShift != null &&
+      wbShifts.length == 1 &&
+      !RegExp(
+        r'(?:[RB]\s*[:：]?\s*[+-]?\d|[+-]?\d\s*[RB]\b|Red|Blue)',
+        caseSensitive: false,
+      ).hasMatch('${wbMode.value}');
   for (final e in raw.entries) {
     final key = e.key;
+    final grainKey = canonicalParamKey(key);
+    if (conflictingGrains && grainKey == ParamKeys.grainEffect) {
+      out[key] = e.value;
+      continue;
+    }
+    if (combinedGrain != null) {
+      if (grainKey == ParamKeys.grainSize) continue;
+      if (grainKey == ParamKeys.grainEffect) {
+        out[ParamKeys.grainEffect] = combinedGrain;
+        continue;
+      }
+    }
+    if (isWbShiftKey(key) && wbMode != null) {
+      if (!canMergeWb) out.putIfAbsent(key, () => e.value);
+      continue;
+    }
+    if (canMergeWb && key == wbMode.key) {
+      out[ParamKeys.whiteBalance] = '${e.value}，${wbShift.value}';
+      continue;
+    }
     final isComposite = compositeCurveKeys.any((c) => key.contains(c));
     if (isComposite && e.value is String) {
       final split = splitCompositeCurve(e.value! as String);
@@ -193,7 +291,11 @@ Map<String, Object?> canonicalizeParams(Map<String, Object?> raw) {
         continue;
       }
     }
-    final canonical = canonicalParamKey(key);
+    final canonical =
+        grainKey == ParamKeys.dynamicRange &&
+            dRangePriorityOption(e.value) != null
+        ? ParamKeys.dRangePriority
+        : grainKey;
     if (canonical == null) {
       out.putIfAbsent(key, () => e.value); // 保留原名，下游会报未映射
     } else {

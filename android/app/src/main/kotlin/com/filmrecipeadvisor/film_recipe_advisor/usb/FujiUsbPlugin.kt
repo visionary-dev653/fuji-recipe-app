@@ -99,7 +99,7 @@ class FujiUsbPlugin(
     private var iface: UsbInterface? = null
     private var epOut: UsbEndpoint? = null
     private var epIn: UsbEndpoint? = null
-    private var deviceKey: Int = -1
+    @Volatile private var deviceKey: Int = -1
 
     private var permReceiver: BroadcastReceiver? = null
     private var pendingPermResult: MethodChannel.Result? = null
@@ -149,6 +149,8 @@ class FujiUsbPlugin(
     private fun errorCode(t: Throwable): String = when (t) {
         is UsbClaimException -> "CLAIM_FAILED"
         is UsbPermissionException -> "NO_PERMISSION"
+        is UsbDetachedException -> "DEVICE_DETACHED"
+        is UsbTimeoutException -> "TRANSFER_TIMEOUT"
         is UsbTransferException -> "TRANSFER_FAILED"
         is UsbNotOpenException -> "NOT_OPEN"
         is IOException -> "IO_ERROR"
@@ -363,6 +365,7 @@ class FujiUsbPlugin(
     // ── bulk 传输 ───────────────────────────────────────────────────────────
 
     private fun bulkOut(call: MethodCall): Map<String, Any?> {
+        requireAttached()
         val conn = connection ?: throw UsbNotOpenException("device not open")
         val ep = epOut ?: throw UsbNotOpenException("no OUT endpoint")
         val data = call.argument<ByteArray>("data") ?: throw IOException("missing data")
@@ -378,12 +381,18 @@ class FujiUsbPlugin(
             val chunkLen = end - offset
             val chunk = if (chunkLen == data.size) data else data.copyOfRange(offset, end)
 
+            val startedAt = System.currentTimeMillis()
             val written = conn.bulkTransfer(ep, chunk, chunkLen, timeout)
-            if (written < 0) {
+            if (written <= 0) {
+                requireAttached()
+                if (System.currentTimeMillis() - startedAt >= timeout / 2) {
+                    throw UsbTimeoutException("相机写入超时，请重新连接后检查原始备份")
+                }
                 Log.w(TAG, "bulkOut 失败 ($written) @offset=$offset len=$chunkLen，清 halt 后重试")
                 clearHalt(conn, ep)
                 val retry = conn.bulkTransfer(ep, chunk, chunkLen, timeout)
-                if (retry < 0) {
+                if (retry <= 0) {
+                    requireAttached()
                     throw UsbTransferException(
                         "bulkTransferOut failed: $written (retry $retry, offset=$offset, len=$chunkLen)"
                     )
@@ -409,6 +418,7 @@ class FujiUsbPlugin(
      * 因此这里在重试前会清 halt，并把每次尝试的耗时与结果都记进日志。
      */
     private fun bulkIn(call: MethodCall): Map<String, Any?> {
+        requireAttached()
         val conn = connection ?: throw UsbNotOpenException("device not open")
         val ep = epIn ?: throw UsbNotOpenException("no IN endpoint")
         val timeout = call.intArg("timeoutMs", 5000)
@@ -441,6 +451,11 @@ class FujiUsbPlugin(
             }
 
             last = read
+            requireAttached()
+            // 超时后会话是否仍对齐已不确定，交由上层停止并重连；不再重复等待三轮。
+            if (elapsed >= timeout / 2) {
+                throw UsbTimeoutException("相机读取超时（${elapsed}ms），请重新连接后检查备份")
+            }
             Log.w(TAG, "bulkIn 第 ${attempt + 1}/${IN_RETRY_DELAYS_MS.size} 次失败：$last " +
                 "(${elapsed}ms, maxLen=$maxLen timeout=${timeout}ms) " +
                 if (elapsed < timeout / 2) "← 立即失败，疑似端点 stall/错误" else "← 接近超时，疑似相机未响应")
@@ -472,6 +487,12 @@ class FujiUsbPlugin(
     private fun findDevice(deviceId: Int): UsbDevice? =
         manager().deviceList.values.firstOrNull { it.deviceId == deviceId }
 
+    private fun requireAttached() {
+        if (deviceKey < 0 || findDevice(deviceKey) == null) {
+            throw UsbDetachedException("相机 USB 连接已断开")
+        }
+    }
+
     private fun MethodCall.intArg(name: String, fallback: Int): Int =
         argument<Int>(name) ?: fallback
 }
@@ -480,3 +501,5 @@ class UsbClaimException(message: String) : IOException(message)
 class UsbPermissionException(message: String) : IOException(message)
 class UsbTransferException(message: String) : IOException(message)
 class UsbNotOpenException(message: String) : IOException(message)
+class UsbDetachedException(message: String) : IOException(message)
+class UsbTimeoutException(message: String) : IOException(message)

@@ -1,0 +1,77 @@
+00:00 +0: loading /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart
+00:00 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_recovery_test.dart: 备份落盘失败时不会进行参数写入
+00:00 +1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_recovery_test.dart: 缺少完整相机身份时拒绝建立写事务
+00:00 +2: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_recovery_test.dart: 写入前必须落盘writing状态，完整成功仍保留备份
+00:00 +3: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +4: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +5: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +6: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +6 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +6 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_recovery_test.dart: 新事务禁止覆盖未完成事务，成功记录保留为历史备份且不阻塞新导入 [E]
+  PresetIoException: 该相机仍有备份事务，请先恢复，或确认放弃已完成备份
+  package:film_recipe_advisor/core/typec/preset_recovery.dart 198:7  PresetRecoveryCoordinator.prepare.<fn>
+  
+00:00 +7 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +8 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +9 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +10 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +11 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +12 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +13 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+00:00 +14 -1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <1>
+  Actual: <0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/mac%E5%A4%96%E7%BD%AE%E5%B0%BF%E8%A2%8B/%E5%BD%92%E6%A1%A3-20261021/%E5%86%B7%E6%95%B0%E6%8D%AE/%E5%AF%8C%E5%A3%AB%E8%83%B6%E7%89%87%E9%85%8D%E6%96%B9%20APP/test/typec_simple_import_test.dart:25:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/mac%E5%A4%96%E7%BD%AE%E5%B0%BF%E8%A2%8B/%E5%BD%92%E6%A1%A3-20261021/%E5%86%B7%E6%95%B0%E6%8D%AE/%E5%AF%8C%E5%A3%AB%E8%83%B6%E7%89%87%E9%85%8D%E6%96%B9%20APP/test/typec_simple_import_test.dart line 25
+The test description was:
+  进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +14 -2: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数 [E]
+  Test failed. See exception logs above.
+  The test description was: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+  
+00:00 +14 -2: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test:
+The finder "Found 0 widgets with type "ChoiceChip" that are ancestors of widgets with text "C1 原预设":
+[]" (used in a call to "tap()") could not find any matching widgets.
+
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2095:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///Volumes/mac%E5%A4%96%E7%BD%AE%E5%B0%BF%E8%A2%8B/%E5%BD%92%E6%A1%A3-20261021/%E5%86%B7%E6%95%B0%E6%8D%AE/%E5%AF%8C%E5%A3%AB%E8%83%B6%E7%89%87%E9%85%8D%E6%96%B9%20APP/test/typec_simple_import_test.dart:51:18)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  技术详情只在更多操作中展示
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +14 -3: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示 [E]
+  Test failed. See exception logs above.
+  The test description was: 技术详情只在更多操作中展示
+  
+00:00 +14 -3: Some tests failed.
+
+Failing tests:
+  /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/preset_recovery_test.dart: 新事务禁止覆盖未完成事务，成功记录保留为历史备份且不阻塞新导入
+  /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+  /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数

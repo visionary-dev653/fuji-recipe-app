@@ -1,0 +1,1 @@
+{"name":"film-recipe-community-auth","version":"0.1.0","private":true,"scripts":{"test":"node --test test/*.test.cjs","start":"node server.cjs"},"engines":{"node":">=20"},"dependencies":{"@cloudbase/js-sdk":"3.10.3"}}

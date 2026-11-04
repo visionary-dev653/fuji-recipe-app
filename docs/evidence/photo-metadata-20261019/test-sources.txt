@@ -1,0 +1,2 @@
+Row: 0 _id=1000173962, _display_name=metadata-with-exif-20261019.jpg, _data=/storage/emulated/0/Pictures/FilmRecipeEXIFCheck/metadata-with-exif-20261019.jpg
+Row: 0 _id=1000173964, _display_name=metadata-without-exif-20261019.jpg, _data=/storage/emulated/0/Pictures/FilmRecipeNoEXIFCheck/metadata-without-exif-20261019.jpg

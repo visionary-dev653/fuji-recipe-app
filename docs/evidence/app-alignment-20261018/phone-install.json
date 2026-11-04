@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-18T10:25:54.419570+08:00",
+  "model": "PHK110",
+  "connection": "Android无线调试；系统mDNS重新发现现有已配对设备",
+  "adbServerPort": 5038,
+  "state": "device",
+  "newPairingRequired": false,
+  "package": "com.filmrecipeadvisor.film_recipe_advisor",
+  "installMethod": "adb install -r",
+  "installResult": "Success",
+  "userDataCleared": false,
+  "apkSha256": "7b63e5001dcf7fc9c3c4777bfeb89189de83f9fceca78b9a663538a2f7874da5",
+  "installedApkSha256MatchesArtifact": true,
+  "launchStatus": "ok",
+  "topResumedActivity": "com.filmrecipeadvisor.film_recipe_advisor/.MainActivity",
+  "cameraOperationTested": false,
+  "performanceBenchmarkPerformed": false,
+  "note": "只验证覆盖安装、安装包指纹与前台启动；未清除应用数据，未进行相机连接或写入。"
+}

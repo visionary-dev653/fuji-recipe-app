@@ -1,0 +1,1826 @@
+{
+ "source": {
+  "project": "微信小程序「胶片配方顾问」云数据库",
+  "collection": "curated_recipes",
+  "via": "线上收录快照-20261018.json",
+  "sha256": "b8244d2497c9ee099f46df7dd000feb2540f12c14b33a9c7ea7ee657724b1bc3",
+  "note": "实时只读导出，过滤 published；未使用模拟器缓存或历史备份"
+ },
+ "count": 27,
+ "note": "PTP 寄存器候选值，非可直接载入的预设文件；实际传输依机身备份取差异，仅写明确参数。未映射项不写入。离线转换不代表真机验证。",
+ "recipes": [
+  {
+   "id": "cur-1791104129310-rg19c",
+   "titleZh": "CC直闪人像",
+   "cameraName": "CC FLASH",
+   "namePtpHex": "0943004300200046004c004100530048000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD199": "0200",
+    "0xD19A": "0100",
+    "0xD19B": "feff",
+    "0xD19D": "f1ff",
+    "0xD19E": "0a00",
+    "0xD19F": "0a00",
+    "0xD1A0": "1400"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "White Balance",
+     "detail": "自动，R+1，B-2 → 模式 0x2 漂移 R+1 B-2"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1.5 → -1.5"
+    },
+    {
+     "label": "Shadow",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+2 → 2.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Flash",
+     "rawValue": "直闪（阳光下补光）",
+     "reason": "本版未映射的预设字段",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790722151932-kpl7p",
+   "titleZh": "美式西部牧场",
+   "cameraName": "WESTERN RANCH",
+   "namePtpHex": "0e5700450053005400450052004e002000520041004e00430048000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD199": "0200",
+    "0xD19A": "0000",
+    "0xD19B": "0000",
+    "0xD19D": "f1ff",
+    "0xD19E": "f6ff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0a00"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "White Balance",
+     "detail": "自动 → 模式 0x2 漂移 R+0 B+0"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1.5 → -1.5"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+1 → 1.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Grain Effect",
+     "rawValue": "弱",
+     "reason": "原文只写了强度「弱」，未指定颗粒大小",
+     "choices": [
+      "小",
+      "大"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cur-1790443274842-t43xi",
+   "titleZh": "大理的秋天",
+   "cameraName": "DALI AUTUMN",
+   "namePtpHex": "0c440041004c004900200041005500540055004d004e000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "9001",
+    "0xD192": "0b00",
+    "0xD196": "0200",
+    "0xD197": "0300",
+    "0xD19D": "ecff",
+    "0xD19E": "ecff",
+    "0xD19F": "1400"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR400 → 3"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "White Balance",
+     "rawValue": "白色优先, R-2, B+1",
+     "reason": "无法识别的白平衡写法",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790440247386-cekyw",
+   "titleZh": "夏天的尾声",
+   "cameraName": "SUMMER FINALE",
+   "namePtpHex": "0e530055004d004d00450052002000460049004e0041004c0045000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "3c14",
+    "0xD19A": "0100",
+    "0xD19B": "0100",
+    "0xD19D": "f6ff",
+    "0xD19E": "fbff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5180K, R+1, B+1 → 模式 0x8007 (5180K) 漂移 R+1 B+1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    },
+    {
+     "label": "Dynamic Range",
+     "rawValue": "自动",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790406567173-lfz37",
+   "titleZh": "黎黄陂路的一日约会",
+   "cameraName": "LIHUANGPI DATE",
+   "namePtpHex": "0f4c0049004800550041004e00470050004900200044004100540045000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "6400",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0100",
+    "0xD199": "0780",
+    "0xD19C": "cc15",
+    "0xD19A": "0100",
+    "0xD19B": "feff",
+    "0xD19D": "f6ff",
+    "0xD19E": "f6ff",
+    "0xD19F": "1400",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR100 → 1"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5580K, R+1, B-2 → 模式 0x8007 (5580K) 漂移 R+1 B-2"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790405838321-x84wv",
+   "titleZh": "落叶前的晚夏",
+   "cameraName": "SUMMER LEAVES",
+   "namePtpHex": "0e530055004d004d004500520020004c00450041005600450053000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0100",
+    "0xD199": "0780",
+    "0xD19C": "a014",
+    "0xD19A": "0100",
+    "0xD19B": "ffff",
+    "0xD19D": "f6ff",
+    "0xD19E": "f6ff",
+    "0xD19F": "1400",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR200 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5280K, R+1, B-1 → 模式 0x8007 (5280K) 漂移 R+1 B-1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790405089246-koanf",
+   "titleZh": "秋日台剧感",
+   "cameraName": "AUTUMN DRAMA",
+   "namePtpHex": "0d41005500540055004d004e0020004400520041004d0041000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "a014",
+    "0xD19A": "0100",
+    "0xD19B": "0100",
+    "0xD19D": "fbff",
+    "0xD19E": "fbff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5280K, R+1, B+1 → 模式 0x8007 (5280K) 漂移 R+1 B+1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    },
+    {
+     "label": "Dynamic Range",
+     "rawValue": "自动",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790404257660-tn0c1",
+   "titleZh": "武汉轮渡",
+   "cameraName": "WUHAN FERRY",
+   "namePtpHex": "0c57005500480041004e002000460045005200520059000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0100",
+    "0xD199": "0780",
+    "0xD19C": "3c14",
+    "0xD19A": "ffff",
+    "0xD19B": "0100",
+    "0xD19D": "f6ff",
+    "0xD19E": "fbff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR200 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5180K, R-1, B+1 → 模式 0x8007 (5180K) 漂移 R-1 B+1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790186717391-6vzo7",
+   "titleZh": "雨天居酒屋",
+   "cameraName": "RAIN IZAKAYA",
+   "namePtpHex": "0d5200410049004e00200049005a0041004b004100590041000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "8c14",
+    "0xD19A": "0100",
+    "0xD19B": "ffff",
+    "0xD19D": "fbff",
+    "0xD19E": "fbff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5260K, R+1, B-1 → 模式 0x8007 (5260K) 漂移 R+1 B-1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    },
+    {
+     "label": "Dynamic Range",
+     "rawValue": "自动",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790186579609-abv07",
+   "titleZh": "和夏天告别",
+   "cameraName": "LATE SUMMER",
+   "namePtpHex": "0c4c004100540045002000530055004d004d00450052000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "2814",
+    "0xD19A": "ffff",
+    "0xD19B": "0100",
+    "0xD19D": "f6ff",
+    "0xD19E": "fbff",
+    "0xD19F": "1400",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR 200 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5160K，R-1，B+1 → 模式 0x8007 (5160K) 漂移 R-1 B+1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790186535180-b3e22",
+   "titleZh": "阴天窗边木质调",
+   "cameraName": "WOOD WINDOW",
+   "namePtpHex": "0c57004f004f0044002000570049004e0044004f0057000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "6400",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0100",
+    "0xD199": "0780",
+    "0xD19C": "3c14",
+    "0xD19A": "ffff",
+    "0xD19B": "ffff",
+    "0xD19D": "f6ff",
+    "0xD19E": "fbff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR100 → 1"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5180K, R-1, B-1 → 模式 0x8007 (5180K) 漂移 R-1 B-1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-0.5 → -0.5"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790186271918-rxk9r",
+   "titleZh": "海滨日落",
+   "cameraName": "COAST SUNSET",
+   "namePtpHex": "0d43004f004100530054002000530055004e005300450054000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "9001",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0100",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "1e14",
+    "0xD19A": "0100",
+    "0xD19B": "fcff",
+    "0xD19D": "f6ff",
+    "0xD19E": "f1ff",
+    "0xD19F": "0000",
+    "0xD1A0": "f6ff",
+    "0xD1A1": "0080"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5150K, R+1, B-4 → 模式 0x8007 (5150K) 漂移 R+1 B-4"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "400% → 3"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1.5 → -1.5"
+    },
+    {
+     "label": "Color",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-4 → -4.0"
+    }
+   ],
+   "unmapped": []
+  },
+  {
+   "id": "cur-1790186045483-26ao4",
+   "titleZh": "CC奶白咖啡馆",
+   "cameraName": "CC CREAM CAFE",
+   "namePtpHex": "0e43004300200043005200450041004d00200043004100460045000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0200",
+    "0xD197": "0100",
+    "0xD199": "0780",
+    "0xD19C": "800c",
+    "0xD19A": "ffff",
+    "0xD19B": "0000",
+    "0xD19D": "f6ff",
+    "0xD19E": "ecff",
+    "0xD19F": "0a00",
+    "0xD1A0": "1400",
+    "0xD1A1": "0070",
+    "0xD1A2": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "White Balance",
+     "detail": "3200K，R-1，B+0 → 模式 0x8007 (3200K) 漂移 R-1 B+0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR 200 → 2"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-3 → -3.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": []
+  },
+  {
+   "id": "cur-1790185411699-ila0u",
+   "titleZh": "CC暖调街拍",
+   "cameraName": "CC WARM STREET",
+   "namePtpHex": "0f4300430020005700410052004d0020005300540052004500450054000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD195": "0200",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "fe10",
+    "0xD19A": "0600",
+    "0xD19B": "f8ff",
+    "0xD19F": "2800",
+    "0xD1A1": "0080"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "弱/小 → 0x2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "4350K，R+6，B-8 → 模式 0x8007 (4350K) 漂移 R+6 B-8"
+    },
+    {
+     "label": "Color",
+     "detail": "+4 → 4.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-4 → -4.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Dynamic Range",
+     "rawValue": "DR-P 强",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790184721455-rd6qr",
+   "titleZh": "圣诞暖调",
+   "cameraName": "CHRISTMAS WARM",
+   "namePtpHex": "0f4300480052004900530054004d004100530020005700410052004d000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "1400",
+    "0xD196": "0300",
+    "0xD199": "0780",
+    "0xD19C": "261b",
+    "0xD19A": "feff",
+    "0xD19B": "0200",
+    "0xD19D": "ecff",
+    "0xD19E": "ecff",
+    "0xD19F": "1400"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Neg → 0x14"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "6950K，R-2，B+2 → 模式 0x8007 (6950K) 漂移 R-2 B+2"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    }
+   ],
+   "unmapped": []
+  },
+  {
+   "id": "cur-1790176623376-uutjy",
+   "titleZh": "咖啡静物",
+   "cameraName": "COFFEE STILL",
+   "namePtpHex": "0d43004f00460046004500450020005300540049004c004c000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0100",
+    "0xD197": "0200",
+    "0xD199": "2180",
+    "0xD19A": "fdff",
+    "0xD19B": "feff",
+    "0xD19D": "ecff",
+    "0xD19E": "f6ff",
+    "0xD19F": "0000",
+    "0xD1A0": "ecff",
+    "0xD1A1": "0020",
+    "0xD1A2": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Neo Classic → 0xB"
+    },
+    {
+     "label": "White Balance",
+     "detail": "AUTO 环境优先，R-3，B-2 → 模式 0x8021 漂移 R-3 B-2"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "200% → 2"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Exposure Compensation",
+     "rawValue": "+1",
+     "reason": "拍摄参数，机身预设槽不含此项",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790172657265-8cmug",
+   "titleZh": "海边白裙NC",
+   "cameraName": "NC WHITE DRESS",
+   "namePtpHex": "0f4e0043002000570048004900540045002000440052004500530053000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "1400",
+    "0xD195": "0100",
+    "0xD196": "0100",
+    "0xD197": "0200",
+    "0xD19D": "f6ff",
+    "0xD19E": "0000",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000",
+    "0xD1A2": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Negative → 0x14"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR200 → 2"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "White Balance",
+     "rawValue": "AUTO 白色优先，R+2，B0",
+     "reason": "无法识别的白平衡写法",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790172505583-mum98",
+   "titleZh": "海滨游艺",
+   "cameraName": "SEASIDE FAIR",
+   "namePtpHex": "0d5300450041005300490044004500200046004100490052000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "9001",
+    "0xD192": "1200",
+    "0xD195": "0300",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD199": "0180",
+    "0xD19A": "feff",
+    "0xD19B": "fcff",
+    "0xD19D": "ecff",
+    "0xD19E": "0a00",
+    "0xD19F": "2800",
+    "0xD1A0": "0a00",
+    "0xD1A1": "0040",
+    "0xD1A2": "e2ff"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Nostalgic → 0x12"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR400 → 3"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "强 小 → 0x3"
+    },
+    {
+     "label": "White Balance",
+     "detail": "荧光灯，-2R，-4B → 模式 0x8001 漂移 R-2 B-4"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+4 → 4.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "1 → 1.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "-3 → -3.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    }
+   ],
+   "unmapped": []
+  },
+  {
+   "id": "cur-1790170786254-pmm5c",
+   "titleZh": "海岛饮品",
+   "cameraName": "ISLAND DRINK",
+   "namePtpHex": "0d490053004c0041004e00440020004400520049004e004b000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD19D": "ecff",
+    "0xD19E": "f6ff",
+    "0xD19F": "1400",
+    "0xD1A0": "2800",
+    "0xD1A1": "0000",
+    "0xD1A2": "0a00"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+4 → 4.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Dynamic Range",
+     "rawValue": "自动",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    },
+    {
+     "label": "White Balance",
+     "rawValue": "R0，B-2",
+     "reason": "无法识别的白平衡写法",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1790169853508-d5qkg",
+   "titleZh": "暖调窗边",
+   "cameraName": "WARM WINDOW",
+   "namePtpHex": "0c5700410052004d002000570049004e0044004f0057000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "1200",
+    "0xD196": "0200",
+    "0xD197": "0200",
+    "0xD199": "0780",
+    "0xD19C": "ec13",
+    "0xD19A": "0000",
+    "0xD19B": "0000",
+    "0xD19D": "f6ff",
+    "0xD19E": "ecff",
+    "0xD19F": "0a00",
+    "0xD1A0": "0000",
+    "0xD1A2": "0a00"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Nostalgic → 0x12"
+    },
+    {
+     "label": "White Balance",
+     "detail": "色温 5100K，无 → 模式 0x8007 (5100K) 漂移 R+0 B+0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR200 → 2"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "+1 → 1.0"
+    }
+   ],
+   "unmapped": []
+  },
+  {
+   "id": "cur-1790168804338-f8mrv",
+   "titleZh": "大海蓝调",
+   "cameraName": "OCEAN BLUE",
+   "namePtpHex": "0b4f004300450041004e00200042004c00550045000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "9001",
+    "0xD192": "0b00",
+    "0xD199": "0200",
+    "0xD19A": "feff",
+    "0xD19B": "0300",
+    "0xD19D": "ecff",
+    "0xD19E": "ecff",
+    "0xD19F": "1400"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "White Balance",
+     "detail": "自动，R-2，B+3（减去画面暖调，大海的蓝调更纯净） → 模式 0x2 漂移 R-2 B+3"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR400（保留画面高光阴影细节） → 3"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2（CC 饱和度偏低，拍出通透蓝调的大海和天空） → 2.0"
+    }
+   ],
+   "unmapped": []
+  },
+  {
+   "id": "cur-1790157982956-1f502",
+   "titleZh": "湖蓝粉调",
+   "cameraName": "LAKE PASTEL",
+   "namePtpHex": "0c4c0041004b0045002000500041005300540045004c000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "9001",
+    "0xD192": "0b00",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD199": "0200",
+    "0xD19A": "feff",
+    "0xD19B": "0200",
+    "0xD19D": "ecff",
+    "0xD19E": "ecff",
+    "0xD19F": "1400",
+    "0xD1A0": "0a00",
+    "0xD1A1": "0080",
+    "0xD1A2": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "自动（R：-2，B：2） → 模式 0x2 漂移 R-2 B+2"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR400 → 3"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-4 → -4.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Smooth Skin Effect",
+     "rawValue": "弱",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1789151868110-hvoq8",
+   "titleZh": "海边白裙",
+   "cameraName": "SEASIDE WHITE",
+   "namePtpHex": "0e53004500410053004900440045002000570048004900540045000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD19F": "1400",
+    "0xD1A0": "1400",
+    "0xD1A1": "0040"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-2 → -2.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Dynamic Range",
+     "rawValue": "自动",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1789151097848-vjhsx",
+   "titleZh": "绿意人像",
+   "cameraName": "GREEN PORTRAIT",
+   "namePtpHex": "0f47005200450045004e00200050004f005200540052004100490054000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0300",
+    "0xD197": "0300",
+    "0xD19D": "f1ff",
+    "0xD19E": "ecff",
+    "0xD19F": "1400",
+    "0xD1A0": "0000",
+    "0xD1A1": "0020",
+    "0xD1A2": "0a00"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1.5 → -1.5"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Color",
+     "detail": "+2 → 2.0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "+1 → 1.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Lens",
+     "rawValue": "XF18-55mm",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1789149569398-q69uw",
+   "titleZh": "CC 模仿理光 ②",
+   "cameraName": "CC RICOH II",
+   "namePtpHex": "0c4300430020005200490043004f0048002000490049000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "9001",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0100",
+    "0xD197": "0100",
+    "0xD199": "0200",
+    "0xD19A": "ffff",
+    "0xD19B": "feff",
+    "0xD19D": "f1ff",
+    "0xD19E": "f6ff",
+    "0xD19F": "0000",
+    "0xD1A0": "f6ff",
+    "0xD1A1": "0010",
+    "0xD1A2": "0000"
+   },
+   "mapped": [
+    {
+     "label": "Film Simulation",
+     "detail": "Classic Chrome → 0xB"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "Dynamic Range",
+     "detail": "DR400 → 3"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-1.5 → -1.5"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "White Balance",
+     "detail": "自动，R-1，B-2 → 模式 0x2 漂移 R-1 B-2"
+    },
+    {
+     "label": "Color",
+     "detail": "0 → 0.0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "-1 → -1.0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Clarity",
+     "detail": "0 → 0.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "D Range Priority",
+     "rawValue": "关",
+     "reason": "未知参数键，未映射",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1789147602539-1lyir",
+   "titleZh": "CC 模仿理光",
+   "cameraName": "CC RICOH",
+   "namePtpHex": "094300430020005200490043004f0048000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD192": "0b00",
+    "0xD196": "0200",
+    "0xD197": "0300",
+    "0xD199": "0780",
+    "0xD19C": "ec13",
+    "0xD19A": "ffff",
+    "0xD19B": "0100",
+    "0xD19D": "ecff",
+    "0xD1A0": "ecff"
+   },
+   "mapped": [
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "强 → 2"
+    },
+    {
+     "label": "White Balance",
+     "detail": "5100-5300 ，R-2/3，B+2/3 → 模式 0x8007 (5100K) 漂移 R-1 B+1"
+    },
+    {
+     "label": "Film Simulation",
+     "detail": "Cc → 0xB"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "弱 → 1"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "-2 → -2.0"
+    }
+   ],
+   "unmapped": [
+    {
+     "label": "Dynamic Range",
+     "rawValue": "自动",
+     "reason": "DR-Auto / 范围优先 走另一个寄存器，本版不映射",
+     "choices": []
+    },
+    {
+     "label": "Exposure Compensation",
+     "rawValue": "+1",
+     "reason": "拍摄参数，机身预设槽不含此项",
+     "choices": []
+    },
+    {
+     "label": "Color",
+     "rawValue": "-2/3",
+     "reason": "不是可直接写入的单一数值，请先确定机身档位",
+     "choices": []
+    },
+    {
+     "label": "Shadow",
+     "rawValue": "-1/2",
+     "reason": "不是可直接写入的单一数值，请先确定机身档位",
+     "choices": []
+    },
+    {
+     "label": "Grain Effect",
+     "rawValue": "弱/关",
+     "reason": "原文只写了强度「弱」，未指定颗粒大小",
+     "choices": [
+      "小",
+      "大"
+     ]
+    },
+    {
+     "label": "High ISO NR",
+     "rawValue": "-2/4",
+     "reason": "不是可直接写入的单一数值，请先确定机身档位",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "cur-1788561695588-ykefg",
+   "titleZh": "草原电影色调",
+   "cameraName": "PRAIRIE FILM",
+   "namePtpHex": "0d50005200410049005200490045002000460049004c004d000000",
+   "hasFilmSimulation": true,
+   "presetProps": {
+    "0xD190": "c800",
+    "0xD192": "0b00",
+    "0xD195": "0100",
+    "0xD196": "0100",
+    "0xD197": "0100",
+    "0xD199": "0780",
+    "0xD19C": "0c17",
+    "0xD19A": "0000",
+    "0xD19B": "0000",
+    "0xD19D": "ecff",
+    "0xD19E": "ecff",
+    "0xD19F": "1e00",
+    "0xD1A0": "0a00",
+    "0xD1A1": "0030"
+   },
+   "mapped": [
+    {
+     "label": "Dynamic Range",
+     "detail": "200 → 2"
+    },
+    {
+     "label": "Color Chrome Effect Blue",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "White Balance",
+     "detail": "K 值 5900，R+0，B-0 → 模式 0x8007 (5900K) 漂移 R+0 B+0"
+    },
+    {
+     "label": "Film Simulation",
+     "detail": "Cc → 0xB"
+    },
+    {
+     "label": "Color",
+     "detail": "+3 → 3.0"
+    },
+    {
+     "label": "Color Chrome Effect",
+     "detail": "关 → 0"
+    },
+    {
+     "label": "Highlight",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Shadow",
+     "detail": "-2 → -2.0"
+    },
+    {
+     "label": "Sharpness",
+     "detail": "+1 → 1.0"
+    },
+    {
+     "label": "Grain Effect",
+     "detail": "关 → 0x0"
+    },
+    {
+     "label": "High ISO NR",
+     "detail": "-1 → -1.0"
+    }
+   ],
+   "unmapped": []
+  }
+ ]
+}

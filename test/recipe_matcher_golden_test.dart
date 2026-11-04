@@ -1,6 +1,6 @@
 /// `recipe_matcher.dart` 对原始 JS 的**差分测试**。
 ///
-/// 黄金文件里的 63 组特征向量由原始 `recipe-matcher.js` 在真实 358 条库上生成，
+/// 黄金文件里的 63 组特征向量由原始 `recipe-matcher.js` 在真实 360 条库上生成，
 /// 覆盖每条规则、各阈值边界、兜底路径、策展平局裁决。
 library;
 
@@ -61,7 +61,7 @@ void main() {
       final cases = (golden['matcherCases'] as List<dynamic>)
           .cast<Map<String, dynamic>>();
       expect(cases, hasLength(63));
-      expect(recipes, hasLength(358));
+      expect(recipes, hasLength(360));
 
       final mismatches = <String>[];
       for (final c in cases) {

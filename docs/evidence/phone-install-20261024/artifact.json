@@ -1,0 +1,13 @@
+{
+  "apk": "/Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/build/app/outputs/flutter-apk/胶片配方顾问-配方传输优化-20261023.apk",
+  "sha256": "0404cd5ee033aeaee65384888194cd985addb5dd939c6be70b1e2c7051028626",
+  "installedWithReplace": true,
+  "adbServerPort": 5038,
+  "model": "PKB110",
+  "android": "17",
+  "installedSha256": "0404cd5ee033aeaee65384888194cd985addb5dd939c6be70b1e2c7051028626",
+  "hashMatches": true,
+  "pid": "29720",
+  "foreground": "topResumedActivity=ActivityRecord{5586161 u0 com.filmrecipeadvisor.film_recipe_advisor/.MainActivity t4853}\nResumedActivity: ActivityRecord{5586161 u0 com.filmrecipeadvisor.film_recipe_advisor/.MainActivity t4853}",
+  "screenshot": "/Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/docs/evidence/phone-install-20261024/installed-home.png"
+}

@@ -1,0 +1,4 @@
+mKeyguardOccluded=false mPendingKeyguardOccluded=false
+KeyguardServiceDelegate
+showing=true
+deviceHasKeyguard=true

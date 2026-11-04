@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/design/APP页面参考-20261028/figma-assets/dali-autumn.jpg",
+    "result": {
+      "success": true,
+      "imageHash": "06e1b2dfc91a7d04433da3255bfba741a6c540ac",
+      "sizeBytes": 866142,
+      "contentType": "image/jpeg",
+      "placedOnNodeId": "7:228"
+    }
+  },
+  {
+    "path": "/Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/design/APP页面参考-20261028/figma-assets/summer-finale.jpg",
+    "result": {
+      "success": true,
+      "imageHash": "fc28ae3224fbdd0e34bc40aa88100ba375d9c87c",
+      "sizeBytes": 195963,
+      "contentType": "image/jpeg",
+      "placedOnNodeId": "7:226"
+    }
+  },
+  {
+    "path": "/Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/design/APP页面参考-20261028/figma-assets/coffee-still-life.jpg",
+    "result": {
+      "success": true,
+      "imageHash": "5de1b04c456fc5a55e6ba870e688b3754ce4b024",
+      "sizeBytes": 432008,
+      "contentType": "image/jpeg",
+      "placedOnNodeId": "7:227"
+    }
+  },
+  {
+    "path": "/Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/assets/images/library-hero.jpg",
+    "result": {
+      "success": true,
+      "imageHash": "22653fe53f51679fa9469748040dc6e044903b81",
+      "sizeBytes": 70493,
+      "contentType": "image/jpeg",
+      "placedOnNodeId": "7:225"
+    }
+  }
+]

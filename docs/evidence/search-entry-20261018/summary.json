@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-18T21:00:57.237953+08:00",
+  "status": "complete",
+  "change": "删除首页旧搜索框，文本搜索统一到底部Dock；场景筛选保留",
+  "toolbarHeight": 56,
+  "flutterTests": 654,
+  "targetedTests": 21,
+  "benchmarkScenarios": 3,
+  "dartAnalyze": "No issues found!",
+  "phone": {
+    "model": "PHK110",
+    "inputFieldsInApp": {
+      "after-home": 0,
+      "dock-open": 1,
+      "dock-closed": 0
+    },
+    "searchKeyboardVisible": true,
+    "currentState": "返回首页，Dock已收起"
+  },
+  "apk": {
+    "path": "/Users/xingchen/.codex/artifacts/app-alignment-20261018/film-recipe-advisor-20261018-single-search-arm64-debug.apk",
+    "sha256": "68be4a1e5f9b3603400c120a5fb38724fb235f121a246ed93cc301366fb2cd5e",
+    "bytes": 131291754,
+    "installedOnPhone": true,
+    "remoteSha256Matches": true,
+    "method": "adb install -r",
+    "dataCleared": false
+  },
+  "dataAssetsUnchanged": 8,
+  "otherCoreAndDockSourcesUnchanged": true,
+  "cameraTested": false
+}

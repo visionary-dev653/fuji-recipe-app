@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-19",
+  "startedAt": "22:25:01",
+  "apkSha256": "fccfa936cfa5029c01c69cf195b57f1ab7af1f302ef3af3056d0fcaeecfd46e8",
+  "firmwareVersion": "02.50",
+  "passiveSubscriptionsAcknowledged": 13,
+  "newReadyIndicationReceived": false,
+  "timeoutReadStatuses": {
+    "ready": 1,
+    "transfer": 32768,
+    "genericError": 0,
+    "power": 513,
+    "ap": 32768
+  },
+  "readReadyUsedToStartTransfer": false,
+  "bytesReceived": 0,
+  "metadataReadReached": false,
+  "gattClosedAt": "22:25:16.969",
+  "fileSaved": false,
+  "recipeWriteAttempted": false,
+  "restoreAttempted": false,
+  "note": "READY changed since earlier trial; retaining mode is a hypothesis. No F14E0 or speculative reset was sent."
+}

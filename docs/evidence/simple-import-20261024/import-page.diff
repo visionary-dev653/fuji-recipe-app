@@ -1,0 +1,729 @@
+--- a/lib/ui/typec/import_page.dart
++++ b/lib/ui/typec/import_page.dart
+@@ -2,7 +2,7 @@
+ ///
+ /// 流程：
+ /// ```
+-/// 连接相机 → 读取槽位 → 选目标槽 → 预览改动 → 保修确认 → 自动备份 → 写入 → 可回滚
++/// 进入后自动连接 → 选槽（后台备份）→ 导入（校验）→ 完成
+ /// ```
+ ///
+ /// 三条写入规则（离线回归覆盖，真实相机仍需逐机验收）：
+@@ -97,7 +97,7 @@
+   bool _busy = false;
+   bool _operationError = false;
+   String? _stage;
+-  bool _warrantyAccepted = false;
++  bool _showDetails = false;
+   bool _partialWriteAccepted = false;
+ 
+   /// 是否显示 PTP 事务级日志（排查用，默认关闭）。
+@@ -123,6 +123,9 @@
+   void initState() {
+     super.initState();
+     _mapping = mapRecipeParamsToPreset(widget.recipe.params);
++    WidgetsBinding.instance.addPostFrameCallback((_) {
++      if (mounted && _canUseUsb) unawaited(_connect());
++    });
+   }
+ 
+   @override
+@@ -252,14 +255,33 @@
+     }
+   }
+ 
+-  Iterable<PresetRecoveryRecord> get _visibleRecoveries => _recoveries.where(
+-    (r) =>
+-        r.id != _record?.id ||
+-        _operationError ||
+-        r.phase == PresetRecoveryPhase.failed ||
+-        r.phase == PresetRecoveryPhase.writing ||
+-        r.phase == PresetRecoveryPhase.restoring,
+-  );
++  Iterable<PresetRecoveryRecord> get _visibleRecoveries {
++    // 历史只显示各槽最近一份，避免误选旧版本覆盖较新的导入。
++    final latest = <String, PresetRecoveryRecord>{};
++    for (final record in _recoveries) {
++      final key =
++          '${record.camera.model}/${record.camera.firmware}/${record.camera.serialNumber}/${record.backup.slot}';
++      final previous = latest[key];
++      if (previous == null ||
++          !record.backup.takenAt.isBefore(previous.backup.takenAt)) {
++        latest[key] = record;
++      }
++    }
++    return latest.values;
++  }
++
++  PresetRecoveryRecord? get _unfinishedRecovery => _recoveries
++      .where(
++        (r) =>
++            r.camera.model == _camera?.model &&
++            r.camera.serialNumber == _camera?.serialNumber &&
++            const {
++              PresetRecoveryPhase.writing,
++              PresetRecoveryPhase.failed,
++              PresetRecoveryPhase.restoring,
++            }.contains(r.phase),
++      )
++      .firstOrNull;
+ 
+   CameraIdentity? get _camera {
+     final info = _deviceInfo;
+@@ -335,7 +357,17 @@
+     _monitorConnection(epoch);
+     _say('已识别：${info.model} · 固件 ${info.deviceVersion}');
+     final recovery = await _ensureRecovery();
+-    final recoveries = await recovery.pending();
++    var recoveries = await recovery.pending();
++    for (final previous in recoveries.where(
++      (r) =>
++          r.camera.model == info.model &&
++          r.camera.serialNumber == info.serialNumber &&
++          r.phase == PresetRecoveryPhase.prepared,
++    )) {
++      await recovery.discardPrepared(previous);
++      if (!_current(epoch)) return;
++    }
++    recoveries = await recovery.pending();
+     if (!_current(epoch)) return;
+     setState(() {
+       _recoveries = recoveries;
+@@ -344,17 +376,13 @@
+     });
+     // 恢复只依赖已识别的相机和目标槽，不能被无关槽位扫描阻断。
+     if (_hasCameraRecoveries) {
+-      setState(() => _stage = '已连接，请先处理已保存的备份');
++      setState(() => _stage = '上次导入未完成，请先恢复原设置');
+       return;
+     }
+     await _loadSlots();
+   });
+ 
+-  bool get _hasCameraRecoveries => _recoveries.any(
+-    (r) =>
+-        r.camera.model == _camera?.model &&
+-        r.camera.serialNumber == _camera?.serialNumber,
+-  );
++  bool get _hasCameraRecoveries => _unfinishedRecovery != null;
+ 
+   Future<void> _loadSlots() async {
+     final session = _session;
+@@ -429,10 +457,7 @@
+     )) {
+       if (record.phase == PresetRecoveryPhase.prepared) {
+         await recovery.discardPrepared(record);
+-      } else if (record.phase == PresetRecoveryPhase.written) {
+-        if (!await _confirmDiscard(record) || !_current(epoch)) return;
+-        await recovery.discardCompleted(record);
+-      } else {
++      } else if (record.phase != PresetRecoveryPhase.written) {
+         _say('该相机有未完成的写入，请先使用下方的原始备份恢复。');
+         return;
+       }
+@@ -677,11 +702,6 @@
+     }
+   });
+ 
+-  Future<void> _rollback() async {
+-    final record = _record;
+-    if (record != null) await _restoreRecord(record);
+-  }
+-
+   Future<void> _restoreRecord(PresetRecoveryRecord record) => _guard(() async {
+     final recovery = _recovery;
+     final camera = _camera;
+@@ -714,6 +734,8 @@
+         _targetSlot = null;
+         _writeResult = null;
+       });
++      // 原设置已经恢复并删除事务，再读取列表回到选槽流程。
++      await _loadSlots();
+     } else {
+       _say('⚠️ 回滚后有 ${mismatches.length} 项不一致：${mismatches.join("；")}');
+       setState(() => _stage = '回滚不完整');
+@@ -726,7 +748,7 @@
+         builder: (context) => AlertDialog(
+           title: const Text('保留当前配方并移除旧备份？'),
+           content: Text(
+-            'C${record.backup.slot} 上次写入已完整校验。移除旧备份后，将无法恢复到上次写入前的内容；随后才能为本次写入建立新备份。',
++            '移除后，将无法恢复 C${record.backup.slot} 到这次导入前的内容。当前相机设置不会改变。',
+           ),
+           actions: [
+             TextButton(
+@@ -779,88 +801,235 @@
+ 
+   @override
+   Widget build(BuildContext context) {
+-    // 用并入用户选定项之后的映射渲染，未决项选定后会转为已映射
+     final mapping = _effectiveMapping();
+     final theme = Theme.of(context);
+-
++    final unfinished = _unfinishedRecovery;
++    final needsAttention =
++        _needsFilmSimDecision ||
++        _needsPartialAcceptance ||
++        _capabilityIssue != null;
+     return PopScope(
+       canPop: !_busy,
+       child: Scaffold(
+-        appBar: AppBar(title: const Text('导入到机身预设槽')),
++        appBar: AppBar(
++          title: const Text('导入到机身预设槽'),
++          actions: [
++            IconButton(
++              tooltip: '更多操作',
++              icon: Icon(
++                _showDetails ? Icons.close_rounded : Icons.more_horiz_rounded,
++              ),
++              onPressed: () => setState(() => _showDetails = !_showDetails),
++            ),
++          ],
++        ),
++        bottomNavigationBar: _importBar(theme),
+         body: ContentArrival(
+           child: ListView(
+-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
++            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+             children: [
+-              const PageLead(
+-                title: '把喜欢的色彩，带进相机',
+-                description: '连接相机、备份目标槽，再预览并写入配方。每一步都能看清发生了什么。',
+-              ),
+               _recipeCard(theme),
+-              const SizedBox(height: 20),
+-              Wrap(
+-                spacing: 12,
+-                runSpacing: 8,
+-                children: [
+-                  Chip(
+-                    avatar: Icon(
+-                      _session == null
+-                          ? Icons.usb_rounded
+-                          : Icons.check_rounded,
+-                      size: 16,
++              const SizedBox(height: 16),
++              if (_session == null) _connectCard(theme) else _slotCard(theme),
++              if (_busy) ...[
++                const SizedBox(height: 16),
++                const LinearProgressIndicator(),
++              ],
++              if (unfinished != null && !_showDetails) ...[
++                const SizedBox(height: 16),
++                Card(
++                  child: Padding(
++                    padding: const EdgeInsets.all(20),
++                    child: Column(
++                      crossAxisAlignment: CrossAxisAlignment.start,
++                      children: [
++                        const Text('上次导入未完成，请先恢复原设置。'),
++                        const SizedBox(height: 12),
++                        OutlinedButton.icon(
++                          onPressed:
++                              _busy || !unfinished.camera.matches(_camera!)
++                              ? null
++                              : () => _restoreRecord(unfinished),
++                          icon: const Icon(Icons.restore),
++                          label: const Text('恢复原设置'),
++                        ),
++                      ],
+                     ),
+-                    label: const Text('连接'),
+                   ),
+-                  Chip(
+-                    avatar: Icon(
+-                      _plan == null
+-                          ? Icons.preview_outlined
+-                          : Icons.check_rounded,
+-                      size: 16,
++                ),
++              ],
++              if (needsAttention && !_showDetails && _writeResult == null) ...[
++                const SizedBox(height: 16),
++                Card(
++                  child: Padding(
++                    padding: const EdgeInsets.all(20),
++                    child: Column(
++                      crossAxisAlignment: CrossAxisAlignment.start,
++                      children: [
++                        Text(
++                          _needsFilmSimDecision
++                              ? '这条配方需要先确定胶片模拟。'
++                              : _capabilityIssue != null
++                              ? '相机当前不支持这条配方的部分设置。'
++                              : _partialWriteAccepted
++                              ? '将导入支持项，其余 ${_remainingSettings.length} 项需手动设置。'
++                              : '这条配方有 ${_remainingSettings.length} 项需要手动设置。',
++                        ),
++                        TextButton(
++                          onPressed: () => setState(() => _showDetails = true),
++                          child: const Text('查看并处理'),
++                        ),
++                      ],
+                     ),
+-                    label: const Text('备份与预览'),
+                   ),
+-                  Chip(
+-                    avatar: Icon(
+-                      _writeResult == null
+-                          ? Icons.save_alt_rounded
+-                          : Icons.check_rounded,
+-                      size: 16,
++                ),
++              ],
++              if (_operationError &&
++                  _session != null &&
++                  _writeResult == null &&
++                  unfinished == null) ...[
++                const SizedBox(height: 12),
++                const Text('操作未完成，请重新读取槽位后重试。'),
++                if (_targetSlot != null)
++                  TextButton(
++                    onPressed: _busy ? null : () => _selectSlot(_targetSlot!),
++                    child: const Text('重新读取'),
++                  ),
++              ],
++              if (_writeResult case final result?) ...[
++                const SizedBox(height: 16),
++                Card(
++                  child: Padding(
++                    padding: const EdgeInsets.all(24),
++                    child: Column(
++                      children: [
++                        Icon(
++                          result.ok
++                              ? Icons.check_circle_rounded
++                              : Icons.info_outline_rounded,
++                          size: 36,
++                          color: result.ok
++                              ? theme.colorScheme.primary
++                              : theme.colorScheme.error,
++                        ),
++                        const SizedBox(height: 12),
++                        Text(
++                          result.ok
++                              ? (_needsPartialAcceptance
++                                    ? '已导入支持的设置'
++                                    : '已导入 C${result.slot}')
++                              : '导入未完成',
++                          style: theme.textTheme.titleLarge,
++                        ),
++                        if (!result.ok)
++                          TextButton(
++                            onPressed: () =>
++                                setState(() => _showDetails = true),
++                            child: const Text('查看原因与恢复'),
++                          ),
++                      ],
+                     ),
+-                    label: const Text('写入'),
++                  ),
++                ),
++              ],
++              if (_showDetails) ...[
++                const SizedBox(height: 24),
++                const SectionHeading('参数与记录'),
++                Text('机身名称：${_presetName()}', style: theme.textTheme.bodySmall),
++                if (!mapping.hasFilmSimulation) ...[
++                  _filmSimCard(theme),
++                  const SizedBox(height: 12),
++                ],
++                _mappingCard(theme, mapping),
++                if (_needsPartialAcceptance && !_partialWriteAccepted) ...[
++                  const SizedBox(height: 12),
++                  FilledButton.tonal(
++                    onPressed: _canChangePlan
++                        ? () => setState(() {
++                            _partialWriteAccepted = true;
++                            _showDetails = false;
++                          })
++                        : null,
++                    child: const Text('仅导入支持项'),
+                   ),
+                 ],
+-              ),
+-              const SizedBox(height: 16),
+-              if (_session == null) _connectCard(theme) else _slotCard(theme),
+-              if (_visibleRecoveries.isNotEmpty) ...[
+-                const SizedBox(height: 12),
+-                _recoveryCard(theme),
+-              ],
+-              const SizedBox(height: 12),
+-              if (!mapping.hasFilmSimulation) ...[
+-                _filmSimCard(theme),
+-                const SizedBox(height: 12),
+-              ],
+-              _mappingCard(theme, mapping),
+-              const SizedBox(height: 12),
+-              if (_plan != null) ...[
+-                const SizedBox(height: 12),
+-                _planCard(theme),
+-              ],
+-              if (_plan != null && _session != null) ...[
+-                const SizedBox(height: 12),
+-                _actionCard(theme),
+-              ],
+-              if (_writeResult != null) ...[
+-                const SizedBox(height: 12),
+-                _resultCard(theme),
+-              ],
+-              if (_log.isNotEmpty) ...[
+-                const SizedBox(height: 12),
+-                _logCard(theme),
++                if (_plan != null) ...[
++                  const SizedBox(height: 12),
++                  _planCard(theme),
++                ],
++                if (_record?.phase == PresetRecoveryPhase.prepared) ...[
++                  const SizedBox(height: 8),
++                  TextButton(
++                    onPressed: _busy ? null : () => _discardRecord(_record!),
++                    child: const Text('取消本次计划'),
++                  ),
++                ],
++                if (_visibleRecoveries.isNotEmpty) ...[
++                  const SizedBox(height: 12),
++                  _recoveryCard(theme),
++                ],
++                if (_writeResult != null) ...[
++                  const SizedBox(height: 12),
++                  _resultCard(theme),
++                ],
++                if (_log.isNotEmpty) ...[
++                  const SizedBox(height: 12),
++                  _logCard(theme),
++                ],
+               ],
+             ],
+           ),
++        ),
++      ),
++    );
++  }
++
++  Widget _importBar(ThemeData theme) {
++    final success = _writeResult?.ok == true;
++    final connected = _session != null;
++    final enabled =
++        !_busy &&
++        _canUseUsb &&
++        (success ||
++            !connected ||
++            (_plan != null &&
++                !_operationError &&
++                _capabilityIssue == null &&
++                !_needsFilmSimDecision &&
++                (!_needsPartialAcceptance || _partialWriteAccepted)));
++    final label = _busy
++        ? (_stage?.startsWith('正在写入') == true
++              ? '正在导入…'
++              : _stage?.startsWith('正在恢复') == true
++              ? '正在恢复…'
++              : _targetSlot != null
++              ? '正在准备…'
++              : '正在连接…')
++        : success
++        ? '完成'
++        : !connected
++        ? '重新连接'
++        : '导入';
++    return SafeArea(
++      minimum: const EdgeInsets.fromLTRB(20, 12, 20, 16),
++      child: SizedBox(
++        width: double.infinity,
++        child: FilledButton.icon(
++          onPressed: !enabled
++              ? null
++              : success
++              ? () => Navigator.maybePop(context)
++              : !connected
++              ? _connect
++              : _write,
++          icon: Icon(
++            success
++                ? Icons.check_rounded
++                : connected
++                ? Icons.download_rounded
++                : Icons.usb_rounded,
++          ),
++          label: Text(label),
+         ),
+       ),
+     );
+@@ -881,15 +1050,10 @@
+               fontWeight: FontWeight.w700,
+             ),
+           ),
+-          const SizedBox(height: 6),
+-          Text(
+-            '${widget.recipe.category} · ${widget.recipe.modelLabel}',
+-            style: const TextStyle(color: Colors.white60, fontSize: 12),
+-          ),
+           const SizedBox(height: 8),
+-          Text(
+-            '机身名称：${_presetName()}',
+-            style: const TextStyle(color: Colors.white70, fontSize: 12),
++          const Text(
++            '选择一个相机预设槽，即可导入。',
++            style: TextStyle(color: Colors.white70, fontSize: 13),
+           ),
+         ],
+       ),
+@@ -1217,32 +1381,29 @@
+ 
+   Widget _connectCard(ThemeData t) => Card(
+     child: Padding(
+-      padding: const EdgeInsets.all(20),
++      padding: const EdgeInsets.all(24),
+       child: Column(
+-        crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+-          Text('连接相机', style: t.textTheme.titleSmall),
+-          const SizedBox(height: 6),
++          Icon(Icons.usb_rounded, size: 32, color: t.hintColor),
++          const SizedBox(height: 12),
+           Text(
+-            '当前仅支持 Android 手机的 USB 主机模式。请用支持数据传输的 Type-C 线连接相机。\n'
+-            '相机菜单：网络／USB 设置（或连接设置）→ 连接模式 → USB RAW 转换／备份恢复。'
+-            '不同机型菜单名称可能略有区别。',
+-            style: t.textTheme.bodySmall,
++            !_canUseUsb
++                ? '相机导入暂仅支持 Android'
++                : _busy
++                ? '正在连接相机…'
++                : _wasDisconnected
++                ? '相机已断开'
++                : '请连接相机',
++            style: t.textTheme.titleMedium,
+           ),
+-          const SizedBox(height: 10),
+-          FilledButton.icon(
+-            onPressed: _busy || !_canUseUsb ? null : _connect,
+-            icon: const Icon(Icons.usb),
+-            label: Text(
+-              !_canUseUsb
+-                  ? 'Type-C 导入暂仅支持 Android'
+-                  : _wasDisconnected
+-                  ? '重新连接并检查恢复备份'
+-                  : _stage ?? '连接相机并读取槽位',
+-            ),
+-          ),
+-          if (_wasDisconnected)
+-            Text(_stage ?? '相机已断开，备份会保留', style: t.textTheme.bodySmall),
++          if (!_busy && _canUseUsb) ...[
++            const SizedBox(height: 8),
++            Text(
++              '请用数据线连接相机，并将相机设置为 USB RAW 转换／备份恢复模式。',
++              textAlign: TextAlign.center,
++              style: t.textTheme.bodySmall,
++            ),
++          ],
+         ],
+       ),
+     ),
+@@ -1254,79 +1415,48 @@
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+-          Text('选择目标槽', style: t.textTheme.titleSmall),
+-          if (_stage != null) Text(_stage!, style: t.textTheme.bodySmall),
++          const SectionHeading('选择预设槽'),
+           if (_deviceInfo case final info?)
+             Text(
+-              '${info.model} · 固件 ${info.deviceVersion}',
+-              style: t.textTheme.bodySmall,
+-            ),
+-          const SizedBox(height: 6),
+-          Text('选中后会先读取并备份该槽，再预览将要改动的内容。', style: t.textTheme.bodySmall),
+-          if (_camera?.isComplete == false)
+-            Text(
+-              '相机未提供完整型号、固件或序列号，无法绑定恢复备份，已禁止写入。',
+-              style: t.textTheme.bodySmall?.copyWith(
+-                color: t.colorScheme.error,
+-              ),
+-            ),
+-          const SizedBox(height: 10),
+-          if (_slots.isEmpty)
+-            OutlinedButton.icon(
+-              onPressed: _busy || _hasCameraRecoveries
+-                  ? null
+-                  : () => _guard(_loadSlots),
+-              icon: const Icon(Icons.refresh),
+-              label: const Text('读取槽位列表'),
++              '${info.model} · 已连接',
++              style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
++            ),
++          const SizedBox(height: 14),
++          if (_slots.isEmpty && !_hasCameraRecoveries && !_busy)
++            OutlinedButton(
++              onPressed: () => _guard(_loadSlots),
++              child: const Text('读取槽位列表'),
+             ),
+           Wrap(
+             spacing: 8,
+             runSpacing: 8,
+-            children: _slots.map((s) {
+-              final selected = _targetSlot == s.slot;
+-              return ChoiceChip(
+-                label: Text(_slotLabel(s)),
+-                selected: selected,
+-                onSelected:
+-                    _busy ||
+-                        _camera?.isComplete != true ||
+-                        !s.slotSelectEffective ||
+-                        (!s.isSummary && s.settings.isEmpty)
+-                    ? null
+-                    : (_) => _selectSlot(s.slot),
+-              );
+-            }).toList(),
++            children: [
++              for (final slot in _slots)
++                ChoiceChip(
++                  label: Text(_slotLabel(slot)),
++                  selected: _targetSlot == slot.slot,
++                  onSelected:
++                      _busy ||
++                          _camera?.isComplete != true ||
++                          !slot.slotSelectEffective ||
++                          (!slot.isSummary && slot.settings.isEmpty)
++                      ? null
++                      : (_) => _selectSlot(slot.slot),
++                ),
++            ],
+           ),
+-          if (_slots.any((s) => !s.slotSelectEffective))
++          if (_slots.any((slot) => !slot.slotSelectEffective)) ...[
++            const SizedBox(height: 12),
+             Text(
+               '部分槽位未通过回读确认，已禁止选择。请检查相机连接模式后重连。',
+-              style: t.textTheme.bodySmall?.copyWith(
+-                color: t.colorScheme.error,
+-              ),
+-            ),
++              style: t.textTheme.bodySmall,
++            ),
++          ],
+           if (_targetSlot != null) ...[
+-            const SizedBox(height: 10),
++            const SizedBox(height: 16),
+             Text(
+-              _slotSummary(
+-                _slots.firstWhere(
+-                  (s) => s.slot == _targetSlot,
+-                  orElse: () => PresetSlot(
+-                    slot: _targetSlot!,
+-                    name: '',
+-                    settings: const [],
+-                  ),
+-                ),
+-              ),
+-              style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+-            ),
+-            Padding(
+-              padding: const EdgeInsets.only(top: 4),
+-              child: Text(
+-                '写入会修改该槽的名称或参数，原始内容已备份，可回滚。',
+-                style: t.textTheme.bodySmall?.copyWith(
+-                  color: t.colorScheme.error,
+-                ),
+-              ),
++              '将「${widget.recipe.titleZh}」导入 C$_targetSlot',
++              style: t.textTheme.bodyMedium,
+             ),
+           ],
+         ],
+@@ -1348,15 +1478,6 @@
+   String? _filmSimOf(PresetSlot s) {
+     final film = s.byId[0xD192];
+     return film == null ? null : presetValueLabel(film.id, film.bytes);
+-  }
+-
+-  String _slotSummary(PresetSlot s) {
+-    final props = s.byId;
+-    if (s.isSummary) return '槽位摘要：${_filmSimOf(s) ?? '胶片模拟未读取'}；选择后读取完整参数。';
+-    return '当前内容：${[
+-      for (final id in [0xD192, 0xD190, 0xD199, 0xD19D, 0xD19E, 0xD19F, 0xD1A1])
+-        if (props[id] case final prop?) '${presetPropLabel(id)} ${presetValueLabel(id, prop.bytes)}',
+-    ].join(' · ')}';
+   }
+ 
+   Widget _planCard(ThemeData t) {
+@@ -1425,78 +1546,6 @@
+                 style: t.textTheme.bodySmall?.copyWith(color: t.hintColor),
+               ),
+             ],
+-          ],
+-        ),
+-      ),
+-    );
+-  }
+-
+-  Widget _actionCard(ThemeData t) {
+-    final plan = _plan!;
+-    return Card(
+-      child: Padding(
+-        padding: const EdgeInsets.all(20),
+-        child: Column(
+-          crossAxisAlignment: CrossAxisAlignment.start,
+-          children: [
+-            CheckboxListTile(
+-              contentPadding: EdgeInsets.zero,
+-              value: _warrantyAccepted,
+-              onChanged: _busy
+-                  ? null
+-                  : (v) => setState(() => _warrantyAccepted = v ?? false),
+-              title: Text('我已了解第三方写入的风险', style: t.textTheme.bodyMedium),
+-              subtitle: Text(
+-                '通过非官方方式写入相机可能影响保修；写入失败也可能改变该槽原有内容。'
+-                '本页会在写入前自动备份，可随时一键回滚。',
+-                style: t.textTheme.bodySmall,
+-              ),
+-              controlAffinity: ListTileControlAffinity.leading,
+-            ),
+-            if (_needsPartialAcceptance)
+-              CheckboxListTile(
+-                contentPadding: EdgeInsets.zero,
+-                value: _partialWriteAccepted,
+-                onChanged: _canChangePlan
+-                    ? (v) => setState(() => _partialWriteAccepted = v ?? false)
+-                    : null,
+-                title: const Text('仅写入已识别项，其余参数由我手动设置'),
+-                controlAffinity: ListTileControlAffinity.leading,
+-              ),
+-            const SizedBox(height: 6),
+-            AdaptiveActions(
+-              primary: FilledButton.icon(
+-                onPressed:
+-                    (!_warrantyAccepted ||
+-                        _busy ||
+-                        _operationError ||
+-                        _writeResult != null ||
+-                        _capabilityIssue != null ||
+-                        _needsFilmSimDecision ||
+-                        (_needsPartialAcceptance && !_partialWriteAccepted))
+-                    ? null
+-                    : _write,
+-                icon: const Icon(Icons.save_alt),
+-                label: Text(
+-                  _needsFilmSimDecision
+-                      ? '请先决定胶片模拟'
+-                      : '写入 C${plan.slot}（${plan.changes.length} 项）',
+-                ),
+-              ),
+-              secondary: OutlinedButton.icon(
+-                onPressed: _busy
+-                    ? null
+-                    : _record?.phase == PresetRecoveryPhase.prepared
+-                    ? () => _discardRecord(_record!)
+-                    : _rollback,
+-                icon: const Icon(Icons.undo),
+-                label: Text(
+-                  _record?.phase == PresetRecoveryPhase.prepared
+-                      ? '取消本次计划'
+-                      : '回滚到备份',
+-                ),
+-              ),
+-            ),
+           ],
+         ),
+       ),

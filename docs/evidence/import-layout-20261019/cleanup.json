@@ -1,0 +1,16 @@
+{
+  "test_media": [
+    {
+      "id": 1000173943,
+      "filename": "fuji_layout_20261019_e6a873.jpg",
+      "removed": true
+    },
+    {
+      "id": 1000173944,
+      "filename": "film_recipe.png",
+      "removed": true
+    }
+  ],
+  "test_private_output_removed": true,
+  "original_photo_1000173910_still_present": true
+}

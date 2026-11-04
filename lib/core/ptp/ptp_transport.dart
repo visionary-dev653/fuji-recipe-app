@@ -46,7 +46,11 @@ class PtpException implements Exception {
 
 /// 一次命令调用的结果。
 class PtpResult {
-  const PtpResult({required this.code, required this.params, required this.data});
+  const PtpResult({
+    required this.code,
+    required this.params,
+    required this.data,
+  });
 
   final int code;
   final List<int> params;
@@ -88,13 +92,24 @@ class PtpTransport {
 
   void _log(String m) => log?.call(m);
 
+  void _requireTransaction(PtpContainer container, int transactionId) {
+    if (container.transactionId != transactionId) {
+      throw PtpException(
+        '${ContainerType.name(container.type)} 事务号不一致：'
+        '期望 $transactionId，实际 ${container.transactionId}，请重新连接相机',
+      );
+    }
+  }
+
   /// 发送一个容器（必要时分块）。
   Future<void> send(PtpContainer container) async {
     final bytes = packContainer(container);
-    _log('→ ${ContainerType.name(container.type)} '
-        'code=0x${container.code.toRadixString(16)} '
-        'txn=${container.transactionId} params=${container.params} '
-        '${bytes.length}B');
+    _log(
+      '→ ${ContainerType.name(container.type)} '
+      'code=0x${container.code.toRadixString(16)} '
+      'txn=${container.transactionId} params=${container.params} '
+      '${bytes.length}B',
+    );
     var offset = 0;
     while (offset < bytes.length) {
       final end = (offset + ptpWriteChunkSize).clamp(0, bytes.length);
@@ -152,29 +167,39 @@ class PtpTransport {
     int timeoutMs = ptpDefaultTimeoutMs,
   ]) async {
     final transactionId = _nextTransactionId();
-    await send(PtpContainer(
-      type: ContainerType.command,
-      code: opcode,
-      transactionId: transactionId,
-      params: params,
-    ));
+    await send(
+      PtpContainer(
+        type: ContainerType.command,
+        code: opcode,
+        transactionId: transactionId,
+        params: params,
+      ),
+    );
 
     var resp = await recv(timeoutMs: timeoutMs);
     var data = Uint8List(0);
 
     if (resp.type == ContainerType.data) {
+      _requireTransaction(resp, transactionId);
+      if (resp.code != opcode) {
+        throw PtpException(
+          'DATA 操作码不一致：期望 0x${opcode.toRadixString(16)}，'
+          '实际 0x${resp.code.toRadixString(16)}，请重新连接相机',
+        );
+      }
       data = Uint8List.fromList(resp.data);
       resp = await recv(timeoutMs: timeoutMs);
     }
 
     if (resp.type != ContainerType.response) {
-      throw PtpException(
-        '期望 RESPONSE，实际收到 ${ContainerType.name(resp.type)}',
-      );
+      throw PtpException('期望 RESPONSE，实际收到 ${ContainerType.name(resp.type)}');
     }
+    _requireTransaction(resp, transactionId);
 
-    _log('← ${PtpResp.name(resp.code)} txn=${resp.transactionId} '
-        'params=${resp.params} data=${data.length}B');
+    _log(
+      '← ${PtpResp.name(resp.code)} txn=${resp.transactionId} '
+      'params=${resp.params} data=${data.length}B',
+    );
     return PtpResult(code: resp.code, params: resp.params, data: data);
   }
 
@@ -188,25 +213,28 @@ class PtpTransport {
     int timeoutMs = ptpDefaultTimeoutMs,
   }) async {
     final transactionId = _nextTransactionId();
-    await send(PtpContainer(
-      type: ContainerType.command,
-      code: opcode,
-      transactionId: transactionId,
-      params: params,
-    ));
-    await send(PtpContainer(
-      type: ContainerType.data,
-      code: opcode,
-      transactionId: transactionId,
-      data: data,
-    ));
+    await send(
+      PtpContainer(
+        type: ContainerType.command,
+        code: opcode,
+        transactionId: transactionId,
+        params: params,
+      ),
+    );
+    await send(
+      PtpContainer(
+        type: ContainerType.data,
+        code: opcode,
+        transactionId: transactionId,
+        data: data,
+      ),
+    );
 
     final resp = await recv(timeoutMs: timeoutMs);
     if (resp.type != ContainerType.response) {
-      throw PtpException(
-        '期望 RESPONSE，实际收到 ${ContainerType.name(resp.type)}',
-      );
+      throw PtpException('期望 RESPONSE，实际收到 ${ContainerType.name(resp.type)}');
     }
+    _requireTransaction(resp, transactionId);
     return PtpResult(code: resp.code, params: resp.params, data: Uint8List(0));
   }
 }

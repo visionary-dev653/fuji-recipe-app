@@ -1,0 +1,9 @@
+package: com.filmrecipeadvisor.film_recipe_advisor
+uses-permission: name='android.permission.BLUETOOTH' maxSdkVersion='30'
+uses-permission: name='android.permission.BLUETOOTH_ADMIN' maxSdkVersion='30'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION' maxSdkVersion='30'
+uses-permission: name='android.permission.BLUETOOTH_SCAN'
+uses-permission: name='android.permission.BLUETOOTH_CONNECT'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='29'
+permission: com.filmrecipeadvisor.film_recipe_advisor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.filmrecipeadvisor.film_recipe_advisor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

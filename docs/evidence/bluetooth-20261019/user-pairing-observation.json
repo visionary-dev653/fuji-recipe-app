@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-19",
+  "cameraModel": "GFX100 II",
+  "phoneModel": "PHK110",
+  "observer": "passive logcat and UI",
+  "pairingInitiatedBy": "user in official XApp",
+  "osBondingAt": "21:00:03.497",
+  "osBondedAt": "21:00:07.569",
+  "officialAppConnectedObserved": true,
+  "mtuRequested": 185,
+  "mtuNegotiated": 255,
+  "mtuCallbackStatus": 0,
+  "notificationsObserved": [
+    "a68e3f66-0fcc-4395-8d4c-aa980b5877fa",
+    "bd17ba04-b76b-4892-a545-b73ba1f74dae",
+    "f9150137-5d40-4801-a8dc-f7fc5b01da50",
+    "ad06c7b7-f41a-46f4-a29a-712055319122",
+    "7170fd5a-56d9-4c19-b043-7a7047d8e1a0",
+    "bf6dc9cf-3606-4ec9-a4c8-d77576e93ea4",
+    "75823784-fbb7-4b71-abae-cd9a34072e3c",
+    "e6692c5c-b7cd-44f4-95fc-eda07ce32560",
+    "aab609c4-94dd-4d89-bc60-665d5090b828",
+    "2a125640-706d-4dd1-b420-c0f4ab93c361",
+    "82a9f452-c5ce-4ef5-8203-3fc9a47f8171",
+    "deef7187-3f43-4364-9e22-11a8c8a15951",
+    "c95d91ae-b247-4d6d-8661-7dd5d6a0f85b"
+  ],
+  "identityPayloadCapturedByLogcat": false,
+  "ourAppFirstPairingValidated": false,
+  "recipeWriteValidated": false
+}

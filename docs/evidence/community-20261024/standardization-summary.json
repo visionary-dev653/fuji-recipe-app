@@ -1,0 +1,11 @@
+{
+  "total": 387,
+  "sources": {
+    "assets/data/recipes.json": 360,
+    "assets/data/curated-recipes.json": 27
+  },
+  "unspecifiedModel": 12,
+  "withoutUniqueFilmSimulation": 25,
+  "sourceAssetsUnchanged": true,
+  "missingGrainSizeNotDefaulted": true
+}

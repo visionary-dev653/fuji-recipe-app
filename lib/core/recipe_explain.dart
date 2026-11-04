@@ -107,7 +107,7 @@ String explainParam(String key, Object? value) {
       if (v.contains('粗')) {
         return '粗颗粒强化银盐质感与年代感，适合复古/黑白题材；弱颗粒则更干净通透。';
       }
-      return '颗粒模拟提供银盐胶片质感：弱·小更干净，中·小保留轻微颗粒；实际强度可依个人喜好微调。';
+      return '颗粒效果分为粗糙度（强、弱、关）和尺寸（大、小）；两项分别设置，不能把弱当作小。旧机型可能没有尺寸选项。';
     case 'exposure':
     case 'exposureCompensation':
       if (v.startsWith('+')) {

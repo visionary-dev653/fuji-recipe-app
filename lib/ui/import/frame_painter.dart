@@ -317,50 +317,19 @@ class FramePainter extends CustomPainter {
     canvas.restore();
   }
 
-  /// **窗口内**照片：转写自源实现 `drawArtFramePhoto` 的常规路径
-  /// （import.js 1166-1177）。
-  ///
-  /// ⚠️ 别和下面那个 [\_drawPhotoCover] 混用 —— 源实现有**两套** cover 公式：
-  /// - 窗口内照片（本函数）：`translate(photoX - cropOffset) → scale(fit) → drawImage`
-  /// - 悬浮款背景（[\_drawPhotoCover]）：`translate(中心) → scale(fit) → translate(-srcW/2 + cropX)`
-  ///
-  /// 两者并**不等价**（差一个 (fit+1) 因子）。我最初把背景那套用到了窗口上，
-  /// 结果裁切偏到右侧：实测「居中白方块」跑到窗口右缘并被切掉一半。
-  /// 修复后两端各归其位 —— 这是独立审计 + 像素测量一起定位出来的。
+  /// 窗口与悬浮背景共用 cover 裁切，照片始终铺满目标矩形。
   void _drawWindowPhoto(
     Canvas canvas,
     double px,
     double py,
     double pw,
     double ph,
-  ) {
-    final img = photo;
-    if (img == null) return;
-    final srcW = _d('visibleWidth', img.width.toDouble());
-    final srcH = _d('visibleHeight', img.height.toDouble());
-    if (srcW <= 0 || srcH <= 0) return;
+  ) => _drawPhotoCover(canvas, px, py, pw, ph, withPan: true);
 
-    final fit = math.max(pw / srcW, ph / srcH);
-    final overflowX = srcW - pw / fit;
-    final overflowY = srcH - ph / fit;
-    final cropOffsetX = overflowX / 2 * (1 - 2 * _d('panX'));
-    final cropOffsetY = overflowY / 2 * (1 - 2 * _d('panY'));
-
-    canvas.save();
-    canvas.translate(px - cropOffsetX, py - cropOffsetY);
-    canvas.scale(fit, fit);
-    canvas.drawImageRect(
-      img,
-      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
-      Rect.fromLTWH(0, 0, srcW, srcH),
-      Paint()..filterQuality = FilterQuality.high,
-    );
-    canvas.restore();
-  }
-
-  /// 按 cover 比例把照片铺进目标矩形（**悬浮款背景专用**）。
+  /// 从实际解码图片中取 cover 源矩形，再等比画入目标。
   ///
-  /// 转写自源实现 `drawPhotoCoverRect`。
+  /// 先在计划的 visible 坐标内计算选区，再映射回解码像素，避免把源图偏移
+  /// 当作画布偏移。这样缩小的窗口与 pan 两端也不会露出底色。
   void _drawPhotoCover(
     Canvas canvas,
     double dx,
@@ -371,31 +340,27 @@ class FramePainter extends CustomPainter {
   }) {
     final img = photo;
     if (img == null) return;
-    // Flutter 的解码器已按 EXIF 转正，所以图像尺寸即"可见"尺寸 —— 与源实现
-    // resolvePhotoTransform 的第二分支（尺寸等于 visible 时用单位变换）一致。
+    // 解码器已按 EXIF 转正；visible 尺寸可能是计划等比缩放后的尺寸，
+    // 因此只把它作为裁切坐标，实际采样仍使用当前解码图片的像素。
     final srcW = _d('visibleWidth', img.width.toDouble());
     final srcH = _d('visibleHeight', img.height.toDouble());
-    if (srcW <= 0 || srcH <= 0) return;
+    if (srcW <= 0 || srcH <= 0 || dw <= 0 || dh <= 0) return;
 
     final fit = math.max(dw / srcW, dh / srcH);
-    final overflowX = srcW - dw / fit;
-    final overflowY = srcH - dh / fit;
-    final panX = _d('panX');
-    final panY = _d('panY');
-    final cropX = withPan ? overflowX / 2 * (1 - 2 * panX) : overflowX / 2;
-    final cropY = withPan ? overflowY / 2 * (1 - 2 * panY) : overflowY / 2;
-
-    canvas.save();
-    canvas.translate(dx + dw / 2, dy + dh / 2);
-    canvas.scale(fit, fit);
-    canvas.translate(-srcW / 2 + cropX, -srcH / 2 + cropY);
+    final cropW = math.min(srcW, dw / fit);
+    final cropH = math.min(srcH, dh / fit);
+    final panX = withPan ? _d('panX').clamp(-0.5, 0.5) : 0.0;
+    final panY = withPan ? _d('panY').clamp(-0.5, 0.5) : 0.0;
+    final cropX = (srcW - cropW) * (0.5 - panX);
+    final cropY = (srcH - cropH) * (0.5 - panY);
+    final sx = img.width / srcW;
+    final sy = img.height / srcH;
     canvas.drawImageRect(
       img,
-      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
-      Rect.fromLTWH(0, 0, srcW, srcH),
+      Rect.fromLTWH(cropX * sx, cropY * sy, cropW * sx, cropH * sy),
+      Rect.fromLTWH(dx, dy, dw, dh),
       Paint()..filterQuality = FilterQuality.high,
     );
-    canvas.restore();
   }
 
   // ── 覆盖层（overlayFrame：窗口挖孔）──────────────────────────────────

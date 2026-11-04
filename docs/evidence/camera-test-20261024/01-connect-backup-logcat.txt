@@ -1,0 +1,53 @@
+--------- beginning of system
+10-24 00:25:44.157 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+10-24 00:25:44.172 29720 29752 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+10-24 00:25:44.176 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.331 29720 29720 D OplusInputMethodUtil: init sDebug to false, init sDebugIme to false, init sAlwaysOn to false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass InputMethodManager.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass ImeFocusController.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass InsetsController.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass ImeBackCallbackProxy.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass BaseInputConnection.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass EditableInputConnection.DEBUG = false
+10-24 00:25:44.347 29720 29720 D ActivityThread: ComponentInfo{com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity} checkFinished=false 2
+10-24 00:25:44.347 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+10-24 00:25:44.367 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.373 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.383 29720 29720 D VRI[MainActivity]: relayoutWindow result, sizeChanged:true, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(0, 0), mWidth:-1, mHeight:-1, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][0,0]}, relayoutResult:3, relayoutAsync:false, mSyncSeqId:0
+10-24 00:25:44.383 29720 29720 W VRI[MainActivity]: updateBlastSurfaceIfNeeded, surfaceSize:Point(1256, 2760), lastSurfaceSize:Point(0, 0), format:-3, blastBufferQueue:null
+10-24 00:25:44.452 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+10-24 00:25:44.457 29720 29720 W VRI[MainActivity]: handleResized abandoned!
+10-24 00:25:44.466 29720 29720 D VRI[MainActivity]: relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(1256, 2760), mWidth:1256, mHeight:2760, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][1256,2760]}, relayoutResult:1, relayoutAsync:true, mSyncSeqId:0
+10-24 00:25:44.466 29720 29720 W VRI[MainActivity]: updateBlastSurfaceIfNeeded, surfaceSize:Point(1256, 2760), lastSurfaceSize:Point(1256, 2760), format:-3, blastBufferQueue:android.graphics.BLASTBufferQueue@a574ce6
+10-24 00:25:44.528 29720 29720 D InsetsController: hide(ime())
+10-24 00:28:22.480 29720 29720 D OplusInputMethodManagerInternal: get inputMethodManager extension: com.android.internal.view.IInputMethodManager$Stub$Proxy@9fb7534
+10-24 00:28:22.493 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:28:22.493 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+--------- beginning of main
+10-24 00:28:39.613 29720 30287 I PowerHalMgrImpl: hdl:375007, pid:29720 
+10-24 00:28:39.704 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 1, mVsyncTime = 551292418, mIsMoving = false, mUpdated = true
+10-24 00:28:39.704 29720 29720 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+10-24 00:28:39.705 29720 29720 I ScrollIdentify: on fling
+10-24 00:28:40.084 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 0, mVsyncTime = 551292798, mIsMoving = true, mUpdated = true
+10-24 00:28:40.212 29720 30287 I PowerHalMgrImpl: hdl:375012, pid:29720 
+10-24 00:28:40.620 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 1, mVsyncTime = 551293334, mIsMoving = false, mUpdated = true
+10-24 00:28:40.620 29720 29720 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+10-24 00:28:40.622 29720 29720 I ScrollIdentify: on fling
+10-24 00:28:41.387 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 0, mVsyncTime = 551294101, mIsMoving = true, mUpdated = true
+10-24 00:28:41.484 29720 30287 I PowerHalMgrImpl: hdl:375017, pid:29720 
+10-24 00:28:41.835 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 1, mVsyncTime = 551294549, mIsMoving = false, mUpdated = true
+10-24 00:28:41.836 29720 29720 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+10-24 00:28:41.838 29720 29720 I ScrollIdentify: on fling
+10-24 00:28:42.126 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 0, mVsyncTime = 551294840, mIsMoving = true, mUpdated = true
+10-24 00:28:42.240 29720 30287 I PowerHalMgrImpl: hdl:375022, pid:29720 
+10-24 00:28:42.351 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 1, mVsyncTime = 551295065, mIsMoving = false, mUpdated = true
+10-24 00:28:42.352 29720 29720 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+10-24 00:28:42.353 29720 29720 I ScrollIdentify: on fling
+10-24 00:28:42.574 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 0, mVsyncTime = 551295288, mIsMoving = true, mUpdated = true
+10-24 00:28:42.680 29720 30287 I PowerHalMgrImpl: hdl:375027, pid:29720 
+10-24 00:28:43.088 29720 29720 I DynamicFramerate [AnimationSpeedAware]: onEventHandled: info: InputEventInfo: mX = 0, mY = 0, mAction = 1, mVsyncTime = 551295802, mIsMoving = false, mUpdated = true
+10-24 00:28:43.089 29720 29720 D OplusViewDragTouchViewHelper: dispatchTouchView action = 1
+10-24 00:28:43.092 29720 29720 I ScrollIdentify: on fling

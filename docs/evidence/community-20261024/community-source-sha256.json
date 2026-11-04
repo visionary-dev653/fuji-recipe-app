@@ -1,0 +1,8 @@
+{
+  "lib/core/community/draft_media_store.dart": "0c94c111df608ac2b768e19ea2387481082a5954574f7dfb6d8a82696ba81a99",
+  "lib/core/community/recipe_definition.dart": "a5d6ed29ff8218ba9a45da3054e7ef194609eccfcb4951b59a4333763394c2fe",
+  "lib/core/community/community_controller.dart": "76a1892f8691de5d11642a01fccca40945967d315a92c69bd6cb66d90fbfc008",
+  "lib/ui/community/recipe_editor_page.dart": "cea498dc7650ff970d4cb67e00b53c8ea444a13847cecc9f8f6fbbd04d9b0928",
+  "lib/ui/community/my_recipes_page.dart": "14870d63434f6d8093b617525fd65d8da0760232d72ae53a354232401bd72a22",
+  "lib/ui/community/community_feed_page.dart": "d1d0d9096f77618927adf50939b3224925e76fb3585f0b54c645eac1992129ec"
+}

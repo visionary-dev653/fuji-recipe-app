@@ -17,6 +17,8 @@ import '../../core/ptp/fuji_session.dart';
 import '../../core/ptp/preset_translate.dart';
 import '../../core/ptp/ptp_transport.dart';
 import '../../platform/fuji_usb_android.dart';
+import '../app_theme.dart';
+import '../app_widgets.dart';
 
 class UsbProbePage extends StatefulWidget {
   const UsbProbePage({super.key});
@@ -506,6 +508,7 @@ class _UsbProbePageState extends State<UsbProbePage> {
 
   @override
   Widget build(BuildContext context) {
+    final t = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('USB 通路诊断'),
@@ -517,169 +520,161 @@ class _UsbProbePageState extends State<UsbProbePage> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-            child: Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _busy ? null : _scan,
-                    icon: const Icon(Icons.usb),
-                    label: const Text('扫描设备'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _busy ? null : _handshake,
-                    icon: const Icon(Icons.link),
-                    label: const Text('连接并握手'),
-                  ),
-                ),
-              ],
+      body: ContentArrival(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+          children: [
+            const PageLead(
+              title: '连接你的富士相机',
+              description:
+                  '用双 C 口线连接手机与相机，将相机连接模式设为 USB RAW CONV./BACKUP RESTORE。',
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: FilledButton.tonalIcon(
-                    onPressed: _busy ? null : _scanSlots,
-                    icon: const Icon(Icons.grid_view),
-                    label: const Text('扫描预设槽'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton.tonalIcon(
-                    onPressed: _busy ? null : _readDescriptors,
-                    icon: const Icon(Icons.description_outlined),
-                    label: const Text('读取属性描述'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Theme.of(context)
-                          .colorScheme
-                          .errorContainer,
-                      foregroundColor: Theme.of(context)
-                          .colorScheme
-                          .onErrorContainer,
-                    ),
-                    onPressed: _busy ? null : _writeTest,
-                    icon: const Icon(Icons.edit_note),
-                    label: const Text('写入测试（C7 · 含备份回滚）'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _busy ? null : _probeRegisterWrite,
-                    icon: const Icon(Icons.science_outlined),
-                    label: const Text('探测 0xD190 可写值'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _busy ? null : _dumpAllProps,
-                    icon: const Icon(Icons.list_alt),
-                    label: const Text('读全部富士属性'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (_busy) const LinearProgressIndicator(),
-          if (_slots.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final s in _slots)
-                      Chip(
-                        visualDensity: VisualDensity.compact,
-                        label: Text(
-                          'C${s.slot} ${s.name.isEmpty ? '(无名)' : s.name}'
-                          ' · ${s.settings.length}项',
-                          style: const TextStyle(fontSize: 11),
-                        ),
+                    const SectionHeading('连接与读取'),
+                    AdaptiveActions(
+                      primary: FilledButton.icon(
+                        onPressed: _busy ? null : _scan,
+                        icon: const Icon(Icons.usb),
+                        label: const Text('扫描设备'),
                       ),
+                      secondary: OutlinedButton.icon(
+                        onPressed: _busy ? null : _handshake,
+                        icon: const Icon(Icons.link),
+                        label: const Text('连接并握手'),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    AdaptiveActions(
+                      primary: OutlinedButton.icon(
+                        onPressed: _busy ? null : _scanSlots,
+                        icon: const Icon(Icons.grid_view),
+                        label: const Text('扫描预设槽'),
+                      ),
+                      secondary: OutlinedButton.icon(
+                        onPressed: _busy ? null : _readDescriptors,
+                        icon: const Icon(Icons.description_outlined),
+                        label: const Text('读取属性描述'),
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
-          if (_result != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(
+            const SizedBox(height: 16),
+            Card(
+              child: ExpansionTile(
+                title: const Text(
+                  '高级诊断',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+                subtitle: const Text(
+                  '属性探测与写入验证',
+                  style: TextStyle(fontSize: 12),
+                ),
+                tilePadding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 6,
+                ),
+                childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                shape: const Border(),
+                collapsedShape: const Border(),
                 children: [
-                  Icon(
-                    _result!.startsWith('成功')
-                        ? Icons.check_circle
-                        : Icons.error,
-                    color: _result!.startsWith('成功')
-                        ? Colors.green
-                        : Colors.red,
-                    size: 18,
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: t.colorScheme.errorContainer,
+                        foregroundColor: t.colorScheme.onErrorContainer,
+                      ),
+                      onPressed: _busy ? null : _writeTest,
+                      icon: const Icon(Icons.edit_note),
+                      label: const Text('写入测试（C7 · 含备份回滚）'),
+                    ),
                   ),
-                  const SizedBox(width: 6),
-                  Expanded(child: Text(_result!)),
+                  const SizedBox(height: 12),
+                  AdaptiveActions(
+                    primary: OutlinedButton.icon(
+                      onPressed: _busy ? null : _probeRegisterWrite,
+                      icon: const Icon(Icons.science_outlined),
+                      label: const Text('探测 0xD190 可写值'),
+                    ),
+                    secondary: OutlinedButton.icon(
+                      onPressed: _busy ? null : _dumpAllProps,
+                      icon: const Icon(Icons.list_alt),
+                      label: const Text('读全部富士属性'),
+                    ),
+                  ),
                 ],
               ),
             ),
-          const Divider(height: 1),
-          Expanded(
-            child: _log.isEmpty
-                ? const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(24),
-                      child: Text(
-                        '把相机用双 C 口线连到手机，相机设为\n'
-                        'CONNECTION MODE = USB RAW CONV./BACKUP RESTORE，\n'
-                        '然后点「扫描设备」→「连接并握手」。',
-                        textAlign: TextAlign.center,
+            if (_slots.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              const SectionHeading('机身预设槽'),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final s in _slots)
+                    Chip(
+                      label: Text(
+                        'C${s.slot} ${s.name.isEmpty ? '(无名)' : s.name} · ${s.settings.length}项',
                       ),
                     ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.all(12),
-                    itemCount: _log.length,
-                    itemBuilder: (context, i) => Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: SelectableText(
-                        _log[i],
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 12,
-                          height: 1.4,
+                ],
+              ),
+            ],
+            const SizedBox(height: 24),
+            SectionHeading('连接记录', caption: _busy ? '处理中' : null),
+            if (_busy) ...[
+              const LinearProgressIndicator(),
+              const SizedBox(height: 16),
+            ],
+            if (_result != null) ...[
+              InfoNote(
+                _result!,
+                icon: _result!.startsWith('成功')
+                    ? Icons.check_circle_outline
+                    : Icons.info_outline,
+              ),
+            ],
+            if (_log.isEmpty)
+              const PhotoWorkspace(
+                icon: Icons.usb_rounded,
+                title: '等待相机连接',
+                description: '连接好设备后，先扫描设备，再连接并握手。',
+              )
+            else
+              Card(
+                color: AppColors.ink,
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final line in _log)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: SelectableText(
+                            line,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontFamily: 'monospace',
+                              fontSize: 11,
+                              height: 1.65,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                    ],
                   ),
-          ),
-        ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -1,0 +1,25 @@
+--------- beginning of system
+D/ResourcesManagerExtImpl( 6623): applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+I/DisplayManager( 6623): Choreographer implicitly registered for the refresh rate.
+D/ResourcesManagerExtImpl( 6623): applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+D/OplusPredictiveBackController( 6623): should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+D/OplusPredictiveBackController( 6623): should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+D/OplusPredictiveBackController( 6623): should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+D/OplusInputMethodUtil( 6623): init sDebug to false, init sDebugIme to false, init sAlwaysOn to false
+D/OplusInputMethodUtil( 6623): updateDebugToClass InputMethodManager.DEBUG = false
+D/OplusInputMethodUtil( 6623): updateDebugToClass ImeFocusController.DEBUG = false
+D/OplusInputMethodUtil( 6623): updateDebugToClass InsetsController.DEBUG = false
+D/OplusInputMethodUtil( 6623): updateDebugToClass ImeBackCallbackProxy.DEBUG = false
+D/OplusInputMethodUtil( 6623): updateDebugToClass BaseInputConnection.DEBUG = false
+D/OplusInputMethodUtil( 6623): updateDebugToClass EditableInputConnection.DEBUG = false
+D/ActivityThread( 6623): ComponentInfo{com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity} checkFinished=false 2
+D/ResourcesManagerExtImpl( 6623): applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+D/OplusPredictiveBackController( 6623): should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+D/OplusPredictiveBackController( 6623): should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+D/VRI[MainActivity]( 6623): relayoutWindow result, sizeChanged:true, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(0, 0), mWidth:-1, mHeight:-1, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][0,0]}, relayoutResult:3, relayoutAsync:false, mSyncSeqId:0
+W/VRI[MainActivity]( 6623): updateBlastSurfaceIfNeeded, surfaceSize:Point(1256, 2760), lastSurfaceSize:Point(0, 0), format:-3, blastBufferQueue:null
+D/ResourcesManagerExtImpl( 6623): applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+D/VRI[MainActivity]( 6623): relayoutWindow result, sizeChanged:false, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(1256, 2760), mWidth:1256, mHeight:2760, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:false, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][0,0]}, relayoutResult:2, relayoutAsync:false, mSyncSeqId:0
+D/VRI[MainActivity]( 6623): relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(1256, 2760), mWidth:1256, mHeight:2760, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:false, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][0,0]}, relayoutResult:0, relayoutAsync:false, mSyncSeqId:0
+--------- beginning of main
+I/_recipe_advisor( 6623): HeapTask is not gc_task

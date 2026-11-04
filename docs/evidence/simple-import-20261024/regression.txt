@@ -1,0 +1,184 @@
+00:00 +0: loading /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart
+00:00 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:01 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 七槽列表至多35次属性操作，选中后仍完整读取并持久备份
+[IMPORT] 已识别：TEST · 固件 1.0
+00:01 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+00:01 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 多选原文显示为需明确选择，不能称原文未标注
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:01 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 七槽列表至多35次属性操作，选中后仍完整读取并持久备份
+[IMPORT] 已读取 7/7 个预设槽
+七槽列表属性操作：读 23 + 写 8 = 31
+00:01 +0: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:01 +1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:01 +1: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:01 +2: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 选槽未生效的槽位禁止选择，不创建写入计划
+00:01 +3: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_summary_scan_test.dart: 七槽列表至多35次属性操作，选中后仍完整读取并持久备份
+00:02 +4: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 技术详情只在更多操作中展示
+00:03 +4: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:03 +4: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 空闲时拔线也清连接状态并提供重新连接
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+[IMPORT] 相机已断开。请重新连接同一台相机，再检查已保存的恢复备份。
+00:03 +5: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:03 +6: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:03 +6: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 再次进入可直接导入，保留上次成功备份且不弹删除确认
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:03 +6: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 扫描未结束时离开页面不会触发销毁后的setState
+[IMPORT] 已识别：X100VI · 固件 1.2
+00:03 +7: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:03 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:03 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 再次进入可直接导入，保留上次成功备份且不弹删除确认
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:04 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] 已识别：X100VI · 固件 1.2
+00:04 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 再次进入可直接导入，保留上次成功备份且不弹删除确认
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:04 +8: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] 相机已断开。请重新连接同一台相机，再检查已保存的恢复备份。
+00:04 +9: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/import_mapping_decision_test.dart: 显式选择解除该项待定并在映射说明保留原文
+00:04 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+00:04 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 退出未开始的计划后重新进入会自动重读，且不写入相机参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:04 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 断线重连保留待恢复备份，用户点击后才恢复并删除记录
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] 已读取 1/1 个预设槽
+00:04 +10: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 退出未开始的计划后重新进入会自动重读，且不写入相机参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +11: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 退出未开始的计划后重新进入会自动重读，且不写入相机参数
+00:05 +12: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 重连另一台同型号相机时禁止恢复旧备份
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +12: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 未完成导入只提示恢复原设置，点击后自动回到选槽
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] 已读取 1/1 个预设槽
+00:05 +13: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 未完成导入只提示恢复原设置，点击后自动回到选槽
+00:05 +14: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:06 +14: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 小屏大字体可直接选槽并点击底部导入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:06 +15: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+[IMPORT] 写入结果：C1：写入 0 项，被拒 1 项，名称已写(SAFE)，校验失败
+[IMPORT]   · 胶片模拟 写入失败：相机拒绝，配方未完整保存
+[IMPORT]   ⚠️ 校验不一致：胶片模拟：期望 0b00，实际 0100
+00:06 +16: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+00:06 +17: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+00:06 +18: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+00:06 +19: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+00:06 +20: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+00:06 +21: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 单项被拒时显示部分写入，保留失败恢复记录
+00:06 +22: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 云端发布配方完整同步，原名和参数不丢失
+00:06 +23: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 云端发布配方完整同步，原名和参数不丢失
+00:06 +24: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +25: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+00:06 +26: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +27: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +28: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +29: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +30: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +31: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +32: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +33: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +34: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡有符号描述符可识别高位白色优先模式
+00:06 +35: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:06 +35: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 写前原值变化时明确未开始，取消计划后清除旧预览并允许重备份
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 写入尚未开始：PresetIoException: 胶片模拟已变化或读不到，请重新备份
+00:07 +36: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:07 +36: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 部分写入后抛异常时同步磁盘失败状态，当前连接即可恢复
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 未预期错误：Bad state: 模拟单项传输异常
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] 已读取 1/1 个预设槽
+00:08 +36: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:08 +37: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:08 +37: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 私有属性描述返回GeneralError仍完成连接并扫描槽位
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:09 +38: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:09 +38: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 颗粒缺尺寸自动按小补全并保留中文强弱，不再显示大小待选
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 0/1 个预设槽
+00:09 +39: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 大理的秋天白色优先不再列为无法写入并保留两轴漂移
+00:10 +39: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+[IMPORT] ❌ PTP 错误：相机会话不可用
+[IMPORT] 相机通信未完成，已停止当前任务；请重新连接后检查恢复备份。
+00:10 +40: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 无写入计划时连接失败仍可本地决定胶片模拟，颗粒默认小且不能写入相机
+00:10 +40: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 传输页主标题保留中文并说明实际写入的机身名
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:10 +41: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/curated_camera_import_test.dart: 传输页主标题保留中文并说明实际写入的机身名
+00:10 +41: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 已有备份计划预检失败后禁止改本地决定，取消计划后恢复可改
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:10 +42: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 已有备份计划预检失败后禁止改本地决定，取消计划后恢复可改
+[IMPORT] ❌ 写入尚未开始：PresetIoException: 色彩已变化或读不到，请重新备份
+00:11 +43: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 美式西部牧场实际仓库到详情和导入页都提示保留弱并按小补全
+[IMPORT] 未发现富士相机。请使用支持数据传输的 Type-C 线，打开相机，将连接模式设为 USB RAW 转换／备份恢复。
+00:11 +44: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 关键参数未映射时须明确同意部分导入且结果列出缺项
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(PARTIAL)，校验通过
+00:11 +45: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: ISO和曝光补偿作为拍摄提醒，不阻止支持项写入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:11 +46: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(SessionNotOpen): 会话失效
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 写入尚未开始：PtpException(SessionNotOpen): 会话失效
+[IMPORT] 写前通信失败，尚未写入参数；请重新连接后检查保存的计划。
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:12 +47: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：PtpException(InvalidTransactionID): 事务号错位
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 写入尚未开始：PtpException(InvalidTransactionID): 事务号错位
+[IMPORT] 写前通信失败，尚未写入参数；请重新连接后检查保存的计划。
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:12 +48: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 预检通信异常保留未写计划并提供重连：FujiUsbException[TRANSFER_TIMEOUT]: 读取超时
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] ❌ 写入尚未开始：FujiUsbException[TRANSFER_TIMEOUT]: 读取超时
+[IMPORT] 写前通信失败，尚未写入参数；请重新连接后检查保存的计划。
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:12 +49: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 先完成目标槽恢复，再尝试列表读取；列表失败不影响已完成恢复
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+[IMPORT] ❌ PTP 错误：C7 参数不可读
+[IMPORT] 相机通信未完成，已停止当前任务；请重新连接后检查恢复备份。
+00:12 +50: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 参数预览用菜单值展示名称和白平衡漂移
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:12 +51: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 仅名称不同的计划不显示无需改动
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:12 +52: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 目标槽预览检查胶片模拟枚举并阻止不支持的目标
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:13 +53: /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_import_safety_test.dart: 白平衡目标已一致时不被只读描述符阻止其他参数写入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAME WB)，校验通过
+00:13 +54: All tests passed!

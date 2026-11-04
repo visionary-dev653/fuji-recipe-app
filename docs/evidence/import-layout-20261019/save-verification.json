@@ -1,0 +1,11 @@
+{
+  "media_id": 1000173944,
+  "uri": "content://media/external/images/media/1000173944",
+  "dimensions": [
+    660,
+    1064
+  ],
+  "sha256": "00ea2eb797096554d45b5c6fa361ad9682cb5c8736df4d06c22b342738c338d0",
+  "query": "Row: 0 _id=1000173944, _display_name=film_recipe.png, width=660, height=1064, mime_type=image/png\n",
+  "private_equals_gallery_bytes": true
+}

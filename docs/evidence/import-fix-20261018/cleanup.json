@@ -1,0 +1,22 @@
+{
+  "removed_test_entries": [
+    {
+      "id": "1000173937",
+      "display_name": "fuji_import_check_landscape_fd3bcf3c.jpg",
+      "result": ""
+    },
+    {
+      "id": "1000173938",
+      "display_name": "fuji_import_check_portrait_a2de69d5.jpg",
+      "result": ""
+    },
+    {
+      "id": "1000173940",
+      "display_name": "film_recipe.png",
+      "result": ""
+    }
+  ],
+  "previous_output_ids_preserved": true,
+  "private_test_output_removed": true,
+  "all_test_media_rows_absent": true
+}

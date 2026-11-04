@@ -79,6 +79,11 @@ abstract final class WbMode {
   static const int fluorescent3 = 0x8003;
   static const int shade = 0x8006;
   static const int colorTemp = 0x8007;
+  // 独立的自动白平衡子模式，不等同于普通 Auto。
+  // 来源：fujifilm-ptp-recipes/docs/exif-makernote.md 的 X-H2 隔离实验，
+  // 与 Filmcase/docs/ptp_encodings.md 的 XSDK_WB 编码相符。
+  // 是否适用于当前机身仍由属性能力及实际写入读回确认。
+  static const int whitePriority = 0x8020;
   static const int ambiencePriority = 0x8021;
 }
 
@@ -94,6 +99,7 @@ const Map<int, String> wbModeLabels = {
   WbMode.incandescent: 'Incandescent',
   WbMode.underwater: 'Underwater',
   WbMode.colorTemp: 'Color Temperature',
+  WbMode.whitePriority: 'White Priority',
   WbMode.ambiencePriority: 'Ambience Priority',
 };
 

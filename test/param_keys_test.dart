@@ -26,7 +26,38 @@ List<Map<String, dynamic>> curated() => (jsonDecode(
 ) as List).cast<Map<String, dynamic>>();
 
 void main() {
+  test('云端大海蓝调的独立白平衡偏移不会被同名归一吞掉', () {
+    for (final raw in [
+      {'白平衡': '自动', '色彩偏移': 'R-2，B+3'},
+      {'色彩偏移': 'R-2，B+3', '白平衡': '自动'},
+    ]) {
+      final normalized = canonicalizeParams(raw);
+      expect(normalized[ParamKeys.whiteBalance], '自动，R-2，B+3');
+      final mapped = mapRecipeParamsToPreset(normalized);
+      expect(mapped.values.wbShiftR, -2);
+      expect(mapped.values.wbShiftB, 3);
+    }
+  });
+
+  test('白平衡偏移不与已经指定偏移的白平衡互相覆盖', () {
+    final normalized = canonicalizeParams({
+      '白平衡': '自动，R+1，B-2',
+      '白平衡偏移': 'R-2，B+3',
+    });
+    expect(normalized[ParamKeys.whiteBalance], '自动，R+1，B-2');
+    expect(normalized['白平衡偏移'], 'R-2，B+3');
+  });
+
   group('键名归一（中文 → 规范英文）', () {
+    test('范围优先的中英别名不会归成普通动态范围', () {
+      for (final key in [
+        'D-Range Priority',
+        'Dynamic Range Priority',
+        '动态范围优先级',
+      ]) {
+        expect(canonicalParamKey(key), ParamKeys.dRangePriority, reason: key);
+      }
+    });
     test('收录里出现过的每个中文键都能归一', () {
       const cases = {
         '胶片模拟': ParamKeys.filmSimulation,
@@ -109,6 +140,13 @@ void main() {
   });
 
   group('★ 复合键拆分（色调曲线 / 色彩曲线）', () {
+    test('复合曲线保留斜杠数值原文，由转换层提示而非截断', () {
+      final curve = splitCompositeCurve('高光-2，阴影-1/2')!;
+      expect(curve[ParamKeys.shadow], '-1/2');
+      final mapped = mapRecipeParamsToPreset({'色调曲线': '高光-2，阴影-1/2'});
+      expect(mapped.affectedPropIds, isNot(contains(0xD19E)));
+      expect(mapped.unmapped.single.rawValue, '-1/2');
+    });
     test('中文写法：高光-1.5，阴影+1', () {
       final s = splitCompositeCurve('高光-1.5，阴影+1');
       expect(s, isNotNull);
@@ -142,11 +180,10 @@ void main() {
   });
 
   group('★ 收录用的胶片模拟写法', () {
-    test('缩写与异名都要认（实测 6 种写法其实只有 3 个值）', () {
+    test('明确的胶片模拟缩写能识别，Neo Classic不得猜成Classic Chrome', () {
       const cases = {
         'Classic Chrome': FilmSim.classicChrome,
         'Cc': FilmSim.classicChrome,
-        'Neo Classic': FilmSim.classicChrome,
         'Classic Negative': FilmSim.classicNeg,
         'Classic Neg': FilmSim.classicNeg,
         'Nostalgic': FilmSim.nostalgicNeg,
@@ -156,6 +193,7 @@ void main() {
         expect(r, isNotNull, reason: '「${e.key}」解析失败');
         expect(r!.$1, e.value, reason: '「${e.key}」映射错了');
       }
+      expect(parseFilmSimulation('Neo Classic'), isNull);
     });
 
     test('静态库的 18 种写法仍然有效（无回归）', () {
@@ -170,6 +208,18 @@ void main() {
   });
 
   group('★ 白平衡：两套格式都要认', () {
+    test('AUTO前缀保留独立优先模式及偏移，不降为普通自动', () {
+      for (final raw in ['AUTO 白色优先，R+2，B0', 'AUTO White Priority，R+2，B0']) {
+        final wb = parseWhiteBalance(raw)!;
+        expect(wb.mode, WbMode.whitePriority);
+        expect(wb.shiftR, 2);
+        expect(wb.shiftB, 0);
+      }
+      final ambience = parseWhiteBalance('AUTO 环境优先，R-3，B-2')!;
+      expect(ambience.mode, WbMode.ambiencePriority);
+      expect(ambience.shiftR, -3);
+      expect(ambience.shiftB, -2);
+    });
     test('静态库英文格式（无回归）', () {
       final a = parseWhiteBalance('Auto, +1 Red & -2 Blue')!;
       expect(a.mode, WbMode.auto);
@@ -208,16 +258,12 @@ void main() {
       expect(e.mode, WbMode.colorTemp);
       expect(e.colorTemp, 5900);
 
-      // 色温区间取了下界
-      final f = parseWhiteBalance('5100-5300 ，R-2/3，B+2/3')!;
-      expect(f.mode, WbMode.colorTemp);
-      expect(f.colorTemp, 5100);
+      // 原文区间不能代替用户选取一个端点。
+      expect(parseWhiteBalance('5100-5300 ，R-2/3，B+2/3'), isNull);
     });
 
-    test('★ 分数偏移四舍五入（寄存器是整数）', () {
-      final p = parseWhiteBalance('5100-5300，R-2/3，B+2/3')!;
-      expect(p.shiftR, -1, reason: '-2/3 ≈ -0.67 → -1（不能变成 0）');
-      expect(p.shiftB, 1);
+    test('分数偏移不四舍五入成未经用户确认的整数', () {
+      expect(parseWhiteBalance('Auto，R-2/3，B+2/3'), isNull);
     });
 
     test('★★ 安全性：模式缺失或未确认时不猜，返回 null', () {
@@ -227,9 +273,9 @@ void main() {
         reason: '只写了偏移没写模式 —— 猜一个模式写进机身比不写更糟',
       );
       expect(
-        parseWhiteBalance('白色优先, R-2, B+1'),
+        parseWhiteBalance('白色优先或自动, R-2, B+1'),
         isNull,
-        reason: '白色优先的模式寄存器值未经真机确认，不猜',
+        reason: '多个白平衡候选仍须明确决定，不取第一个',
       );
     });
   });
@@ -261,7 +307,7 @@ void main() {
       expect(items.every((i) => (i['params'] as Map).isNotEmpty), isTrue);
     });
 
-    test('★ 每一条都能识别出胶片模拟（归一前是 0/27）', () {
+    test('26条明确胶片模拟可识别，咖啡静物保留Neo Classic待用户选择', () {
       final items = curated();
       final failed = <String>[];
       for (final it in items) {
@@ -270,7 +316,7 @@ void main() {
         );
         if (!m.hasFilmSimulation) failed.add('${it['id']}');
       }
-      expect(failed, isEmpty, reason: '归一失效会退回到 0/27：$failed');
+      expect(failed, ['cur-1790176623376-uutjy']);
     });
 
     test('★ 每一条都实际映射出足够多的字段（不是"只认出了胶片模拟"）', () {
@@ -299,6 +345,29 @@ void main() {
           (it['params'] as Map).cast<String, Object?>(),
         );
         for (final u in m.unmapped) {
+          if (it['id'] == 'cur-1790176623376-uutjy' &&
+              u.label == 'Film Simulation') {
+            expect(u.rawValue, 'Neo Classic');
+            expect(u.reason, contains('显式选择'));
+            continue;
+          }
+          if (it['id'] == 'cur-1790168804338-f8mrv' && u.label == 'Color') {
+            expect(u.rawValue, (it['params'] as Map)['色彩']);
+            expect(u.reason, contains('单一数值'));
+            // 该原文是带解释段落的手写值；不能把未知旁注静默截掉后当明确菜单值。
+            continue;
+          }
+          const slashFields = {
+            'Color': '-2/3',
+            'Shadow': '-1/2',
+            'High ISO NR': '-2/4',
+          };
+          if (slashFields.containsKey(u.label)) {
+            expect(it['id'], 'cur-1789147602539-1lyir');
+            expect(u.rawValue, slashFields[u.label]);
+            expect(u.reason, contains('单一数值'));
+            continue;
+          }
           labels.add(u.label);
         }
       }
@@ -309,8 +378,8 @@ void main() {
         'Dynamic Range', // DR-Auto / DR-P 走另一寄存器
         'D Range Priority', // 寄存器值未经真机确认
         'Smooth Skin Effect', // 本版未映射的预设字段
-        'Grain Effect', // 只写强度，需用户选大小（已转成"未决项"）
-        'White Balance', // 白色优先/缺模式时不猜
+        'Grain Effect', // 弱/关等歧义不猜；只缺尺寸已按用户策略补小
+        'White Balance', // 缺模式或其他条件不猜
       };
       expect(
         labels.difference(byDesign),

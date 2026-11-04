@@ -1,0 +1,18 @@
+{
+  "staticConcurrent": {
+    "requests": 8,
+    "distinctRecipeObjects": 8,
+    "sequentialReturnsCachedObject": true
+  },
+  "curatedConcurrent": {
+    "requests": 8,
+    "distinctRecipeObjects": 8,
+    "sequentialReturnsCachedObject": true
+  },
+  "recipeCount": 385,
+  "dock": {
+    "openingQueriesWithoutTextChange": 24,
+    "selectionOnlyQueries": 1,
+    "closingQueriesForUnchangedCC": 18
+  }
+}

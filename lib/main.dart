@@ -1,15 +1,16 @@
 /// 胶片配方顾问 · APP 入口。
 ///
-/// 迁移自微信小程序「胶片配方顾问」。当前已实现：配方库列表、配方详情、
-/// 我的配方（收藏）、Type-C 导入机身预设槽。
-/// 尚未实现：玩法（取景分析）、导入照片、水印边框（见迁移文档 §8 时间表）。
+/// 迁移自微信小程序「胶片配方顾问」，包含配方库、收藏、取景分析、
+/// 照片边框和 Type-C 机身预设导入。各页面共用 AppTheme。
 library;
 
 import 'package:flutter/material.dart';
 
+import 'core/community/community_controller.dart';
 import 'core/favorites_repository.dart';
 import 'core/recipe_repository.dart';
 import 'ui/app_scope.dart';
+import 'ui/app_theme.dart';
 import 'ui/home/home_shell.dart';
 
 void main() {
@@ -17,7 +18,12 @@ void main() {
 }
 
 class FilmRecipeAdvisorApp extends StatefulWidget {
-  const FilmRecipeAdvisorApp({super.key, this.repository, this.favoritesStore});
+  const FilmRecipeAdvisorApp({
+    super.key,
+    this.repository,
+    this.favoritesStore,
+    this.community,
+  });
 
   /// 已加载的数据仓库。生产环境为 null，由本组件自行加载；
   /// 测试可注入，以避开 `testWidgets` 的 fake-async 时区（真实 assets I/O
@@ -27,15 +33,11 @@ class FilmRecipeAdvisorApp extends StatefulWidget {
   /// 收藏存储。生产环境为 null（走 shared_preferences）；
   /// 测试注入内存实现以避开插件通道。
   final FavoritesStore? favoritesStore;
+  final CommunityController? community;
 
-  /// 主色取自胶片暖棕调。
-  static const Color seedColor = Color(0xFF6D4C41);
-
-  /// 全应用统一主题（`MaterialApp` 每次重建都复用同一实例）。
-  static final ThemeData theme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
-    useMaterial3: true,
-  );
+  /// 全应用沿用配方库的暖白与深墨色。
+  static const Color seedColor = AppColors.ink;
+  static final ThemeData theme = AppTheme.light;
 
   @override
   State<FilmRecipeAdvisorApp> createState() => _FilmRecipeAdvisorAppState();
@@ -43,10 +45,11 @@ class FilmRecipeAdvisorApp extends StatefulWidget {
 
 /// 启动时一次性装配好的依赖。
 class _Bootstrapped {
-  const _Bootstrapped(this.repository, this.favorites);
+  const _Bootstrapped(this.repository, this.favorites, this.community);
 
   final RecipeRepository repository;
   final FavoritesRepository favorites;
+  final CommunityController community;
 }
 
 class _FilmRecipeAdvisorAppState extends State<FilmRecipeAdvisorApp> {
@@ -62,10 +65,14 @@ class _FilmRecipeAdvisorAppState extends State<FilmRecipeAdvisorApp> {
     final repo = widget.repository ?? await RecipeRepository.load();
     final favorites = FavoritesRepository(
       store: widget.favoritesStore ?? const SharedPrefsFavoritesStore(),
-      recipes: repo.recipes,
+      recipes: repo.favoritesIndex,
     );
     await favorites.load();
-    return _Bootstrapped(repo, favorites);
+    return _Bootstrapped(
+      repo,
+      favorites,
+      widget.community ?? CommunityController(store: FileDraftStore()),
+    );
   }
 
   @override
@@ -87,6 +94,7 @@ class _FilmRecipeAdvisorAppState extends State<FilmRecipeAdvisorApp> {
               : (context, child) => AppScope(
                   repository: data.repository,
                   favorites: data.favorites,
+                  community: data.community,
                   child: child ?? const SizedBox.shrink(),
                 ),
           home: _home(snapshot),
@@ -125,6 +133,7 @@ class _FilmRecipeAdvisorAppState extends State<FilmRecipeAdvisorApp> {
     return HomeShell(
       repository: snapshot.data!.repository,
       favorites: snapshot.data!.favorites,
+      community: snapshot.data!.community,
     );
   }
 }

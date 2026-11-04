@@ -1,11 +1,13 @@
 {
  "meta": {
-  "generatedAt": "2026-10-07T03:50:40Z",
+  "generatedAt": "2026-10-17T18:39:45Z",
   "generator": "gen_curated_data.py",
   "source": {
-   "project": "微信小程序「胶片配方顾问」云数据库 curatedRecipes 集合",
-   "via": "storage_453180902_o6zAJs6lzFTb67bEE-fU9fD_Oz3c.json",
-   "note": "模拟器存储里的 curatedCache = 小程序实际从云端拿到的列表"
+   "project": "微信小程序「胶片配方顾问」云数据库",
+   "collection": "curated_recipes",
+   "via": "线上收录快照-20261018.json",
+   "sha256": "b8244d2497c9ee099f46df7dd000feb2540f12c14b33a9c7ea7ee657724b1bc3",
+   "note": "实时只读导出，过滤 published；未使用模拟器缓存或历史备份"
   },
   "count": 27,
   "note": "用户自己策展的配方。参数键为**中文**（与静态库的英文键不同），已由 lib/core/ptp/param_keys.dart 归一。"
@@ -15,6 +17,7 @@
    "id": "cur-1791104129310-rg19c",
    "title": "CC直闪人像",
    "titleZh": "CC直闪人像",
+   "cameraName": "CC FLASH",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -34,6 +37,7 @@
    "id": "cur-1790722151932-kpl7p",
    "title": "美式西部牧场",
    "titleZh": "美式西部牧场",
+   "cameraName": "WESTERN RANCH",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -51,6 +55,7 @@
    "id": "cur-1790443274842-t43xi",
    "title": "大理的秋天",
    "titleZh": "大理的秋天",
+   "cameraName": "DALI AUTUMN",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -68,6 +73,7 @@
    "id": "cur-1790440247386-cekyw",
    "title": "夏天的尾声",
    "titleZh": "夏天的尾声",
+   "cameraName": "SUMMER FINALE",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -87,6 +93,7 @@
    "id": "cur-1790406567173-lfz37",
    "title": "黎黄陂路的一日约会",
    "titleZh": "黎黄陂路的一日约会",
+   "cameraName": "LIHUANGPI DATE",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -106,6 +113,7 @@
    "id": "cur-1790405838321-x84wv",
    "title": "落叶前的晚夏",
    "titleZh": "落叶前的晚夏",
+   "cameraName": "SUMMER LEAVES",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -125,6 +133,7 @@
    "id": "cur-1790405089246-koanf",
    "title": "秋日台剧感",
    "titleZh": "秋日台剧感",
+   "cameraName": "AUTUMN DRAMA",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -144,6 +153,7 @@
    "id": "cur-1790404257660-tn0c1",
    "title": "武汉轮渡",
    "titleZh": "武汉轮渡",
+   "cameraName": "WUHAN FERRY",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -163,6 +173,7 @@
    "id": "cur-1790186717391-6vzo7",
    "title": "雨天居酒屋",
    "titleZh": "雨天居酒屋",
+   "cameraName": "RAIN IZAKAYA",
    "category": "我的收录",
    "models": [
     "X100VI"
@@ -182,6 +193,7 @@
    "id": "cur-1790186579609-abv07",
    "title": "和夏天告别",
    "titleZh": "和夏天告别",
+   "cameraName": "LATE SUMMER",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -201,6 +213,7 @@
    "id": "cur-1790186535180-b3e22",
    "title": "阴天窗边木质调",
    "titleZh": "阴天窗边木质调",
+   "cameraName": "WOOD WINDOW",
    "category": "我的收录",
    "models": [
     "GFX100S II"
@@ -220,6 +233,7 @@
    "id": "cur-1790186271918-rxk9r",
    "title": "海滨日落",
    "titleZh": "海滨日落",
+   "cameraName": "COAST SUNSET",
    "category": "我的收录",
    "models": [
     "XE4"
@@ -238,6 +252,7 @@
    "id": "cur-1790186045483-26ao4",
    "title": "CC奶白咖啡馆",
    "titleZh": "CC奶白咖啡馆",
+   "cameraName": "CC CREAM CAFE",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -255,6 +270,7 @@
    "id": "cur-1790185411699-ila0u",
    "title": "CC暖调街拍",
    "titleZh": "CC暖调街拍",
+   "cameraName": "CC WARM STREET",
    "category": "我的收录",
    "models": [
     "X-T5"
@@ -273,6 +289,7 @@
    "id": "cur-1790184721455-rd6qr",
    "title": "圣诞暖调",
    "titleZh": "圣诞暖调",
+   "cameraName": "CHRISTMAS WARM",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -289,6 +306,7 @@
    "id": "cur-1790176623376-uutjy",
    "title": "咖啡静物",
    "titleZh": "咖啡静物",
+   "cameraName": "COFFEE STILL",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -305,6 +323,7 @@
    "id": "cur-1790172657265-8cmug",
    "title": "海边白裙NC",
    "titleZh": "海边白裙NC",
+   "cameraName": "NC WHITE DRESS",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -322,6 +341,7 @@
    "id": "cur-1790172505583-mum98",
    "title": "海滨游艺",
    "titleZh": "海滨游艺",
+   "cameraName": "SEASIDE FAIR",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -338,6 +358,7 @@
    "id": "cur-1790170786254-pmm5c",
    "title": "海岛饮品",
    "titleZh": "海岛饮品",
+   "cameraName": "ISLAND DRINK",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -354,6 +375,7 @@
    "id": "cur-1790169853508-d5qkg",
    "title": "暖调窗边",
    "titleZh": "暖调窗边",
+   "cameraName": "WARM WINDOW",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -370,6 +392,7 @@
    "id": "cur-1790168804338-f8mrv",
    "title": "大海蓝调",
    "titleZh": "大海蓝调",
+   "cameraName": "OCEAN BLUE",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -387,6 +410,7 @@
    "id": "cur-1790157982956-1f502",
    "title": "湖蓝粉调",
    "titleZh": "湖蓝粉调",
+   "cameraName": "LAKE PASTEL",
    "category": "我的收录",
    "models": [
     "X100 VI"
@@ -406,6 +430,7 @@
    "id": "cur-1789151868110-hvoq8",
    "title": "海边白裙",
    "titleZh": "海边白裙",
+   "cameraName": "SEASIDE WHITE",
    "category": "我的收录",
    "models": [],
    "tags": [
@@ -422,6 +447,7 @@
    "id": "cur-1789151097848-vjhsx",
    "title": "绿意人像",
    "titleZh": "绿意人像",
+   "cameraName": "GREEN PORTRAIT",
    "category": "我的收录",
    "models": [
     "X-S10"
@@ -440,6 +466,7 @@
    "id": "cur-1789149569398-q69uw",
    "title": "理光 ②",
    "titleZh": "CC 模仿理光 ②",
+   "cameraName": "CC RICOH II",
    "category": "我的收录",
    "models": [
     "通用"
@@ -458,6 +485,7 @@
    "id": "cur-1789147602539-1lyir",
    "title": "理光",
    "titleZh": "CC 模仿理光",
+   "cameraName": "CC RICOH",
    "category": "我的收录",
    "models": [
     "通用"
@@ -477,6 +505,7 @@
    "id": "cur-1788561695588-ykefg",
    "title": "草原电影色调",
    "titleZh": "草原电影色调",
+   "cameraName": "PRAIRIE FILM",
    "category": "我的收录",
    "models": [
     "XT5"

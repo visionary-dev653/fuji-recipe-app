@@ -1,0 +1,184 @@
+--------- beginning of main
+10-24 00:25:44.117 29720 29720 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10484/pid_29720
+10-24 00:25:44.121 29720 29720 I Zygote  : Process 29720 created for com.filmrecipeadvisor.film_recipe_advisor
+10-24 00:25:44.121 29720 29720 I _recipe_advisor: isSwordfishLaunchAppEnabled_ 1 isSwordfishInstallAppEnabled_ 1
+10-24 00:25:44.121 29720 29720 I _recipe_advisor: Using generational CollectorTypeCMC GC.
+10-24 00:25:44.128 29720 29720 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+10-24 00:25:44.131 29720 29720 I OplusGcSupressionHelper: GC suppression supported (custom ART apex / domestic)
+10-24 00:25:44.131 29720 29720 I OneTrace: Mark active for pid=29720? true
+10-24 00:25:44.131 29720 29720 D cutils-dev: otrace_set_tracing_enabled? true tag:0
+10-24 00:25:44.131 29720 29720 D cutils-dev: properties changed in otrace_seq_number_changed!
+10-24 00:25:44.145 29720 29720 D CompactWindowAppManager: initCompactApplicationInfo CompactMode: , NormalMode: 
+10-24 00:25:44.148 29720 29720 D OplusScrollToTopManager: setIsInWhiteList false
+10-24 00:25:44.148 29720 29720 D OplusViewDebugManager: OplusViewDebugManager Constructor android.view.debug.OplusViewDebugManager@5cd1451 [mHasViewDebugProperty true] [mHasMsgDebugProperty false] [DEBUG false] [EXTRAINFOENABLE false] [LIGHT_OS false]
+10-24 00:25:44.149 29720 29720 E DynamicFramerate [AnimationConfigManager]: initAnimationConfig: disable collector because all items are not enabled, processName = com.filmrecipeadvisor.film_recipe_advisor
+10-24 00:25:44.151 29720 29720 W libc    : Access denied finding property "ro.odm.prev.product.name"
+10-24 00:25:44.151 29720 29720 W libc    : Access denied finding property "ro.vendor.oplus.gundam"
+10-24 00:25:44.151 29720 29720 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+10-24 00:25:44.151 29720 29720 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+10-24 00:25:44.153 29720 29720 D nativeloader: Configuring clns-9 for other apk /data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/lib/arm64:/data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.filmrecipeadvisor.film_recipe_advisor
+10-24 00:25:44.157 29720 29720 V GraphicsEnvironment: Currently set values for:
+10-24 00:25:44.157 29720 29720 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+10-24 00:25:44.157 29720 29720 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+10-24 00:25:44.157 29720 29720 V GraphicsEnvironment: com.filmrecipeadvisor.film_recipe_advisor is not listed in per-application setting
+10-24 00:25:44.157 29720 29720 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+10-24 00:25:44.157 29720 29720 V GraphicsEnvironment: App is not on the allowlist for updatable production driver.
+--------- beginning of system
+10-24 00:25:44.157 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:-1
+10-24 00:25:44.158 29720 29720 D SurfaceSyncGroup: preCreateSurfaceSyncGroupTimerThread
+10-24 00:25:44.159 29720 29720 D osense-omq-OplusMessageQueuePrioritize: init: success
+10-24 00:25:44.161 29720 29747 D osense-omq-OplusMessageQueuePrioritize: fromBundle: bundle=Bundle[mParcelledData.dataSize=232]
+10-24 00:25:44.163 29720 29747 W osense-omq-OplusMessageQueuePrioritize: onRusConfigChanged: mUid=10484mPkgName=com.filmrecipeadvisor.film_recipe_advisor , mIsFeatureEnabled=true , isBaseAllowed=true , PrioritizeConfig{mFeatureEnabled=true, mSceneTypeList=[launch, scroll, danmu], mPreemptCountThreshold=2, mMessageTypeList=[0, 1]}
+10-24 00:25:44.163 29720 29720 D Surface : static T *android::ExtensionsLoader<android::GuiExtFactory>::createInstance(const char *, const char *) [T = android::GuiExtFactory](64bit) : createExtendedFactory @ libguiextimpl.so
+10-24 00:25:44.163 29720 29720 D Surface : static void android::ExtensionsLoader<android::GuiExtFactory>::loadLib(const char *) [T = android::GuiExtFactory]: Opened libguiextimpl.so
+10-24 00:25:44.163 29720 29720 D OplusGraphicsEvent: OplusGraphicsEventListener create now!
+10-24 00:25:44.164 29720 29720 D OplusGraphicsEvent: addEventListener success!
+10-24 00:25:44.166 29720 29720 D nativeloader: Load libpowerhalwrap_jni.so using system ns (caller=/system_ext/framework/mediatek-framework.jar): ok
+10-24 00:25:44.166 29720 29720 I PowerHalWrapper: PowerHalWrapper.getInstance 
+10-24 00:25:44.166 29720 29720 I PowerHalWrapper: PowerHalWrapper.getInstance 
+10-24 00:25:44.166 29720 29720 I M-ProMotion: M-ProMotion is disabled
+10-24 00:25:44.169 29720 29720 D OplusActivityManager: get AMS extension: android.os.BinderProxy@50f748e
+10-24 00:25:44.169 29720 29720 D ActivityLaunchMetrics: com.filmrecipeadvisor.film_recipe_advisor.MainActivity onStart: no valid click (ignored)
+10-24 00:25:44.170 29720 29720 I HWUI    : SupportApps size 3
+10-24 00:25:44.170 29720 29720 D _recipe_advisor: static T *android::ExtensionsLoader<android::SchedAssistExtFactory>::createInstance(const char *, const char *) [T = android::SchedAssistExtFactory](64bit) : createExtendedFactory @ libSchedAssistExtImpl.so
+10-24 00:25:44.170 29720 29720 D _recipe_advisor: static void android::ExtensionsLoader<android::SchedAssistExtFactory>::loadLib(const char *) [T = android::SchedAssistExtFactory]: Opened libSchedAssistExtImpl.so
+10-24 00:25:44.171 29720 29720 E SchedAssist: open sharedFd failed with error=No such file or directory
+10-24 00:25:44.171 29720 29720 E SchedAssist: open sharedFd failed with error=No such file or directory
+10-24 00:25:44.171 29720 29720 E SchedAssist: open sharedFd failed with error=Permission denied
+10-24 00:25:44.171 29720 29720 E SchedAssist: open sharedFd failed with error=Permission denied
+10-24 00:25:44.171 29720 29720 E SchedAssist: open sharedFd failed with error=Permission denied
+10-24 00:25:44.172 29720 29752 D _recipe_advisor: static T *android::ExtensionsLoader<android::SchedAssistExtFactory>::createInstance(const char *, const char *) [T = android::SchedAssistExtFactory](64bit) : createExtendedFactory @ libSchedAssistExtImpl.so
+10-24 00:25:44.172 29720 29752 D _recipe_advisor: static void android::ExtensionsLoader<android::SchedAssistExtFactory>::loadLib(const char *) [T = android::SchedAssistExtFactory]: Opened libSchedAssistExtImpl.so
+10-24 00:25:44.172 29720 29752 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+10-24 00:25:44.174 29720 29752 D vulkan  : searching for layers in '/data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/lib/arm64'
+10-24 00:25:44.174 29720 29752 D vulkan  : searching for layers in '/data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk!/lib/arm64-v8a'
+10-24 00:25:44.175 29720 29752 D _recipe_advisor: static T *android::ExtensionsLoader<android::EglExtFactory>::createInstance(const char *, const char *) [T = android::EglExtFactory](64bit) : createExtendedFactory @ libeglextimpl.so
+10-24 00:25:44.175 29720 29752 D _recipe_advisor: static void android::ExtensionsLoader<android::EglExtFactory>::loadLib(const char *) [T = android::EglExtFactory]: Opened libeglextimpl.so
+10-24 00:25:44.175 29720 29752 D colorx  : I can't find colorx layer , let's enumerate colorx layers first.
+10-24 00:25:44.176 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+10-24 00:25:44.176 29720 29720 D OplusScrollManager: hookActivity: ActivityInfo{473fb54 com.filmrecipeadvisor.film_recipe_advisor.MainActivity} mRTOptEnable false mStartScrollerSpringEnable false
+10-24 00:25:44.180 29720 29752 D MMUD    : mtk_memory_debug_init com.filmrecipeadvisor.film_recipe_advisor 0xb40000740457f9c0
+10-24 00:25:44.181 29720 29720 E OplusPredictiveBackController:  NoSuchMethodException 
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: initPredictiveBackConfig for com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 initPredictiveBackConfig mShouldInterceptKeyEvent false
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.181 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.184 29720 29752 D MTK_COMPILER_OPT: Conctrol flag is 0 for MTKInlineSIMD
+10-24 00:25:44.184 29720 29752 D MTK_COMPILER_OPT: Disable MTKInlineSIMD
+10-24 00:25:44.187 29720 29758 D nativeloader: Load /data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk!/lib/arm64-v8a/libflutter.so using class loader ns clns-9 (caller=/data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk): ok
+10-24 00:25:44.191 29720 29759 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+10-24 00:25:44.201 29720 29765 D colorx  : I can't find colorx layer , let's enumerate colorx layers first.
+10-24 00:25:44.204 29720 29765 D MMUD    : mtk_memory_debug_init com.filmrecipeadvisor.film_recipe_advisor 0xb40000738e14cb40
+10-24 00:25:44.207 29720 29765 D MTK_COMPILER_OPT: Conctrol flag is 0 for MTKInlineSIMD
+10-24 00:25:44.207 29720 29765 D MTK_COMPILER_OPT: Disable MTKInlineSIMD
+10-24 00:25:44.209 29720 29765 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+10-24 00:25:44.281 29720 29757 D MMUD    : get_leak_baseline 3246391296
+10-24 00:25:44.323 29720 29720 D nativeloader: Load /data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk!/lib/arm64-v8a/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~OuEfi60kUrIo8NdS1P_R1g==/com.filmrecipeadvisor.film_recipe_advisor-83PBZDdNs_KIf7eWIcHRCg==/base.apk): ok
+10-24 00:25:44.325 29720 29720 I oplus.android.OplusFrameworkFactoryImpl: Unknow feature:IOplusTextViewRTLUtilForUG
+10-24 00:25:44.328 29720 29720 I SurfaceFactory: [static] sSurfaceFactory = com.mediatek.view.impl.SurfaceFactoryImpl@257fa11
+10-24 00:25:44.331 29720 29720 D OplusInputMethodUtil: init sDebug to false, init sDebugIme to false, init sAlwaysOn to false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass InputMethodManager.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass ImeFocusController.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass InsetsController.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass ImeBackCallbackProxy.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass BaseInputConnection.DEBUG = false
+10-24 00:25:44.332 29720 29720 D OplusInputMethodUtil: updateDebugToClass EditableInputConnection.DEBUG = false
+10-24 00:25:44.345 29720 29720 D CompatChangeReporter: Compat change id reported: 377864165; UID 10484; state: ENABLED
+10-24 00:25:44.347 29720 29720 D ActivityThread: ComponentInfo{com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity} checkFinished=false 2
+10-24 00:25:44.347 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+10-24 00:25:44.350 29720 29720 D WindowManager: Add to mViews: com.android.internal.policy.DecorView{9fd60a I.E...... R.....ID 0,0-0,0 alpha=1.0 viewInfo = }[MainActivity],pkg= com.filmrecipeadvisor.film_recipe_advisor
+10-24 00:25:44.351 29720 29750 I PowerHalWrapper: PowerHalWrapper.getInstance 
+10-24 00:25:44.358 29720 29720 D ViewRootImplExtImpl: onDisplayChanged -1 for VRI android.view.ViewRootImpl@243cf2d
+10-24 00:25:44.358 29720 29720 D OplusScrollManager: hookActivity: ActivityInfo{473fb54 com.filmrecipeadvisor.film_recipe_advisor.MainActivity} mRTOptEnable false mStartScrollerSpringEnable false
+10-24 00:25:44.367 29720 29720 E OplusBracketLog: [OplusViewMirrorManager] updateHostViewRootIfNeeded, not support android.view.ViewRootImpl@243cf2d
+10-24 00:25:44.367 29720 29720 I DynamicFramerate [AnimationInfoManager]: updatePixelSize: sPixelSize has been updated, process = com.filmrecipeadvisor.film_recipe_advisor
+10-24 00:25:44.367 29720 29720 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$2@9cd1c62
+10-24 00:25:44.367 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.368 29720 29720 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=10, activity embedding enabled=true
+10-24 00:25:44.371 29720 29720 W UiContextUtils: Requested context is a non-UI Context. Creating a UI-Context with display: 0. Context: Context=android.app.Application@12c50bc, of which baseContext=android.app.ContextImpl@961ea36
+10-24 00:25:44.371 29720 29720 D WindowContextController: attachToDisplayArea  type = 2 ,displayId = 0 ,options = null ,mToken = android.window.WindowTokenClient@fd15d37
+10-24 00:25:44.373 29720 29720 I SurfaceView: 22824208 onAttachedToWindow
+10-24 00:25:44.373 29720 29720 D VRI[MainActivity]: WindowInsets changed: 1256x2760 statusBars:[0,140,0,0] mandatorySystemGestures:[0,182,0,0] 
+10-24 00:25:44.373 29720 29720 D OplusPredictiveBackController: should not HookOnBackInvokedCallbackEnabled for application com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 sdk: 36
+10-24 00:25:44.376 29720 29720 D ViewRootImplExtImpl: wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=0, isAutolayoutSwdpModified=false, residentWS=false, scenario=0, bounds=Rect(0, 0 - 1256, 2760), isFirstDraw=true, relayoutAsync=false, flags=0, newFlags=-700448768, title=com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity
+10-24 00:25:44.383 29720 29720 D VRI[MainActivity]: relayoutWindow result, sizeChanged:true, surfaceControlChanged:true, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(0, 0), mWidth:-1, mHeight:-1, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][0,0]}, relayoutResult:3, relayoutAsync:false, mSyncSeqId:0
+10-24 00:25:44.383 29720 29720 W VRI[MainActivity]: updateBlastSurfaceIfNeeded, surfaceSize:Point(1256, 2760), lastSurfaceSize:Point(0, 0), format:-3, blastBufferQueue:null
+10-24 00:25:44.383 29720 29720 D BufferQueueConsumer: [](id:741800000000,api:0,p:-1,c:29720) connect: controlledByApp=false
+10-24 00:25:44.385 29720 29720 E _recipe_advisor: [perfctl] 29720 29720 FPSGO ver:7
+10-24 00:25:44.385 29720 29720 E _recipe_advisor: [perfctl] 1 1 1 0
+10-24 00:25:44.385 29720 29720 I Surface : Creating surface for consumer unnamed-29720-0 with slotExpansion=1 for 64 slots
+10-24 00:25:44.386 29720 29720 D BufferQueueConsumer: [VRI[MainActivity]#0(BLAST Consumer)0](id:741800000000,api:0,p:-1,c:29720) setMaxAcquiredBufferCount: 3
+10-24 00:25:44.388 29720 29720 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+10-24 00:25:44.389 29720 29752 D Surface : setDisconnectFlag 0
+10-24 00:25:44.389 29720 29752 D SurfaceExtensionQD: createThreads: VRI[MainActivity]#0(BLAST Consumer)0
+10-24 00:25:44.390 29720 29752 D SurfaceExtensionQD: setBuffersFormat 1
+10-24 00:25:44.390 29720 29752 D SurfaceExtensionQD: setUsage 2816
+10-24 00:25:44.394 29720 29720 D SurfaceView: 22824208, SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity], layerid: 235939 createBlastSurfaceControls
+10-24 00:25:44.394 29720 29720 D BufferQueueConsumer: [](id:741800000001,api:0,p:-1,c:29720) connect: controlledByApp=false
+10-24 00:25:44.394 29720 29720 I Surface : Creating surface for consumer unnamed-29720-1 with slotExpansion=1 for 64 slots
+10-24 00:25:44.395 29720 29720 D BufferQueueConsumer: [15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1(BLAST Consumer)1](id:741800000001,api:0,p:-1,c:29720) setMaxAcquiredBufferCount: 3
+10-24 00:25:44.395 29720 29720 I Surface : Creating surface for consumer 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+10-24 00:25:44.395 29720 29720 I SurfaceView: 22824208 visibleChanged -- surfaceCreated 
+10-24 00:25:44.395 29720 29765 D Surface : setDisconnectFlag 0
+10-24 00:25:44.395 29720 29765 D SurfaceExtensionQD: createThreads: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1(BLAST Consumer)1
+10-24 00:25:44.396 29720 29765 D Surface : Surface::dispatchSetGameApi
+10-24 00:25:44.396 29720 29765 D Surface : dispatchSetGameApi pid[29720] tid[29765] GameApi[1]
+10-24 00:25:44.396 29720 29765 D Surface : dispatchSetGameApi res:0
+10-24 00:25:44.396 29720 29765 D vulkan  : set game api vulkan successfully
+10-24 00:25:44.396 29720 29765 D BLASTBufferQueue: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1 getBufferCacheFlag 0
+10-24 00:25:44.396 29720 29765 D BLASTBufferQueue: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1 getMaxAcquireBufferCount 3
+10-24 00:25:44.396 29720 29765 D BLASTBufferQueue: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1 getOrignalMaxAcquireBufferCount 3
+10-24 00:25:44.399 29720 29765 D SurfaceExtensionQD: setBuffersFormat 1
+10-24 00:25:44.399 29720 29765 D SurfaceExtensionQD: setBuffersDimensions [1256, 2760]
+10-24 00:25:44.399 29720 29765 D BLASTBufferQueue: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1 getBufferCacheFlag 0
+10-24 00:25:44.399 29720 29765 D BLASTBufferQueue: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1 getMaxAcquireBufferCount 3
+10-24 00:25:44.399 29720 29765 D BLASTBufferQueue: 15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1 getOrignalMaxAcquireBufferCount 3
+10-24 00:25:44.399 29720 29765 D SurfaceExtensionQD: setUsage 2816
+10-24 00:25:44.449 29720 29720 D SurfaceView: 22824208 handleSyncNoBuffer
+10-24 00:25:44.449 29720 29720 W VRI[MainActivity]: performTraversals: cancelAndRedraw, mLastPerformTraversalsSkipDrawReasonpredraw_ob
+10-24 00:25:44.452 29720 29720 D ResourcesManagerExtImpl: applyConfigurationToAppResourcesLocked app.getDisplayId() return callback.displayId:0
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: initFrameRateConfig: init with OplusDynamicFRTCConfig
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: 	configMapKeys: [120, 90]
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: 	levelsFor120hz: [120, 60]
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: 	thresholdsFor120hz: [300]
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: 	levelsFor90hz: [90, 45]
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: 	thresholdsFor90hz: [214]
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [FRTCConfigManager]: FRTCConfigManager: FRTC_CAPABILITY = 0, package name = com.filmrecipeadvisor.film_recipe_advisor, WINDOW_ANIMATION_SPEED_RATE = 10, SCROLL_ANIMATION_SPEED_RATE = 20, PACKAGE_ENABLE = true
+10-24 00:25:44.455 29720 29720 I DynamicFramerate [DynamicFrameRateController]: init info: mPackageName = com.filmrecipeadvisor.film_recipe_advisor, mIsEnabled = true
+10-24 00:25:44.455 29720 29720 W VRI[MainActivity]: performTraversals: cancelAndRedraw, mLastPerformTraversalsSkipDrawReasonpredraw_ob
+10-24 00:25:44.457 29720 29765 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+10-24 00:25:44.457 29720 29720 W VRI[MainActivity]: handleResized abandoned!
+10-24 00:25:44.458 29720 29765 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+10-24 00:25:44.459 29720 29765 D BLASTBufferQueue: [15c4510 SurfaceView[com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity]#1](f:0,a:1) acquireNextBufferLocked size=1256x2760 mFrameNumber=1 applyTransaction=true mTimestamp=551117169887848(auto) mPendingTransactions.size=0 graphicBufferId=127646428037132 transform=0
+10-24 00:25:44.462 29720 29720 D SurfaceView: 22824208 finishedDrawing
+10-24 00:25:44.462 29720 29720 D SurfaceView: 22824208 performDrawFinished mAttachedToWindow true
+10-24 00:25:44.462 29720 29728 I _recipe_advisor: HeapTask is not gc_task
+10-24 00:25:44.462 29720 29787 D LibMBrainProxy: Init Paramters
+10-24 00:25:44.463 29720 29720 D WindowLayoutComponentImpl: app addWindowLayoutInfoListener activity:com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0 consumer :kk@228a23c
+10-24 00:25:44.463 29720 29720 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.filmrecipeadvisor.film_recipe_advisor.MainActivity@7bf78c0, of which baseContext=android.app.ContextImpl@3238bc5
+10-24 00:25:44.466 29720 29720 D ViewRootImplExtImpl: wrapConfigInfoIntoFlags rotation=0, smallestScreenWidthDp=359, isAutolayoutSwdpModified=false, residentWS=false, scenario=0, bounds=Rect(0, 0 - 1256, 2760), isFirstDraw=true, relayoutAsync=true, flags=0, newFlags=-700437280, title=com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity
+10-24 00:25:44.466 29720 29720 D VRI[MainActivity]: relayoutWindow result, sizeChanged:false, surfaceControlChanged:false, transformHintChanged:false, mSurfaceSize:Point(1256, 2760), mLastSurfaceSize:Point(1256, 2760), mWidth:1256, mHeight:2760, requestedWidth:1256, requestedHeight:2760, transformHint:0, installOrientation:0, displayRotation:0, isSurfaceValid:true, attr.flag:-2122252032, tmpFrames:ClientWindowFrames{frame=[0,0][1256,2760] display=[0,0][1256,2760] parentFrame=[0,0][1256,2760]}, relayoutResult:1, relayoutAsync:true, mSyncSeqId:0
+10-24 00:25:44.466 29720 29720 W VRI[MainActivity]: updateBlastSurfaceIfNeeded, surfaceSize:Point(1256, 2760), lastSurfaceSize:Point(1256, 2760), format:-3, blastBufferQueue:android.graphics.BLASTBufferQueue@a574ce6
+10-24 00:25:44.466 29720 29720 I SurfaceControl:  setExtendedRangeBrightness sc=Surface(name=VRI-com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity#235932)/@0x6bb5172,currentBufferRatio=1.0,desiredRatio=1.0
+10-24 00:25:44.467 29720 29720 D SurfaceView: 22824208 dispatchDraw mDrawFinished true isAboveParent false (mPrivateFlags & PFLAG_SKIP_DRAW) 128
+10-24 00:25:44.467 29720 29720 D SurfaceView: 22824208 clearSurfaceViewPort mCornerRadius 0.0
+10-24 00:25:44.471 29720 29752 D BLASTBufferQueue: [VRI[MainActivity]#0](f:0,a:1) acquireNextBufferLocked size=1256x2760 mFrameNumber=1 applyTransaction=true mTimestamp=551117185409464(auto) mPendingTransactions.size=0 graphicBufferId=127646428037138 transform=0
+10-24 00:25:44.471 29720 29752 D VRI[MainActivity]: Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true syncBuffer=false
+10-24 00:25:44.471 29720 29752 D _recipe_advisor: static T *android::ExtensionsLoader<android::SchedAssistExtFactory>::createInstance(const char *, const char *) [T = android::SchedAssistExtFactory](64bit) : createExtendedFactory @ libSchedAssistExtImpl.so
+10-24 00:25:44.472 29720 29752 D _recipe_advisor: static void android::ExtensionsLoader<android::SchedAssistExtFactory>::loadLib(const char *) [T = android::SchedAssistExtFactory]: Opened libSchedAssistExtImpl.so
+10-24 00:25:44.472 29720 29720 D VRI[MainActivity]: draw finished. seqId=2
+10-24 00:25:44.526 29720 29720 D VRI[MainActivity]: onFocusEvent true
+10-24 00:25:44.528 29720 29720 D InsetsController: hide(ime())
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.547 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.548 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.548 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:44.548 29720 29720 I flutter : [SAMPLE_CACHE] source=cache host=636c-cloud1-d1g3mj6q6bd253e50-1475692987.tcb.qcloud.la
+10-24 00:25:45.531 29720 29738 D OplusScrollToTopManager: com.filmrecipeadvisor.film_recipe_advisor/com.filmrecipeadvisor.film_recipe_advisor.MainActivity,This com.android.internal.policy.DecorView{9fd60a V.E...... R....... 0,0-1256,2760 aid=1073741824 alpha=1.0 viewInfo = }[MainActivity] change focus to true
+10-24 00:25:46.122 29720 29728 I _recipe_advisor: HeapTask is not gc_task

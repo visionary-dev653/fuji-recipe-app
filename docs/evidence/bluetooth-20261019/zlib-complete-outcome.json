@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-19",
+  "apkSha256": "2621558781d20340e9f82a120bcdf20ef7d6f69cd58eca67c916bab1c13ab4f4",
+  "installedHashMatched": true,
+  "captures": [
+    {
+      "fileName": "fuji_backup_1792422485893_97aa98b3-bcb5-4f68-bc5a-83a347807238.bin",
+      "rawBytes": 1675,
+      "rawSha256": "5e0d60706cb30444cbf19a3504b8c1b430090a5d23f400a3616ebf73a7d52e6a",
+      "phoneHashMatches": true,
+      "decodedBytes": 69500,
+      "decodedSha256": "fbf96f984397e212c12fa228f5a23caeb3a2df02310e700bb65da9a3c13fb4f7",
+      "metadataDeclaredBytes": 69500,
+      "eof": true,
+      "trailingBytes": 0,
+      "source": "APP completed backup; metadata length from current session log",
+      "finishAck": true,
+      "dedicatedCleanupAckCount": 2,
+      "appCompleted": true,
+      "chunkCount": 15
+    },
+    {
+      "fileName": "fuji_backup_1792422528676_0c21050f-7d8c-4ac9-b03b-5b445a0ddd66.bin",
+      "rawBytes": 1676,
+      "rawSha256": "1cf004e7042b827376e40f88e899395a12614f18e54199789752c70f89a9ab30",
+      "phoneHashMatches": true,
+      "decodedBytes": 69500,
+      "decodedSha256": "fbfea86ce8ea26c95cbe434075ec0b622306e2c3a7e0983747a6aa9e3ba4b655",
+      "metadataDeclaredBytes": 69500,
+      "eof": true,
+      "trailingBytes": 0,
+      "source": "APP completed backup; metadata length from current session log",
+      "finishAck": true,
+      "dedicatedCleanupAckCount": 2,
+      "appCompleted": true,
+      "chunkCount": 15
+    }
+  ],
+  "normalBackupComplete": true,
+  "recipeWriteImplemented": false,
+  "firstUnbondedPairingVerified": false,
+  "rawConfigurationInRepository": false,
+  "baselineChangedOffsets": [
+    232,
+    312,
+    63268
+  ],
+  "tailSixWindowsStable": true,
+  "additionalControlledCapture": {
+    "userSelectedMode": "still",
+    "userSelectedSlot": "C1",
+    "wireBytes": 1722,
+    "decodedBytes": 69500,
+    "markerOffset": 63970,
+    "firstAttemptNoFreshReadyStopped": true,
+    "newSessionCompleted": true,
+    "originalNameRestorationConfirmed": true,
+    "fieldLayoutConfirmed": false
+  },
+  "restoredCapture": {
+    "rawBytes": 1719,
+    "decodedBytes": 69500,
+    "rawSha256": "72babe742f4cdf01b2b63567006670f02353a90cf3b0bd7025a368fc06e8f583",
+    "decodedSha256": "19c29bb001765be6b5a1f01a6303b200d8486a87301f32d235de41cc92a0302b",
+    "finishAck": true,
+    "dedicatedCleanupAckCount": 2,
+    "phoneMacHashMatched": true,
+    "nameObservedAtSameOffset": 63970,
+    "BToA3DifferenceBytes": 13,
+    "BToA3NameRegionDifferenceBytes": 8,
+    "otherRecipeParametersVerified": false
+  },
+  "pausedAtUserRequest": true
+}

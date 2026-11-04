@@ -7,6 +7,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 
+import '../core/community/community_controller.dart';
 import '../core/favorites_repository.dart';
 import '../core/recipe_repository.dart';
 
@@ -15,11 +16,13 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.repository,
     required this.favorites,
+    this.community,
     required super.child,
   });
 
   final RecipeRepository repository;
   final FavoritesRepository favorites;
+  final CommunityController? community;
 
   /// 取当前作用域。挂载在 [AppScope] 之下是使用前提。
   static AppScope of(BuildContext context) {
@@ -34,5 +37,7 @@ class AppScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(AppScope oldWidget) =>
-      oldWidget.repository != repository || oldWidget.favorites != favorites;
+      oldWidget.repository != repository ||
+      oldWidget.favorites != favorites ||
+      oldWidget.community != community;
 }

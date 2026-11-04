@@ -1,0 +1,8 @@
+Starting: Intent { cmp=com.filmrecipeadvisor.film_recipe_advisor/.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.filmrecipeadvisor.film_recipe_advisor/.MainActivity
+TotalTime: 0
+WaitTime: 8
+Complete

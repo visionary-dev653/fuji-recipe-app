@@ -12,6 +12,10 @@ class RecipesMeta {
     required this.snapshot,
     required this.count,
     this.note = '',
+    this.schemaVersion = 0,
+    this.scope = '',
+    this.sourceManifest = '',
+    this.raw = const {},
   });
 
   /// 数据来源站点，例如 "Fuji X Weekly (https://fujixweekly.com/)"。
@@ -20,10 +24,17 @@ class RecipesMeta {
   /// 源数据快照日期，例如 "2026-08-30"。
   final String snapshot;
 
-  /// 条目数。应与实际解析出的条数一致（当前 358）。
+  /// 条目数。应与当前来源实际解析出的条数一致。
   final int count;
 
   final String note;
+
+  final int schemaVersion;
+  final String scope;
+  final String sourceManifest;
+
+  /// 完整源元信息，避免同步时丢掉后续扩展或来源审计字段。
+  final Map<String, dynamic> raw;
 
   factory RecipesMeta.fromJson(Map<String, dynamic> json) {
     return RecipesMeta(
@@ -31,13 +42,17 @@ class RecipesMeta {
       snapshot: json['snapshot'] as String? ?? '',
       count: (json['count'] as num?)?.toInt() ?? 0,
       note: json['note'] as String? ?? '',
+      schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 0,
+      scope: json['scope'] as String? ?? '',
+      sourceManifest: json['sourceManifest'] as String? ?? '',
+      raw: Map<String, dynamic>.unmodifiable(json),
     );
   }
 }
 
 /// 配方轻量索引条目，对应 `recipes-lite.json` 的 `recipes[]`。
 ///
-/// 列表页 / 搜索 / 收藏只依赖本模型，不加载 12,157 行的全量库，保持首屏轻量。
+/// 列表页 / 搜索 / 收藏只依赖本模型，不预加载全量参数库，保持首屏轻量。
 class RecipeLite {
   const RecipeLite({
     required this.id,
@@ -63,29 +78,28 @@ class RecipeLite {
 
   /// 适用机型。
   ///
-  /// ⚠️ **空列表是合法值**：源库 358 条中有 **92 条**为 `[]`，表示「未标注机型」，
-  /// 不是字段缺失、也不是数据损坏。真实分布（全量库与轻量索引完全一致）：
-  /// `[1项]` 235 条 / `[]` 92 条 / `[2项]` 25 条 / `[3项]` 4 条 / `[5项]` 1 条 / `[7项]` 1 条。
+  /// **空列表是合法值**，表示「未标注机型」，不是字段缺失或数据损坏。
+  /// 当前静态库每组都有来源索引依据，个人收录仍可能未标注机型。
   ///
   /// 因此本字段是**非空 List**（不是 `List?`）。判断是否标注请用 [isModelUnspecified]，
   /// 且**不得**因为机型为空就把这些配方从列表 / 搜索结果中剔除。
   final List<String> models;
 
-  /// 标签，形如 "风格 · 颗粒感"、"胶片·富士 Provia"。全库共 75 种。
-  /// 源库中有 1 条配方无标签（appalachian-negative-…），因此允许为空。
+  /// 标签，形如 "风格 · 颗粒感"、"胶片·富士 Provia"。新静态库共72种。
+  /// 新静态库有2条未附人工标签，因此允许为空。
   final List<String> tags;
 
   /// 封面在图片尺寸表中的相对路径（相对于源项目云存储根）。
-  /// 358/358 全部能在 `image-sizes.json` 中命中。
+  /// 可以是云端相对路径或原站完整HTTPS地址；尺寸以当前导出清单为准。
   final String coverRel;
 
   /// 是否为「策展收录」条目（源实现里的 `_curated`）。
   ///
-  /// 静态导出的 358 条**全部为 false**；只有云端收录（id 前缀 `cur-`）的条目为 true。
+  /// 静态导出条目全部为 false；只有云端收录（id 前缀 `cur-`）的条目为 true。
   /// 推荐引擎用它做同分平局裁决，并在合集判定时豁免「标签数 ≥8」这条线。
   final bool curated;
 
-  /// 是否未标注机型（92 条）。UI 应显示为「未标注机型」而非留空或报错。
+  /// 是否未标注机型。UI 应显示为「未标注机型」而非留空或报错。
   bool get isModelUnspecified => models.isEmpty;
 
   /// 仅用于测试构造变体（例如验证策展平局裁决）。
@@ -103,10 +117,8 @@ class RecipeLite {
   /// 机型展示文案。
   /// 机型展示文案。
   ///
-  /// ⚠️ 源数据里 models 为空的配方**不是「未标注」**，而是通用性更强 ——
-  /// 对绝大多数富士机型都成立（用户口径）。曾经显示「未标注机型」，
-  /// 那会把「数据少一个字段」误读成「这条配方有问题」。
-  String get modelLabel => isModelUnspecified ? '适配所有机型' : models.join(' / ');
+  /// 未给出机型不能证明兼容所有机型，来源缺项保持待确认。
+  String get modelLabel => isModelUnspecified ? '机型待确认' : models.join(' / ');
 
   factory RecipeLite.fromJson(Map<String, dynamic> json) {
     return RecipeLite(
@@ -143,11 +155,23 @@ class Recipe {
     required this.tags,
     required this.params,
     required this.images,
+    this.cameraName = '',
+    this.sourceFacts = const {},
+    this.cameraCompatibility = const {},
   });
 
   final String id;
   final String title;
   final String titleZh;
+
+  /// 相机专用短名称；中文标题独立用于 APP 展示。
+  final String cameraName;
+
+  /// 原始来源URL、HTML指纹及单文多组variant，不参与展示字符串猜测。
+  final Map<String, dynamic> sourceFacts;
+
+  /// 来源公布的机型范围及待复核条件；传输层必须保留其限制。
+  final Map<String, dynamic> cameraCompatibility;
   final String category;
 
   /// 原文发布日期。
@@ -160,12 +184,10 @@ class Recipe {
   final List<String> models;
   final List<String> tags;
 
-  /// 六层参数（实际 9 个键）：Dynamic Range / Highlight / Shadow / Color /
-  /// Noise Reduction / Sharpening / White Balance / ISO / Exposure Compensation。
+  /// 原文菜单参数事实，保留半步、备选值与字段插入顺序，不在模型层补默认值。
   final Map<String, String> params;
 
-  /// 图片相对路径列表。**仅路径字符串，不含图片二进制**。
-  /// 源项目通过 `toFileID()` 拼成微信 `cloud://` 文件 ID，APP 无法直接访问（待决策项 4）。
+  /// 云端相对路径或原站HTTPS引用；仅字符串，不含图片二进制。
   final List<String> images;
 
   bool get isModelUnspecified => models.isEmpty;
@@ -175,7 +197,7 @@ class Recipe {
   /// ⚠️ 源数据里 models 为空的配方**不是「未标注」**，而是通用性更强 ——
   /// 对绝大多数富士机型都成立（用户口径）。曾经显示「未标注机型」，
   /// 那会把「数据少一个字段」误读成「这条配方有问题」。
-  String get modelLabel => isModelUnspecified ? '适配所有机型' : models.join(' / ');
+  String get modelLabel => isModelUnspecified ? '机型待确认' : models.join(' / ');
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     final rawParams = json['params'];
@@ -189,6 +211,17 @@ class Recipe {
       id: json['id'] as String? ?? '',
       title: json['title'] as String? ?? '',
       titleZh: json['titleZh'] as String? ?? '',
+      cameraName: json['cameraName'] as String? ?? '',
+      sourceFacts: json['sourceFacts'] is Map
+          ? Map<String, dynamic>.unmodifiable(
+              Map<String, dynamic>.from(json['sourceFacts'] as Map),
+            )
+          : const {},
+      cameraCompatibility: json['cameraCompatibility'] is Map
+          ? Map<String, dynamic>.unmodifiable(
+              Map<String, dynamic>.from(json['cameraCompatibility'] as Map),
+            )
+          : const {},
       category: json['category'] as String? ?? '',
       date: json['date'] as String? ?? '',
       url: json['url'] as String? ?? '',

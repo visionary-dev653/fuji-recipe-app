@@ -1,0 +1,64 @@
+{
+  "model": "GFX100 II",
+  "profile": "red",
+  "serviceMetadata": [
+    {
+      "uuid": "00001800-0000-1000-8000-00805f9b34fb",
+      "characteristicCount": 2
+    },
+    {
+      "uuid": "00001801-0000-1000-8000-00805f9b34fb",
+      "characteristicCount": 1
+    },
+    {
+      "uuid": "0000180a-0000-1000-8000-00805f9b34fb",
+      "characteristicCount": 6
+    },
+    {
+      "uuid": "a9d2b304-e8d6-4902-8336-352b772d7597",
+      "characteristicCount": 7
+    },
+    {
+      "uuid": "15ca59fe-620c-464d-a987-223fab660cde",
+      "characteristicCount": 3
+    },
+    {
+      "uuid": "123d8f06-62a1-4935-9322-833c531ee225",
+      "characteristicCount": 7
+    },
+    {
+      "uuid": "4e941240-d01d-46b9-a5ea-67636806830b",
+      "characteristicCount": 12
+    },
+    {
+      "uuid": "4c0020fe-f3b6-40de-acc9-77d129067b14",
+      "characteristicCount": 12
+    },
+    {
+      "uuid": "6514eb81-4e8f-458d-aa2a-e691336cdfac",
+      "characteristicCount": 9
+    },
+    {
+      "uuid": "e872b11f-d526-4ae1-9bb4-89a99d48fa59",
+      "characteristicCount": 2
+    },
+    {
+      "uuid": "3b46ec2b-48ba-41fd-b1b8-ed860b60d22b",
+      "characteristicCount": 1
+    },
+    {
+      "uuid": "af854c2e-b214-458e-97e2-912c4ecf2cb8",
+      "characteristicCount": 7
+    },
+    {
+      "uuid": "804daa8e-ffeb-4ab3-8e75-6edd7303208d",
+      "characteristicCount": 2
+    },
+    {
+      "uuid": "0000fcc1-0000-1000-8000-00805f9b34fb",
+      "characteristicCount": 6
+    }
+  ],
+  "characteristicValuesRead": false,
+  "cameraParametersWritten": false
+}

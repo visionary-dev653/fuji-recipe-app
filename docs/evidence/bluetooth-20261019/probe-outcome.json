@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-19",
+  "operation": "probe",
+  "apkSha256": "d8a779afc6e7624600a81d177967b0023d29a16e39f8e170056ab16540fc280d",
+  "connectedAt": "21:22:00.845",
+  "servicesDiscoveredAt": "21:22:00.857",
+  "serviceCount": 14,
+  "profile": "red",
+  "firmwareReadOutcome": "local 5-second timeout without read callback",
+  "diagnosticClosedAt": "21:22:05.869",
+  "identityReadAttempted": false,
+  "identityWriteAttempted": false,
+  "recipeWriteAttempted": false,
+  "underlyingCauseConfirmed": false
+}

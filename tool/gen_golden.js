@@ -2,7 +2,7 @@
 /**
  * 差分测试黄金文件生成器
  *
- * 目的：把小程序侧的**原始 JS 纯函数**在真实 358 条数据上的输出固化下来，
+ * 目的：把小程序侧的**原始 JS 纯函数**在真实同步数据上的输出固化下来，
  * 供 Dart 移植版逐条比对。这样移植是否忠实由机器判定，而不是靠人肉眼看。
  *
  * ⚠️ 只读源仓库，绝不写入。输出写到本工程的 test/golden/。
@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const SRC_ROOT = '/Users/xingchen/Documents/微信小程序大赛。';
 const RECIPES_JSON = path.join(__dirname, '..', 'assets', 'data', 'recipes.json');
@@ -25,7 +26,8 @@ const libraryView = require(path.join(
 const recipeExplain = require(path.join(
   SRC_ROOT, 'miniprogram/subpackages/detail/utils/recipeExplain.js'));
 
-const rawRecipes = JSON.parse(fs.readFileSync(RECIPES_JSON, 'utf8')).recipes;
+const rawData = JSON.parse(fs.readFileSync(RECIPES_JSON, 'utf8'));
+const rawRecipes = rawData.recipes;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -42,28 +44,8 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const LABEL_FIXES = { '颜色': '色彩' };
 const fixLabel = s => (LABEL_FIXES[s] === undefined ? s : LABEL_FIXES[s]);
 
-// ⚠️ 与 APP 侧保持同一份输入：APP 的 recipes.json 已用
-//    tool/apply_film_sim.py 从原文正文补全了 Film Simulation（113 → 269）。
-//    若这里仍用未补全的源数据，黄金文件与 APP 就会比不同输入，
-//    差分测试失去意义（表现为「展示结构不一致」，但其实是数据不同）。
-//    故在跑 JS 之前先套用同一份补全表。
-const BACKFILL = (() => {
-  const p = path.join(__dirname, '..', 'docs', 'evidence',
-    'film-sim-extraction.json');
-  if (!fs.existsSync(p)) return {};
-  const j = JSON.parse(fs.readFileSync(p, 'utf8'));
-  const out = {};
-  for (const x of j.results) {
-    if (x.extracted && x.confidence === 'high') out[x.recipe_id] = x.extracted;
-  }
-  return out;
-})();
-
-const recipes = rawRecipes.map(r => {
-  const params = r.params || {};
-  if (params['Film Simulation'] || !BACKFILL[r.id]) return r;
-  return { ...r, params: { 'Film Simulation': BACKFILL[r.id], ...params } };
-});
+// 已核验新源中每组都包含胶片模拟；不能叠加历史正文补全或合并多variant。
+const recipes = rawRecipes;
 
 const libraryViews = recipes.map(r => {
   const v = libraryView.toLibraryView(r);
@@ -289,6 +271,9 @@ const golden = {
     generator: 'tool/gen_golden.js',
     sourceModule: 'miniprogram/subpackages/detail/utils/{libraryView,recipeExplain}.js',
     recipeCount: recipes.length,
+    snapshot: rawData.meta.snapshot,
+    recipesSha256: crypto.createHash('sha256').update(fs.readFileSync(RECIPES_JSON)).digest('hex'),
+    liteSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', 'assets/data/recipes-lite.json'))).digest('hex'),
     note: '由原始 JS 在真实数据上生成，供 Dart 移植版做差分比对。勿手工编辑。',
   },
   libraryViews,

@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-24",
+  "full_test_passed": 857,
+  "targeted_test_passed": 54,
+  "dart_analyze": "No issues found!",
+  "git_diff_check": "passed",
+  "source_sha256": {
+    "lib/ui/typec/import_page.dart": "92fe104d75e91707cc857be33169ae0ee1c521be331b817ecc7e6d3804d56bc7",
+    "lib/core/typec/preset_recovery.dart": "f67c6bbc6d143d0b11ad039ee76bd673b99b9517f233799118fecb8b8d8bc774",
+    "test/typec_simple_import_test.dart": "17ac8336862528c739ae90bc0f44694c4cabfb4ef5f0b9d3e918e6eb909953c3",
+    "test/typec_import_safety_test.dart": "8cc30f2e6ba6a48704c62badd81a5335bb25759357ae2df840118bcc625cc47e"
+  }
+}

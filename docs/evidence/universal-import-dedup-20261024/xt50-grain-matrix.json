@@ -1,0 +1,766 @@
+{
+  "error" : "",
+  "camera" : "X-T50",
+  "records" : [
+    {
+      "operation" : 4097,
+      "data" : "640006000000640016660075006a006900660069006c006d002e0063006f002e006a0070003a00200031002e0030003b00200000000000140000000110021003100410051006100710081009100a100b1014101510161017100c900d901d900c100d10000000003d0000000550155001d007d008d00ad00bd00cd017d018d01cd023d029d02ed030d031d032d004d16ed17bd183d184d185d186d187d189d18cd18dd18ed18fd190d191d192d193d194d195d196d197d198d199d19ad19bd19cd19dd19ed19fd1a0d1a1d1a2d1a3d1a4d1a5d108d20bd212d21cd220d321d34dd36ad36bd30500000001381238003803b10d380700000001381238005002f8003803b10d3809460055004a004900460049004c004d0000000658002d0054003500300000000531002e003300320000001f3500390033003500330037003300320033003100330032003200340030003900310038003100440035003300320030003300310032003200330039000000",
+      "property" : 0,
+      "response" : "0c0000000300012006000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012007000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "010000",
+      "property" : 53645,
+      "response" : "0c0000000300012008000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0700",
+      "property" : 53646,
+      "response" : "0c0000000300012009000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53647,
+      "response" : "0c000000030001200a000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "6400",
+      "property" : 53648,
+      "response" : "0c000000030001200b000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53649,
+      "response" : "0c000000030001200c000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53650,
+      "response" : "0c000000030001200d000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53651,
+      "response" : "0c000000030001200e000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53652,
+      "response" : "0c000000030001200f000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012010000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53654,
+      "response" : "0c0000000300012011000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53655,
+      "response" : "0c0000000300012012000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53656,
+      "response" : "0c0000000300012013000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53657,
+      "response" : "0c0000000300012014000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53658,
+      "response" : "0c0000000300012015000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53659,
+      "response" : "0c0000000300012016000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "1027",
+      "property" : 53660,
+      "response" : "0c0000000300012017000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53661,
+      "response" : "0c0000000300012018000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53662,
+      "response" : "0c0000000300012019000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53663,
+      "response" : "0c000000030001201a000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53664,
+      "response" : "0c000000030001201b000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0020",
+      "property" : 53665,
+      "response" : "0c000000030001201c000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53666,
+      "response" : "0c000000030001201d000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53667,
+      "response" : "0c000000030001201e000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53668,
+      "response" : "0c000000030001201f000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0700",
+      "property" : 53669,
+      "response" : "0c0000000300012020000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012021000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012022000000",
+      "outData" : "0200",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53653,
+      "response" : "0c0000000300012023000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012024000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012025000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012026000000",
+      "outData" : "0200",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012027000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012028000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012029000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001202a000000",
+      "outData" : "0300",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0300",
+      "property" : 53653,
+      "response" : "0c000000030001202b000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001202c000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c000000030001202d000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001202e000000",
+      "outData" : "0200",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001202f000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012030000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012031000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012032000000",
+      "outData" : "0400",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0400",
+      "property" : 53653,
+      "response" : "0c0000000300012033000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012034000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0700",
+      "property" : 53653,
+      "response" : "0c0000000300012035000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012036000000",
+      "outData" : "0200",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c0000000300012037000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012038000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012039000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001203a000000",
+      "outData" : "0500",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0500",
+      "property" : 53653,
+      "response" : "0c000000030001203b000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001203c000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0700",
+      "property" : 53653,
+      "response" : "0c000000030001203d000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001203e000000",
+      "outData" : "0200",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53653,
+      "response" : "0c000000030001203f000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012040000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012041000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53656,
+      "response" : "0c0000000300012042000000",
+      "outData" : "0200",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53656,
+      "response" : "0c0000000300012043000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53656,
+      "response" : "0c0000000300012044000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53656,
+      "response" : "0c0000000300012045000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012046000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53656,
+      "response" : "0c0000000300012047000000",
+      "outData" : "0300",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0300",
+      "property" : 53656,
+      "response" : "0c0000000300012048000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4118,
+      "data" : "",
+      "property" : 53656,
+      "response" : "0c0000000300012049000000",
+      "outData" : "0100",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53656,
+      "response" : "0c000000030001204a000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "010000",
+      "property" : 53645,
+      "response" : "0c000000030001204b000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0700",
+      "property" : 53646,
+      "response" : "0c000000030001204c000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53647,
+      "response" : "0c000000030001204d000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "6400",
+      "property" : 53648,
+      "response" : "0c000000030001204e000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53649,
+      "response" : "0c000000030001204f000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53650,
+      "response" : "0c0000000300012050000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53651,
+      "response" : "0c0000000300012051000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53652,
+      "response" : "0c0000000300012052000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0600",
+      "property" : 53653,
+      "response" : "0c0000000300012053000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53654,
+      "response" : "0c0000000300012054000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53655,
+      "response" : "0c0000000300012055000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53656,
+      "response" : "0c0000000300012056000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53657,
+      "response" : "0c0000000300012057000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53658,
+      "response" : "0c0000000300012058000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53659,
+      "response" : "0c0000000300012059000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "1027",
+      "property" : 53660,
+      "response" : "0c000000030001205a000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53661,
+      "response" : "0c000000030001205b000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53662,
+      "response" : "0c000000030001205c000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53663,
+      "response" : "0c000000030001205d000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53664,
+      "response" : "0c000000030001205e000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0020",
+      "property" : 53665,
+      "response" : "0c000000030001205f000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0000",
+      "property" : 53666,
+      "response" : "0c0000000300012060000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53667,
+      "response" : "0c0000000300012061000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0100",
+      "property" : 53668,
+      "response" : "0c0000000300012062000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0700",
+      "property" : 53669,
+      "response" : "0c0000000300012063000000",
+      "outData" : "",
+      "error" : ""
+    },
+    {
+      "operation" : 4117,
+      "data" : "0200",
+      "property" : 53644,
+      "response" : "0c0000000300012064000000",
+      "outData" : "",
+      "error" : ""
+    }
+  ]
+}

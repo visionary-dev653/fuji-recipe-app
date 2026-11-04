@@ -1,0 +1,1 @@
+Row: 0 _id=1000173910, _display_name=film-recipe-1791106686936.jpg, _data=/storage/emulated/0/DCIM/Camera/film-recipe-1791106686936.jpg, width=2997, height=3996

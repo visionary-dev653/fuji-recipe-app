@@ -1,0 +1,56 @@
+00:00 +0: loading /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart
+00:00 +0: 进入自动连接，默认只显示槽位与导入，选槽不会提前写参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:01 +1: 技术详情只在更多操作中展示
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +2: 再次进入可直接导入，保留上次成功备份且不弹删除确认
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +3: 退出未开始的计划后重新进入会自动重读，且不写入相机参数
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+00:02 +4: 未完成导入只提示恢复原设置，点击后自动回到选槽
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] ✅ 已按备份逐字节还原 C1，回读一致
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _AncestorWidgetFinder:<Found 0 widgets with type "ChoiceChip" that are ancestors of
+widgets with text "C1 原预设": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///Volumes/mac%E5%A4%96%E7%BD%AE%E5%B0%BF%E8%A2%8B/%E5%BD%92%E6%A1%A3-20261021/%E5%86%B7%E6%95%B0%E6%8D%AE/%E5%AF%8C%E5%A3%AB%E8%83%B6%E7%89%87%E9%85%8D%E6%96%B9%20APP/test/typec_simple_import_test.dart:145:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///Volumes/mac%E5%A4%96%E7%BD%AE%E5%B0%BF%E8%A2%8B/%E5%BD%92%E6%A1%A3-20261021/%E5%86%B7%E6%95%B0%E6%8D%AE/%E5%AF%8C%E5%A3%AB%E8%83%B6%E7%89%87%E9%85%8D%E6%96%B9%20APP/test/typec_simple_import_test.dart line 145
+The test description was:
+  未完成导入只提示恢复原设置，点击后自动回到选槽
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +4 -1: 未完成导入只提示恢复原设置，点击后自动回到选槽 [E]
+  Test failed. See exception logs above.
+  The test description was: 未完成导入只提示恢复原设置，点击后自动回到选槽
+  
+00:03 +4 -1: 小屏大字体可直接选槽并点击底部导入
+[IMPORT] 已识别：X100VI · 固件 1.2
+[IMPORT] 已读取 1/1 个预设槽
+[IMPORT] 写入结果：C1：写入 1 项，被拒 0 项，名称已写(SAFE)，校验通过
+00:03 +5 -1: Some tests failed.
+
+Failing tests:
+  /Volumes/mac外置尿袋/归档-20261021/冷数据/富士胶片配方 APP/test/typec_simple_import_test.dart: 未完成导入只提示恢复原设置，点击后自动回到选槽

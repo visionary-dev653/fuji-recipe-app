@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-19",
+  "startedAt": "22:13:00.409",
+  "apkSha256": "15785a067fd81af633b10154dbb4122f43390eba1fde7f168d8ad8fabbdd9f6c",
+  "mtu": 255,
+  "firmwareVersion": "02.50",
+  "transactionCccdAcknowledged": true,
+  "readyCccdAcknowledged": true,
+  "settlingStartedAt": "22:13:02.146",
+  "action": "Android back during 3-second settling period",
+  "gattClosed": true,
+  "backupRequestSent": false,
+  "fileTransferStarted": false,
+  "recipeWriteAttempted": false,
+  "uiResult": "用户已取消本次备份下载。"
+}
