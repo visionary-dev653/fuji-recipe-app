@@ -8,7 +8,10 @@
 library;
 
 import 'dart:convert';
+import 'dart:io' show Platform;
+import 'dart:isolate';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import 'models.dart';
@@ -114,87 +117,86 @@ class RecipeRepository {
     return Map.fromEntries(entries);
   }
 
-  /// 从内置资产加载。
+  static bool get _useBackgroundIsolate =>
+      !kIsWeb && !Platform.environment.containsKey('FLUTTER_TEST');
+
+  /// 从内置资产加载：并行读取 5 个 JSON 文件，在真机上用后台 Isolate 解析，
+  /// 避免主线程卡死掉首帧。
   static Future<RecipeRepository> load({AssetBundle? bundle}) async {
     final assets = bundle ?? rootBundle;
-    final liteRaw = jsonDecode(await assets.loadString(liteAssetPath));
-    final liteMap = liteRaw as Map<String, dynamic>;
-    final metaJson = liteMap['meta'] as Map<String, dynamic>? ?? const {};
-    final listJson = liteMap['recipes'] as List<dynamic>? ?? const [];
 
-    final selection = jsonDecode(
-      await assets.loadString(selectionAssetPath),
-    ) as Map<String, dynamic>;
-    final hiddenIds = (selection['hiddenIds'] as List).cast<String>().toSet();
-    final titleOverrides = Map<String, String>.from(
-      selection['titleOverrides'] as Map,
+    Future<String?> loadOptional(String path) async {
+      try {
+        return await assets.loadString(path);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    final results = await Future.wait<String?>([
+      assets.loadString(liteAssetPath),
+      assets.loadString(selectionAssetPath),
+      loadOptional(curatedLiteAssetPath),
+      assets.loadString(imageSizesAssetPath),
+      loadOptional(curatedImageSizesAssetPath),
+    ]);
+
+    final payload = _LiteParseInput(
+      liteJson: results[0]!,
+      selectionJson: results[1]!,
+      curatedLiteJson: results[2],
+      imageSizesJson: results[3]!,
+      curatedImageSizesJson: results[4],
     );
-    final allStatic = listJson
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (json) => RecipeLite.fromJson({
-            ...json,
-            'titleZh': ?titleOverrides[json['id']],
-          }),
-        )
-        .toList(growable: false);
-    final staticRecipes = allStatic
-        .where((r) => !hiddenIds.contains(r.id))
-        .toList(growable: false);
-    final archivedRecipes = allStatic
-        .where((r) => hiddenIds.contains(r.id))
-        .toList(growable: false);
 
-    // 「我的收录」：与静态库分开的资产文件，加载失败时**降级为无收录**而不是
-    // 让整个配方库打不开（收录是增补内容，不该成为单点故障）。
-    var curatedRecipes = <RecipeLite>[];
-    try {
-      final cRaw = jsonDecode(await assets.loadString(curatedLiteAssetPath));
-      curatedRecipes = ((cRaw as Map<String, dynamic>)['recipes'] as List)
-          .whereType<Map<String, dynamic>>()
-          .map(RecipeLite.fromJson)
-          .toList(growable: false);
-    } catch (_) {
-      curatedRecipes = const [];
-    }
-
-    final sizes = <String, ImageSize>{};
-    void addSizes(Map<String, dynamic> raw) {
-      raw.forEach((key, value) {
-        if (value is List) sizes[key] = ImageSize.fromJson(value);
-      });
-    }
-
-    addSizes(
-      jsonDecode(await assets.loadString(imageSizesAssetPath))
-          as Map<String, dynamic>,
-    );
-    try {
-      final cSizes = jsonDecode(
-        await assets.loadString(curatedImageSizesAssetPath),
-      ) as Map<String, dynamic>;
-      addSizes((cSizes['sizes'] as Map).cast<String, dynamic>());
-    } catch (_) {
-      // 无尺寸表也能用：只是占位块尺寸退化
-    }
+    final parsed = _useBackgroundIsolate
+        ? await _runParseLiteInIsolate(payload)
+        : _parseLiteBundle(payload);
 
     return RecipeRepository._(
       assets,
-      meta: RecipesMeta.fromJson({
-        ...metaJson,
-        'count': staticRecipes.length,
-        'sourceCount': metaJson['count'],
-      }),
-      staticRecipes: staticRecipes,
-      archivedRecipes: archivedRecipes,
-      curatedRecipes: curatedRecipes,
-      imageSizes: sizes,
-      titleOverrides: titleOverrides,
+      meta: parsed.meta,
+      staticRecipes: parsed.staticRecipes,
+      archivedRecipes: parsed.archivedRecipes,
+      curatedRecipes: parsed.curatedRecipes,
+      imageSizes: parsed.imageSizes,
+      titleOverrides: parsed.titleOverrides,
     );
   }
 
+  /// 首页精简场景分类与语义扩展词表（单一数据源，供配方库与 Dock 搜索共用）。
+  static const List<String> curatedSceneChips = ['人像', '风景', '静物'];
+  static const Map<String, List<String>> _sceneKeywordGroups = {
+    '人像': ['人像', '肤色', '直闪', '港风', '约会', '肖像', '街拍'],
+    '风景': [
+      '风光',
+      '风景',
+      '海滨',
+      '冬日',
+      '秋',
+      '夏',
+      '日落',
+      '夜景',
+      '晴日',
+      '自然',
+      '山',
+      '海',
+      '轮渡',
+    ],
+    '静物': ['花卉', '静物', '木质', '窗', '建筑', '室内', '复古', '黑白', '日常', '咖啡'],
+  };
+
   /// 按关键词搜索，保持源顺序。纯函数实现见 [searchRecipes]。
-  List<RecipeLite> search(String keyword) => searchRecipes(recipes, keyword);
+  List<RecipeLite> search(String keyword) {
+    final trimmed = keyword.trim();
+    final expanded = _sceneKeywordGroups[trimmed];
+    if (expanded != null) {
+      return recipes
+          .where((r) => expanded.any((term) => matchRecipe(r, term)))
+          .toList(growable: false);
+    }
+    return searchRecipes(recipes, keyword);
+  }
 
   /// 组合筛选：关键词 + 分类 + 标签 + 机型。
   ///
@@ -232,32 +234,8 @@ class RecipeRepository {
     return result;
   }
 
-  /// 场景筛选芯片用的标签（已去掉 `场景 · ` 前缀），按出现次数降序。
-  ///
-  /// 只取出现次数 ≥ [_sceneChipMinCount] 的 —— 像「场景 · 婚礼」「场景 · 旅行」
-  /// 各只有 1 条，占一个芯片位只会让用户点了看到一条，不如不做。
-  late final List<String> sceneChips = (() {
-    const prefix = '场景 · ';
-    final counts = <String, int>{};
-    for (final r in recipes) {
-      for (final t in r.tags) {
-        if (t.startsWith(prefix)) {
-          counts[t.substring(prefix.length)] =
-              (counts[t.substring(prefix.length)] ?? 0) + 1;
-        }
-      }
-    }
-    final list =
-        counts.entries.where((e) => e.value >= _sceneChipMinCount).toList()
-          ..sort((a, b) {
-            final byCount = b.value.compareTo(a.value);
-            return byCount != 0 ? byCount : a.key.compareTo(b.key);
-          });
-    return [for (final e in list) e.key];
-  })();
-
-  /// 场景芯片的最低出现次数。低于它的标签不占芯片位。
-  static const int _sceneChipMinCount = 8;
+  /// 首页精简场景筛选芯片：固定人像 / 风景 / 静物，避免碎片标签分散注意力。
+  List<String> get sceneChips => curatedSceneChips;
 
   /// 全部机型（去重、排序）。
   late final List<String> allModels = (() {
@@ -279,11 +257,11 @@ class RecipeRepository {
   /// 按 id 取轻量索引条目；不在索引里返回 null。
   RecipeLite? findLiteById(String id) => _byId[id];
 
-  /// 成功后直接使用模型；首次加载期间共享读取与解析任务。
-  List<Recipe>? _fullCache;
-  List<Recipe>? _curatedFullCache;
-  Future<List<Recipe>>? _fullLoading;
-  Future<List<Recipe>>? _curatedFullLoading;
+  /// 成功后直接使用按 id 建好的哈希表；首次加载期间共享读取与解析任务。
+  Map<String, Recipe>? _fullCache;
+  Map<String, Recipe>? _curatedFullCache;
+  Future<Map<String, Recipe>>? _fullLoading;
+  Future<Map<String, Recipe>>? _curatedFullLoading;
 
   /// 按 id 取全量配方。
   ///
@@ -317,49 +295,225 @@ class RecipeRepository {
         }
       }
     }
-    for (final r in cached) {
-      if (r.id == id) return r;
-    }
-    return null;
+    return cached[id];
   }
 
-  Future<List<Recipe>> _loadFull(
+  Future<Map<String, Recipe>> _loadFull(
     String assetPath, {
     bool canonicalizeParameters = false,
   }) async {
-    final raw = jsonDecode(await _bundle.loadString(assetPath));
-    final list =
-        (raw as Map<String, dynamic>)['recipes'] as List<dynamic>? ?? const [];
-    return list
-        .whereType<Map<String, dynamic>>()
-        .map((json) {
-          final r = Recipe.fromJson({
-            ...json,
-            'titleZh': ?_titleOverrides[json['id']],
-          });
-          if (!canonicalizeParameters) return r;
-          // 收录的参数键是**中文**且写法不统一（同一项最多 3 种写法），
-          // 直接进显示层会全部并列排在最后（都不在 libParamOrder 里），顺序乱。
-          // 在**入口**归一成静态库的英文键后，排序 / 标签 / 取值格式化全都沿用原有逻辑。
-          //
-          // ⚠️ 只对收录做，不碰静态库：静态库里有 27 条用 `Grain`，
-          //    全局归一会把它改成 `Grain Effect`，那是改变现有行为而非修正。
-          return Recipe(
-            id: r.id,
-            title: r.title,
-            titleZh: r.titleZh,
-            cameraName: r.cameraName,
-            sourceFacts: r.sourceFacts,
-            cameraCompatibility: r.cameraCompatibility,
-            category: r.category,
-            date: r.date,
-            url: r.url,
-            models: r.models,
-            tags: r.tags,
-            params: canonicalizeParams(r.params).cast<String, String>(),
-            images: r.images,
-          );
-        })
-        .toList(growable: false);
+    final rawText = await _bundle.loadString(assetPath);
+    final input = _FullParseInput(
+      rawText: rawText,
+      titleOverrides: Map<String, String>.of(_titleOverrides),
+      canonicalizeParameters: canonicalizeParameters,
+    );
+    return _useBackgroundIsolate
+        ? _runParseFullInIsolate(input)
+        : _parseFullMap(input);
   }
+
+  /// 仅用于测试直接验证真实 Isolate 消息边界，确保不会捕获任何不可发送对象。
+  static Future<RecipeRepository> loadInIsolateForTest({
+    AssetBundle? bundle,
+  }) async {
+    final assets = bundle ?? rootBundle;
+    Future<String?> loadOptional(String path) async {
+      try {
+        return await assets.loadString(path);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    final results = await Future.wait<String?>([
+      assets.loadString(liteAssetPath),
+      assets.loadString(selectionAssetPath),
+      loadOptional(curatedLiteAssetPath),
+      assets.loadString(imageSizesAssetPath),
+      loadOptional(curatedImageSizesAssetPath),
+    ]);
+
+    final parsed = await _runParseLiteInIsolate(
+      _LiteParseInput(
+        liteJson: results[0]!,
+        selectionJson: results[1]!,
+        curatedLiteJson: results[2],
+        imageSizesJson: results[3]!,
+        curatedImageSizesJson: results[4],
+      ),
+    );
+    return RecipeRepository._(
+      assets,
+      meta: parsed.meta,
+      staticRecipes: parsed.staticRecipes,
+      archivedRecipes: parsed.archivedRecipes,
+      curatedRecipes: parsed.curatedRecipes,
+      imageSizes: parsed.imageSizes,
+      titleOverrides: parsed.titleOverrides,
+    );
+  }
+}
+
+/// 顶层隔离调用入口：闭包只捕获纯数据 [input]，避免 Dart 捕获外层 `AssetBundle` 或 `this`。
+Future<_LiteParseResult> _runParseLiteInIsolate(_LiteParseInput input) =>
+    Isolate.run(() => _parseLiteBundle(input));
+
+Future<Map<String, Recipe>> _runParseFullInIsolate(_FullParseInput input) =>
+    Isolate.run(() => _parseFullMap(input));
+
+class _FullParseInput {
+  const _FullParseInput({
+    required this.rawText,
+    required this.titleOverrides,
+    required this.canonicalizeParameters,
+  });
+
+  final String rawText;
+  final Map<String, String> titleOverrides;
+  final bool canonicalizeParameters;
+}
+
+class _LiteParseInput {
+  const _LiteParseInput({
+    required this.liteJson,
+    required this.selectionJson,
+    required this.curatedLiteJson,
+    required this.imageSizesJson,
+    required this.curatedImageSizesJson,
+  });
+
+  final String liteJson;
+  final String selectionJson;
+  final String? curatedLiteJson;
+  final String imageSizesJson;
+  final String? curatedImageSizesJson;
+}
+
+class _LiteParseResult {
+  const _LiteParseResult({
+    required this.meta,
+    required this.staticRecipes,
+    required this.archivedRecipes,
+    required this.curatedRecipes,
+    required this.imageSizes,
+    required this.titleOverrides,
+  });
+
+  final RecipesMeta meta;
+  final List<RecipeLite> staticRecipes;
+  final List<RecipeLite> archivedRecipes;
+  final List<RecipeLite> curatedRecipes;
+  final Map<String, ImageSize> imageSizes;
+  final Map<String, String> titleOverrides;
+}
+
+_LiteParseResult _parseLiteBundle(_LiteParseInput input) {
+  final liteMap = jsonDecode(input.liteJson) as Map<String, dynamic>;
+  final metaJson = liteMap['meta'] as Map<String, dynamic>? ?? const {};
+  final listJson = liteMap['recipes'] as List<dynamic>? ?? const [];
+
+  final selection = jsonDecode(input.selectionJson) as Map<String, dynamic>;
+  final hiddenIds = (selection['hiddenIds'] as List? ?? const [])
+      .whereType<String>()
+      .toSet();
+  final titleOverrides = Map<String, String>.from(
+    selection['titleOverrides'] as Map? ?? const {},
+  );
+  final allStatic = listJson
+      .whereType<Map<String, dynamic>>()
+      .map(
+        (json) => RecipeLite.fromJson({
+          ...json,
+          'titleZh': ?titleOverrides[json['id']],
+        }),
+      )
+      .toList(growable: false);
+  final staticRecipes = allStatic
+      .where((r) => !hiddenIds.contains(r.id))
+      .toList(growable: false);
+  final archivedRecipes = allStatic
+      .where((r) => hiddenIds.contains(r.id))
+      .toList(growable: false);
+
+  // 「我的收录」：与静态库分开的资产文件，解析失败时降级为无收录，不成为单点故障。
+  var curatedRecipes = <RecipeLite>[];
+  if (input.curatedLiteJson != null) {
+    try {
+      final cRaw = jsonDecode(input.curatedLiteJson!);
+      curatedRecipes = ((cRaw as Map<String, dynamic>)['recipes'] as List)
+          .whereType<Map<String, dynamic>>()
+          .map(RecipeLite.fromJson)
+          .toList(growable: false);
+    } catch (_) {
+      curatedRecipes = const [];
+    }
+  }
+
+  final sizes = <String, ImageSize>{};
+  void addSizes(Map<String, dynamic> raw) {
+    raw.forEach((key, value) {
+      if (value is List) sizes[key] = ImageSize.fromJson(value);
+    });
+  }
+
+  addSizes(jsonDecode(input.imageSizesJson) as Map<String, dynamic>);
+  if (input.curatedImageSizesJson != null) {
+    try {
+      final cSizes =
+          jsonDecode(input.curatedImageSizesJson!) as Map<String, dynamic>;
+      addSizes((cSizes['sizes'] as Map).cast<String, dynamic>());
+    } catch (_) {
+      // 无尺寸表也能用：只是占位块尺寸退化
+    }
+  }
+
+  return _LiteParseResult(
+    meta: RecipesMeta.fromJson({
+      ...metaJson,
+      'count': staticRecipes.length,
+      'sourceCount': metaJson['count'],
+    }),
+    staticRecipes: staticRecipes,
+    archivedRecipes: archivedRecipes,
+    curatedRecipes: curatedRecipes,
+    imageSizes: sizes,
+    titleOverrides: titleOverrides,
+  );
+}
+
+Map<String, Recipe> _parseFullMap(_FullParseInput input) {
+  final raw = jsonDecode(input.rawText);
+  final list =
+      (raw as Map<String, dynamic>)['recipes'] as List<dynamic>? ?? const [];
+  final map = <String, Recipe>{};
+  for (final item in list) {
+    if (item is! Map<String, dynamic>) continue;
+    final r = Recipe.fromJson({
+      ...item,
+      'titleZh': ?input.titleOverrides[item['id']],
+    });
+    if (!input.canonicalizeParameters) {
+      map[r.id] = r;
+      continue;
+    }
+    // 收录的参数键是中文且写法不统一，入口归一成静态库的英文键。
+    // 只对收录做，不碰静态库。
+    map[r.id] = Recipe(
+      id: r.id,
+      title: r.title,
+      titleZh: r.titleZh,
+      cameraName: r.cameraName,
+      sourceFacts: r.sourceFacts,
+      cameraCompatibility: r.cameraCompatibility,
+      category: r.category,
+      date: r.date,
+      url: r.url,
+      models: r.models,
+      tags: r.tags,
+      params: canonicalizeParams(r.params).cast<String, String>(),
+      images: r.images,
+    );
+  }
+  return map;
 }

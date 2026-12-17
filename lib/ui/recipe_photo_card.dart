@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/cloud_images.dart';
 import '../core/models.dart';
+import 'app_motion.dart';
 import 'app_theme.dart';
 import 'sample_image.dart';
 
@@ -17,15 +18,19 @@ class RecipePhotoCard extends StatelessWidget {
   final VoidCallback? onRemove;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: '${recipe.titleZh}，${recipe.modelLabel}，查看配方',
-    onTap: onTap,
-    explicitChildNodes: true,
-    child: Material(
-      color: const Color(0xFFE8E4DD),
-      borderRadius: BorderRadius.circular(18),
-      clipBehavior: Clip.antiAlias,
+  Widget build(BuildContext context) {
+    final p = AppColors.of(context);
+    return RepaintBoundary(
+      child: Semantics(
+        button: true,
+        label: '${recipe.titleZh}，${recipe.modelLabel}，查看配方',
+        onTap: onTap,
+        explicitChildNodes: true,
+        child: TactilePress(
+          child: Material(
+            color: p.photoPlaceholder,
+            borderRadius: BorderRadius.circular(18),
+            clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         excludeFromSemantics: true,
@@ -114,7 +119,10 @@ class RecipePhotoCard extends StatelessWidget {
         ),
       ),
     ),
-  );
+    ),
+    ),
+    );
+  }
 }
 
 class _PhotoFallback extends StatelessWidget {
@@ -123,31 +131,34 @@ class _PhotoFallback extends StatelessWidget {
   final VoidCallback? onRetry;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const ExcludeSemantics(
-          child: Icon(Icons.image_outlined, color: AppColors.muted, size: 25),
-        ),
-        const SizedBox(height: 6),
-        ExcludeSemantics(
-          child: Text(
-            loading ? '样片载入中' : '样片暂不可用',
-            style: const TextStyle(color: AppColors.muted, fontSize: 10),
+  Widget build(BuildContext context) {
+    final p = AppColors.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ExcludeSemantics(
+            child: Icon(Icons.image_outlined, color: p.muted, size: 25),
           ),
-        ),
-        if (onRetry != null)
-          TextButton(
-            onPressed: onRetry,
-            style: TextButton.styleFrom(
-              minimumSize: Size.zero,
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          const SizedBox(height: 6),
+          ExcludeSemantics(
+            child: Text(
+              loading ? '样片载入中' : '样片暂不可用',
+              style: TextStyle(color: p.muted, fontSize: 10),
             ),
-            child: const Text('重试图片', style: TextStyle(fontSize: 10)),
           ),
-      ],
-    ),
-  );
+          if (onRetry != null)
+            TextButton(
+              onPressed: onRetry,
+              style: TextButton.styleFrom(
+                minimumSize: Size.zero,
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: const Text('重试图片', style: TextStyle(fontSize: 10)),
+            ),
+        ],
+      ),
+    );
+  }
 }

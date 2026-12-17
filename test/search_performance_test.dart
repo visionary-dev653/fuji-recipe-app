@@ -267,8 +267,9 @@ void main() {
     expect(replacement.queries, [scene]);
     expect(find.text('「$scene」场景下的胶片灵感'), findsOneWidget);
     expect(find.text('1 / 1'), findsOneWidget);
+    final single = reducedScene.query(keyword: scene).single;
     expect(
-      find.text(reducedScene.query(keyword: scene).single.titleZh),
+      find.bySemanticsLabel(RegExp(RegExp.escape(single.titleZh))),
       findsOneWidget,
     );
   });

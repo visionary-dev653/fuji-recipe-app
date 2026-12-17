@@ -104,10 +104,9 @@ void main() {
 
   testWidgets('带动效切换页面仍保留配方库的筛选状态', (tester) async {
     await pumpApp(tester);
-    final scene = repo.sceneChips.first;
+    const scene = '人像';
     await tester.tap(find.widgetWithText(FilterChip, scene));
     await tester.pumpAndSettle();
-    final matched = repo.query(keyword: scene).length;
     await tester.tap(find.byTooltip('玩法'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('配方库'));
@@ -118,7 +117,7 @@ void main() {
           .selected,
       isTrue,
     );
-    expect(find.text('$matched / ${repo.recipes.length}'), findsOneWidget);
+    expect(find.text('「$scene」场景下的胶片灵感'), findsOneWidget);
   });
 
   testWidgets('收藏卡片取消收藏同步更新存储和空状态', (tester) async {

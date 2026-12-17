@@ -96,7 +96,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('导入照片'), findsOneWidget);
+    expect(find.text('照片边框'), findsOneWidget);
     expect(find.text('从相册选择照片').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull, reason: '空态在小屏和放大字号下也不能溢出');
     await tap(tester, find.text('从相册选择照片'));
@@ -323,7 +323,7 @@ void main() {
     expect(tester.widget<IconButton>(save).onPressed, isNotNull);
     final icon = find.descendant(
       of: save,
-      matching: find.byIcon(Icons.ios_share_rounded),
+      matching: find.byIcon(Icons.save_alt_rounded),
     );
     expect(icon, findsOneWidget);
     final element = tester.element(icon);

@@ -34,14 +34,14 @@ class SharedPrefsFavoritesStore implements FavoritesStore {
 
   @override
   Future<List<JsonMap>> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(storageKey);
-    if (raw == null || raw.isEmpty) return const [];
     try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(storageKey);
+      if (raw == null || raw.isEmpty) return const [];
       final decoded = jsonDecode(raw);
       return normalizeList(decoded);
     } catch (_) {
-      // 存储损坏时不能让「我的配方」整页崩掉，退化为空列表。
+      // 存储不可用或损坏时不能让启动与「我的配方」整页崩掉，退化为空列表。
       // 注意：**不覆盖写回** —— 保留原始数据，避免二次损坏。
       return const [];
     }
@@ -92,6 +92,13 @@ class FavoritesRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 直接注入启动阶段已并行读出的收藏条目，避免二次等待 I/O。
+  void hydrate(List<JsonMap> entries) {
+    _entries = normalizeList(entries);
+    _loaded = true;
+    notifyListeners();
+  }
+
   bool isFavorite(String id) => hasId(_entries, id);
 
   /// 由轻量索引条目构造**最小渲染快照**（写入收藏时的强制步骤）。
@@ -114,6 +121,7 @@ class FavoritesRepository extends ChangeNotifier {
       await removeMany([recipe.id]);
       return false;
     }
+    final previous = _entries;
     final r = addEntry(
       _entries,
       recipe.id,
@@ -124,15 +132,43 @@ class FavoritesRepository extends ChangeNotifier {
     );
     // 已存在时 addEntry 返回 added=false 且列表不变
     _entries = r.list;
-    await store.save(_entries);
+    try {
+      await store.save(_entries);
+    } catch (_) {
+      _entries = previous;
+      rethrow;
+    }
     notifyListeners();
     return true;
   }
 
   /// 批量移除（**只由用户显式操作触发**，绝不由 staleIds 自动触发）。
   Future<void> removeMany(List<String> ids) async {
+    final previous = _entries;
     _entries = removeByIds(_entries, ids);
-    await store.save(_entries);
+    try {
+      await store.save(_entries);
+    } catch (_) {
+      _entries = previous;
+      notifyListeners();
+      rethrow;
+    }
+    notifyListeners();
+  }
+
+  /// 撤销移除：把先前完整保存的收藏条目原样放回，保留云端快照与原始收藏时间。
+  Future<void> restoreEntry(JsonMap entry) async {
+    final id = entry['id'];
+    if (id is! String || id.isEmpty || isFavorite(id)) return;
+    final previous = _entries;
+    _entries = normalizeList([entry, ..._entries]);
+    try {
+      await store.save(_entries);
+    } catch (_) {
+      _entries = previous;
+      notifyListeners();
+      rethrow;
+    }
     notifyListeners();
   }
 

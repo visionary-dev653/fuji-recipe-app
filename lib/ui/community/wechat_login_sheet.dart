@@ -34,12 +34,34 @@ class WechatAccountButton extends StatelessWidget {
               if (auth.session == null) {
                 await showWechatLogin(context, auth);
               } else {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (c) => AlertDialog(
+                    title: const Text('退出当前微信账号？'),
+                    content: const Text('退出后不影响本机已保存的草稿与收藏。'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(c, false),
+                        child: const Text('保留登录'),
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Theme.of(c).colorScheme.error,
+                        ),
+                        onPressed: () => Navigator.pop(c, true),
+                        child: const Text('退出登录'),
+                      ),
+                    ],
+                  ),
+                );
+                if (confirmed != true) return;
                 try {
                   await auth.logout();
                 } on AuthFailure catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context)
-                        .showSnackBar(SnackBar(content: Text(e.message)));
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(SnackBar(content: Text(e.message)));
                   }
                 }
               }

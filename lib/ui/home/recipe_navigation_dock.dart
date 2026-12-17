@@ -6,13 +6,12 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter, lerpDouble;
 
 import 'package:flutter/material.dart';
-
-import '../app_theme.dart';
-
 import 'package:flutter/services.dart';
 
 import '../../core/models.dart';
 import '../../core/recipe_repository.dart';
+import '../app_motion.dart';
+import '../app_theme.dart';
 
 class DockDestination {
   const DockDestination(this.label, this.icon);
@@ -50,8 +49,6 @@ class RecipeNavigationDock extends StatefulWidget {
 
 class _RecipeNavigationDockState extends State<RecipeNavigationDock>
     with SingleTickerProviderStateMixin {
-  static const _foreground = AppColors.ink;
-  static const _secondary = Color(0xFF5D5B56);
   static const _height = 64.0;
   final _searchController = TextEditingController();
   final _searchFocus = FocusNode();
@@ -61,6 +58,10 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
   RecipeRepository? _resultsRepository;
   String? _resultsKeyword;
   List<RecipeLite> _matches = const [];
+
+  AppPalette get _palette => AppColors.of(context);
+  Color get _foreground => _palette.ink;
+  Color get _secondary => _palette.muted;
 
   List<RecipeLite> _searchResults(String keyword) {
     final normalized = keyword.trim().toLowerCase();
@@ -89,8 +90,8 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
     _animation =
         AnimationController(
           vsync: this,
-          duration: const Duration(milliseconds: 360),
-          reverseDuration: const Duration(milliseconds: 280),
+          duration: AppMotion.expand,
+          reverseDuration: AppMotion.collapse,
         )..addStatusListener((status) {
           if (status == AnimationStatus.dismissed && !_searchOpen) {
             _searchController.clear();
@@ -112,6 +113,7 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
 
   void _openSearch() {
     if (_searchOpen) return;
+    HapticFeedback.selectionClick();
     // 每次打开都是新会话；即使关闭动画尚未结束也不沿用上一轮输入。
     _searchController.clear();
     setState(() => _searchOpen = true);
@@ -128,6 +130,7 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
 
   void _closeSearch() {
     if (!_searchOpen) return;
+    HapticFeedback.selectionClick();
     _searchFocus.unfocus();
     setState(() => _searchOpen = false);
     if (_reduceMotion) {
@@ -182,7 +185,7 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
           return AnimatedBuilder(
             animation: _animation,
             builder: (context, _) {
-              final t = Curves.easeOutCubic.transform(_animation.value);
+              final t = AppMotion.easeOut.transform(_animation.value);
               final visible = _searchOpen || !_animation.isDismissed;
               final width = lerpDouble(closedWidth, expandedWidth, t)!;
               return Stack(
@@ -276,10 +279,20 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
   );
 
   Widget _navigation(double width) {
+    final p = _palette;
     final highContrast = MediaQuery.highContrastOf(context);
     final navWidth = width - 80;
     final itemWidth = navWidth / widget.destinations.length;
     final indicatorSize = math.min(48.0, itemWidth);
+    final activePillColors = p.isDark
+        ? [
+            Colors.white.withValues(alpha: 0.18),
+            Colors.white.withValues(alpha: _solidGlass ? 0.18 : 0.10),
+          ]
+        : [
+            Colors.white.withValues(alpha: 0.94),
+            Colors.white.withValues(alpha: _solidGlass ? 0.94 : 0.60),
+          ];
     return Padding(
       // 玻璃表面为描边显式预留 1px，总内缩仍为 8px。
       padding: const EdgeInsets.all(7),
@@ -291,10 +304,8 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
             child: Stack(
               children: [
                 AnimatedPositioned(
-                  duration: _reduceMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 360),
-                  curve: Curves.easeOutBack,
+                  duration: _reduceMotion ? Duration.zero : AppMotion.normal,
+                  curve: AppMotion.easeOut,
                   left:
                       widget.selectedIndex * itemWidth +
                       (itemWidth - indicatorSize) / 2,
@@ -309,22 +320,21 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
                           : LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
-                              colors: [
-                                Colors.white.withValues(alpha: 0.94),
-                                Colors.white.withValues(
-                                  alpha: _solidGlass ? 0.94 : 0.60,
-                                ),
-                              ],
+                              colors: activePillColors,
                             ),
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: highContrast
                             ? _foreground
-                            : Colors.white.withValues(alpha: 0.9),
+                            : p.glassBorder.withValues(
+                                alpha: p.isDark ? 0.35 : 0.9,
+                              ),
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: _foreground.withValues(alpha: 0.08),
+                          color: Colors.black.withValues(
+                            alpha: p.isDark ? 0.28 : 0.08,
+                          ),
                           blurRadius: 10,
                           offset: const Offset(0, 2),
                         ),
@@ -347,24 +357,28 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
                           selected: widget.selectedIndex == i,
                           onTap: () => widget.onDestinationSelected(i),
                           child: ExcludeSemantics(
-                            child: TweenAnimationBuilder<Color?>(
-                              duration: _reduceMotion
-                                  ? Duration.zero
-                                  : const Duration(milliseconds: 200),
-                              tween: ColorTween(
-                                end: widget.selectedIndex == i
-                                    ? (highContrast
-                                          ? Colors.white
-                                          : _foreground)
-                                    : _secondary,
-                              ),
-                              builder: (context, color, _) => IconButton(
-                                tooltip: widget.destinations[i].label,
-                                onPressed: () =>
-                                    widget.onDestinationSelected(i),
-                                color: color,
-                                iconSize: 23,
-                                icon: Icon(widget.destinations[i].icon),
+                            child: TactilePress(
+                              scale: AppMotion.compactPressScale,
+                              child: TweenAnimationBuilder<Color?>(
+                                duration: _reduceMotion
+                                    ? Duration.zero
+                                    : AppMotion.quick,
+                                curve: AppMotion.easeOut,
+                                tween: ColorTween(
+                                  end: widget.selectedIndex == i
+                                      ? (highContrast
+                                            ? p.paper
+                                            : _foreground)
+                                      : _secondary,
+                                ),
+                                builder: (context, color, _) => IconButton(
+                                  tooltip: widget.destinations[i].label,
+                                  onPressed: () =>
+                                      widget.onDestinationSelected(i),
+                                  color: color,
+                                  iconSize: 23,
+                                  icon: Icon(widget.destinations[i].icon),
+                                ),
                               ),
                             ),
                           ),
@@ -385,12 +399,15 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
           SizedBox(
             width: 48,
             height: 48,
-            child: IconButton(
-              tooltip: '搜索配方',
-              onPressed: _openSearch,
-              color: _secondary,
-              iconSize: 23,
-              icon: const Icon(Icons.search_rounded),
+            child: TactilePress(
+              scale: AppMotion.compactPressScale,
+              child: IconButton(
+                tooltip: '搜索配方',
+                onPressed: _openSearch,
+                color: _secondary,
+                iconSize: 23,
+                icon: const Icon(Icons.search_rounded),
+              ),
             ),
           ),
         ],
@@ -398,42 +415,70 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
     );
   }
 
-  Widget _searchField() => Padding(
-    padding: const EdgeInsets.only(left: 18, right: 8),
-    child: Row(
-      children: [
-        const Icon(Icons.search_rounded, size: 22, color: _secondary),
-        const SizedBox(width: 10),
-        Expanded(
-          child: TextField(
-            key: const ValueKey('dock-search-field'),
-            controller: _searchController,
-            focusNode: _searchFocus,
-            textInputAction: TextInputAction.search,
-            cursorColor: _foreground,
-            style: const TextStyle(color: _foreground, fontSize: 14),
-            decoration: const InputDecoration(
-              hintText: '搜索配方、机型、场景',
-              hintStyle: TextStyle(color: _secondary, fontSize: 13),
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              filled: false,
-              isDense: true,
-              contentPadding: EdgeInsets.zero,
+  Widget _searchField() {
+    final hasQuery = _searchController.text.isNotEmpty;
+    return Padding(
+      padding: const EdgeInsets.only(left: 18, right: 8),
+      child: Row(
+        children: [
+          Icon(Icons.search_rounded, size: 22, color: _secondary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              key: const ValueKey('dock-search-field'),
+              controller: _searchController,
+              focusNode: _searchFocus,
+              textInputAction: TextInputAction.search,
+              cursorColor: _foreground,
+              style: TextStyle(color: _foreground, fontSize: 14),
+              decoration: InputDecoration(
+                hintText: '搜索配方、机型、场景',
+                hintStyle: TextStyle(color: _secondary, fontSize: 13),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                filled: false,
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
             ),
           ),
-        ),
-        IconButton(
-          tooltip: '关闭搜索',
-          onPressed: _closeSearch,
-          color: _secondary,
-          iconSize: 21,
-          icon: const Icon(Icons.close_rounded),
-        ),
-      ],
-    ),
-  );
+          AnimatedSize(
+            duration: _reduceMotion ? Duration.zero : AppMotion.quick,
+            curve: AppMotion.easeOut,
+            child: AnimatedIconSwap(
+              child: hasQuery
+                  ? IconButton(
+                      key: const ValueKey('dock-search-clear'),
+                      tooltip: '清空输入',
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () {
+                        HapticFeedback.selectionClick();
+                        _searchController.clear();
+                      },
+                      color: _secondary,
+                      iconSize: 18,
+                      icon: const Icon(Icons.cancel_rounded),
+                    )
+                  : const SizedBox.shrink(
+                      key: ValueKey('dock-search-clear-none'),
+                    ),
+            ),
+          ),
+          TactilePress(
+            scale: AppMotion.compactPressScale,
+            child: IconButton(
+              tooltip: '关闭搜索',
+              onPressed: _closeSearch,
+              color: _secondary,
+              iconSize: 21,
+              icon: const Icon(Icons.close_rounded),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _glassSurface({
     Key? key,
@@ -445,8 +490,10 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
     double reveal = 1,
     required Widget child,
   }) {
+    final p = _palette;
     final solid = _solidGlass;
     final borderRadius = BorderRadius.circular(radius);
+    final shadowBase = p.isDark ? Colors.black : _foreground;
     return Container(
       key: key,
       width: width,
@@ -456,12 +503,16 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
         borderRadius: borderRadius,
         boxShadow: [
           BoxShadow(
-            color: _foreground.withValues(alpha: 0.11 * reveal),
+            color: shadowBase.withValues(
+              alpha: (p.isDark ? 0.42 : 0.11) * reveal,
+            ),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
           BoxShadow(
-            color: _foreground.withValues(alpha: 0.04 * reveal),
+            color: shadowBase.withValues(
+              alpha: (p.isDark ? 0.18 : 0.04) * reveal,
+            ),
             blurRadius: 2,
             offset: const Offset(0, 1),
           ),
@@ -480,16 +531,16 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
                 end: Alignment.bottomRight,
                 stops: const [0, 0.42, 1],
                 colors: solid
-                    ? List.filled(3, AppColors.paper.withValues(alpha: reveal))
+                    ? List.filled(3, p.surface.withValues(alpha: reveal))
                     : [
-                        Colors.white.withValues(
+                        p.glassTint.withValues(
                           alpha: (dense ? 0.94 : 0.84) * reveal,
                         ),
-                        AppColors.paper.withValues(
-                          alpha: (dense ? 0.88 : 0.62) * reveal,
+                        p.paper.withValues(
+                          alpha: (dense ? 0.90 : 0.68) * reveal,
                         ),
-                        AppColors.paper.withValues(
-                          alpha: (dense ? 0.92 : 0.74) * reveal,
+                        p.surface.withValues(
+                          alpha: (dense ? 0.92 : 0.78) * reveal,
                         ),
                       ],
               ),
@@ -499,8 +550,8 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
               decoration: BoxDecoration(
                 borderRadius: borderRadius,
                 border: Border.all(
-                  color: (solid ? _foreground : Colors.white).withValues(
-                    alpha: (solid ? 0.16 : 0.78) * reveal,
+                  color: (solid ? _foreground : p.glassBorder).withValues(
+                    alpha: (solid ? 0.16 : (p.isDark ? 0.48 : 0.78)) * reveal,
                   ),
                 ),
               ),
@@ -523,6 +574,7 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
     final query = _searchController.text.trim();
     final matches = _searchResults(query);
     final results = query.isEmpty ? matches.take(4).toList() : matches;
+    final headerText = query.isEmpty ? '推荐配方' : '找到 ${matches.length} 条配方';
     return _glassSurface(
       key: const ValueKey('dock-search-results'),
       constraints: BoxConstraints(maxHeight: maxHeight),
@@ -539,16 +591,16 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
               child: Semantics(
                 liveRegion: true,
-                child: Text(
-                  query.isEmpty ? '推荐配方' : '找到 ${matches.length} 条配方',
-                  style: const TextStyle(color: _secondary, fontSize: 11),
+                child: AnimatedCountText(
+                  headerText,
+                  style: TextStyle(color: _secondary, fontSize: 11),
                 ),
               ),
             );
           }
           if (results.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 22),
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 22),
               child: Text(
                 '没有匹配的配方',
                 style: TextStyle(color: _foreground, fontSize: 14),
@@ -590,7 +642,7 @@ class _RecipeNavigationDockState extends State<RecipeNavigationDock>
                     recipe.modelLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: _secondary, fontSize: 10),
+                    style: TextStyle(color: _secondary, fontSize: 10),
                   ),
                 ),
               ],

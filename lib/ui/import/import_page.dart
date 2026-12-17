@@ -14,10 +14,10 @@ library;
 
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gal/gal.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -26,6 +26,7 @@ import '../../core/frame_layouts.g.dart';
 import '../../core/output_registry.dart';
 import '../../core/photo_metadata.dart';
 import '../../core/watermark.dart';
+import '../app_motion.dart';
 import '../app_theme.dart';
 import '../app_widgets.dart';
 import 'frame_painter.dart';
@@ -203,6 +204,7 @@ class _ImportPageState extends State<ImportPage> {
 
   String? _savedPath;
   bool _savedInGallery = false;
+  bool _dirtySinceSave = false;
   String? _galleryError;
   bool _busy = false;
   String? _error;
@@ -347,6 +349,8 @@ class _ImportPageState extends State<ImportPage> {
       _busy = true;
       _error = null;
       _savedPath = null;
+      _savedInGallery = false;
+      _dirtySinceSave = false;
     });
     try {
       final picked = await _picker.pickImage(source: ImageSource.gallery);
@@ -553,7 +557,7 @@ class _ImportPageState extends State<ImportPage> {
       setState(() {
         _plan = plan;
         _framePlan = null;
-        _savedPath = null;
+        if (_savedPath != null) _dirtySinceSave = true;
       });
       // 解析度对齐：按计划里的实际绘制尺寸重新解码，
       // 避免 drawImageRect 做大幅降采样而糊掉（见 _decodeAt 注释）。
@@ -584,7 +588,7 @@ class _ImportPageState extends State<ImportPage> {
       setState(() {
         _plan = null;
         _framePlan = plan;
-        _savedPath = null;
+        if (_savedPath != null) _dirtySinceSave = true;
       });
       final pw = (plan['photoWidth'] as num).toDouble();
       _ensurePhotoFor(pw);
@@ -719,11 +723,25 @@ class _ImportPageState extends State<ImportPage> {
       await _outputs.remember(w, h);
 
       if (mounted) {
+        HapticFeedback.mediumImpact();
         setState(() {
           _savedPath = file.path;
           _savedInGallery = inGallery;
+          _dirtySinceSave = false;
           _galleryError = galleryError;
         });
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                inGallery
+                    ? '已保存到相册「$outputAlbum」'
+                    : '已保存到本机（${galleryError ?? "未写入系统相册"}）',
+              ),
+              duration: const Duration(seconds: 3),
+            ),
+          );
       }
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
@@ -740,7 +758,7 @@ class _ImportPageState extends State<ImportPage> {
       appBar: AppBar(
         titleSpacing: 4,
         title: const Text(
-          '导入照片',
+          '照片边框',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
@@ -757,16 +775,29 @@ class _ImportPageState extends State<ImportPage> {
               child: IconButton.filled(
                 tooltip: '保存成片',
                 style: IconButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  disabledForegroundColor: AppColors.muted,
+                  foregroundColor: AppColors.of(context).isDark
+                      ? const Color(0xFF121312)
+                      : Colors.white,
+                  disabledForegroundColor: AppColors.of(context).muted,
                 ),
                 onPressed: _busy || !_frameReady ? null : _save,
-                icon: _busy
-                    ? const SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.ios_share_rounded),
+                icon: AnimatedIconSwap(
+                  child: _busy
+                      ? const SizedBox.square(
+                          key: ValueKey('import-save-busy'),
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : _savedPath != null && _savedInGallery && !_dirtySinceSave
+                      ? const Icon(
+                          Icons.check_rounded,
+                          key: ValueKey('import-save-done'),
+                        )
+                      : const Icon(
+                          Icons.save_alt_rounded,
+                          key: ValueKey('import-save-idle'),
+                        ),
+                ),
               ),
             ),
           ],
@@ -804,64 +835,78 @@ class _ImportPageState extends State<ImportPage> {
   }
 
   Widget _emptyEditor() => LayoutBuilder(
-    builder: (context, constraints) => Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 360),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 88,
-                height: 104,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(6),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x0D20201E),
-                      blurRadius: 24,
-                      offset: Offset(0, 8),
-                    ),
-                  ],
+    builder: (context, constraints) {
+      final p = AppColors.of(context);
+      return Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 88,
+                  height: 104,
+                  decoration: BoxDecoration(
+                    color: p.surface,
+                    borderRadius: BorderRadius.circular(6),
+                    border: p.isDark
+                        ? Border.all(color: p.line, width: 0.8)
+                        : null,
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x0D20201E),
+                        blurRadius: 24,
+                        offset: Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.add_photo_alternate_outlined,
+                    size: 32,
+                    color: p.ink,
+                  ),
                 ),
-                child: const Icon(Icons.add_photo_alternate_outlined, size: 32),
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                '为喜欢的照片，留一圈白',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                '经典白边、社交卡或拍立得',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.muted, fontSize: 13),
-              ),
-              const SizedBox(height: 24),
-              FilledButton.icon(
-                onPressed: _busy ? null : _pick,
-                icon: const Icon(Icons.photo_library_outlined),
-                label: const Text('从相册选择照片'),
-              ),
-              if (_busy) ...[
-                const SizedBox(height: 16),
-                const LinearProgressIndicator(),
-              ],
-              if (_error != null) ...[
+                const SizedBox(height: 24),
+                Text(
+                  '为喜欢的照片，留一圈白',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: p.ink,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 Text(
-                  _error!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  '经典白边、社交卡或拍立得',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: p.muted, fontSize: 13),
                 ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: _busy ? null : _pick,
+                  icon: const Icon(Icons.photo_library_outlined),
+                  label: const Text('从相册选择照片'),
+                ),
+                if (_busy) ...[
+                  const SizedBox(height: 16),
+                  const LinearProgressIndicator(),
+                ],
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    _error!,
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
-      ),
-    ),
+      );
+    },
   );
 
   Widget _photoPreview() => Padding(
@@ -919,6 +964,7 @@ class _ImportPageState extends State<ImportPage> {
   );
 
   Widget _previewTools() {
+    final p = AppColors.of(context);
     final message = _busy
         ? '正在处理照片…'
         : _spriteLoading
@@ -928,7 +974,11 @@ class _ImportPageState extends State<ImportPage> {
         : _error != null
         ? '处理失败，查看详情'
         : _savedPath != null
-        ? (_savedInGallery ? '已保存到系统相册' : '已保存到本机（未写入相册）')
+        ? (_dirtySinceSave
+              ? '已保存过一版 · 调整后可再次保存'
+              : _savedInGallery
+              ? '已保存到系统相册'
+              : '已保存到本机（未写入相册）')
         : _panEnabled
         ? '拖动调整画面'
         : '成片预览';
@@ -939,20 +989,23 @@ class _ImportPageState extends State<ImportPage> {
           IconButton(
             tooltip: '照片信息',
             onPressed: _showPhotoInfo,
-            icon: Icon(
-              _savedPath != null && _savedInGallery
-                  ? Icons.check_circle_outline_rounded
-                  : Icons.info_outline_rounded,
-              size: 19,
+            icon: AnimatedIconSwap(
+              child: Icon(
+                _savedPath != null && _savedInGallery
+                    ? Icons.check_circle_outline_rounded
+                    : Icons.info_outline_rounded,
+                key: ValueKey(_savedPath != null && _savedInGallery),
+                size: 19,
+                color: _savedPath != null && _savedInGallery ? p.accent : null,
+              ),
             ),
           ),
           Expanded(
-            child: Text(
+            child: AnimatedCountText(
               message,
               textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: AppColors.muted, fontSize: 12),
+              alignment: Alignment.center,
+              style: TextStyle(color: p.muted, fontSize: 12),
             ),
           ),
           if (_spriteError != null)
@@ -961,19 +1014,24 @@ class _ImportPageState extends State<ImportPage> {
               child: const Text('重试边框'),
             )
           else
-            IconButton(
-              tooltip: '重置构图',
-              onPressed:
-                  _busy ||
-                      !_panEnabled ||
-                      !_frameReady ||
-                      (_panX == 0 && _panY == 0)
-                  ? null
-                  : () {
-                      _panX = _panY = 0;
-                      _rebuildPlan();
-                    },
-              icon: const Icon(Icons.restart_alt_rounded, size: 21),
+            AnimatedIconSwap(
+              child: _panEnabled && (_panX != 0 || _panY != 0)
+                  ? IconButton(
+                      key: const ValueKey('import-reset-pan'),
+                      tooltip: '重置构图',
+                      onPressed: _busy || !_frameReady
+                          ? null
+                          : () {
+                              HapticFeedback.selectionClick();
+                              _panX = _panY = 0;
+                              _rebuildPlan();
+                            },
+                      icon: const Icon(Icons.restart_alt_rounded, size: 21),
+                    )
+                  : const SizedBox(
+                      key: ValueKey('import-reset-pan-placeholder'),
+                      width: 48,
+                    ),
             ),
         ],
       ),
@@ -981,10 +1039,11 @@ class _ImportPageState extends State<ImportPage> {
   }
 
   Widget _editorPanel() {
+    final p = AppColors.of(context);
     final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.line, width: 0.6)),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: p.line, width: 0.6)),
       ),
       child: Column(
         children: [
@@ -1011,7 +1070,10 @@ class _ImportPageState extends State<ImportPage> {
                             selected: _styleGroup == g.key,
                             onSelected: _busy
                                 ? null
-                                : (_) => _selectGroup(g.key),
+                                : (_) {
+                                    HapticFeedback.selectionClick();
+                                    _selectGroup(g.key);
+                                  },
                           ),
                         ),
                     ],
@@ -1043,53 +1105,64 @@ class _ImportPageState extends State<ImportPage> {
       itemBuilder: (context, i) {
         final f = framesOf(_styleGroup)[i];
         final selected = f.key == _frameKey;
+        final p = AppColors.of(context);
         return Semantics(
           selected: selected,
           button: true,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(10),
-            onTap: _busy ? null : () => _selectFrame(f.key),
-            child: SizedBox(
-              width: 88,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: AnimatedContainer(
-                      duration: MediaQuery.disableAnimationsOf(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 180),
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          width: selected ? 1.5 : 0.8,
-                          color: selected ? AppColors.ink : AppColors.line,
+          child: TactilePress(
+            scale: AppMotion.compactPressScale,
+            enabled: !_busy,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: _busy
+                  ? null
+                  : () {
+                      HapticFeedback.selectionClick();
+                      _selectFrame(f.key);
+                    },
+              child: SizedBox(
+                width: 88,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: AnimatedContainer(
+                        duration: AppMotion.duration(context, AppMotion.quick),
+                        curve: AppMotion.easeOut,
+                        padding: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          color: p.surface.withValues(alpha: 0.85),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            width: selected ? 1.6 : 0.8,
+                            color: selected ? p.ink : p.line,
+                          ),
                         ),
-                      ),
-                      child: SizedBox.expand(
-                        child: Image.asset(
-                          spriteAssetOf(_styleGroup, f.key)!,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) =>
-                              const Icon(Icons.crop_original_rounded),
+                        child: SizedBox.expand(
+                          child: Image.asset(
+                            spriteAssetOf(_styleGroup, f.key)!,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) =>
+                                const Icon(Icons.crop_original_rounded),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    f.label,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: selected ? AppColors.ink : AppColors.muted,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                    const SizedBox(height: 8),
+                    Text(
+                      f.label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: selected ? p.ink : p.muted,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -1244,8 +1317,6 @@ class _ImportPageState extends State<ImportPage> {
           Text(
             '${_canvasWidth.round()} × ${_canvasHeight.round()} px${_outputScale < 1 ? '（已等比缩小）' : ''}',
           ),
-          const SizedBox(height: 12),
-          const Text('全程在本机绘制，原照片不会被覆盖。'),
           if (_error != null) ...[
             const SizedBox(height: 12),
             Text(

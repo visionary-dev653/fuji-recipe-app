@@ -14,9 +14,10 @@
 ///    （连点会被拒并给出反馈），代次号在单页同名流程下没有并发场景，故省略。
 library;
 
-import 'dart:typed_data';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/recipe_matcher.dart';
@@ -24,6 +25,7 @@ import '../../core/recipe_repository.dart';
 import '../../core/scene_analyzer.dart';
 import '../../core/scene_service.dart';
 import '../detail/recipe_detail_page.dart';
+import '../app_motion.dart';
 import '../app_widgets.dart';
 
 /// 与源实现一致的分析冷却（毫秒）。
@@ -49,6 +51,35 @@ class _CapturePageState extends State<CapturePage> {
   bool _busy = false;
   String? _error;
   int _lastAnalyzeAt = 0;
+  int _cooldownSeconds = 0;
+  Timer? _cooldownTimer;
+
+  @override
+  void dispose() {
+    _cooldownTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startCooldown() {
+    _cooldownTimer?.cancel();
+    _lastAnalyzeAt = DateTime.now().millisecondsSinceEpoch;
+    _cooldownSeconds = (analyzeCooldownMs / 1000).ceil();
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      final leftMs =
+          analyzeCooldownMs -
+          (DateTime.now().millisecondsSinceEpoch - _lastAnalyzeAt);
+      if (leftMs <= 0) {
+        timer.cancel();
+        setState(() => _cooldownSeconds = 0);
+      } else {
+        setState(() => _cooldownSeconds = (leftMs / 1000).ceil());
+      }
+    });
+  }
 
   Future<void> _pick(ImageSource source) async {
     if (_busy) {
@@ -62,6 +93,7 @@ class _CapturePageState extends State<CapturePage> {
       return;
     }
 
+    HapticFeedback.selectionClick();
     setState(() {
       _busy = true;
       _error = null;
@@ -83,13 +115,24 @@ class _CapturePageState extends State<CapturePage> {
         widget.repository.recipes,
       );
       if (!mounted) return;
+      HapticFeedback.lightImpact();
       setState(() {
         _preview = bytes;
         _result = analysis;
-        _lastAnalyzeAt = DateTime.now().millisecondsSinceEpoch;
       });
-    } catch (e) {
-      if (mounted) setState(() => _error = '$e');
+      _startCooldown();
+    } on PlatformException catch (e) {
+      if (mounted) {
+        final msg = e.code.toLowerCase().contains('denied') ||
+                e.code.toLowerCase().contains('permission')
+            ? '未获得相机或相册权限，请在系统设置中允许后重试'
+            : '暂时无法打开相机或相册，请稍后再试';
+        setState(() => _error = msg);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = '这张照片暂时无法识别，请换一张清晰照片再试');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -97,7 +140,32 @@ class _CapturePageState extends State<CapturePage> {
 
   void _toast(String m) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(m), duration: const Duration(seconds: 2)),
+      );
+  }
+
+  /// 系统自动把光线与色调数值翻译成一句人话结论，省去用户自己啃小数指标。
+  String _describeScene(SceneFeatures f) {
+    final light = f.brightnessMean < 0.35
+        ? '光线偏暗'
+        : f.brightnessMean > 0.68
+        ? '光线明亮'
+        : '光线适中';
+    final tone = f.warmRatio > 0.08
+        ? '偏暖色调'
+        : f.warmRatio < -0.06
+        ? '偏冷色调'
+        : '色彩中性';
+    final contrast = f.contrastStd > 0.24
+        ? '明暗对比强'
+        : f.contrastStd < 0.14
+        ? '过渡柔和'
+        : '层次自然';
+    final portrait = f.skinRatio >= 0.14 ? ' · 含人像肤色' : '';
+    return '$light · $tone · $contrast$portrait';
   }
 
   @override
@@ -115,68 +183,103 @@ class _CapturePageState extends State<CapturePage> {
               title: '从光线里，找配方',
               description: '拍一张现场照片，识别光线与色调，找到适合眼前画面的胶片模拟与参数。',
             ),
-            if (r == null) ...[
-              const PhotoWorkspace(
-                icon: Icons.center_focus_strong_rounded,
-                title: '先取一个画面',
-                description: '对准正在拍摄的场景，或选择一张相册照片。',
-              ),
-              const SizedBox(height: 20),
-            ],
-            AdaptiveActions(
-              primary: FilledButton.icon(
-                onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                icon: const Icon(Icons.photo_camera_outlined),
-                label: const Text('拍照分析'),
-              ),
-              secondary: OutlinedButton.icon(
-                onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined),
-                label: const Text('从相册选择'),
+            AnimatedReveal(
+              visible: r == null && !_busy,
+              child: const Padding(
+                padding: EdgeInsets.only(bottom: 20),
+                child: PhotoWorkspace(
+                  icon: Icons.center_focus_strong_rounded,
+                  title: '先取一个画面',
+                  description: '对准正在拍摄的场景，或选择一张相册照片。',
+                ),
               ),
             ),
-            const InfoNote('仅在手机本地分析，照片不上传、不保存。'),
-            if (_busy) ...[
-              const SizedBox(height: 20),
-              const Center(child: CircularProgressIndicator()),
-              const SizedBox(height: 8),
-              Center(child: Text('正在本地分析…', style: t.textTheme.bodySmall)),
-            ],
-
-            if (_error != null) ...[
-              const SizedBox(height: 16),
-              Card(
-                color: t.colorScheme.errorContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Text(
-                    '分析失败：$_error',
-                    style: TextStyle(color: t.colorScheme.onErrorContainer),
+            AdaptiveActions(
+              primary: FilledButton.icon(
+                onPressed: _busy || _cooldownSeconds > 0
+                    ? null
+                    : () => _pick(ImageSource.camera),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: AnimatedCountText(
+                  _cooldownSeconds > 0
+                      ? '重新拍照（${_cooldownSeconds}s）'
+                      : '拍照分析',
+                  alignment: Alignment.center,
+                ),
+              ),
+              secondary: OutlinedButton.icon(
+                onPressed: _busy || _cooldownSeconds > 0
+                    ? null
+                    : () => _pick(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: AnimatedCountText(
+                  _cooldownSeconds > 0
+                      ? '从相册选择（${_cooldownSeconds}s）'
+                      : '从相册选择',
+                  alignment: Alignment.center,
+                ),
+              ),
+            ),
+            AnimatedReveal(
+              visible: _busy,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: Column(
+                  children: [
+                    const Center(child: CircularProgressIndicator()),
+                    const SizedBox(height: 8),
+                    Center(
+                      child: Text('正在识别光线与色调…', style: t.textTheme.bodySmall),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            AnimatedReveal(
+              visible: _error != null,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Card(
+                  color: t.colorScheme.errorContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Text(
+                      '分析失败：${_error ?? ''}',
+                      style: TextStyle(color: t.colorScheme.onErrorContainer),
+                    ),
                   ),
                 ),
               ),
-            ],
-
-            if (r != null) ...[
-              if (_preview != null) ...[
-                const SizedBox(height: 16),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.memory(
-                    _preview!,
-                    height: 200,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    // 解码失败不该让整页崩掉
-                    errorBuilder: (_, _, _) => const SizedBox(height: 0),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 16),
-              _featuresCard(t, r.features),
-              const SizedBox(height: 12),
-              _matchesCard(t, r),
-            ],
+            ),
+            SmoothStateSwitcher(
+              child: r == null
+                  ? const SizedBox.shrink(key: ValueKey('capture-empty'))
+                  : Column(
+                      key: ValueKey(r.features.sampleCount ^ r.matches.length),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (_preview != null) ...[
+                          const SizedBox(height: 16),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(24),
+                            child: Image.memory(
+                              _preview!,
+                              height: 200,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                              // 解码失败不该让整页崩掉
+                              errorBuilder: (_, _, _) =>
+                                  const SizedBox(height: 0),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        _featuresCard(t, r.features),
+                        const SizedBox(height: 12),
+                        _matchesCard(t, r),
+                      ],
+                    ),
+            ),
           ],
         ),
       ),
@@ -186,10 +289,13 @@ class _CapturePageState extends State<CapturePage> {
   Widget _featuresCard(ThemeData t, SceneFeatures f) => Card(
     child: ExpansionTile(
       title: const Text(
-        '画面特征',
+        '光线与色调判断',
         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
       ),
-      subtitle: const Text('查看光线与色调的本地分析', style: TextStyle(fontSize: 12)),
+      subtitle: Text(
+        _describeScene(f),
+        style: const TextStyle(fontSize: 12),
+      ),
       tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
       childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       shape: const Border(),

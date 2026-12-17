@@ -37,6 +37,7 @@ import '../../core/typec/preset_capabilities.dart';
 import '../../core/typec/preset_recovery.dart';
 import '../../platform/fuji_usb_android.dart';
 import '../../platform/preset_recovery_store.dart';
+import '../app_motion.dart';
 import '../app_theme.dart';
 import '../app_widgets.dart';
 
@@ -863,8 +864,13 @@ class _ImportPageState extends State<ImportPage> {
           actions: [
             IconButton(
               tooltip: '更多操作',
-              icon: Icon(
-                _showDetails ? Icons.close_rounded : Icons.more_horiz_rounded,
+              icon: AnimatedIconSwap(
+                child: Icon(
+                  _showDetails
+                      ? Icons.close_rounded
+                      : Icons.more_horiz_rounded,
+                  key: ValueKey(_showDetails),
+                ),
               ),
               onPressed: () => setState(() => _showDetails = !_showDetails),
             ),
@@ -877,11 +883,24 @@ class _ImportPageState extends State<ImportPage> {
             children: [
               _recipeCard(theme),
               const SizedBox(height: 16),
-              if (_session == null) _connectCard(theme) else _slotCard(theme),
-              if (_busy) ...[
-                const SizedBox(height: 16),
-                const LinearProgressIndicator(),
-              ],
+              SmoothStateSwitcher(
+                child: _session == null
+                    ? KeyedSubtree(
+                        key: const ValueKey('typec-connect-card'),
+                        child: _connectCard(theme),
+                      )
+                    : KeyedSubtree(
+                        key: const ValueKey('typec-slot-card'),
+                        child: _slotCard(theme),
+                      ),
+              ),
+              AnimatedReveal(
+                visible: _busy,
+                child: const Padding(
+                  padding: EdgeInsets.only(top: 16),
+                  child: LinearProgressIndicator(),
+                ),
+              ),
               if (unfinished != null && !_showDetails) ...[
                 const SizedBox(height: 16),
                 Card(
@@ -1078,14 +1097,20 @@ class _ImportPageState extends State<ImportPage> {
               : !connected
               ? _connect
               : _write,
-          icon: Icon(
-            success
-                ? Icons.check_rounded
-                : connected
-                ? Icons.download_rounded
-                : Icons.usb_rounded,
+          icon: AnimatedIconSwap(
+            child: Icon(
+              success
+                  ? Icons.check_rounded
+                  : connected
+                  ? Icons.download_rounded
+                  : Icons.usb_rounded,
+              key: ValueKey('$success-$connected'),
+            ),
           ),
-          label: Text(label),
+          label: AnimatedCountText(
+            label,
+            alignment: Alignment.center,
+          ),
         ),
       ),
     );

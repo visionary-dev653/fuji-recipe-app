@@ -39,7 +39,7 @@ void main() {
     expect(find.byIcon(Icons.bluetooth_connected_rounded), findsNothing);
     expect(find.text('连接富士相机'), findsNothing);
     expect(find.text('取景分析'), findsOneWidget);
-    expect(find.text('导入照片'), findsOneWidget);
+    expect(find.text('照片边框'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

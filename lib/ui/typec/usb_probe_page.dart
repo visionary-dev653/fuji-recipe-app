@@ -278,6 +278,31 @@ class _UsbProbePageState extends State<UsbProbePage> {
     }
   });
 
+  Future<void> _confirmWriteTest() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('在 C7 槽执行写入与回滚测试？'),
+        content: const Text(
+          '测试会先逐字节备份相机 C7 预设槽，写入一条测试名称与胶片模拟，随后自动按原备份还原并校验。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('开始测试'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await _writeTest();
+    }
+  }
+
   /// 首次写入测试 —— **空槽 C7，带完整备份与回滚**。
   ///
   /// 流程（每一步都打日志，失败即停止并回滚）：
@@ -591,7 +616,7 @@ class _UsbProbePageState extends State<UsbProbePage> {
                         backgroundColor: t.colorScheme.errorContainer,
                         foregroundColor: t.colorScheme.onErrorContainer,
                       ),
-                      onPressed: _busy ? null : _writeTest,
+                      onPressed: _busy ? null : _confirmWriteTest,
                       icon: const Icon(Icons.edit_note),
                       label: const Text('写入测试（C7 · 含备份回滚）'),
                     ),

@@ -4,7 +4,9 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../app_motion.dart';
 import '../app_theme.dart';
 
 class LibraryHeroCarousel extends StatefulWidget {
@@ -62,94 +64,147 @@ class _LibraryHeroCarouselState extends State<LibraryHeroCarousel> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
+      // 宽度收窄三分之一（保留 2/3 宽度居中），并按比例等比缩放高度与内部图文。
+      final cardWidth = constraints.maxWidth * (2 / 3);
+      final scale = (cardWidth / 350.0).clamp(0.72, 1.0);
       final scaler = MediaQuery.textScalerOf(context);
-      double textHeight(String text, TextStyle style) {
+      final pad = 16.0 * scale;
+      final eyebrowStyle = _eyebrowStyle.copyWith(
+        fontSize: math.max(9.0, 9.5 * scale),
+        letterSpacing: 2.2 * scale,
+      );
+      final titleStyle = _titleStyle.copyWith(
+        fontSize: math.max(15.0, 17.5 * scale),
+      );
+      final descriptionStyle = _descriptionStyle.copyWith(
+        fontSize: math.max(10.5, 11.0 * scale),
+      );
+      final comparisonLabelStyle = _comparisonLabelStyle.copyWith(
+        fontSize: math.max(10.0, 10.5 * scale),
+      );
+
+      final baseTextStyle = DefaultTextStyle.of(context).style;
+      double textHeight(String text, TextStyle style, {double? maxWidth}) {
         final painter = TextPainter(
-          text: TextSpan(text: text, style: style),
+          text: TextSpan(text: text, style: baseTextStyle.merge(style)),
           textDirection: Directionality.of(context),
           textScaler: scaler,
-        )..layout(maxWidth: constraints.maxWidth - 36);
+        )..layout(maxWidth: maxWidth ?? math.max(80.0, cardWidth - pad * 2));
         final height = painter.height;
         painter.dispose();
         return height;
       }
 
-      // 常规尺寸贴近原小程序 702×340；放大字号时让横幅随文案增高。
-      final buttonHeight = math.max(48.0, scaler.scale(12) * 1.5 + 20);
+      final buttonHeight = math.max(38.0, scaler.scale(11.5 * scale) * 1.45 + 16);
       final contentHeight =
-          36 +
-          textHeight(_eyebrow, _eyebrowStyle) +
-          10 +
-          textHeight(_title, _titleStyle) +
-          8 +
-          textHeight(_description, _descriptionStyle) +
-          12 +
+          pad * 2 +
+          textHeight(_eyebrow, eyebrowStyle) +
+          6 * scale +
+          textHeight(_title, titleStyle) +
+          6 * scale +
+          textHeight(_description, descriptionStyle) +
+          10 * scale +
           buttonHeight;
-      final comparisonLabelHeight = textHeight('拍立得效果', _comparisonLabelStyle);
-      // 两页共用高度，给对比照片、原生标签和按钮分别留位，翻页时列表不跳动。
+      // 对比图顶部两列标题各占半宽，按真实半宽测量换行高度，320px + 2x 大字号也不溢出。
+      final comparisonLabelHeight = textHeight(
+        '拍立得效果',
+        comparisonLabelStyle,
+        maxWidth: math.max(40.0, (cardWidth - pad * 2) / 2),
+      );
+      final minArtworkHeight =
+          math.min(96.0 * scale, (cardWidth - pad * 2) / _ComparisonArtwork.aspectRatio);
       final photoContentHeight =
-          28 + comparisonLabelHeight + 6 + 120 + 10 + buttonHeight;
+          pad * 1.8 +
+          comparisonLabelHeight +
+          5 * scale +
+          minArtworkHeight +
+          8 * scale +
+          buttonHeight;
       final height = math.max(
-        constraints.maxWidth * 340 / 702,
+        cardWidth * 340 / 702,
         math.max(contentHeight, photoContentHeight),
       );
       final dotColor = _page == 0 ? Colors.white : AppColors.ink;
-      return Semantics(
-        container: true,
-        label: '首页推荐，第 ${_page + 1} 页，共 2 页',
-        child: Container(
-          height: height,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x20322A22),
-                blurRadius: 24,
-                offset: Offset(0, 12),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: Stack(
-              children: [
-                PageView(
-                  key: const ValueKey('library-hero-pages'),
-                  controller: _controller,
-                  onPageChanged: (page) => setState(() => _page = page),
-                  children: [
-                    _recipePage(buttonHeight),
-                    _photoPage(buttonHeight, comparisonLabelHeight),
-                  ],
+      return Center(
+        child: Semantics(
+          container: true,
+          label: '首页推荐，第 ${_page + 1} 页，共 2 页',
+          child: Container(
+            width: cardWidth,
+            height: height,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24 * scale),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x1E322A22),
+                  blurRadius: 22,
+                  offset: Offset(0, 10),
                 ),
-                Positioned(
-                  right: 14,
-                  bottom: _page == 0 ? 14 : 14 + buttonHeight / 2 - 2.5,
-                  child: ExcludeSemantics(
-                    child: IgnorePointer(
-                      child: Row(
-                        children: [
-                          for (var index = 0; index < 2; index++)
-                            AnimatedContainer(
-                              duration: MediaQuery.disableAnimationsOf(context)
-                                  ? Duration.zero
-                                  : const Duration(milliseconds: 320),
-                              width: index == _page ? 14 : 5,
-                              height: 5,
-                              margin: EdgeInsets.only(left: index == 0 ? 0 : 5),
-                              decoration: BoxDecoration(
-                                color: dotColor.withValues(
-                                  alpha: index == _page ? 1 : 0.4,
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24 * scale),
+              child: Stack(
+                children: [
+                  PageView(
+                    key: const ValueKey('library-hero-pages'),
+                    controller: _controller,
+                    onPageChanged: (page) => setState(() => _page = page),
+                    children: [
+                      _recipePage(
+                        buttonHeight: buttonHeight,
+                        pad: pad,
+                        scale: scale,
+                        eyebrowStyle: eyebrowStyle,
+                        titleStyle: titleStyle,
+                        descriptionStyle: descriptionStyle,
+                      ),
+                      _photoPage(
+                        buttonHeight: buttonHeight,
+                        labelHeight: comparisonLabelHeight,
+                        pad: pad,
+                        scale: scale,
+                        labelStyle: comparisonLabelStyle,
+                      ),
+                    ],
+                  ),
+                  AnimatedPositioned(
+                    duration: AppMotion.duration(context, AppMotion.normal),
+                    curve: AppMotion.easeOut,
+                    right: 12 * scale,
+                    bottom: _page == 0
+                        ? 12 * scale
+                        : 12 * scale + buttonHeight / 2 - 2.5,
+                    child: ExcludeSemantics(
+                      child: IgnorePointer(
+                        child: Row(
+                          children: [
+                            for (var index = 0; index < 2; index++)
+                              AnimatedContainer(
+                                duration: AppMotion.duration(
+                                  context,
+                                  AppMotion.normal,
                                 ),
-                                borderRadius: BorderRadius.circular(3),
+                                curve: AppMotion.easeOut,
+                                width: index == _page ? 12 : 4.5,
+                                height: 4.5,
+                                margin: EdgeInsets.only(
+                                  left: index == 0 ? 0 : 4.5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: dotColor.withValues(
+                                    alpha: index == _page ? 1 : 0.4,
+                                  ),
+                                  borderRadius: BorderRadius.circular(3),
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -157,10 +212,30 @@ class _LibraryHeroCarouselState extends State<LibraryHeroCarousel> {
     },
   );
 
-  Widget _recipePage(double buttonHeight) => Stack(
+  Widget _recipePage({
+    required double buttonHeight,
+    required double pad,
+    required double scale,
+    required TextStyle eyebrowStyle,
+    required TextStyle titleStyle,
+    required TextStyle descriptionStyle,
+  }) => Stack(
     fit: StackFit.expand,
     children: [
-      Image.asset('assets/images/library-hero.jpg', fit: BoxFit.cover),
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final dpr = MediaQuery.devicePixelRatioOf(context);
+          final decodeWidth = constraints.maxWidth.isFinite
+              ? (constraints.maxWidth * dpr).round().clamp(320, 1080)
+              : 640;
+          return Image.asset(
+            'assets/images/library-hero.jpg',
+            fit: BoxFit.cover,
+            cacheWidth: decodeWidth,
+            gaplessPlayback: true,
+          );
+        },
+      ),
       const DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -171,25 +246,31 @@ class _LibraryHeroCarouselState extends State<LibraryHeroCarousel> {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.all(18),
+        padding: EdgeInsets.all(pad),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(_eyebrow, style: _eyebrowStyle),
-            const SizedBox(height: 10),
-            const Text(_title, style: _titleStyle),
-            const SizedBox(height: 8),
-            const Text(_description, style: _descriptionStyle),
+            Text(_eyebrow, style: eyebrowStyle),
+            SizedBox(height: 6 * scale),
+            Text(_title, style: titleStyle),
+            SizedBox(height: 5 * scale),
+            Text(_description, style: descriptionStyle),
             const Spacer(),
-            const SizedBox(height: 12),
-            _action('探索配方', widget.onExplore, buttonHeight),
+            SizedBox(height: 8 * scale),
+            _action('探索配方', widget.onExplore, buttonHeight, scale),
           ],
         ),
       ),
     ],
   );
 
-  Widget _photoPage(double buttonHeight, double labelHeight) => DecoratedBox(
+  Widget _photoPage({
+    required double buttonHeight,
+    required double labelHeight,
+    required double pad,
+    required double scale,
+    required TextStyle labelStyle,
+  }) => DecoratedBox(
     decoration: const BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topCenter,
@@ -198,16 +279,19 @@ class _LibraryHeroCarouselState extends State<LibraryHeroCarousel> {
       ),
     ),
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      padding: EdgeInsets.fromLTRB(pad, pad * 0.85, pad, pad * 0.85),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final artworkHeight = math.min(
-                  constraints.maxHeight - labelHeight - 6,
-                  constraints.maxWidth / _ComparisonArtwork.aspectRatio,
+                final artworkHeight = math.max(
+                  24.0,
+                  math.min(
+                    constraints.maxHeight - labelHeight - 5 * scale,
+                    constraints.maxWidth / _ComparisonArtwork.aspectRatio,
+                  ),
                 );
                 final artworkWidth =
                     artworkHeight * _ComparisonArtwork.aspectRatio;
@@ -227,17 +311,24 @@ class _LibraryHeroCarouselState extends State<LibraryHeroCarousel> {
                                   label,
                                   key: ValueKey(key),
                                   textAlign: TextAlign.center,
-                                  style: _comparisonLabelStyle,
+                                  style: labelStyle,
                                 ),
                               ),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        SizedBox(
-                          key: const ValueKey('hero-comparison-artwork'),
-                          width: artworkWidth,
-                          height: artworkHeight,
-                          child: const _ComparisonArtwork(),
+                        SizedBox(height: 5 * scale),
+                        Expanded(
+                          child: Center(
+                            child: AspectRatio(
+                              aspectRatio: _ComparisonArtwork.aspectRatio,
+                              child: SizedBox(
+                                key: const ValueKey('hero-comparison-artwork'),
+                                width: artworkWidth,
+                                height: artworkHeight,
+                                child: const _ComparisonArtwork(),
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -246,34 +337,45 @@ class _LibraryHeroCarouselState extends State<LibraryHeroCarousel> {
               },
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 8 * scale),
           KeyedSubtree(
             key: const ValueKey('hero-photo-action'),
-            child: _action('去拍立得', widget.onCreatePhoto, buttonHeight),
+            child: _action('去拍立得', widget.onCreatePhoto, buttonHeight, scale),
           ),
         ],
       ),
     ),
   );
 
-  Widget _action(String label, VoidCallback onTap, double height) => SizedBox(
-    height: height,
-    child: OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.white,
-        backgroundColor: const Color(0xB320201E),
-        side: const BorderSide(color: Colors.white38),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        textStyle: const TextStyle(fontSize: 12, height: 1.5),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label),
-          const SizedBox(width: 6),
-          const Icon(Icons.arrow_forward_rounded, size: 16),
-        ],
+  Widget _action(
+    String label,
+    VoidCallback onTap,
+    double height,
+    double scale,
+  ) => TactilePress(
+    scale: AppMotion.compactPressScale,
+    child: SizedBox(
+      height: height,
+      child: OutlinedButton(
+        onPressed: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          backgroundColor: const Color(0xB820201E),
+          side: const BorderSide(color: Colors.white38),
+          padding: EdgeInsets.symmetric(horizontal: 13 * scale),
+          textStyle: TextStyle(fontSize: 11.5 * scale, height: 1.4),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(label),
+            SizedBox(width: 5 * scale),
+            Icon(Icons.arrow_forward_rounded, size: 14.5 * scale),
+          ],
+        ),
       ),
     ),
   );

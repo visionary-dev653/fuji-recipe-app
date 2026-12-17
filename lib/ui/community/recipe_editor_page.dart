@@ -4,11 +4,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/community/community_controller.dart';
 import '../../core/community/recipe_definition.dart';
 import '../../core/community/draft_media_store.dart';
+import '../app_motion.dart';
 import '../app_theme.dart';
 import 'wechat_login_sheet.dart';
 
@@ -31,6 +33,9 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
   String? _error;
   String _saveStatus = '';
   bool _busy = false, _canPop = false;
+  late bool _isOtherCamera =
+      d.recipe.cameraModel.isNotEmpty &&
+      CameraProfile.byId(d.recipe.cameraModel) == null;
   @override
   void initState() {
     super.initState();
@@ -82,7 +87,34 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
   Future<void> _exit() async {
     if (_busy) return;
     _timer?.cancel();
-    if (await _save() && mounted) {
+    if (await _save()) {
+      if (!mounted) return;
+      setState(() => _canPop = true);
+      Navigator.of(context).pop();
+      return;
+    }
+    if (!mounted) return;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('草稿暂时无法保存'),
+        content: const Text('你可以留在页面稍后重试，或放弃未保存的改动直接退出。'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('继续编辑'),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(c).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('放弃并退出'),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) {
       setState(() => _canPop = true);
       Navigator.of(context).pop();
     }
@@ -181,6 +213,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
   @override
   Widget build(BuildContext context) {
     final validation = d.recipe.validate();
+    final p = AppColors.of(context);
     return PopScope(
       canPop: _canPop,
       onPopInvokedWithResult: (didPop, result) {
@@ -199,6 +232,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
               onPressed: _busy
                   ? null
                   : () async {
+                      HapticFeedback.selectionClick();
                       _timer?.cancel();
                       await _save();
                     },
@@ -216,30 +250,48 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
                     Expanded(
                       child: Column(
                         children: [
-                          CircleAvatar(
-                            radius: 13,
-                            backgroundColor: i <= d.step
-                                ? AppColors.accent
-                                : AppColors.soft,
-                            child: Text(
-                              i < d.step ? '✓' : '${i + 1}',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: i <= d.step
-                                    ? Colors.white
-                                    : AppColors.muted,
+                          AnimatedContainer(
+                            duration: AppMotion.duration(
+                              context,
+                              AppMotion.quick,
+                            ),
+                            curve: AppMotion.easeOut,
+                            width: 26,
+                            height: 26,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i <= d.step ? p.accent : p.soft,
+                            ),
+                            child: AnimatedIconSwap(
+                              child: Text(
+                                i < d.step ? '✓' : '${i + 1}',
+                                key: ValueKey('step-$i-${i < d.step}'),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: i <= d.step ? p.onAccent : p.muted,
+                                ),
                               ),
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Text(
-                            ['照片与机型', '配方参数', '预览发布'][i],
-                            textAlign: TextAlign.center,
+                          AnimatedDefaultTextStyle(
+                            duration: AppMotion.duration(
+                              context,
+                              AppMotion.quick,
+                            ),
+                            curve: AppMotion.easeOut,
                             style: TextStyle(
                               fontSize: 12,
-                              color: i == d.step
-                                  ? AppColors.accent
-                                  : AppColors.muted,
+                              fontWeight: i == d.step
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                              color: i == d.step ? p.accent : p.muted,
+                            ),
+                            child: Text(
+                              ['照片与机型', '配方参数', '预览发布'][i],
+                              textAlign: TextAlign.center,
                             ),
                           ),
                         ],
@@ -249,30 +301,49 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
               ),
             ),
             Expanded(
-              child: SingleChildScrollView(
-                key: ValueKey('editor-step-${d.step}'),
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (d.step == 0) ..._photoStep(),
-                    if (d.step == 1) ..._parameterStep(),
-                    if (d.step == 2) ..._previewStep(validation),
-                    if (_error != null)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        child: Text(
-                          _error!,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
+              child: SmoothStateSwitcher(
+                child: SingleChildScrollView(
+                  key: ValueKey('editor-step-${d.step}'),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (d.step == 0) ..._photoStep(),
+                      if (d.step == 1) ..._parameterStep(),
+                      if (d.step == 2) ..._previewStep(validation),
+                      if (_saveStatus.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        AnimatedCountText(
+                          _saveStatus,
+                          style: TextStyle(fontSize: 12, color: p.muted),
                         ),
-                      ),
-                    Text(
-                      _saveStatus,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.muted,
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            AnimatedReveal(
+              visible: _error != null,
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
+                color: Theme.of(context).colorScheme.errorContainer,
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline_rounded,
+                      size: 16,
+                      color: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _error ?? '',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: Theme.of(context).colorScheme.onErrorContainer,
+                        ),
                       ),
                     ),
                   ],
@@ -290,7 +361,11 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
                         onPressed: _busy
                             ? null
                             : () {
-                                setState(() => d.step--);
+                                HapticFeedback.selectionClick();
+                                setState(() {
+                                  d.step--;
+                                  _error = null;
+                                });
                                 _changed();
                               },
                         child: const Text('上一步'),
@@ -329,9 +404,9 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
     ),
     const SizedBox(height: 8),
-    const Text(
+    Text(
       '每篇 1–9 张，使用同一套配方。第一张为封面，可通过照片菜单调整顺序。',
-      style: TextStyle(color: AppColors.muted),
+      style: TextStyle(color: AppColors.of(context).muted),
     ),
     const SizedBox(height: 16),
     LayoutBuilder(
@@ -351,9 +426,9 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
                     Image.file(
                       File(e.value.path),
                       fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const ColoredBox(
-                        color: AppColors.soft,
-                        child: Icon(Icons.broken_image_outlined),
+                      errorBuilder: (_, _, _) => ColoredBox(
+                        color: AppColors.of(context).soft,
+                        child: const Icon(Icons.broken_image_outlined),
                       ),
                     ),
                     Positioned(
@@ -381,18 +456,47 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
                           tooltip: '照片操作',
                           enabled: !_busy,
                           onSelected: (action) {
+                            if (action == 'remove') {
+                              final removedIndex = e.key;
+                              final removedPhoto = d.photos[removedIndex];
+                              HapticFeedback.lightImpact();
+                              setState(() => d.photos.removeAt(removedIndex));
+                              _changed();
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: const Text('已移除照片'),
+                                    duration: const Duration(seconds: 3),
+                                    action: SnackBarAction(
+                                      label: '撤销',
+                                      onPressed: () {
+                                        if (!mounted) return;
+                                        setState(() {
+                                          final insertAt = removedIndex.clamp(
+                                            0,
+                                            d.photos.length,
+                                          );
+                                          d.photos.insert(
+                                            insertAt,
+                                            removedPhoto,
+                                          );
+                                        });
+                                        _changed();
+                                      },
+                                    ),
+                                  ),
+                                );
+                              return;
+                            }
                             setState(() {
-                              if (action == 'remove') {
-                                d.photos.removeAt(e.key);
-                              } else {
-                                final target = action == 'cover'
-                                    ? 0
-                                    : action == 'up'
-                                    ? e.key - 1
-                                    : e.key + 1;
-                                final photo = d.photos.removeAt(e.key);
-                                d.photos.insert(target, photo);
-                              }
+                              final target = action == 'cover'
+                                  ? 0
+                                  : action == 'up'
+                                  ? e.key - 1
+                                  : e.key + 1;
+                              final photo = d.photos.removeAt(e.key);
+                              d.photos.insert(target, photo);
                             });
                             _changed();
                           },
@@ -435,10 +539,10 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
     ),
     const SizedBox(height: 20),
     DropdownButtonFormField<String>(
-      key: ValueKey('camera-${d.recipe.cameraModel}'),
+      key: ValueKey('camera-${d.recipe.cameraModel}-$_isOtherCamera'),
       initialValue:
           CameraProfile.byId(d.recipe.cameraModel)?.id ??
-          (d.recipe.cameraModel.isEmpty ? null : '__other'),
+          (_isOtherCamera ? '__other' : null),
       isExpanded: true,
       decoration: const InputDecoration(labelText: '拍摄机型'),
       items: [
@@ -447,30 +551,37 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
         const DropdownMenuItem(value: '__other', child: Text('其他机型（菜单待核对）')),
       ],
       onChanged: (v) {
-        setState(() => d.recipe.cameraModel = v ?? '');
+        setState(() {
+          if (v == '__other') {
+            _isOtherCamera = true;
+            if (CameraProfile.byId(d.recipe.cameraModel) != null) {
+              d.recipe.cameraModel = '';
+            }
+          } else {
+            _isOtherCamera = false;
+            d.recipe.cameraModel = v ?? '';
+          }
+        });
         _changed();
       },
     ),
-    if (CameraProfile.byId(d.recipe.cameraModel) == null &&
-        d.recipe.cameraModel.isNotEmpty)
+    if (_isOtherCamera)
       Padding(
         padding: const EdgeInsets.only(top: 12),
         child: TextFormField(
           key: const ValueKey('other-camera'),
-          initialValue: d.recipe.cameraModel == '__other'
-              ? ''
-              : d.recipe.cameraModel,
+          initialValue: d.recipe.cameraModel,
           decoration: const InputDecoration(labelText: '其他拍摄机型'),
           onChanged: (v) {
-            d.recipe.cameraModel = v;
+            d.recipe.cameraModel = v.trim();
             _changed();
           },
         ),
       ),
     const SizedBox(height: 8),
-    const Text(
+    Text(
       '首批核对 X100VI 与 X-T3。其他机型可保留在草稿中，菜单规则将逐步补充。',
-      style: TextStyle(fontSize: 12, color: AppColors.muted),
+      style: TextStyle(fontSize: 12, color: AppColors.of(context).muted),
     ),
     const SizedBox(height: 16),
     TextFormField(
@@ -502,9 +613,9 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
       ),
       const SizedBox(height: 8),
-      const Text(
+      Text(
         '按相机菜单填写。不知道的项目可以留空，作品会显示“参数待补全”。',
-        style: TextStyle(color: AppColors.muted),
+        style: TextStyle(color: AppColors.of(context).muted),
       ),
       const SizedBox(height: 18),
       for (final group in ['基础色彩', '明暗', '质感', '其他']) ...[
@@ -632,9 +743,12 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
       ),
       const SizedBox(height: 20),
     ],
-    const Text(
+    Text(
       '发布位置：精选配方',
-      style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w700),
+      style: TextStyle(
+        color: AppColors.of(context).accent,
+        fontWeight: FontWeight.w700,
+      ),
     ),
     const SizedBox(height: 14),
     TextFormField(
@@ -710,9 +824,9 @@ class _RecipeEditorPageState extends State<RecipeEditorPage>
       Text('改编自：${d.sourceId}'),
     ],
     const SizedBox(height: 20),
-    const Text(
+    Text(
       '确认发布后，照片与参数会加入精选配方。投稿暂不可用时，已填写的内容仍保留在本机草稿中。',
-      style: TextStyle(fontSize: 12, color: AppColors.muted),
+      style: TextStyle(fontSize: 12, color: AppColors.of(context).muted),
     ),
   ];
 }

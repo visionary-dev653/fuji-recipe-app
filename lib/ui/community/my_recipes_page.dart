@@ -1,10 +1,12 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/community/community_controller.dart';
 import '../../core/favorites_repository.dart';
 import '../../core/recipe_repository.dart';
+import '../app_motion.dart';
 import '../app_theme.dart';
 import '../app_widgets.dart';
 import '../favorites/favorites_page.dart';
@@ -32,6 +34,10 @@ class _MyRecipesPageState extends State<MyRecipesPage> {
   void initState() {
     super.initState();
     widget.community.auth.restore();
+    // 静默预读草稿数量，让分栏徽标一目了然，失败时不打断当前浏览。
+    if (!widget.community.loaded) {
+      widget.community.load().catchError((_) {});
+    }
   }
 
   int _section = 0;
@@ -83,6 +89,9 @@ class _MyRecipesPageState extends State<MyRecipesPage> {
             child: const Text('保留'),
           ),
           TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(c).colorScheme.error,
+            ),
             onPressed: () => Navigator.pop(c, true),
             child: const Text('删除'),
           ),
@@ -99,118 +108,195 @@ class _MyRecipesPageState extends State<MyRecipesPage> {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: widget.community,
-    builder: (context, _) => Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            PageIntro(
-              eyebrow: 'YOUR RECIPES',
-              title: '我的配方',
-              subtitle: '收藏喜欢的色彩，也分享自己的拍摄配方',
-              trailing: IconButton.filled(
-                tooltip: '发布我的配方',
-                onPressed: _loading ? null : () => _open(),
-                style: IconButton.styleFrom(
-                  fixedSize: const Size(52, 52),
-                  shape: const CircleBorder(),
-                  backgroundColor: AppColors.accent,
-                  foregroundColor: Colors.white,
+    animation: Listenable.merge([
+      widget.community,
+      widget.community.auth,
+      widget.favorites,
+    ]),
+    builder: (context, _) {
+      // 社区服务尚未配置且未登录时，不展示不可用的微信登录按钮与空发布栏。
+      final showPublishUi =
+          widget.community.auth.configured ||
+          widget.community.auth.session != null;
+      final tabs = showPublishUi
+          ? <(int id, String label, int count)>[
+              (0, '收藏', widget.favorites.count),
+              (1, '已发布', widget.community.published.length),
+              (2, '草稿', widget.community.drafts.length),
+            ]
+          : <(int id, String label, int count)>[
+              (0, '收藏', widget.favorites.count),
+              (2, '草稿', widget.community.drafts.length),
+            ];
+      final activeSection = (!showPublishUi && _section == 1) ? 0 : _section;
+      final p = AppColors.of(context);
+      return Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PageIntro(
+                eyebrow: 'YOUR RECIPES',
+                title: '我的配方',
+                subtitle: showPublishUi
+                    ? '收藏喜欢的色彩，也分享自己的拍摄配方'
+                    : '收藏喜欢的色彩，记下自己的配方草稿',
+                trailing: TactilePress(
+                  scale: AppMotion.compactPressScale,
+                  enabled: !_loading,
+                  child: IconButton.filled(
+                    tooltip: '发布我的配方',
+                    onPressed: _loading ? null : () => _open(),
+                    style: IconButton.styleFrom(
+                      fixedSize: const Size(52, 52),
+                      shape: const CircleBorder(),
+                      backgroundColor: p.accent,
+                      foregroundColor: p.onAccent,
+                    ),
+                    icon: const Icon(Icons.add, size: 24),
+                  ),
                 ),
-                icon: const Icon(Icons.add, size: 24),
               ),
-            ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: WechatAccountButton(auth: widget.community.auth),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: Row(
-                children: [
-                  for (final (index, label) in ['收藏', '已发布', '草稿'].indexed)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 24),
-                      child: InkWell(
-                        onTap: () {
-                          setState(() => _section = index);
-                          if (index == 2) _load();
-                        },
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 48),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                color: _section == index
-                                    ? AppColors.ink
-                                    : Colors.transparent,
-                                width: 2,
+              if (showPublishUi)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: WechatAccountButton(auth: widget.community.auth),
+                  ),
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: Row(
+                  children: [
+                    for (final (sectionId, label, count) in tabs)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 24),
+                        child: TactilePress(
+                          scale: AppMotion.compactPressScale,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(8),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              setState(() => _section = sectionId);
+                              if (sectionId == 2) _load();
+                            },
+                            child: AnimatedContainer(
+                              duration: AppMotion.duration(
+                                context,
+                                AppMotion.quick,
+                              ),
+                              curve: AppMotion.easeOut,
+                              constraints: const BoxConstraints(minHeight: 48),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: activeSection == sectionId
+                                        ? p.ink
+                                        : Colors.transparent,
+                                    width: 2,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  AnimatedDefaultTextStyle(
+                                    duration: AppMotion.duration(
+                                      context,
+                                      AppMotion.quick,
+                                    ),
+                                    curve: AppMotion.easeOut,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: activeSection == sectionId
+                                          ? p.ink
+                                          : p.muted,
+                                      fontWeight: activeSection == sectionId
+                                          ? FontWeight.w700
+                                          : FontWeight.w400,
+                                    ),
+                                    child: Text(label),
+                                  ),
+                                  if (count > 0) ...[
+                                    const SizedBox(width: 5),
+                                    AnimatedCountText(
+                                      '$count',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: activeSection == sectionId
+                                            ? p.ink
+                                            : p.muted,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ],
                               ),
                             ),
                           ),
-                          child: Text(
-                            label,
-                            style: TextStyle(
-                              color: _section == index
-                                  ? AppColors.ink
-                                  : AppColors.muted,
-                              fontWeight: _section == index
-                                  ? FontWeight.w700
-                                  : FontWeight.w400,
-                            ),
-                          ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            ),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(_error!),
-                    TextButton(
-                      onPressed: () => _load(),
-                      child: const Text('重试'),
-                    ),
                   ],
                 ),
               ),
-            Expanded(
-              child: _section == 0
-                  ? FavoritesPage(
-                      repository: widget.repository,
-                      favorites: widget.favorites,
-                      onBrowse: widget.onBrowse,
-                      embedded: true,
-                    )
-                  : _section == 1
-                  ? const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text(
-                          '还没有发布的配方\n发布成功后，作品会加入精选配方，也会显示在这里。',
-                          textAlign: TextAlign.center,
-                        ),
+              AnimatedReveal(
+                visible: _error != null,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(_error ?? ''),
+                      TextButton(
+                        onPressed: () => _load(),
+                        child: const Text('重试'),
                       ),
-                    )
-                  : _loading
-                  ? const Center(child: CircularProgressIndicator())
-                  : _drafts(),
-            ),
-          ],
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: SmoothStateSwitcher(
+                  child: activeSection == 0
+                      ? KeyedSubtree(
+                          key: const ValueKey('my-recipes-favorites'),
+                          child: FavoritesPage(
+                            repository: widget.repository,
+                            favorites: widget.favorites,
+                            onBrowse: widget.onBrowse,
+                            embedded: true,
+                          ),
+                        )
+                      : activeSection == 1
+                      ? const Center(
+                          key: ValueKey('my-recipes-published'),
+                          child: Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Text(
+                              '还没有发布的配方\n发布成功后，作品会加入精选配方，也会显示在这里。',
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        )
+                      : _loading
+                      ? const Center(
+                          key: ValueKey('my-recipes-loading'),
+                          child: CircularProgressIndicator(),
+                        )
+                      : KeyedSubtree(
+                          key: const ValueKey('my-recipes-drafts'),
+                          child: _drafts(),
+                        ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    ),
+      );
+    },
   );
   Widget _drafts() {
     final list = widget.community.drafts;
@@ -219,7 +305,7 @@ class _MyRecipesPageState extends State<MyRecipesPage> {
         child: PhotoWorkspace(
           icon: Icons.edit_note,
           title: '把灵感写成配方',
-          description: '草稿保存在本机，随时可以继续填写。',
+          description: '随时记录并继续编辑你的专属配方。',
           action: FilledButton.icon(
             onPressed: () => _open(),
             icon: const Icon(Icons.add),
@@ -237,22 +323,28 @@ class _MyRecipesPageState extends State<MyRecipesPage> {
       ),
       children: [
         for (final d in list)
-          Card(
-            margin: const EdgeInsets.only(bottom: 12),
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
-              title: Text(d.title.trim().isEmpty ? '未命名配方' : d.title),
-              subtitle: Text(
-                '${d.recipe.cameraModel.isEmpty ? '机型待确认' : d.recipe.cameraModel} · ${d.photos.length} 张照片 · 本机草稿',
-              ),
-              onTap: () => _open(RecipeDraft.fromJson(d.toJson())),
-              trailing: IconButton(
-                tooltip: '删除草稿',
-                onPressed: () => _remove(d),
-                icon: const Icon(Icons.delete_outline),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: TactilePress(
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  title: Text(d.title.trim().isEmpty ? '未命名配方' : d.title),
+                  subtitle: Text(
+                    '${d.recipe.cameraModel.isEmpty ? '未选机型' : d.recipe.cameraModel} · '
+                    '${d.photos.isEmpty ? '尚未添加照片' : '${d.photos.length} 张照片'}',
+                  ),
+                  onTap: () => _open(RecipeDraft.fromJson(d.toJson())),
+                  trailing: IconButton(
+                    tooltip: '删除草稿',
+                    onPressed: () => _remove(d),
+                    icon: const Icon(Icons.delete_outline),
+                  ),
+                ),
               ),
             ),
           ),

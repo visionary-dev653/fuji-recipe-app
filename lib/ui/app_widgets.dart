@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'app_motion.dart';
 import 'app_theme.dart';
 
 class ContentArrival extends StatelessWidget {
@@ -10,21 +11,23 @@ class ContentArrival extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(begin: 0, end: 1),
-    duration: MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 320),
-    curve: Curves.easeOutCubic,
-    child: child,
-    builder: (_, value, child) => Opacity(
-      opacity: value,
-      child: Transform.translate(
-        offset: Offset(0, 12 * (1 - value)),
-        child: child,
+  Widget build(BuildContext context) {
+    final reduce = AppMotion.reduceMotion(context);
+    if (reduce) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: AppMotion.normal,
+      curve: AppMotion.easeOut,
+      child: child,
+      builder: (_, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, 8 * (1 - value)),
+          child: child,
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class SectionHeading extends StatelessWidget {
@@ -33,25 +36,32 @@ class SectionHeading extends StatelessWidget {
   final String? caption;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 14),
-    child: Wrap(
-      spacing: 12,
-      runSpacing: 6,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-        ),
-        if (caption != null)
+  Widget build(BuildContext context) {
+    final p = AppColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Wrap(
+        spacing: 12,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
           Text(
-            caption!,
-            style: const TextStyle(color: AppColors.muted, fontSize: 12),
+            title,
+            style: TextStyle(
+              color: p.ink,
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+            ),
           ),
-      ],
-    ),
-  );
+          if (caption != null)
+            Text(
+              caption!,
+              style: TextStyle(color: p.muted, fontSize: 12),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class PageLead extends StatelessWidget {
@@ -60,24 +70,27 @@ class PageLead extends StatelessWidget {
   final String description;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 10, bottom: 24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: AppTheme.pageTitle.copyWith(fontSize: 28)),
-        const SizedBox(height: 10),
-        Text(
-          description,
-          style: const TextStyle(
-            color: AppColors.muted,
-            fontSize: 13,
-            height: 1.65,
+  Widget build(BuildContext context) {
+    final p = AppColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: AppTheme.pageTitleOf(context).copyWith(fontSize: 28)),
+          const SizedBox(height: 10),
+          Text(
+            description,
+            style: TextStyle(
+              color: p.muted,
+              fontSize: 13,
+              height: 1.65,
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class InfoNote extends StatelessWidget {
@@ -90,26 +103,29 @@ class InfoNote extends StatelessWidget {
   final IconData icon;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 12),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 16, color: AppColors.muted),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            message,
-            style: const TextStyle(
-              color: AppColors.muted,
-              fontSize: 12,
-              height: 1.6,
+  Widget build(BuildContext context) {
+    final p = AppColors.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: p.muted),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                color: p.muted,
+                fontSize: 12,
+                height: 1.6,
+              ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class PhotoWorkspace extends StatelessWidget {
@@ -126,41 +142,48 @@ class PhotoWorkspace extends StatelessWidget {
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Card(
-    color: AppColors.soft,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
+  Widget build(BuildContext context) {
+    final p = AppColors.of(context);
+    return Card(
+      color: p.soft,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: p.surface,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 36, color: p.ink),
             ),
-            child: Icon(icon, size: 36, color: AppColors.ink),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            description,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.muted,
-              fontSize: 13,
-              height: 1.6,
+            const SizedBox(height: 24),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: p.ink,
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-          if (action != null) ...[const SizedBox(height: 24), action!],
-        ],
+            const SizedBox(height: 10),
+            Text(
+              description,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: p.muted,
+                fontSize: 13,
+                height: 1.6,
+              ),
+            ),
+            if (action != null) ...[const SizedBox(height: 24), action!],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// 窄屏或大字号时将并列主次操作改为纵排，保留完整文字。

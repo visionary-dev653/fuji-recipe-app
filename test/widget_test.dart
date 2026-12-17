@@ -84,7 +84,7 @@ void main() {
     await tester.tap(find.text('去拍立得').hitTestable());
     await tester.pumpAndSettle();
     expect(find.byType(ImportPage), findsOneWidget);
-    expect(find.text('导入照片'), findsWidgets);
+    expect(find.text('照片边框'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -166,53 +166,40 @@ void main() {
     expect(find.text('SCOPE_MISSING'), findsNothing);
   });
 
-  testWidgets('★ 场景标签筛选可切换并清空（标签即搜索词）', (tester) async {
+  testWidgets('★ 场景标签筛选可切换并清空，且切换时不隐藏顶部轮播不跳屏', (tester) async {
     await pumpApp(tester);
 
-    // 点标签 = 把标签文字当搜索关键词（搜索管道同时匹配标题/标签/机型/分类）。
-    // 点 FilterChip 本体而非其内部 Text —— Text 不参与命中测试。
     final total = repo.recipes.length;
-    final scene = repo.sceneChips.first;
-    final n = repo.query(keyword: scene).length;
-    expect(n, greaterThan(0));
-    expect(n, lessThan(total));
+    expect(find.byKey(const ValueKey('library-hero-pages')), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilterChip, scene));
+    await tester.tap(find.widgetWithText(FilterChip, '人像'));
     await tester.pump();
-    expect(find.text('$n / $total'), findsOneWidget);
-    // 标签选中态和结果说明让用户看出当前场景，无需再占一个文本输入框。
     expect(
       tester
-          .widget<FilterChip>(find.widgetWithText(FilterChip, scene))
+          .widget<FilterChip>(find.widgetWithText(FilterChip, '人像'))
           .selected,
       isTrue,
     );
-    expect(find.text('「$scene」场景下的胶片灵感'), findsOneWidget);
+    expect(find.text('「人像」场景下的胶片灵感'), findsOneWidget);
+    // 切换分类后顶部轮播仍留在原位，不跳屏
+    expect(find.byKey(const ValueKey('library-hero-pages')), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilterChip, '全部'));
     await tester.pump();
     expect(find.text('$total / $total'), findsOneWidget);
   });
 
-  testWidgets('★ 筛选条必须是场景标签，不是机型/分类/风格', (tester) async {
-    // 用户明确要求：「应该是按人像场景（比如说海滩、白天、晚上这种标签）
-    // 进行分类的，而不是按机型标签分类」。
-    //
-    // ⚠️ 这里与小程序**不一致**（小程序同一位置放的是风格标签
-    //    `['颗粒感','电影感','黑白','高饱和','复古']`），是有意为之 ——
-    //    理由与覆盖率取舍写在 lib/ui/library/library_page.dart 的 _SceneBar 注释里。
+  testWidgets('★ 筛选条精简为全部/人像/风景/静物四个场景标签', (tester) async {
     await pumpApp(tester);
-    expect(repo.sceneChips, isNotEmpty);
-    for (final chip in repo.sceneChips) {
+    for (final chip in const ['全部', '人像', '风景', '静物']) {
       expect(
         find.widgetWithText(FilterChip, chip),
         findsOneWidget,
         reason: '缺场景标签「$chip」',
       );
     }
-    // 不应出现机型/分类
+    // 不应出现机型/分类或多余风格标签
     expect(find.widgetWithText(FilterChip, 'X-Trans IV'), findsNothing);
-    // 也不应出现风格标签（用户要的是场景）
     expect(find.widgetWithText(FilterChip, '颗粒感'), findsNothing);
   });
 }
