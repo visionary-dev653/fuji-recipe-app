@@ -148,3 +148,7 @@ python3 -m unittest test/export_app_data_test.py
 
 配方数据来自 [Fuji X Weekly](https://fujixweekly.com/)，快照 `2026-10-18`，360 组常规X-T/GFX配方，
 涉及 Fujifilm 商标。上架前必须落实来源标注与图片方案，详见 `docs/环境搭建记录.md` 的待决策项。
+
+### 开源协议
+
+本仓库原创源代码与脚本采用 [MIT License](LICENSE)。第三方配方数据、样片图片与 Fuji X Weekly 快照，以及 Fujifilm / FUJIFILM 商标与产品名称，均不在该协议授权范围内，详见 [NOTICE.md](NOTICE.md)。
